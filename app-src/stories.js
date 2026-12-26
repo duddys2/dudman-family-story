@@ -47,11 +47,15 @@ function stPerson(id, fallback) {
 }
 function stShowResearch() { return typeof SF === 'undefined' || SF.research !== false; }
 
+function stPhotoCaption(text, cs) {
+  if (!/Družeck/.test(text)) return esc(text);
+  return esc(text).replace(/Jiřího Družeckého|Jiří Družecký/g, m => stDruzeckyLink(m)) + ' ' + stDruzeckyMore(cs);
+}
 function stPhotoFigure(ph, dir, credit, group, idx) {
   const src = histAsset(dir + ph.f);
   return '<figure class="st-photo"><button type="button" class="st-enlarge" data-st-img="' + esc(src) + '" data-st-group="' + esc(group) + '" data-st-idx="' + idx + '" aria-label="Enlarge image">' +
     '<img loading="lazy" decoding="async" src="' + esc(src) + '" alt="' + esc(ph.en) + '"></button>' +
-    '<figcaption><span class="st-cap st-en" lang="en">' + esc(ph.en) + '</span><span class="st-cap st-cs" lang="cs" hidden>' + esc(ph.cs) + '</span>' +
+    '<figcaption><span class="st-cap st-en" lang="en">' + stPhotoCaption(ph.en, false) + '</span><span class="st-cap st-cs" lang="cs" hidden>' + stPhotoCaption(ph.cs, true) + '</span>' +
     '<span class="st-credit st-en" lang="en">' + credit.en + '</span><span class="st-credit st-cs" lang="cs" hidden>' + credit.cs + '</span></figcaption></figure>';
 }
 
@@ -78,7 +82,14 @@ function stSetLang(card, lang) {
 }
 
 function stJemHistoryHtml(id) {
-  const body = lang => ST_JEM_SECTIONS.map(s => '<h4>' + (lang === 'cs' ? s.hCs : s.hEn) + '</h4><p>' + (lang === 'cs' ? s.cs : s.en) + '</p>').join('');
+  const body = lang => ST_JEM_SECTIONS.map(s => {
+    let text = lang === 'cs' ? s.cs : s.en;
+    if (/Družeck/.test(text)) {
+      text = text.replace(/Jiřího Družeckého|Jiří Družecký/g, m => stDruzeckyLink(m));
+      text += '</p><p class="st-links">' + stDruzeckyMore(lang === 'cs');
+    }
+    return '<h4>' + (lang === 'cs' ? s.hCs : s.hEn) + '</h4><p>' + text + '</p>';
+  }).join('');
   const links = '<p class="st-links"><span class="st-en">In the tree: </span><span class="st-cs" hidden>V rodokmenu: </span>' +
     [stPerson('P216', 'Václav Landa'), stPerson('P217', 'Dorota Kalinová'), stPerson('P332', 'Josef Landa'), stPerson('P334', 'Jiří Landa'), stPerson('P146', 'Josef Richter'), stPerson('P075', 'Keith Dudman')].filter(Boolean).join(' · ') +
     ' · <button type="button" class="plink" data-jem-house="39">č.p. 39</button> · <button type="button" class="plink" data-jem-house="7">č.p. 7</button></p>';
@@ -288,6 +299,126 @@ function stFrankHtml() {
     titleEn: 'Frank Dudman and Artists at Home (1884)', titleCs: 'Frank Dudman a Artists at Home (1884)', en, cs });
 }
 
+/* ---------- Jiří Družecký (Georg Druschetzky) ---------- */
+function stDruzeckyLink(label) {
+  return '<button type="button" class="plink st-druzecky-link" data-st-jump="story-jiri-druzecky">' + esc(label) + '</button>';
+}
+function stDruzeckyMore(cs) {
+  return '<button type="button" class="chip st-druzecky-more" data-st-jump="story-jiri-druzecky">' +
+    (cs ? 'Životopis Jiřího Družeckého a jeho hudba →' : 'Jiří Družecký: biography and music →') + '</button>';
+}
+
+function stDruzeckyHtml() {
+  const ext = (url, label) => '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+  const bi = (en, cs) => '<span class="st-en" lang="en">' + en + '</span><span class="st-cs" lang="cs" hidden>' + cs + '</span>';
+  const portrait = histAsset('media/history/jiri-druzecky-portrait.jpg');
+  const portraitSrc = 'https://biography.hiu.cas.cz/index.php?title=Soubor:Druzecky_Jiri_portret.jpg';
+  const scoreSrc = 'https://imslp.org/wiki/Partita_No.46_in_E-flat_major_(Dru%C5%BEeck%C3%BD,_Ji%C5%99%C3%AD)';
+  const license = ext('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0');
+
+  const media = '<div class="st-druzecky-media pr-manual">' +
+    '<figure class="st-photo st-druzecky-portrait"><button type="button" class="st-enlarge" data-st-img="' + esc(portrait) + '" aria-label="Enlarge image / Zvětšit obrázek">' +
+    '<img src="' + esc(portrait) + '" width="577" height="717" decoding="async" alt="Jiří Družecký (Georg Druschetzky), 1745–1819"></button>' +
+    '<figcaption><span class="st-cap st-en" lang="en">Jiří Družecký (Georg Druschetzky), 1745–1819.</span>' +
+    '<span class="st-cap st-cs" lang="cs" hidden>Jiří Družecký (Georg Druschetzky), 1745–1819.</span>' +
+    '<span class="st-credit st-en" lang="en">Source: ' + ext(portraitSrc, 'Biographical Dictionary of the Czech Lands, Institute of History, Czech Academy of Sciences') + ' — thank you! Historical portrait; the source does not state a separate licence for this image.</span>' +
+    '<span class="st-credit st-cs" lang="cs" hidden>Zdroj: ' + ext(portraitSrc, 'Biografický slovník českých zemí, Historický ústav AV ČR') + ' — děkujeme! Historický portrét; zdroj u tohoto obrázku neuvádí samostatnou licenci.</span></figcaption></figure>' +
+    '<div class="st-druzecky-player" id="druzecky-player">' +
+    '<div class="st-druzecky-kicker">' + bi('Music from a son of Jemníky', 'Hudba jemnického rodáka') + '</div>' +
+    '<h4>' + bi('Partita No. 46 in E-flat major', 'Partita č. 46 Es dur') + '</h4>' +
+    '<p>' + bi('I. Allegro — opening eight bars (about 19 seconds)', 'I. Allegro — prvních osm taktů (asi 19 sekund)') + '</p>' +
+    '<button type="button" class="st-druzecky-play" data-druzecky-play aria-pressed="false">' +
+      '<span class="dr-stopped">' + bi('▶ Listen to his music', '▶ Poslechnout si jeho hudbu') + '</span>' +
+      '<span class="dr-playing" hidden>' + bi('❚❚ Pause', '❚❚ Pozastavit') + '</span></button>' +
+    '<audio controls preload="metadata" src="' + esc(histAsset('media/history/jiri-druzecky-partita-46.mp3')) + '" aria-label="Jiří Družecký — Partita No. 46 in E-flat major"></audio>' +
+    '<p class="st-credit st-en" lang="en">Performed by: a computer-synthesized wind ensemble (clarinets, bassoons and horns), created for this family site from the score; not a live recording. Score edition by Notenschreiber on ' + ext(scoreSrc, 'IMSLP') + ' — thank you! Licence: ' + license + '. This audio excerpt is shared under the same licence.</p>' +
+    '<p class="st-credit st-cs" lang="cs" hidden>Provedení: počítačově syntetizovaný dechový soubor (klarinety, fagoty a lesní rohy), vytvořený pro tyto rodinné stránky podle not; nejde o živou nahrávku. Vydání not připravil Notenschreiber na ' + ext(scoreSrc, 'IMSLP') + ' — děkujeme! Licence: ' + license + '. Tato zvuková ukázka je sdílena pod stejnou licencí.</p>' +
+    '<p class="st-druzecky-external">' + bi(
+      ext('https://www.youtube.com/watch?v=DSS-cd080wc', 'Hear a full live performance: Concerto for Oboe and Timpani (Kolberg Percussion, YouTube) →'),
+      ext('https://www.youtube.com/watch?v=DSS-cd080wc', 'Poslechnout si celé živé provedení: Koncert pro hoboj a tympány (Kolberg Percussion, YouTube) →')) + '</p>' +
+    '</div></div>';
+
+  const en =
+    '<h4>Born in Jemníky</h4>' +
+    '<p><b>Jiří Družecký</b>, known in German as <b>Georg Druschetzky</b>, was born on <b>7 April 1745 in Jemníky</b>, the village near Slaný where Keith and Simona’s family live today. He was the son of Josef Družecký and his wife Anna, who were subjects of the Smečno estate. His birth is recorded in the parish register of Pchery, and the village remembers the old mill, house no. 14, as his birthplace.</p>' +
+    '<p>Jemníky was then a very small village: in 1785 it had only 18 houses. Yet this boy from the mill went on to play and compose for princes, a cardinal and an archduke. The village remembers him as one of its famous natives.</p>' +
+    '<h4>Training and military bands</h4>' +
+    '<p>He received his musical training from the Italian oboist Alessandro Besozzi and became an outstanding oboist and a virtuoso on the timpani. According to the Czech Music Dictionary, he entered the Austrian army in 1762 as a grenadier in the 50th Regiment near Cheb (Eger). The regiment also took him to Vienna, Enns, Linz and Braunau. In 1768 he joined the regimental band, first as a timpanist and later as its bandmaster. Biographical sources differ on some of the exact dates of his military service.</p>' +
+    '<h4>Linz, Vienna, Pressburg and Buda</h4>' +
+    '<p>Released from military service in 1777, he settled in <b>Linz</b>, where he composed, conducted, organised concerts and ran a music publishing business. He was known there as the <i>Landschaftspauker</i>, the regional timpanist. In 1783 he moved to <b>Vienna</b> and joined the Tonkünstler-Sozietät, a society that supported musicians and performed their works.</p>' +
+    '<p>Around 1786 he moved to <b>Pressburg (Bratislava)</b> as Kapellmeister to Prince Anton Grassalkovich. For the coronation celebrations of Emperor Leopold II in 1790 he wrote a <i>Harmonia</i> for 21 wind instruments, which Antonio Salieri performed in Vienna the following year. After Grassalkovich died in 1794, Družecký became court composer to Cardinal József Batthyány, Prince-Primate of Hungary, and followed him to Hungary. In 1807 he was working in <b>Buda</b>, now part of Budapest, as court composer and conductor of the wind ensemble of Archduke Joseph, Palatine of Hungary. He died in Buda on <b>21 June 1819</b>, aged 74.</p>' +
+    '<h4>His music</h4>' +
+    '<p>Družecký belonged to Mozart’s generation of Classical composers. His greatest strength was <i>Harmoniemusik</i>: he wrote around <b>150 partitas for wind ensembles</b>, and copies circulated as far as Prague, Brno, Kroměříž, Český Krumlov, Vienna and Budapest. Some pieces add unusual folk and sound-effect instruments, and many use the basset horn, then a fairly new instrument.</p>' +
+    '<p>He also wrote <b>oboe concertos</b> in B-flat, C and F major, a <b>concerto for six timpani</b> and orchestra, a concerto for oboe and eight timpani, symphonies, chamber music, church music and the operas <i>Mechmet</i> and <i>Zemira</i>. His battle symphonies and “Turkish” or Janissary music made striking use of brass and percussion.</p>' +
+    '<p>As an arranger, he brought the music of his famous contemporaries to wind players. He arranged Haydn’s oratorios <i>The Creation</i> and <i>The Seasons</i>, Mozart’s overture to <i>The Magic Flute</i>, and piano sonatas by Beethoven. Some of his manuscripts are preserved in the National Museum in Prague and the Moravian Museum in Brno.</p>' +
+    '<p class="st-links"><button type="button" class="chip" data-st-jump="jemniky-history">Jemníky history &amp; photos</button></p>' +
+    '<p class="st-credit">Sources: ' + [
+      ext('https://slovnik.ceskyhudebnislovnik.cz/component/mdictionary/?task=record.record_print&tmpl=component&id=1576', 'Czech Music Dictionary'),
+      ext('https://biography.hiu.cas.cz/pageid/45906', 'Biographical Dictionary of the Czech Lands'),
+      ext('https://cs.wikipedia.org/wiki/Ji%C5%99%C3%AD_Dru%C5%BEeck%C3%BD', 'Czech Wikipedia'),
+      ext('https://de.wikipedia.org/wiki/Ji%C5%99%C3%AD_Dru%C5%BEeck%C3%BD', 'German Wikipedia'),
+      ext('https://imslp.org/wiki/Category:Dru%C5%BEeck%C3%BD,_Ji%C5%99%C3%AD', 'IMSLP'),
+      ext('https://www.obecjemniky.cz/', 'Obec Jemníky')
+    ].join(' · ') + '.</p>';
+
+  const cs =
+    '<h4>Narozen v Jemníkách</h4>' +
+    '<p><b>Jiří Družecký</b>, německy <b>Georg Druschetzky</b>, se narodil <b>7. dubna 1745 v Jemníkách</b> u Slaného, tedy v obci, kde dnes žije rodina Keitha a Simony. Byl synem Josefa a Anny Družeckých, poddaných smečenského panství. Jeho narození je zapsáno v matrice pcherské farnosti a obec za jeho rodiště považuje starý mlýn č. p. 14.</p>' +
+    '<p>Jemníky byly tehdy velmi malou vsí: roku 1785 měly jen 18 obytných domů. Chlapec ze mlýna přesto později hrál a skládal pro knížata, kardinála i arcivévodu. Obec na něj vzpomíná jako na svého slavného rodáka.</p>' +
+    '<h4>Učení a vojenská hudba</h4>' +
+    '<p>Hudební vzdělání získal u italského hobojisty Alessandra Besozziho a stal se vynikajícím hobojistou a virtuózem na tympány. Podle Českého hudebního slovníku vstoupil roku 1762 do rakouské armády jako granátník 50. pluku u Chebu. S plukem pobýval také ve Vídni, Ennsu, Linci a Braunau. Roku 1768 přešel k plukovní hudbě, kde byl nejprve tympánistou a později kapelníkem. Životopisné prameny se v některých přesných datech jeho vojenské služby liší.</p>' +
+    '<h4>Linec, Vídeň, Prešpurk a Budín</h4>' +
+    '<p>Roku 1777 byl osvobozen od vojenské služby a usadil se v <b>Linci</b>, kde komponoval, dirigoval, pořádal hudební život a vedl hudební vydavatelství. Říkalo se mu tam <i>Landschaftspauker</i>, tedy tympánista kraje. Roku 1783 se přestěhoval do <b>Vídně</b> a stal se členem Tonkünstler-Sozietät, společnosti, která podporovala hudebníky a uváděla jejich díla.</p>' +
+    '<p>Kolem roku 1786 odešel do <b>Prešpurku (Bratislavy)</b> jako kapelník knížete Antona Grassalkoviče. Ke korunovačním oslavám císaře Leopolda II. roku 1790 napsal <i>Harmonii</i> pro 21 dechových nástrojů, kterou o rok později provedl ve Vídni Antonio Salieri. Po Grassalkovičově smrti roku 1794 se Družecký stal dvorním skladatelem kardinála Józsefa Batthyányho, uherského primase, a odešel za ním do Uher. Roku 1807 působil v <b>Budíně</b>, dnešní části Budapešti, jako dvorní skladatel a kapelník dechové harmonie arcivévody Josefa, uherského palatina. Zemřel v Budíně <b>21. června 1819</b> ve věku 74 let.</p>' +
+    '<h4>Jeho hudba</h4>' +
+    '<p>Družecký patřil k Mozartově generaci skladatelů klasicismu. Nejvíce vynikal v hudbě pro dechové soubory (<i>Harmoniemusik</i>): napsal asi <b>150 partit pro dechovou harmonii</b>, jejichž opisy se rozšířily do Prahy, Brna, Kroměříže, Českého Krumlova, Vídně i Budapešti. V některých skladbách použil neobvyklé lidové a zvukomalebné nástroje a v mnoha dalších basetový roh, tehdy poměrně nový nástroj.</p>' +
+    '<p>Složil také <b>hobojové koncerty</b> B dur, C dur a F dur, <b>koncert pro šest tympánů</b> a orchestr, koncert pro hoboj a osm tympánů, symfonie, komorní a chrámovou hudbu a opery <i>Mechmet</i> a <i>Zemira</i>. V jeho bitevních symfoniích a takzvané turecké či janičářské hudbě výrazně zněly žesťové a bicí nástroje.</p>' +
+    '<p>Jako aranžér zpřístupňoval dechovým hráčům hudbu svých slavných současníků. Upravil Haydnova oratoria <i>Stvoření</i> a <i>Roční doby</i>, Mozartovu předehru k <i>Čarovné flétně</i> a Beethovenovy klavírní sonáty. Část jeho rukopisů je uložena v Národním muzeu v Praze a v Moravském zemském muzeu v Brně.</p>' +
+    '<p class="st-links"><button type="button" class="chip" data-st-jump="jemniky-history">Historie a fotografie Jemníků</button></p>' +
+    '<p class="st-credit">Zdroje: ' + [
+      ext('https://slovnik.ceskyhudebnislovnik.cz/component/mdictionary/?task=record.record_print&tmpl=component&id=1576', 'Český hudební slovník'),
+      ext('https://biography.hiu.cas.cz/pageid/45906', 'Biografický slovník českých zemí'),
+      ext('https://cs.wikipedia.org/wiki/Ji%C5%99%C3%AD_Dru%C5%BEeck%C3%BD', 'Česká Wikipedie'),
+      ext('https://de.wikipedia.org/wiki/Ji%C5%99%C3%AD_Dru%C5%BEeck%C3%BD', 'Německá Wikipedie'),
+      ext('https://imslp.org/wiki/Category:Dru%C5%BEeck%C3%BD,_Ji%C5%99%C3%AD', 'IMSLP'),
+      ext('https://www.obecjemniky.cz/', 'Obec Jemníky')
+    ].join(' · ') + '.</p>';
+
+  return stCard({ id: 'story-jiri-druzecky', big: '1745–1819',
+    tagEn: 'Jemníky · music', tagCs: 'Jemníky · hudba',
+    titleEn: 'Jiří Družecký: the composer from the Jemníky mill',
+    titleCs: 'Jiří Družecký: skladatel z jemnického mlýna',
+    en, cs }).replace('<div class="st-body st-en"', media + '<div class="st-body st-en"');
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-druzecky-play]');
+  if (!b) return;
+  const a = b.closest('.st-druzecky-player').querySelector('audio');
+  if (!a) return;
+  if (a.paused) {
+    if (a.ended) a.currentTime = 0;
+    const p = a.play();
+    if (p && p.catch) p.catch(() => { a.controls = true; });
+  } else a.pause();
+});
+['play', 'pause', 'ended'].forEach(type => document.addEventListener(type, e => {
+  const a = e.target;
+  if (!(a instanceof HTMLAudioElement) || !a.closest('.st-druzecky-player')) return;
+  const b = a.closest('.st-druzecky-player').querySelector('[data-druzecky-play]');
+  const playing = type === 'play';
+  b.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  b.querySelector('.dr-stopped').hidden = playing;
+  b.querySelector('.dr-playing').hidden = !playing;
+}, true));
+(function stHookDruzeckyAudio() {
+  const orig = switchTab;
+  switchTab = function (name) {
+    if (name !== 'facts') document.querySelectorAll('.st-druzecky-player audio').forEach(a => a.pause());
+    return orig.apply(this, arguments);
+  };
+})();
+
 function stFactsHtml() {
   if (!stShowResearch()) return '';
   return '<div class="st-stories" id="village-stories">' +
@@ -295,11 +426,12 @@ function stFactsHtml() {
     '<button type="button" class="chip" data-st-jump="jemniky-history">Jemníky history &amp; photos</button>' +
     '<button type="button" class="chip" data-st-jump="ancestral-villages">Ancestral Czech villages</button>' +
     '<button type="button" class="chip" data-st-jump="story-hana-benesova">A first lady from Smečno?</button>' +
-    '<button type="button" class="chip" data-st-jump="story-frank-artists">Frank Dudman, Artists at Home</button></nav>' +
+    '<button type="button" class="chip" data-st-jump="story-frank-artists">Frank Dudman, Artists at Home</button>' +
+    '<button type="button" class="chip" data-st-jump="story-jiri-druzecky">Jiří Družecký</button></nav>' +
     '<section class="st-section" id="jemniky-history-sec">' + stJemHistoryHtml('jemniky-history') + '</section>' +
     stVillagesHtml() +
     '<section class="st-section" id="things-of-interest"><div class="st-head"><h2>Things of Interest <span class="st-sub">/ Zajímavosti</span></h2></div>' +
-    '<div class="cards st-interest">' + stHanaHtml() + stFrankHtml() + '</div></section></div>';
+    '<div class="cards st-interest">' + stDruzeckyHtml() + stHanaHtml() + stFrankHtml() + '</div></section></div>';
 }
 
 /* ---------- Stories on profile pages ---------- */
@@ -348,6 +480,7 @@ function stScrollTo(id) {
 }
 function stGoStory(id) {
   if (typeof closeProfile === 'function') closeProfile();
+  if (id === 'story-jiri-druzecky' && !stShowResearch() && typeof sfSet === 'function') sfSet(SF.family, true);
   switchTab('facts');
   setTimeout(() => { if (!stScrollTo(id)) { const f = document.getElementById('facts'); if (f) f.scrollIntoView(); } }, 80);
 }

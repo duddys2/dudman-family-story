@@ -860,3 +860,20 @@ button.wnopen:hover .wngo{text-decoration:underline}
 .pr-status{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px}
 .pr-report.resolved .pr-status{color:var(--good)}
 .pr-text{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 var(--sans);margin:0;user-select:text}
+
+/* Jiří Družecký biography and music */
+#story-jiri-druzecky{grid-column:1/-1;min-width:0}
+.st-druzecky-media{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:center;margin:14px 0 18px}
+.st-druzecky-portrait img{width:100%;height:auto;max-height:430px;object-fit:contain;background:#2d2028}
+.st-druzecky-player{min-width:0;padding:20px;border:1px solid #e2cfaa;border-radius:14px;background:linear-gradient(145deg,#fff8e8,#f3e8d4)}
+.st-druzecky-kicker{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#7b4b78;font-weight:700}
+.st-druzecky-player h4{font-size:21px;margin:6px 0 4px;color:#5a2e58}
+.st-druzecky-player p{margin:8px 0}
+button.st-druzecky-play{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;margin:10px 0 12px;padding:10px 20px;border:0;border-radius:999px;background:#6f3f70;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button.st-druzecky-play:hover,button.st-druzecky-play:focus-visible{background:#512c54;outline:2px solid #d9a441;outline-offset:2px}
+.st-druzecky-player audio{display:block;width:100%;margin:0 0 12px}
+.st-druzecky-player .st-credit{font-size:12.5px}
+.st-druzecky-external{font-size:13.5px;overflow-wrap:anywhere}
+button.st-druzecky-link{display:inline;padding:0;border:0;background:none;color:#6f3f70;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+button.st-druzecky-more{display:inline-flex;width:auto;max-width:100%;white-space:normal;text-align:left;margin-top:5px;cursor:pointer}
+@media(max-width:700px){.st-druzecky-media{grid-template-columns:minmax(0,1fr);gap:12px}.st-druzecky-portrait{width:100%;max-width:340px;justify-self:center}.st-druzecky-player{padding:14px}}

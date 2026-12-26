@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '26 Dec 2026', title: 'Jiří Družecký: the composer from Jemníky',
+    text: 'A new bilingual story tells the life of Jiří Družecký (Georg Druschetzky, 1745–1819), born at the mill in Jemníky, with his portrait and a short piece of his music to play. / Nový dvojjazyčný příběh vypráví o životě Jiřího Družeckého (Georga Druschetzkyho, 1745–1819), který se narodil v jemnickém mlýně; najdete v něm jeho portrét a krátkou ukázku jeho hudby.',
+    titleCs: 'Jiří Družecký: skladatel z Jemníků',
+    go: { story: 'story-jiri-druzecky' } },
   { date: '26 Dec 2026', title: 'Report a problem privately to Keith',
     text: 'Found a mistake or something that does not work? Use “Report a problem” at the top of any page to send Keith a private report. / Našli jste chybu nebo něco nefunguje? Tlačítkem „Nahlásit problém“ v horní části každé stránky můžete Keithovi poslat soukromé hlášení.',
     titleCs: 'Soukromě nahlaste problém Keithovi',
@@ -236,6 +240,7 @@ document.addEventListener('click', e => {
 /* Every site-update highlight jumps to the tab, story or person it describes. */
 function wnGoHighlight(go) {
   if (!go) return;
+  if (go.story) { stGoStory(go.story); return; }
   if (go.report) { openProblemReport(); return; }
   if (go.alanq && typeof goAlanQuestions === 'function') { goAlanQuestions(); return; }
   if (go.person && P.has(go.person)) { goPerson(go.person); return; }
