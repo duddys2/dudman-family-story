@@ -1,6 +1,6 @@
 /* ================= Admin tab: Keith only (family accounts) ================= */
 (function () {
-  const SITE = 'https://lillydog2468.github.io/dudman-family-story/';
+  const SITE = 'https://duddys2.github.io/dudman-family-story/';
   const isKeith = typeof EDIT !== 'undefined' && EDIT.on && String(EDIT.me || '').trim().toLowerCase() === 'keith dudman';
   if (!isKeith) return;
   const nav = $('#tabs'), main = $('main');

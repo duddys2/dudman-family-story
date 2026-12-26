@@ -42,12 +42,12 @@ $('#zpct').onclick = () => tpz.zoomBy(1 / tpz.s.k);
 $('#treebox').addEventListener('dblclick', e => { const c = e.target.closest('.card'); if (c) { e.preventDefault(); zoomHere(c.dataset.pid, { closeDrawer: true }); } });
 (function jumpChips() {
   const chips = [
-    ['Keith\u2019s family', () => { showKeithFamily(500); }, '#b4532f'],
-    ['David & Ellen (oldest)', () => focusPerson(findP('David', 'Dudman').id), '#b4532f'],
-    ['Gilbert & Watson', () => focusPerson(findP('Cyril', 'Gilbert').id), '#2f6b66'],
-    ['Richter family', () => focusPerson(findP('Milan', 'Richter').id), '#7b4b78'],
-    ['Tims family', () => focusPerson(findP('Terry', 'Tims').id), '#b8862b'],
-    ['Moriarty & Gladwin', () => focusPerson(findP('Christine', 'Moriarty').id), '#5c6f8f']
+    ['Keith\u2019s family', () => jumpToBranch('dudman', () => findP('Keith', 'Dudman'), { keithView: true }), '#b4532f'],
+    ['David & Ellen (oldest)', () => jumpToBranch('dudman', () => findP('David', 'Dudman')), '#b4532f'],
+    ['Gilbert & Watson', () => jumpToBranch('gilbert', () => findP('Cyril', 'Gilbert')), '#2f6b66'],
+    ['Richter family', () => jumpToBranch('richter', () => findP('Milan', 'Richter')), '#7b4b78'],
+    ['Tims family', () => jumpToBranch('tims', () => findP('Terry', 'Tims')), '#b8862b'],
+    ['Moriarty & Gladwin', () => jumpToBranch('moriarty', () => findP('Christine', 'Moriarty')), '#5c6f8f']
   ];
   const j = $('#jump');
   const seg = document.createElement('div'); seg.className = 'seg'; seg.id = 'orient'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Tree direction');

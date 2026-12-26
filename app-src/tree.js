@@ -544,6 +544,44 @@ function focusPerson(pid, ms) {
   k = Math.max(k, Math.min(0.75, (r.width - 40) / (CW * 2)));
   tpz.animateTo(cx - inst.x * k, cy - (inst.y + CH / 2) * k, k, ms);
 }
+// Branch jump chips: always land on the branch, whatever source filter is on.
+// 1) preferred anchor visible -> focus it (or the chip's own view); 2) else fit the branch's visible cards;
+// 3) else the branch is hidden by the filter: turn the missing source back on, rebuild, and zoom to the branch.
+function jumpBranchNote(en, cs) {
+  let n = document.getElementById('jumpnote');
+  if (!n) { n = document.createElement('div'); n.id = 'jumpnote'; n.setAttribute('role', 'status'); treeBox.appendChild(n); }
+  n.setAttribute('data-en', en); n.setAttribute('data-cs', cs);
+  n.textContent = (document.documentElement.lang === 'cs') ? cs : en;
+  n.classList.add('show'); clearTimeout(jumpBranchNote.t);
+  jumpBranchNote.t = setTimeout(() => n.classList.remove('show'), 4200);
+}
+function jumpToBranch(treeKey, preferredPersonFinder, opts) {
+  opts = opts || {};
+  const land = () => {
+    const p = typeof preferredPersonFinder === 'function' ? preferredPersonFinder() : null;
+    // focusPerson centres on the person's primary card, so only use it when that card is in this branch
+    // (otherwise, e.g. Christine Moriarty shown only as a married-in card, fit the branch's own cards instead).
+    const prim = p && (instances[p.id] || []).find(i => i.role === 'primary');
+    const inBranch = !!(prim && prim.tree === treeKey);
+    if (p && primaryInst(p.id) && (inBranch || opts.keithView)) {
+      if (opts.keithView && findP('Alan', 'Dudman') && primaryInst(findP('Alan', 'Dudman').id)) showKeithFamily(500);
+      else focusPerson(p.id);
+      return true;
+    }
+    const cs = cardsAll.filter(c => c.tree === treeKey);
+    if (cs.length) { treeBox.getBoundingClientRect(); tpz.fitBox(bboxOf(cs), 40, 500, 1); return true; }
+    return false;
+  };
+  if (land()) return;
+  if (typeof sfSet !== 'function' || typeof SF === 'undefined') return;
+  const turnedFamily = !SF.family, turnedResearch = !SF.research;
+  if (!turnedFamily && !turnedResearch) return;
+  sfSet(true, true);
+  land();
+  const what = turnedFamily && turnedResearch ? ['Family info and Researched info', 'Rodinné informace a informace z výzkumu']
+    : turnedFamily ? ['Family info', 'Rodinné informace'] : ['Researched info', 'Informace z výzkumu'];
+  jumpBranchNote('Turned ' + what[0] + ' back on to show this branch.', 'Pro zobrazení této větve bylo znovu zapnuto: ' + what[1] + '.');
+}
 // "Zoom in here": close-up (about 1.6x to 2x) on a person and their immediate family (parents, partners, children)
 function zoomHere(pid, opts) {
   opts = opts || {};

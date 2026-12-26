@@ -833,3 +833,5 @@ button.wnopen:hover .wngo{text-decoration:underline}
  .top #sf-controls{grid-row:3}
  .top .search{grid-row:4}
 }
+#jumpnote{position:absolute;left:50%;bottom:18px;transform:translateX(-50%) translateY(8px);z-index:6;max-width:min(92%,520px);padding:7px 14px;border-radius:18px;background:rgba(40,34,28,.88);color:#fff;font-size:13px;line-height:1.35;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s}
+#jumpnote.show{opacity:1;transform:translateX(-50%) translateY(0)}

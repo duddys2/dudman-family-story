@@ -19,7 +19,7 @@ const ST_JEM_PHOTOS = [
   { f: 'jemniky-menhir-1947.jpg', en: 'The menhir north of the village in 1947, with two village children.', cs: 'Menhir severně od obce v roce 1947 se dvěma místními dětmi.' },
   { f: 'jemniky-humboldt-chimney-demolition-1962.jpg', en: 'Demolition of the Humboldt mine chimney at Mašina, 1962, with onlookers.', cs: 'Demolice komínu dolu Humboldt na Mašině roku 1962, s přihlížejícími.' },
   { f: 'jemniky-railway-halt-1981.jpg', en: 'The former railway halt at Jemníky. The last train ran in 1981.', cs: 'Bývalá železniční zastávka Jemníky. Poslední vlak tudy projel roku 1981.' },
-  { f: 'jemniky-zahori-view.jpg', en: 'Záhoří, the part of the village where houses no. 39, 45 and 101 stand.', cs: 'Záhoří, část obce, kde stojí č. p. 39, 45 a 101.' },
+  { f: 'jemniky-zahori-view.jpg', en: 'Záhoří, the part of the village where houses no. 39 and 45 stand.', cs: 'Záhoří, část obce, kde stojí č. p. 39 a 45.' },
   { f: 'jemniky-mill-cp14.jpg', en: 'The mill, house no. 14, birthplace of the composer Jiří Družecký.', cs: 'Mlýn č. p. 14, rodiště skladatele Jiřího Družeckého.' },
   { f: 'jemniky-mill-courtyard.jpg', en: 'The old courtyard of the Jemníky mill, later the home of the photographer František Duras.', cs: 'Starý dvůr jemnického mlýna, později domov fotografa Františka Durase.' }
 ];

@@ -43,8 +43,15 @@ function buildRelate() {
     if (!pa || !pb || (!sfAll() && !sfNone() && (!sfMatches(pa.id) || !sfMatches(pb.id)))) { $('#relOut').innerHTML = '<p>One of these people is hidden by the current information filter. <button class="btn" data-sf-showall="">Show all</button></p>'; return; }
     A.value = pa.id; B.value = pb.id; go(); };
   function pick(n) {
-    const map = { 'Keith': KEITH_ID, 'Neil': findP('Neil').id, 'David': findP('David', 'Dudman').id, 'Tomas': findP('Tomas').id, 'Terry': findP('Terry').id, 'Mabel': findP('Mabel').id, 'Jonas': findP('Jonas').id, 'Frank Harold': findP('Frank', 'Dudman', 'Harold').id, 'Philip John': findP('Philip', 'Franklin', 'John').id, 'Clive': findP('Clive').id, 'Emma': findP('Emma').id };
-    return P.get(map[n]);
+    // Look up only the requested person, and never read .id of a missing person (Tomáš is stored with the Czech spelling).
+    const look = {
+      'Keith': () => P.get(KEITH_ID), 'Neil': () => findP('Neil'), 'David': () => findP('David', 'Dudman'),
+      'Tomas': () => findP('Tomáš', 'Richter') || findP('Tomas') || D.people.find(p => /^Tom[aá]š?$/.test(p.given || '') && p.surname === 'Richter'),
+      'Terry': () => findP('Terry'), 'Mabel': () => findP('Mabel'), 'Jonas': () => findP('Jonas'),
+      'Frank Harold': () => findP('Frank', 'Dudman', 'Harold'), 'Philip John': () => findP('Philip', 'Franklin', 'John'),
+      'Clive': () => findP('Clive'), 'Emma': () => findP('Emma')
+    };
+    return look[n] ? look[n]() : undefined;
   }
   go();
   window.setRelatePair = (a, b) => { A.value = a; if (b) B.value = b; go(); };
@@ -360,8 +367,8 @@ function buildFacts() {
       const allBtn = e.target.closest('[data-czf-all]');
       if (allBtn) {
         const lang = allBtn.dataset.czfAll;
-        $('.cz-fact', sec).forEach(c => setCzCardLang(c, lang));
-        $('[data-czf-all]', sec).forEach(x => x.classList.toggle('on', x === allBtn));
+        $$('.cz-fact', sec).forEach(c => setCzCardLang(c, lang));
+        $$('[data-czf-all]', sec).forEach(x => x.classList.toggle('on', x === allBtn));
       }
     });
   }
