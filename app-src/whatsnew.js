@@ -1,6 +1,8 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '26 Dec 2026', title: 'Clearer Jemníky map, current residents and map overlays',
+    text: 'The Jemníky map now opens on a clear aerial view of the whole village, with a larger year slider showing who lived in each house. Houses 45 and 101 include recent and current family residents. Overlay / Compare lets you switch each map on or off and adjust its opacity. / Mapa Jemníků se nyní otevře na přehledném leteckém snímku celé obce a má výraznější časový posuvník. U domů č.p. 45 a 101 jsou doplněni novější a současní obyvatelé. V režimu překrytí lze jednotlivé mapy zapínat, vypínat a měnit jejich krytí.' },
   { date: '26 Dec 2026', title: 'Switch Family info and Researched info on or off',
     text: 'Two buttons at the top of the site let you show or hide information given by the family and information found through research, independently. Your choice is remembered in this browser. / Dvě tlačítka nahoře umožňují nezávisle zobrazit či skrýt informace od rodiny a informace z výzkumu.' },
   { date: '26 Dec 2026', title: 'Jemníky village growth time-lapse',

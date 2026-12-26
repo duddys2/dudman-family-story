@@ -552,6 +552,7 @@ function sfInit() {
 }
 
 function sfMapEventResearch(x, e) {
+  if (e.source === 'family') return false;
   const note = (e.notes && e.notes.en) || '';
   if (/compiled tree records this place/i.test(note)) return false;
   if ((e.links && e.links.length) || /1782 list|parish/i.test(note)) return true;
@@ -592,8 +593,9 @@ function sfApplyMap() {
       const people = h.people.map(filterPerson).filter(Boolean);
       const v = Object.assign({}, h, { people });
       const ys = people.flatMap(p => p.events.filter(e => e.year != null).map(e => +e.year));
+      const starts = people.flatMap(p => p.events.filter(e => e.residenceFrom != null).map(e => +e.residenceFrom));
       v.years = Array.from(new Set(ys)).sort((a, b) => a - b);
-      if (ys.length) { v.first = Math.min(...ys); v.last = Math.max(...ys); }
+      if (ys.length) { v.first = Math.min(...ys, ...starts); v.last = Math.max(...ys); }
       else { v.sfEmpty = true; }
       if (!people.length) v.sfEmpty = true;
       if (sfResearchOnly()) v.notes = { en: 'Parish and archive records for this house.', cs: 'Matriční a archivní záznamy k tomuto domu.' };
