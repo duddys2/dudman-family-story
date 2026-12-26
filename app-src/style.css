@@ -747,3 +747,62 @@ footer.f{margin-top:30px;font-size:12.5px;color:var(--muted)}
 #eng-baselabels .eng-lbl-country{font:italic 13px Georgia,serif;color:#7d7768;letter-spacing:2px}
 #eng-baselabels .eng-lbl-sea{font:italic 13px Georgia,serif;color:#5f86a3}
 #eng-pins,.eng-cluster{z-index:2}
+
+/* ===== Village histories, ancestral villages, stories, clickable What's New (26 Dec 2026) ===== */
+.st-stories{margin-top:26px}
+.st-section{margin:22px 0}
+.st-head h2{margin:0 0 4px;color:#5a2e58}
+.st-sub{font-weight:400;color:#7b6a58;font-size:.8em}
+.st-jump{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 14px}
+.st-jump .chip,.st-vnav .chip,.st-more .chip,.st-links .chip{cursor:pointer}
+.st-card{border-top:4px solid #7b4b78;scroll-margin-top:90px}
+.st-card[data-lang="cs"]{border-top-color:#2f6b66;background:#f7fbf9}
+.st-card[data-lang="cs"] .st-tag{background:#e2f0ed!important;color:#1f524e!important}
+.st-head.st-card{border-top:0;background:transparent;padding:0}
+.st-big{font-size:26px}
+.st-title{font-size:18px;margin-top:2px}
+.st-body h4{margin:12px 0 4px;color:#6b3a22}
+.st-body p{margin:6px 0}
+.st-card.st-flash,.st-flash{animation:stflash 2.2s ease}
+@keyframes stflash{0%{box-shadow:0 0 0 4px #f0b35a}100%{box-shadow:0 0 0 0 rgba(240,179,90,0)}}
+.st-confirm,.st-open{border-radius:10px;padding:8px 12px;margin:10px 0}
+.st-confirm{background:#eef6ee;border:1px solid #bcd8bc}
+.st-open{background:#fff6e3;border:1px solid #e8cf9a}
+.st-confirm p,.st-open p{margin:4px 0}
+.st-links{font-size:14px}
+.st-credit{display:block;margin-top:4px;color:var(--muted);font-size:11.5px;line-height:1.35}
+.st-credit a{color:inherit;text-decoration:underline}
+.st-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:8px}
+.st-gallery-sm{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.st-photo{margin:0;background:#fffaf0;border:1px solid #e2cfaa;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.st-enlarge{display:block;width:100%;padding:0;border:0;background:#efe6d6;cursor:zoom-in}
+.st-photo img{display:block;width:100%;height:170px;object-fit:cover}
+.st-gallery-sm .st-photo img{height:150px}
+.st-photo figcaption{padding:8px 10px;font-size:12.5px;line-height:1.4}
+.st-cap{display:block}
+.st-vnav{display:grid;gap:6px;margin:10px 0 4px;font-size:14px}
+.st-vnav .chip{margin:2px 2px}
+.st-vcards .st-card{display:flex;flex-direction:column}
+.st-first{margin:2px 0}
+.st-onmap{margin-top:26px}
+.st-profile{margin:10px 0;padding:10px 12px;border:1px solid #e2cfaa;border-radius:12px;background:#fffaf0}
+.st-profile h4{margin:0 0 6px}
+.st-prow{display:block;width:100%;text-align:left;border:1px solid #e2cfaa;background:#fff;border-radius:10px;padding:7px 10px;margin:6px 0;cursor:pointer;font:inherit;color:inherit}
+.st-prow:hover,.st-prow:focus-visible{border-color:var(--accent);background:#fff4e0}
+.st-prow b{display:block;color:var(--accent)}
+.st-prow span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.st-prow i{display:block;font-style:normal;font-size:12px;font-weight:700;color:#6b3a22;margin-top:3px}
+.st-profile-frank .st-gallery{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.st-profile-frank .st-photo img{height:120px}
+button.wnopen{display:block;width:100%;text-align:left;border:1px solid transparent;background:none;border-radius:10px;padding:4px 8px;margin:-4px -8px;cursor:pointer;font:inherit;color:inherit}
+button.wnopen:hover,button.wnopen:focus-visible{background:#fff4e0;border-color:#e2cfaa}
+button.wnopen .wntext,button.wnopen .wndesc{display:block}
+button.wnopen:hover .wntext b{text-decoration:underline;color:var(--accent)}
+.wnfoot{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-top:2px}
+.wngo{font-size:12.5px;font-weight:700;color:var(--accent)}
+button.wnopen:hover .wngo{text-decoration:underline}
+.wnclick{cursor:pointer}
+@media (max-width:700px){.st-gallery{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.st-photo img{height:130px}}
+.st-stories [hidden], .st-onmap [hidden], .st-profile [hidden]{display:none!important}
+.st-vnav .chip,.st-jump .chip,.st-links .chip,.st-more .chip{display:inline-flex;width:auto}
+.st-vnav div{line-height:2.1}

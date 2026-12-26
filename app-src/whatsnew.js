@@ -1,46 +1,69 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '26 Dec 2026', title: 'Village histories, ancestral villages, new stories and clickable What’s New',
+    text: 'New in Fun facts: the history of Jemníky from 1228 with 15 old photographs from the village chronicles and almanacs (also on the Jemníky Map), an Ancestral Czech villages showcase of the places where the Czech ancestors lived, with links to the ancestors from each village, the open family mystery “A first lady from Smečno?”, and Frank Dudman’s 1884 Artists at Home photographs. Stories now also appear on the profiles of the people involved. Every highlight in this list can be clicked to jump straight to it. / Nově v sekci Fun facts: historie Jemníků od roku 1228 s 15 starými fotografiemi z obecních kronik a almanachů (také na mapě Jemníků), přehled rodových českých obcí s odkazy na předky z každé obce, otevřená rodinná záhada „První dáma ze Smečna?“ a fotografie Franka Dudmana z knihy Artists at Home (1884). Příběhy se nově zobrazují i na profilech osob, kterých se týkají. Na každou novinku v tomto seznamu lze kliknout a přejít přímo k ní.',
+    go: { tab: 'facts', anchor: 'village-stories' } },
   { date: '26 Dec 2026', title: 'Tomáš Richter’s family and Lenka’s twin sister',
-    text: 'Tomáš Richter and Lenka Richterová (née Finková) are shown with their approximate marriage date (about 10–15 years ago, ???), and their twin daughters Anna and Emma Richterová now have an approximate birth year (~2012 ???). Lenka’s twin sister Alena Finková is added, linked through their parents, who lived in Kladno and whose names are not yet known (shown as ??? Fink and ??? Finková). The Fun facts twins card mentions both twin pairs. / U Tomáše Richtera a Lenky Richterové (roz. Finkové) je doplněno přibližné datum svatby (asi před 10–15 lety, ???) a u jejich dcer-dvojčat Anny a Emmy Richterových přibližný rok narození (~2012 ???). Přibyla Lenčino dvojče, sestra Alena Finková, propojená přes rodiče, kteří žili v Kladně a jejichž jména zatím nejsou známa (uvedeni jako ??? Fink a ??? Finková). Karta dvojčat v sekci Fun facts zmiňuje oba páry dvojčat.' },
+    text: 'Tomáš Richter and Lenka Richterová (née Finková) are shown with their approximate marriage date (about 10–15 years ago, ???), and their twin daughters Anna and Emma Richterová now have an approximate birth year (~2012 ???). Lenka’s twin sister Alena Finková is added, linked through their parents, who lived in Kladno and whose names are not yet known (shown as ??? Fink and ??? Finková). The Fun facts twins card mentions both twin pairs. / U Tomáše Richtera a Lenky Richterové (roz. Finkové) je doplněno přibližné datum svatby (asi před 10–15 lety, ???) a u jejich dcer-dvojčat Anny a Emmy Richterových přibližný rok narození (~2012 ???). Přibyla Lenčino dvojče, sestra Alena Finková, propojená přes rodiče, kteří žili v Kladně a jejichž jména zatím nejsou známa (uvedeni jako ??? Fink a ??? Finková). Karta dvojčat v sekci Fun facts zmiňuje oba páry dvojčat.',
+    go: { person: 'P086' } },
   { date: '26 Dec 2026', title: 'Landa farm at Jemníky no. 39',
-    text: 'The Landa farming family of Jemníky č.p. 39, about 47 m from no. 101, is now in the tree and on the Jemníky Map: Josef "Pepa" Landa, Věroslava Landová, Jiří "Jirka" Landa (born 1973), his wife Monika and their two daughters. The map also shows the 1951 chronicle record of Josef Landa of č. 39 and mentions the old Landa farm and inn "U Landů" at č.p. 18. A possible link to Simona\'s Landa ancestors through Anna Landová\'s brother Josef (b. 1904) is marked ??? until Milan confirms it. / Do rodokmenu a na mapu Jemníků přibyl statek Landových č.p. 39: Josef „Pepa“ Landa, Věroslava Landová, Jiří „Jirka“ Landa (nar. 1973), jeho manželka Monika a jejich dvě dcery. Nejisté údaje jsou označeny ???.' },
+    text: 'The Landa farming family of Jemníky č.p. 39, about 47 m from no. 101, is now in the tree and on the Jemníky Map: Josef "Pepa" Landa, Věroslava Landová, Jiří "Jirka" Landa (born 1973), his wife Monika and their two daughters. The map also shows the 1951 chronicle record of Josef Landa of č. 39 and mentions the old Landa farm and inn "U Landů" at č.p. 18. A possible link to Simona\'s Landa ancestors through Anna Landová\'s brother Josef (b. 1904) is marked ??? until Milan confirms it. / Do rodokmenu a na mapu Jemníků přibyl statek Landových č.p. 39: Josef „Pepa“ Landa, Věroslava Landová, Jiří „Jirka“ Landa (nar. 1973), jeho manželka Monika a jejich dvě dcery. Nejisté údaje jsou označeny ???.',
+    go: { tab: 'jemniky', house: 39 } },
   { date: '26 Dec 2026', title: 'English Maps: where the English family came from',
-    text: 'The new English Maps / Anglické mapy tab, next to the Jemníky Map, shows a zoomable map of England with the towns, villages and districts where the English ancestors were born, married, lived and died, from the Hampshire villages to Brighton, London, Barnet and Somerset. An era filter (1700s to today) shows how the family moved, and each place lists its ancestors with years and occupations, plus historical pictures such as Southampton docks in 1862, the Brighton Chain Pier and Barnet in 1900. It follows the Family info / Researched info buttons. / Nová záložka English Maps / Anglické mapy vedle Mapy Jemníků zobrazuje přibližovatelnou mapu Anglie s místy, kde se angličtí předkové narodili, ženili, žili a zemřeli. Filtr období ukazuje, jak se rodina stěhovala, a u každého místa jsou předkové s obrázky z té doby.' },
+    text: 'The new English Maps / Anglické mapy tab, next to the Jemníky Map, shows a zoomable map of England with the towns, villages and districts where the English ancestors were born, married, lived and died, from the Hampshire villages to Brighton, London, Barnet and Somerset. An era filter (1700s to today) shows how the family moved, and each place lists its ancestors with years and occupations, plus historical pictures such as Southampton docks in 1862, the Brighton Chain Pier and Barnet in 1900. It follows the Family info / Researched info buttons. / Nová záložka English Maps / Anglické mapy vedle Mapy Jemníků zobrazuje přibližovatelnou mapu Anglie s místy, kde se angličtí předkové narodili, ženili, žili a zemřeli. Filtr období ukazuje, jak se rodina stěhovala, a u každého místa jsou předkové s obrázky z té doby.',
+    go: { tab: 'england' } },
   { date: '26 Dec 2026', title: 'Clearer Jemníky map, current residents and map overlays',
-    text: 'The Jemníky map now opens on a clear aerial view of the whole village, with a larger year slider showing who lived in each house. Houses 45 and 101 include recent and current family residents. Overlay / Compare lets you switch each map on or off and adjust its opacity. / Mapa Jemníků se nyní otevře na přehledném leteckém snímku celé obce a má výraznější časový posuvník. U domů č.p. 45 a 101 jsou doplněni novější a současní obyvatelé. V režimu překrytí lze jednotlivé mapy zapínat, vypínat a měnit jejich krytí.' },
+    text: 'The Jemníky map now opens on a clear aerial view of the whole village, with a larger year slider showing who lived in each house. Houses 45 and 101 include recent and current family residents. Overlay / Compare lets you switch each map on or off and adjust its opacity. / Mapa Jemníků se nyní otevře na přehledném leteckém snímku celé obce a má výraznější časový posuvník. U domů č.p. 45 a 101 jsou doplněni novější a současní obyvatelé. V režimu překrytí lze jednotlivé mapy zapínat, vypínat a měnit jejich krytí.',
+    go: { tab: 'jemniky' } },
   { date: '26 Dec 2026', title: 'Switch Family info and Researched info on or off',
-    text: 'Two buttons at the top of the site let you show or hide information given by the family and information found through research, independently. Your choice is remembered in this browser. / Dvě tlačítka nahoře umožňují nezávisle zobrazit či skrýt informace od rodiny a informace z výzkumu.' },
+    text: 'Two buttons at the top of the site let you show or hide information given by the family and information found through research, independently. Your choice is remembered in this browser. / Dvě tlačítka nahoře umožňují nezávisle zobrazit či skrýt informace od rodiny a informace z výzkumu.',
+    go: { tab: 'tree', top: true } },
   { date: '26 Dec 2026', title: 'Jemníky village growth time-lapse',
-    text: 'The Jemníky Map / Mapa Jemníků tab now plays the village’s changes from 1770 to today, fading between historical maps and a modern aerial photograph while family houses appear and fade. You can also compare any two eras. / Nově lze přehrát vývoj Jemníků od roku 1770 do současnosti a porovnat libovolná dvě období.' },
+    text: 'The Jemníky Map / Mapa Jemníků tab now plays the village’s changes from 1770 to today, fading between historical maps and a modern aerial photograph while family houses appear and fade. You can also compare any two eras. / Nově lze přehrát vývoj Jemníků od roku 1770 do současnosti a porovnat libovolná dvě období.',
+    go: { tab: 'jemniky' } },
   { date: '26 Dec 2026', title: 'Jemníky historical map, Richter ancestors, occupations and photos',
-    text: 'The new Jemníky Map / Mapa Jemníků tab shows historical maps from 1836 to 2010 and the family records for eight houses, in English and Czech. Czech parish registers add the Suntych, Wagenknecht and Turek ancestors, and English profiles now include occupations, life stories and historical images, including HMS Dauntless and a photograph taken by Frank Dudman in 1883. Uncertain details are marked ???.' },
+    text: 'The new Jemníky Map / Mapa Jemníků tab shows historical maps from 1836 to 2010 and the family records for eight houses, in English and Czech. Czech parish registers add the Suntych, Wagenknecht and Turek ancestors, and English profiles now include occupations, life stories and historical images, including HMS Dauntless and a photograph taken by Frank Dudman in 1883. Uncertain details are marked ???.',
+    go: { tab: 'jemniky' } },
   { date: '26 Dec 2026', title: 'New research added across the English and Czech family',
-    text: 'Added 49 relatives and cited records from five research reports: the Hampshire Dudman, Moody and Kemish lines, the Gilbert, Watson, Barnes and Nash families, the Somerset Baker and Long families, Evelyn Walker, and the early Czech parish registers (with English translations). Probable, candidate and conflicting information is marked ??? and explained in the profiles; original family chart details are preserved.' },
+    text: 'Added 49 relatives and cited records from five research reports: the Hampshire Dudman, Moody and Kemish lines, the Gilbert, Watson, Barnes and Nash families, the Somerset Baker and Long families, Evelyn Walker, and the early Czech parish registers (with English translations). Probable, candidate and conflicting information is marked ??? and explained in the profiles; original family chart details are preserved.',
+    go: { tab: 'records' } },
   { date: '26 Dec 2026', title: 'Bilingual Czech family interesting facts (English & Czech)',
-    text: 'Added 8 verified interesting-fact cards for Milan Richter’s Czech side inside the Fun facts tab — covering 320+ years in Jemníky (č.p. 7), Josef Richter’s 1879 Imperial-Royal estate bailiff & Baron Mendel regiment record, the Hřebečsko borderland, Teutsch → Dajč surname evolution, trades, the 1778 Jemníky naming puzzle, and the 1878 Jemníky twins — each toggleable between English and Czech.' },
+    text: 'Added 8 verified interesting-fact cards for Milan Richter’s Czech side inside the Fun facts tab — covering 320+ years in Jemníky (č.p. 7), Josef Richter’s 1879 Imperial-Royal estate bailiff & Baron Mendel regiment record, the Hřebečsko borderland, Teutsch → Dajč surname evolution, trades, the 1778 Jemníky naming puzzle, and the 1878 Jemníky twins — each toggleable between English and Czech.',
+    go: { tab: 'facts', anchor: 'cz-facts-sec' } },
   { date: '26 Dec 2026', title: 'Milan Richter’s 10-generation Czech family branch & click-to-translate',
-    text: 'Added 132 relatives and 41 families from Milan Richter’s genealogy research, tracing Simona’s father’s side back 10 generations to Václav Landa and Dorota Kalinová (married 1706 in Vinařice, living at Jemníky 7), along with Czech parish register transcripts and archive links. Wherever Czech notes appear on a profile, click “Show English translation” to toggle between the original Czech and English.' },
+    text: 'Added 132 relatives and 41 families from Milan Richter’s genealogy research, tracing Simona’s father’s side back 10 generations to Václav Landa and Dorota Kalinová (married 1706 in Vinařice, living at Jemníky 7), along with Czech parish register transcripts and archive links. Wherever Czech notes appear on a profile, click “Show English translation” to toggle between the original Czech and English.',
+    go: { person: 'P216' } },
   { date: '17 Dec 2026', title: 'More on Nan’s Baker family in Questions for Alan',
-    text: 'The question about Elizabeth Baker’s Somerset family and the twins Cecil and Cyril now sets out what the free records and Dad’s scans confirm, the unconfirmed Axbridge (Baker and Long) lead, and four questions for Alan. No possible relatives have been added to the tree.' },
+    text: 'The question about Elizabeth Baker’s Somerset family and the twins Cecil and Cyril now sets out what the free records and Dad’s scans confirm, the unconfirmed Axbridge (Baker and Long) lead, and four questions for Alan. No possible relatives have been added to the tree.',
+    go: { alanq: true } },
   { date: '12 Dec 2026', title: 'Zoom right into the tree',
-    text: 'The tree now zooms much deeper (up to 400%) and glides smoothly: two-finger scroll on a trackpad moves it in every direction, pinch or the + / \u2212 buttons zoom, and a live percentage shows where you are. New Vertical / Horizontal switch above the tree, and a \u201cZoom in here\u201d button on every person (or double-click their card) to dive into their immediate family.' },
+    text: 'The tree now zooms much deeper (up to 400%) and glides smoothly: two-finger scroll on a trackpad moves it in every direction, pinch or the + / \u2212 buttons zoom, and a live percentage shows where you are. New Vertical / Horizontal switch above the tree, and a \u201cZoom in here\u201d button on every person (or double-click their card) to dive into their immediate family.',
+    go: { tab: 'tree' } },
   { date: '12 Dec 2026', title: 'Add a relative in one tap',
-    text: 'Every person\u2019s card now has + Parent, + Spouse, + Sibling and + Child buttons, so anyone signed in can add a mother, father, wife, husband, sister, brother, son or daughter straight into the tree. Each addition is linked automatically, shows up here and in Edit history, and can be undone.' },
+    text: 'Every person\u2019s card now has + Parent, + Spouse, + Sibling and + Child buttons, so anyone signed in can add a mother, father, wife, husband, sister, brother, son or daughter straight into the tree. Each addition is linked automatically, shows up here and in Edit history, and can be undone.',
+    go: { tab: 'tree' } },
   { date: '12 Dec 2026', title: 'Family photo uploads',
-    text: 'Everyone signed in can now add photos directly to any person\u2019s card, from a phone or a computer. The first two family photos, Alan and Elizabeth\u2019s 1950s camping trip and Cyril and May\u2019s 50th anniversary, are now live on their cards.' },
+    text: 'Everyone signed in can now add photos directly to any person\u2019s card, from a phone or a computer. The first two family photos, Alan and Elizabeth\u2019s 1950s camping trip and Cyril and May\u2019s 50th anniversary, are now live on their cards.',
+    go: { person: 'P062' } },
   { date: '12 Dec 2026', title: "What's New & Admin invites",
-    text: "Added this live What's New tab, plus an Admin tab for Keith to invite family members by name so they can pick their own password on first sign-in." },
+    text: "Added this live What's New tab, plus an Admin tab for Keith to invite family members by name so they can pick their own password on first sign-in.",
+    go: { tab: 'whatsnew' } },
   { date: '12 Dec 2026', title: 'Brighton Dudman breakthrough (~1810)',
-    text: 'Public records point to Frank Dudman (b. ~1854 Brighton) being the son of Eliza Dudman of Brighton (baptised 1821, daughter of John & Elizabeth Dudman), with David Dudman & Ellen Moody marrying in Southampton in 1861 (pending family review).' },
+    text: 'Public records point to Frank Dudman (b. ~1854 Brighton) being the son of Eliza Dudman of Brighton (baptised 1821, daughter of John & Elizabeth Dudman), with David Dudman & Ellen Moody marrying in Southampton in 1861 (pending family review).',
+    go: { person: 'P318' } },
   { date: '11 Dec 2026', title: 'Questions for Alan',
-    text: 'Added a dedicated "Questions for Alan" tab with 7 questions, answer boxes, and the confirmed 1950s vintage camping photo of Alan and his mum Elizabeth.' },
+    text: 'Added a dedicated "Questions for Alan" tab with 7 questions, answer boxes, and the confirmed 1950s vintage camping photo of Alan and his mum Elizabeth.',
+    go: { alanq: true } },
   { date: '11 Dec 2026', title: 'Interactive New Relatives & Suggested Relatives',
-    text: 'Rebuilt the "New relatives from public records" tab so anyone in the family can Verify, mark Needs more info, Reject, flag Worth pursuing, or suggest a relative to research.' },
+    text: 'Rebuilt the "New relatives from public records" tab so anyone in the family can Verify, mark Needs more info, Reject, flag Worth pursuing, or suggest a relative to research.',
+    go: { tab: 'records' } },
   { date: '11 Dec 2026', title: 'Extended 5-line public-records search',
-    text: 'Found ~50 new citations across the Baker (including twins Cecil & Cyril Baker, 1921), Furr (Hitchin), Watson (back to 1845), Gilbert, and Dudman lines (awaiting family review).' },
+    text: 'Found ~50 new citations across the Baker (including twins Cecil & Cyril Baker, 1921), Furr (Hitchin), Watson (back to 1845), Gilbert, and Dudman lines (awaiting family review).',
+    go: { tab: 'records' } },
   { date: '9\u201310 Dec 2026', title: 'Family logins & first updates',
-    text: "Alan Dudman and Hilary Tims signed in, Alan added 5 relatives on his branch, and Mum's album wedding/family notes were added." }
+    text: "Alan Dudman and Hilary Tims signed in, Alan added 5 relatives on his branch, and Mum's album wedding/family notes were added.",
+    go: { tab: 'history' } }
 ];
 
 const WN = { data: null, prevSeen: null, loaded: false };
@@ -159,8 +182,11 @@ function wnRender(d, err) {
     '<p class="lede">The latest changes, answers and reviews from the family, updated every time you open this tab, followed by the site updates and research highlights.</p>' +
     '<section class="wncard"><h3>Recent family activity</h3>' + act + '</section>' +
     '<section class="wncard"><h3>Site updates &amp; research highlights</h3><ol class="wntl">' +
-    WHATS_NEW_HIGHLIGHTS.map(h => '<li class="wnitem"><span class="wnicon" aria-hidden="true">\u2726</span><div class="wnbody">' +
-      '<div class="wntext"><b>' + esc(h.title) + '</b></div><div class="wndesc">' + esc(h.text) + '</div><div class="wnwhen">' + esc(h.date) + '</div></div></li>').join('') +
+    WHATS_NEW_HIGHLIGHTS.map((h, i) => h.go
+      ? '<li class="wnitem wnclick"><span class="wnicon" aria-hidden="true">\u2726</span><button type="button" class="wnbody wnopen" data-wnhl="' + i + '" title="Open this update / Otevřít tuto novinku">' +
+        '<span class="wntext"><b>' + esc(h.title) + '</b></span><span class="wndesc">' + esc(h.text) + '</span><span class="wnfoot"><span class="wnwhen">' + esc(h.date) + '</span><span class="wngo">Open → / Otevřít →</span></span></button></li>'
+      : '<li class="wnitem"><span class="wnicon" aria-hidden="true">\u2726</span><div class="wnbody">' +
+        '<div class="wntext"><b>' + esc(h.title) + '</b></div><div class="wndesc">' + esc(h.text) + '</div><div class="wnwhen">' + esc(h.date) + '</div></div></li>').join('') +
     '</ol></section>';
 }
 
@@ -194,3 +220,26 @@ document.addEventListener('click', e => {
     if (name === 'whatsnew') wnOpen();
   };
 })();
+
+/* Every site-update highlight jumps to the tab, story or person it describes. */
+function wnGoHighlight(go) {
+  if (!go) return;
+  if (go.alanq && typeof goAlanQuestions === 'function') { goAlanQuestions(); return; }
+  if (go.person && P.has(go.person)) { goPerson(go.person); return; }
+  if (go.house && typeof jemSelect === 'function') { switchTab('jemniky'); setTimeout(() => jemSelect(go.house, true), 60); return; }
+  if (go.tab) {
+    switchTab(go.tab);
+    if (go.anchor) setTimeout(() => {
+      const el = document.getElementById(go.anchor);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.classList.add('st-flash'); setTimeout(() => el.classList.remove('st-flash'), 2200);
+    }, 120);
+    else if (go.top) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-wnhl]'); if (!b) return;
+  const h = WHATS_NEW_HIGHLIGHTS[+b.dataset.wnhl];
+  if (h && h.go) wnGoHighlight(h.go);
+});
