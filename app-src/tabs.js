@@ -167,7 +167,7 @@ function buildFacts() {
   // twins
   const twinSets = [];
   D.families.forEach(f => { const g = {}; f.children.forEach(c => { const b = dateOf(P.get(c), 'birth'); if (b && b.d && b.m && b.y) { const k = `${b.y}-${b.m}-${b.d}`; (g[k] = g[k] || []).push(c); } }); Object.values(g).forEach(a => { if (a.length > 1) twinSets.push(a); }); });
-  facts.push({ big: twinSets.length, title: 'sets of twins', tag: 'Family', html: `<p>${twinSets.map(a => a.map(L).join(' &amp; ') + ' (' + fmtDate(dateOf(P.get(a[0]), 'birth')) + ')').join('; ')}.</p><p class="asw">Keith and Neil are confirmed by Keith and by FreeBMD (both registered in Q3 1974, Barnet). The other two sets come from Dad\u2019s scan 1.</p>` });
+  facts.push({ big: twinSets.length, title: 'sets of twins', tag: 'Family', html: `<p>${twinSets.map(a => a.map(L).join(' &amp; ') + ' (' + fmtDate(dateOf(P.get(a[0]), 'birth')) + ')').join('; ')}.</p><p class="asw">Keith and Neil are confirmed by Keith and by FreeBMD (both registered in Q3 1974, Barnet). The Dudman sets come from Dad\u2019s scan 1, and Julie &amp; Josefa Landov\u00e1 (1878, Jemn\u00edky) come from Milan Richter\u2019s Czech records.</p>` });
   // christmas wedding
   D.families.forEach(f => { const m = parseDate(f.marriage && f.marriage.date); if (m && m.d === 25 && m.m === 12) facts.push({ big: m.y, title: 'a Christmas Day wedding', tag: 'Family', html: `<p>${f.partners.map(L).join(' and ')} married on Christmas Day, ${fmtDate(m)}, according to Dad\u2019s scan 1.</p>` }); });
   // death on christmas
@@ -203,7 +203,129 @@ function buildFacts() {
   WORLD.filter(w => !w.band).forEach(w => { const hits = FAMILY_EVENTS.filter(e => e.y === w.y && e.kind !== 'death').slice(0, 2); if (hits.length) meets.push({ w, hits }); });
   const mh = meets.map(({ w, hits }) => `<li><b>${w.y}</b>: ${esc(w.t)} <span class="asw">(general history)</span> &mdash; ${hits.map(e => `<button class="plink" data-pid="${e.pid}">${esc(e.text)}${e.dd ? ' on ' + e.dd + ' ' + MONTHS[e.m - 1] : e.m ? ' in ' + MONTHS[e.m - 1] : ''}</button>`).join(', ')}</li>`).join('');
   facts.push({ big: meets.length, title: 'years where the family met the wider world', tag: 'Family + history', wide: true, html: `<ul style="margin:6px 0;padding-left:18px">${mh}</ul><p class="asw">The blue years come from general history; the family events come from the records.</p>` });
+
+  /* -------- Bilingual Czech family side interesting facts (EN + CZ) -------- */
+  const Lp = (pid, fallback) => P.has(pid) ? L(pid) : esc(fallback);
+  const czFacts = [
+    {
+      big: '320+ yrs', small: true,
+      tagEn: 'Czech side · Jemníky', tagCz: 'Česká větev · Jemníky',
+      titleEn: 'Three centuries in Jemníky (č.p. 7 and neighbouring houses)',
+      titleCz: 'Tři století v Jemníkách (č.p. 7 a sousední chalupy)',
+      en: `<p>${Lp('P216','Václav Landa')} and ${Lp('P217','Dorota Kalinová')} married on <b>12 Sep 1706</b> in Vinařice and lived at <b>Jemníky 7</b> — the very same village where Keith, Simona and their sons live today! Across 10 generations, <b>40 relatives</b> in Milan’s tree are linked to Jemníky across eight house numbers (<b>č.p. 6, 7, 8, 9, 15, 33, 35, 45</b>), including ${Lp('P159','Antonín Landa')} (1807–1886), who was born and died at Jemníky 7.</p><p class="asw">Historical note: Empress Maria Theresa introduced permanent Bohemian house numbers (<i>čísla popisná</i>, č.p.) in 1770, which is why we can trace the exact same homestead across centuries.</p>`,
+      cz: `<p>${Lp('P216','Václav Landa')} a ${Lp('P217','Dorota Kalinová')} se vzali <b>12. září 1706</b> ve Vinařicích a žili v <b>Jemníkách č.p. 7</b> — ve stejné obci, kde dnes žijí Keith, Simona a jejich synové! Napříč 10 generacemi je v Milanově rodokmenu s Jemníky spojeno celkem <b>40 příbuzných</b> v osmi číslech popisných (<b>č.p. 6, 7, 8, 9, 15, 33, 35, 45</b>), včetně ${Lp('P159','Antonína Landy')} (1807–1886), který se v Jemníkách 7 narodil i zemřel.</p><p class="asw">Historická poznámka: Marie Terezie zavedla v roce 1770 stálá čísla popisná (č.p.), díky nimž můžeme sledovat tentýž statek či chalupu po celá staletí.</p>`
+    },
+    {
+      big: '1879',
+      tagEn: 'Czech side · Military & estates', tagCz: 'Česká větev · Armáda a dvory',
+      titleEn: 'Imperial-Royal estate bailiff & Baron Mendel’s regiment',
+      titleCz: 'Poklasný ve dvoře a četař pluku barona Mendla',
+      en: `<p>When ${Lp('P146','Josef Richter')} (born 14 Feb 1855 in Onšovec 1) married ${Lp('P147','Anna Wagenknechtová')} on <b>17 Nov 1879</b> in Pohled č. 1, the parish register recorded him as <b>estate bailiff</b> (<i>poklasný</i>) at the Vestec manor farm and <b>corporal</b> (<i>četař</i>) in the <b>21st Reserve Regiment of Baron Mendel</b>. He later served as Imperial &amp; Royal (<i>c. a k.</i>) farm steward (<i>šafář</i>) in Pomezí (Laubendorf) 160, following his father ${Lp('P150','Jan Richter')} of Chabeřice 11.</p>`,
+      cz: `<p>Když se ${Lp('P146','Josef Richter')} (nar. 14. 2. 1855 v Onšovci 1) dne <b>17. listopadu 1879</b> v Pohledu č. 1 ženil s ${Lp('P147','Annou Wagenknechtovou')}, zapsal jej farář jako <b>poklasného ve dvoře ve Vestci</b> a <b>četaře 21. záložního pluku barona Mendla</b>. Později působil jako c. a k. šafář v Pomezí (Laubendorf) č. 160 — stejně jako před ním jeho otec ${Lp('P150','Jan Richter')} v Chabeřicích č. 11.</p>`
+    },
+    {
+      big: '1893 / 1919', small: true,
+      tagEn: 'Czech side · Borderland', tagCz: 'Česká větev · Hřebečsko',
+      titleEn: 'Bohemian–Moravian borderland (Banín, Lavičné & Pomezí)',
+      titleCz: 'Českomoravské pomezí (Hřebečsko — Banín, Lavičné a Pomezí)',
+      en: `<p>${Lp('P139','Julius Richter')} (born 1889 in Pomezí 160) and ${Lp('P145','Anna Felklová')} (born 1891 in Banín) married on <b>2 Jun 1919</b> at the parish church in Banín (Bohnau). The Felkl, Stand and Killer ancestors lived in historic German-speaking borderland villages (<i>Hřebečsko / Schönhengstgau</i>), where parish entries were written in German <i>Kurrent</i> script. Tragically, Anna’s parents ${Lp('P152','Johann Felkl')} and ${Lp('P153','Anna Maria Killer')} both died in Banín 13 just <b>23 days apart</b> in June 1893 (4 Jun and 27 Jun), when Anna was not yet two years old.</p>`,
+      cz: `<p>${Lp('P139','Julius Richter')} (nar. 1889 v Pomezí 160) a ${Lp('P145','Anna Felklová')} (nar. 1891 v Baníně) měli svatbu <b>2. června 1919</b> ve farním kostele v Baníně (Bohnau). Rodiny Felklových, Standových a Killerových pocházely z historických německojazyčných obcí na Hřebečsku (Schönhengstgau), kde se matriky psaly německým kurentem. Tragédií bylo, že Annini rodiče ${Lp('P152','Johann Felkl')} a ${Lp('P153','Anna Maria Killer')} zemřeli v Baníně 13 v červnu 1893 pouhých <b>23 dní po sobě</b> (4. a 27. června), když Anně ještě nebyly ani dva roky.</p>`
+    },
+    {
+      big: 'Teutsch → Dajč', small: true,
+      tagEn: 'Czech side · Surnames', tagCz: 'Česká větev · Příjmení',
+      titleEn: 'How a German surname became Czech: Teutsch → Deutsch → Dajč',
+      titleCz: 'Jak se příjmení počeštilo: Teutsch → Deutsch → Dajč',
+      en: `<p>Milan’s maternal surname shows Czech phonetic spelling in action across four generations in the Kladno coal-mining area: ${Lp('P250','Josef Dajč - Teutsch')} &rarr; ${Lp('P226','Jan Dajč - Teutsch')} (d. 1886, Hnidousy 20) &rarr; ${Lp('P187','František Dajč - Teutsch - Deutsch')} (b. 1838, Hnidousy 20) &rarr; ${Lp('P136','Jan Dajč')} (b. 1869, Motyčín 69) &rarr; ${Lp('P135','František Dajč')} (b. 1900, Motyčín 89; later Jemníky 45) &rarr; ${Lp('P133','Drahoslava Richterová née Dajčová')}. German <i>Teutsch / Deutsch</i> (“German”) was simply written the way it sounded in Czech: <b>Dajč</b>.</p>`,
+      cz: `<p>Příjmení po Milanově matce krásně ukazuje, jak se německá jména na Kladensku foneticky počešťovala napříč generacemi: ${Lp('P250','Josef Dajč - Teutsch')} &rarr; ${Lp('P226','Jan Dajč - Teutsch')} (zemř. 1886, Hnidousy 20) &rarr; ${Lp('P187','František Dajč - Teutsch - Deutsch')} (nar. 1838, Hnidousy 20) &rarr; ${Lp('P136','Jan Dajč')} (nar. 1869, Motyčín 69) &rarr; ${Lp('P135','František Dajč')} (nar. 1900, Motyčín 89, později Jemníky 45) &rarr; ${Lp('P133','Drahoslava Richterová roz. Dajčová')}. Německé <i>Teutsch / Deutsch</i> se jednoduše začalo psát tak, jak se vyslovovalo: <b>Dajč</b>.</p>`
+    },
+    {
+      big: '7 trades', small: true,
+      tagEn: 'Czech side · Everyday life', tagCz: 'Česká větev · Řemesla',
+      titleEn: 'Butchers, stewards, miners & master shoemakers',
+      titleCz: 'Řezníci, šafáři, havíři a ševcovští mistři',
+      en: `<p>Milan’s records preserve vivid glimpses of everyday working life in Bohemia: estate farm stewards (<i>šafáři</i>) in Chabeřice, Pomezí and Slatina (${Lp('P150','Jan Richter')}, ${Lp('P146','Josef Richter')}, ${Lp('P139','Julius Richter')}); master shoemaker (<i>ševcovský mistr</i>) ${Lp('P154','Johann Felkl')} in Banín 13; landowner (<i>statkář</i>) ${Lp('P148','Johann Wagenknecht')} in Debř 1; miner (<i>havíř</i>) ${Lp('P195','Jan Lajbl')} in Neprobylice 15; and Milan’s father ${Lp('P132','Josef Richter')} (1920–1989), butcher and smoked-meat maker (<i>řezník a uzenář</i>) in Slatina 3 and Jemníky.</p>`,
+      cz: `<p>Záznamy v Milanově rodokmenu zachycují pestrý obraz každodenní práce v Čechách: panské šafáře v Chabeřicích, Pomezí a Slatině (${Lp('P150','Jan Richter')}, ${Lp('P146','Josef Richter')}, ${Lp('P139','Julius Richter')}), ševcovského mistra ${Lp('P154','Johanna Felkla')} z Banína 13, statkáře ${Lp('P148','Johanna Wagenknechta')} z Debře 1, havíře ${Lp('P195','Jana Lajbla')} z Neprobylic 15 i Milanova otce ${Lp('P132','Josefa Richtera')} (1920–1989), řezníka a uzenáře ze Slatiny 3 a Jemník.</p>`
+    },
+    {
+      big: '1778 ?',
+      tagEn: 'Czech side · Detective puzzle', tagCz: 'Česká větev · Matriční záhada',
+      titleEn: 'The 1778 Jemníky 7 naming mystery (Jan, Josef, or Václav?)',
+      titleCz: 'Záhada jmen z roku 1778 v Jemníkách 7 (Jan, Josef, nebo Václav?)',
+      en: `<p>One of Milan’s favourite research puzzles involves ${Lp('P209','Jan Landa')} (1778–1812) at Jemníky 7: at his baptism on 7/8 Dec 1778 the clerk wrote <b>Josef</b>; in the 1782 serf register (<i>soupis poddaných</i>) he is listed as <b>Jan</b>, aged 3; at his 1804 wedding to Kateřina Kalinová the clerk wrote <b>Václav</b>; yet on every single one of their children’s baptisms he appears as <b>Jan</b>! Eighteenth-century parish clerks frequently mixed up a groom’s name with his father’s or brother’s.</p>`,
+      cz: `<p>Jedna z nejzajímavějších badatelských záhad v Milanových poznámkách se týká ${Lp('P209','Jana Landy')} (1778–1812) z Jemník 7: při křtu 7./8. prosince 1778 zapsal farář jméno <b>Josef</b>, v soupisu poddaných z roku 1782 je v Jemníkách 7 uveden tříletý <b>Jan</b>, při svatbě v roce 1804 s Kateřinou Kalinovou stojí v matrice <b>Václav</b> — a u všech jejich dětí jsou pak rodiče důsledně zapsáni jako <b>Jan a Kateřina</b>! V 18. století faráři nezřídka zaměnili jméno ženicha za jméno jeho otce či bratra.</p>`
+    },
+    {
+      big: '10 kids', small: true,
+      tagEn: 'Czech side · Big families', tagCz: 'Česká větev · Velké rodiny',
+      titleEn: 'Largest Czech family & the 1878 Jemníky twins',
+      titleCz: 'Největší česká rodina a dvojčata z Jemník (1878)',
+      en: `<p>${Lp('P158','Antonín Landa')} and ${Lp('P161','Františka Tůmová')} (married 23 Nov 1869 at Jemníky 7 &amp; 8) had <b>10 recorded children</b> — the largest family on the Czech side — including twin daughters ${Lp('P257','Julie Landová')} and ${Lp('P261','Josefa Landová')}, born on <b>13 Aug 1878</b> at Jemníky 35. Earlier at Jemníky 7, ${Lp('P199','Václav Landa')} and ${Lp('P200','Magdalena Brožová')} (married 1774) raised <b>8 children</b>.</p>`,
+      cz: `<p>${Lp('P158','Antonín Landa')} a ${Lp('P161','Františka Tůmová')} (oddáni 23. 11. 1869 v Jemníkách č. 7 a 8) měli <b>10 zaznamenaných dětí</b> — největší rodinu v české větvi — včetně dvojčat ${Lp('P257','Julie Landové')} a ${Lp('P261','Josefy Landové')}, narozených <b>13. srpna 1878</b> v Jemníkách č. 35. O století dříve měli ${Lp('P199','Václav Landa')} a ${Lp('P200','Magdalena Brožová')} (oddáni 1774) v Jemníkách 7 celkem <b>8 dětí</b>.</p>`
+    },
+    {
+      big: '1948',
+      tagEn: 'Czech side · Journey', tagCz: 'Česká větev · Cesta Čechami',
+      titleEn: 'How two corners of Bohemia met in Pchery & Jemníky',
+      titleCz: 'Jak se v Pcherech a Jemníkách potkaly dva kouty Čech',
+      en: `<p>Milan’s tree brings together two distinct regions of Bohemia: his father’s <b>Richter &amp; Wagenknecht</b> ancestors lived along the Sázava river (Chabeřice, Onšovec, Debř, Horka II) and on the Polička–Svitavy borderland (Pomezí, Banín, Jedlová u Poličky), before ${Lp('P139','Julius Richter')} moved west to Slatina and Buštěhrad. On <b>7 Feb 1948</b> in Pchery, Julius’s son ${Lp('P132','Josef Richter')} married ${Lp('P133','Drahoslava Dajčová')}, uniting them with the <b>Landa &amp; Dajč</b> lines who had lived around Jemníky, Slaný and Motyčín for more than 240 years.</p>`,
+      cz: `<p>Milanův rodokmen spojuje dvě různé části Čech: předkové po otci (<b>Richterovi a Wagenknechtovi</b>) žili v Posázaví (Chabeřice, Onšovec, Debř, Horka II) a na Poličsku a Svitavsku (Pomezí, Banín, Jedlová u Poličky), než se ${Lp('P139','Julius Richter')} přestěhoval na západ do Slatiny a Buštěhradu. Dne <b>7. února 1948</b> v Pcherech si jeho syn ${Lp('P132','Josef Richter')} vzal ${Lp('P133','Drahoslavu Dajčovou')}, čímž se jejich rod spojil s <b>Landovými a Dajčovými</b>, kteří kolem Jemník, Slaného a Motyčína žili už přes 240 let.</p>`
+    }
+  ];
+  const czCardsHtml = czFacts.map((f, i) => `<div class="panel fact cz-fact" data-lang="en">
+    <div class="cz-fbar">
+      <span class="tag cz-ftag" data-en="${esc(f.tagEn)}" data-cz="${esc(f.tagCz)}">${esc(f.tagEn)}</span>
+      <button type="button" class="cz-btn cz-fbtn" data-czf-toggle aria-expanded="false">🇨🇿 Česky</button>
+    </div>
+    <div class="big" ${f.small ? 'style="font-size:24px"' : ''}>${esc(f.big)}</div>
+    <h3 class="cz-ftitle" style="font-size:17px;margin-top:2px" data-en="${esc(f.titleEn)}" data-cz="${esc(f.titleCz)}">${esc(f.titleEn)}</h3>
+    <div class="cz-fbody cz-fen">${f.en}</div>
+    <div class="cz-fbody cz-fcz" hidden>${f.cz}</div>
+  </div>`).join('');
+  const czSectionHtml = `<div class="cz-fsec" id="cz-facts-sec">
+    <div class="cz-fhead">
+      <div>
+        <h2 style="margin:0;color:#5a2e58">Czech family side — Interesting facts <span style="font-weight:400;color:#7b6a58">/ Česká větev — Zajímavosti</span></h2>
+        <p class="lede" style="margin:4px 0 0">Verified highlights from Milan Richter’s 10-generation Czech family research (Richter, Landa, Felkl, Dajč &amp; Wagenknecht lines). Switch any card or the whole section between English and Czech.</p>
+      </div>
+      <div class="cz-fall" role="group" aria-label="Czech facts language">
+        <button type="button" class="cz-btn on" data-czf-all="en">🇬🇧 All English</button>
+        <button type="button" class="cz-btn" data-czf-all="cz">🇨🇿 Vše česky</button>
+      </div>
+    </div>
+    <div class="cards">${czCardsHtml}</div>
+  </div>`;
   const el = $('#facts');
   el.innerHTML = `<h2>Fun facts</h2><p class="lede">Worked out from the records in this app. Items marked <span style="color:#3b5a85;font-weight:700">Family + history</span> mix in general history for fun.</p>
-  <div class="cards">${facts.map(f => `<div class="panel fact" style="${f.wide ? 'grid-column:1/-1' : ''}"><span class="tag" ${f.tag !== 'Family' ? '' : 'style="background:#f3e3c3;color:#7a4a1c"'}>${esc(f.tag)}</span><div class="big" ${f.small ? 'style="font-size:26px"' : ''}>${esc(f.big)}</div><h3 style="font-size:17px;margin-top:2px">${esc(f.title)}</h3>${f.html}</div>`).join('')}</div>`;
+  <div class="cards">${facts.map(f => `<div class="panel fact" style="${f.wide ? 'grid-column:1/-1' : ''}"><span class="tag" ${f.tag !== 'Family' ? '' : 'style="background:#f3e3c3;color:#7a4a1c"'}>${esc(f.tag)}</span><div class="big" ${f.small ? 'style="font-size:26px"' : ''}>${esc(f.big)}</div><h3 style="font-size:17px;margin-top:2px">${esc(f.title)}</h3>${f.html}</div>`).join('')}</div>` + czSectionHtml;
+  function setCzCardLang(card, lang) {
+    const isCz = lang === 'cz';
+    card.dataset.lang = lang;
+    card.querySelector('.cz-fen').hidden = isCz;
+    card.querySelector('.cz-fcz').hidden = !isCz;
+    const tag = card.querySelector('.cz-ftag');
+    tag.textContent = isCz ? tag.dataset.cz : tag.dataset.en;
+    const title = card.querySelector('.cz-ftitle');
+    title.textContent = isCz ? title.dataset.cz : title.dataset.en;
+    const btn = card.querySelector('[data-czf-toggle]');
+    btn.textContent = isCz ? '🇬🇧 English' : '🇨🇿 Česky';
+    btn.setAttribute('aria-expanded', isCz ? 'true' : 'false');
+  }
+  const sec = $('#cz-facts-sec');
+  if (sec) {
+    sec.addEventListener('click', e => {
+      const b = e.target.closest('[data-czf-toggle]');
+      if (b) {
+        const card = b.closest('.cz-fact');
+        if (card) setCzCardLang(card, card.dataset.lang === 'cz' ? 'en' : 'cz');
+        return;
+      }
+      const allBtn = e.target.closest('[data-czf-all]');
+      if (allBtn) {
+        const lang = allBtn.dataset.czfAll;
+        $('.cz-fact', sec).forEach(c => setCzCardLang(c, lang));
+        $('[data-czf-all]', sec).forEach(x => x.classList.toggle('on', x === allBtn));
+      }
+    });
+  }
 }

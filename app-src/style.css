@@ -383,3 +383,16 @@ footer.f{margin-top:30px;font-size:12.5px;color:var(--muted)}
 .cz-note[data-lang="en"] .cz-btn:hover{background:#2f6b66;color:#fff}
 .cz-text{white-space:pre-wrap;line-height:1.48}
 .cz-link{color:#2f6b66;text-decoration:underline;word-break:break-all}
+
+/* Bilingual Czech family side interesting facts */
+.cz-fsec{margin-top:34px;padding-top:24px;border-top:2px solid rgba(123,75,120,.22)}
+.cz-fhead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.cz-fall{display:inline-flex;gap:6px;flex-wrap:wrap}
+.cz-fall .cz-btn.on{background:#7b4b78;color:#fff;border-color:#7b4b78}
+.cz-fact{border-top:4px solid #7b4b78;transition:border-color .15s,background .15s}
+.cz-fact[data-lang="cz"]{border-top-color:#2f6b66;background:#f7fbf9}
+.cz-fbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.cz-ftag{background:#f2e6f1!important;color:#5a2e58!important}
+.cz-fact[data-lang="cz"] .cz-ftag{background:#e2f0ed!important;color:#1f524e!important}
+.cz-fbtn{padding:3px 9px;font-size:12px}
+.cz-fbody p{margin:6px 0 0;line-height:1.52}

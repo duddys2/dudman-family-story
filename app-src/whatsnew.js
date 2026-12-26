@@ -1,6 +1,8 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '26 Dec 2026', title: 'Bilingual Czech family interesting facts (English & Czech)',
+    text: 'Added 8 verified interesting-fact cards for Milan Richter’s Czech side inside the Fun facts tab — covering 320+ years in Jemníky (č.p. 7), Josef Richter’s 1879 Imperial-Royal estate bailiff & Baron Mendel regiment record, the Hřebečsko borderland, Teutsch → Dajč surname evolution, trades, the 1778 Jemníky naming puzzle, and the 1878 Jemníky twins — each toggleable between English and Czech.' },
   { date: '26 Dec 2026', title: 'Milan Richter’s 10-generation Czech family branch & click-to-translate',
     text: 'Added 132 relatives and 41 families from Milan Richter’s genealogy research, tracing Simona’s father’s side back 10 generations to Václav Landa and Dorota Kalinová (married 1706 in Vinařice, living at Jemníky 7), along with Czech parish register transcripts and archive links. Wherever Czech notes appear on a profile, click “Show English translation” to toggle between the original Czech and English.' },
   { date: '17 Dec 2026', title: 'More on Nan’s Baker family in Questions for Alan',
