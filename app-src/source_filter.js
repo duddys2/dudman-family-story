@@ -610,4 +610,5 @@ function sfApplyMap() {
     jemRememberCenter();
     jemRender();
   }
+  if (typeof engRefresh === 'function') engRefresh();
 }

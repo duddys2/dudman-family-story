@@ -1,6 +1,7 @@
 /* ================= Wiring ================= */
 function switchTab(name, keepProfile) {
   if (name === 'jemniky' && typeof jemShow === 'function') setTimeout(jemShow, 0);
+  if (name === 'england' && typeof engShow === 'function') setTimeout(engShow, 0);
   if (name === 'history' && typeof loadHistoryTab === 'function') loadHistoryTab();
   if (!keepProfile) closeProfile();
   $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
