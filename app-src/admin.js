@@ -260,7 +260,8 @@
   card.id = 'fb-admin'; card.className = 'admcard pr-manual';
   const reports = $('#pr-admin', host);
   if (reports) reports.insertAdjacentElement('afterend', card); else host.appendChild(card);
-  const t = (en, cz) => fbCz() ? cz : en;
+  const isCz = () => typeof window.ftGetLang === 'function' && window.ftGetLang() === 'cz';
+  const t = (en, cz) => isCz() ? cz : en;
   let data = null, loading = false, error = false;
 
   function itemLink(type, id, label) {
@@ -338,5 +339,5 @@
     if (name === 'admin') setTimeout(load, 250);
   };
   window.addEventListener('ft-lang', render);
-  render();
+  setTimeout(render, 0);
 })();
