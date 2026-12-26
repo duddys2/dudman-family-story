@@ -839,9 +839,11 @@ button.wnopen:hover .wngo{text-decoration:underline}
 /* Private problem reports */
 .pr-header{background:transparent;color:#fbeedb;border:1px solid rgba(201,164,107,.8);border-radius:16px;padding:6px 11px;font:500 12.5px var(--sans);white-space:nowrap}
 .pr-header:hover,.pr-header:focus-visible{background:rgba(255,248,234,.2)}
-.pr-mobile{display:none;margin-left:auto;background:transparent;border:1px solid #a98f70;border-radius:14px;padding:3px 9px;color:#5a3a29;font:600 11.5px var(--sans);white-space:nowrap}
-@media(max-width:1100px){.pr-header{display:none}.pr-mobile{display:inline-block}}
-@media(max-width:360px){#privacy{flex-wrap:wrap;gap:3px 6px}}
+@media(max-width:1100px){.ft-topright{flex-wrap:wrap;justify-content:flex-end;flex:0 1 auto}}
+@media(max-width:700px){
+ .top .ft-acct{flex-wrap:wrap;justify-content:flex-end;gap:5px}
+ .top .ft-acct .pr-header{margin-right:auto;background:transparent;padding:5px 8px;font-size:11.5px}
+}
 #pr-modal{z-index:3000}
 #pr-modal .box{width:100%;color:var(--ink)}
 #pr-modal [hidden]{display:none!important}

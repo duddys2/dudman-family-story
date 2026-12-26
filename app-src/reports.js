@@ -17,11 +17,6 @@ let openProblemReport = () => {};
   const headerBtn = document.createElement('button');
   headerBtn.type = 'button'; headerBtn.id = 'pr-open'; headerBtn.className = 'pr-manual pr-header';
   (top.querySelector('.ft-topright') || top).prepend(headerBtn);
-  const mobileBtn = document.createElement('button');
-  mobileBtn.type = 'button'; mobileBtn.id = 'pr-open-mobile'; mobileBtn.className = 'pr-manual pr-mobile';
-  const bar = $('#privacy');
-  if (bar) bar.appendChild(mobileBtn);
-
   const modal = document.createElement('div');
   modal.id = 'pr-modal'; modal.className = 'modal pr-manual';
   modal.innerHTML = '<div class="box" role="dialog" aria-modal="true" aria-labelledby="pr-title">' +
@@ -41,7 +36,7 @@ let openProblemReport = () => {};
 
   function render() {
     const title = prT('Report a problem', 'Nahlásit problém');
-    headerBtn.textContent = title; mobileBtn.textContent = title;
+    headerBtn.textContent = title;
     $('#pr-title', modal).textContent = title;
     $('#pr-label', modal).textContent = prT(
       'Please describe the problem in full detail: what you clicked, which person, tab, map or page you were on, and what went wrong or looked incorrect.',
@@ -98,7 +93,6 @@ let openProblemReport = () => {};
     details.focus({ preventScroll: true });
   };
   headerBtn.addEventListener('click', openProblemReport);
-  mobileBtn.addEventListener('click', openProblemReport);
   $('#pr-cancel', modal).addEventListener('click', close);
   $('#pr-done', modal).addEventListener('click', close);
   modal.addEventListener('click', e => { if (e.target === modal) close(); });
@@ -140,6 +134,18 @@ let openProblemReport = () => {};
       if (sent) $('#pr-done', modal).focus({ preventScroll: true });
     }
   });
+  const mobile = window.matchMedia('(max-width:700px)');
+  function placeButton() {
+    const acct = top.querySelector('.ft-acct');
+    const target = mobile.matches && acct ? acct : (top.querySelector('.ft-topright') || top);
+    if (headerBtn.parentElement !== target) target.prepend(headerBtn);
+  }
+  const placementObserver = new MutationObserver(() => {
+    if (top.querySelector('.ft-acct')) { placeButton(); placementObserver.disconnect(); }
+  });
+  placementObserver.observe(top, { childList: true, subtree: true });
+  mobile.addEventListener('change', placeButton);
+  placeButton();
   window.addEventListener('ft-lang', render);
   window.addEventListener('storage', () => setTimeout(render, 0));
   render();
