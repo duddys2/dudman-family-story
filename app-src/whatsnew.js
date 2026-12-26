@@ -1,6 +1,8 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '26 Dec 2026', title: 'Jemníky village growth time-lapse',
+    text: 'The Jemníky Map / Mapa Jemníků tab now plays the village’s changes from 1770 to today, fading between historical maps and a modern aerial photograph while family houses appear and fade. You can also compare any two eras. / Nově lze přehrát vývoj Jemníků od roku 1770 do současnosti a porovnat libovolná dvě období.' },
   { date: '26 Dec 2026', title: 'Jemníky historical map, Richter ancestors, occupations and photos',
     text: 'The new Jemníky Map / Mapa Jemníků tab shows historical maps from 1836 to 2010 and the family records for eight houses, in English and Czech. Czech parish registers add the Suntych, Wagenknecht and Turek ancestors, and English profiles now include occupations, life stories and historical images, including HMS Dauntless and a photograph taken by Frank Dudman in 1883. Uncertain details are marked ???.' },
   { date: '26 Dec 2026', title: 'New research added across the English and Czech family',

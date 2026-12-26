@@ -10,6 +10,9 @@ const JEM_LAYERS = [
   { id: 'air', file: 'jemniky-1950s-ortofoto.jpg', geo: true, w: 1800, h: 1462,
     en: '1950s · Aerial photo', cs: '50. léta 20. století · Letecký snímek',
     attr: { en: '© CENIA, historical aerial imagery; house coordinates © ČÚZK (RÚIAN)', cs: '© CENIA, historická ortofotomapa; souřadnice domů © ČÚZK (RÚIAN)' } },
+  { id: 'today', file: 'jemniky-today-ortofoto.jpg', geo: true, w: 1800, h: 1462,
+    en: 'Today · Modern aerial photo', cs: 'Dnes · Současný letecký snímek',
+    attr: { en: 'Modern orthophoto © ČÚZK (Czech Office for Surveying, Mapping and Cadastre); house coordinates © ČÚZK (RÚIAN)', cs: 'Současná ortofotomapa © ČÚZK (Český úřad zeměměřický a katastrální); souřadnice domů © ČÚZK (RÚIAN)' } },
   { id: '2010', file: 'jemniky-2010-cisla-domu.jpg', geo: false, w: 2600, h: 1838,
     en: '2010 · House-number map', cs: '2010 · Mapa popisných čísel',
     attr: { en: 'Milan Richter archive; house numbers as of 28 October 2010; original author not stated', cs: 'Archiv Milana Richtera; popisná čísla domů k 28. říjnu 2010; původní autor neuveden' } },
@@ -131,6 +134,7 @@ function jemApplyView() {
   jemSpreadMarkers(st, w, h);
 }
 function jemSpreadMarkers(st, w, h) {
+  if (typeof JEM.mode !== 'undefined' && JEM.mode !== 'single') { jemSpreadTime(st, w, h); return; }
   const ms = Array.from(st.querySelectorAll('.jem-marker'));
   let svg = st.querySelector('svg.jem-lines');
   if (!svg) {
@@ -167,6 +171,7 @@ function jemSetZoom(z) {
   jemApplyView();
 }
 function jemRender() {
+  jemPause();
   const host = document.getElementById('jemniky'); if (!host) return;
   const layer = JEM_LAYERS.find(l => l.id === JEM.layer);
   host.lang = JEM.lang;
@@ -181,22 +186,29 @@ function jemRender() {
     '<div class="jem-head"><div><h2>' + jt('Jemníky Historical Map &amp; House Timeline', 'Historická mapa Jemníků a časová osa domů') + '</h2>' +
     '<p class="jem-lede">' + jt('Where the Landa family and their relatives lived, and when the records place them there.', 'Kde žila rodina Landových a jejich příbuzní a kdy je tam uvádějí záznamy.') + '</p></div>' +
     '<div class="jem-lang" role="group" aria-label="Language / Jazyk"><button type="button" data-jem-lang="en" aria-pressed="' + (JEM.lang === 'en') + '" class="' + (JEM.lang === 'en' ? 'on' : '') + '">🇬🇧 English</button><button type="button" data-jem-lang="cs" aria-pressed="' + (JEM.lang === 'cs') + '" class="' + (JEM.lang === 'cs' ? 'on' : '') + '">🇨🇿 Čeština</button></div></div>' +
-    '<div class="jem-eras" role="group" aria-label="' + jt('Map period', 'Období mapy') + '">' + JEM_LAYERS.map(l =>
-      '<button type="button" data-jem-layer="' + l.id + '" class="' + (l.id === JEM.layer ? 'on' : '') + '" aria-pressed="' + (l.id === JEM.layer) + '">' + esc(l[JEM.lang]) + '</button>').join('') + '</div>' +
+    '<div class="jem-eras" role="group" aria-label="' + jt('Map period', 'Období mapy') + '">' +
+    '<button type="button" class="jem-mode ' + (JEM.mode === 'time' ? 'on' : '') + '" data-jem-mode="time" aria-pressed="' + (JEM.mode === 'time') + '">▶ ' + jt('Time-lapse · Village growth', 'Vývoj obce v čase') + '</button>' +
+    '<button type="button" data-jem-mode="compare" class="' + (JEM.mode === 'compare' ? 'on' : '') + '" aria-pressed="' + (JEM.mode === 'compare') + '">' + jt('Compare any two eras', 'Porovnat dvě období') + '</button>' +
+    JEM_LAYERS.map(l =>
+      '<button type="button" data-jem-layer="' + l.id + '" class="' + (JEM.mode === 'single' && l.id === JEM.layer ? 'on' : '') + '" aria-pressed="' + (JEM.mode === 'single' && l.id === JEM.layer) + '">' + esc(l[JEM.lang]) + '</button>').join('') + '</div>' +
+    jemControls() +
     '<div class="jem-toolbar"><button type="button" class="btn small" data-jem-action="out" aria-label="' + jt('Zoom out', 'Oddálit') + '">−</button><span id="jem-zoom"></span>' +
     '<button type="button" class="btn small" data-jem-action="in" aria-label="' + jt('Zoom in', 'Přiblížit') + '">+</button>' +
     '<button type="button" class="btn small" data-jem-action="fit">' + jt('Whole map', 'Celá mapa') + '</button>' +
     (layer.geo ? '<button type="button" class="btn small" data-jem-action="village">' + jt('Village centre', 'Střed obce') + '</button><label class="jem-check"><input type="checkbox" id="jem-markers"' + (JEM.markers ? ' checked' : '') + '> ' + jt('House markers', 'Značky domů') + '</label>' : '') +
     '<button type="button" class="btn small" data-jem-action="full">' + jt('Open full image', 'Otevřít celý obrázek') + '</button></div>' +
-    '<div id="jem-viewport" tabindex="0" aria-label="' + esc(layer[JEM.lang]) + '"><div id="jem-stage"><img id="jem-img" draggable="false" src="' + esc(histAsset('media/jemniky/' + layer.file)) + '" alt="' + esc(layer[JEM.lang]) + '">' +
-    (layer.geo && JEM.markers ? JEMNIKY.houses.filter(h => h.xy).map(h => '<button type="button" class="jem-marker' + (JEM.selected === h.n ? ' on' : '') + '" data-jem-marker="' + h.n + '" style="left:' + h.xy[0] + '%;top:' + h.xy[1] + '%" title="' + jt('Jemníky no. ', 'Jemníky č.p. ') + h.n + '" aria-label="' + jt('Jemníky no. ', 'Jemníky č.p. ') + h.n + '">' + h.n + '</button>').join('') : '') +
+    '<div class="jem-mapwrap"><div id="jem-viewport" tabindex="0" aria-label="' + esc(jemDynamic() ? jt('Jemníky village growth', 'Vývoj obce Jemníky') : layer[JEM.lang]) + '"><div id="jem-stage"' + (jemDynamic() ? ' class="jem-stacked"' : '') + '>' +
+    (jemDynamic() ? jemStackHtml() : '<img id="jem-img" draggable="false" src="' + esc(histAsset('media/jemniky/' + layer.file)) + '" alt="' + esc(layer[JEM.lang]) + '">') +
+    (layer.geo && JEM.markers ? JEMNIKY.houses.filter(h => h.xy).map(h => '<button type="button" class="jem-marker' + (JEM.selected === h.n ? ' on' : '') + '" data-jem-marker="' + h.n + '" style="left:' + h.xy[0] + '%;top:' + h.xy[1] + '%" title="' + jt('Jemníky no. ', 'Jemníky č.p. ') + h.n + '" aria-label="' + jt('Jemníky no. ', 'Jemníky č.p. ') + h.n + '">' + h.n + (jemDynamic() ? '<span class="jem-surname">' + esc(JEM_SURNAMES[h.n]) + '</span>' : '') + '</button>').join('') : '') +
     '</div></div>' +
+    (jemDynamic() ? '<div id="jem-era-badge" aria-live="off"></div><button type="button" id="jem-unlocated" data-jem-marker="15" hidden></button>' : '') + '</div>' +
     '<div class="jem-attr"><b>' + jt('Source: ', 'Zdroj: ') + '</b>' + esc(jl(layer.attr)) + '</div>' +
     '<p class="jem-small">' + (layer.geo ?
       jt('Markers show the current locations of the same house numbers ??? Historical buildings may have been rebuilt or renumbered. No. 15 could not be located ??? Drag to move the map; use + and − to zoom.',
          'Značky ukazují současnou polohu stejných popisných čísel ??? Historické budovy mohly být přestavěny nebo přečíslovány. Č.p. 15 se nepodařilo lokalizovat ??? Mapu posunete tažením; přiblížíte ji tlačítky + a −.') :
       layer.annotated ? jt('Labelled overview of the family houses on the 1950s aerial photograph.', 'Přehled rodinných domů vyznačených na leteckém snímku z 50. let.') :
       jt('This family map shows house numbers as of 2010. It is not georeferenced, so no markers are overlaid.', 'Tato rodinná mapa zobrazuje popisná čísla domů k roku 2010. Není georeferencovaná, proto na ní nejsou vyznačeny značky.')) + '</p>' +
+    (jemDynamic() ? '<section id="jem-yearstrip" class="jem-yearstrip"></section>' : '') +
     '<div class="jem-chips" role="group" aria-label="' + jt('Choose a house', 'Vyberte dům') + '"><button type="button" data-jem-select="all">' + jt('All houses', 'Všechny domy') + '</button>' +
     JEMNIKY.houses.map(h => '<button type="button" data-jem-select="' + h.n + '">' + jt('No. ', 'č.p. ') + h.n + (h.n === 15 ? ' ???' : '') + '</button>').join('') + '</div>' +
     '<details class="jem-overview"' + (window.innerWidth > 700 ? ' open' : '') + '><summary>' + jt('Timeline overview, 1700–1920', 'Přehled časové osy, 1700–1920') + '</summary>' + timeline +
@@ -211,6 +223,7 @@ function jemRender() {
     jt('The 1840s Stable Cadastre map was not available from ČÚZK, so the Second Military Survey is the earliest map shown.', 'Mapa stabilního katastru ze 40. let 19. století nebyla u ČÚZK dostupná, proto je nejstarší zobrazenou mapou II. vojenské mapování.') + '</p></details>';
   jemRenderCards();
   jemBindMap();
+  jemUpdateTime(null, true);
   requestAnimationFrame(jemApplyView);
 }
 function jemBindMap() {
@@ -267,6 +280,8 @@ document.addEventListener('click', e => {
   if (layer) {
     const prev = JEM_LAYERS.find(l => l.id === JEM.layer), next = JEM_LAYERS.find(l => l.id === layer.dataset.jemLayer);
     jemRememberCenter();
+    jemPause();
+    JEM.mode = 'single';
     JEM.layer = next.id;
     if (!(prev.geo && next.geo)) {
       if (next.geo) { JEM.zoom = 4; JEM.cx = 52; JEM.cy = 54.5; }
@@ -275,7 +290,8 @@ document.addEventListener('click', e => {
     jemRender(); return;
   }
   const marker = e.target.closest('[data-jem-marker]');
-  if (marker) { jemSelect(+marker.dataset.jemMarker, true); return; }
+  if (marker) {
+    jemPause(); jemSelect(+marker.dataset.jemMarker, true); return; }
   const sel = e.target.closest('[data-jem-select]');
   if (sel) {
     const n = sel.dataset.jemSelect === 'all' ? null : +sel.dataset.jemSelect;
@@ -286,6 +302,10 @@ document.addEventListener('click', e => {
     const h = JEMNIKY.houses.find(x => x.n === +loc.dataset.jemLocate);
     const l = JEM_LAYERS.find(x => x.id === JEM.layer);
     if (!l.geo) JEM.layer = 'air';
+    if (jemDynamic()) {
+      jemPause();
+      if (jemHouseState(h, JEM.year) === 'future') JEM.year = jemStart(h);
+    }
     JEM.markers = true; JEM.zoom = 6; JEM.cx = h.xy[0]; JEM.cy = h.xy[1];
     jemRender();
     document.getElementById('jem-viewport').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -299,7 +319,7 @@ document.addEventListener('click', e => {
     if (a === 'fit') { JEM.zoom = 1; JEM.cx = 50; JEM.cy = 50; jemApplyView(); }
     if (a === 'village') { JEM.zoom = 4; JEM.cx = 52; JEM.cy = 54.5; jemApplyView(); }
     if (a === 'full') {
-      const l = JEM_LAYERS.find(x => x.id === JEM.layer);
+      const l = jemVisibleLayer();
       histOpenImage(histAsset('media/jemniky/' + l.file), l[JEM.lang], esc(jl(l.attr)));
     }
   }
@@ -315,3 +335,351 @@ window.addEventListener('resize', () => {
   const t = document.getElementById('tab-jemniky');
   if (t && t.classList.contains('active')) jemApplyView();
 });
+
+/* ================= Jemníky village growth time-lapse ================= */
+Object.assign(JEM, { mode: 'time', year: 1880, speed: 1, showAll: false, cmpA: 'ii', cmpB: 'today', cmp: 50 });
+const JEM_TIME_IDS = ['ii', 'iii', 'air', 'today'];
+const JEM_SHORT = {
+  ii: { en: '2nd Military Survey', cs: 'II. vojenské mapování' },
+  iii: { en: '3rd Military Survey', cs: 'III. vojenské mapování' },
+  air: { en: '1950s aerial photo', cs: 'Letecký snímek z 50. let' },
+  today: { en: 'Today’s aerial photo', cs: 'Současný letecký snímek' }
+};
+const JEM_SURNAMES = { 6: 'Štulík', 7: 'Landa', 8: 'Tůma', 9: 'Landa', 15: 'Landa', 33: 'Landa', 35: 'Landa', 45: 'Landa' };
+const JEM_TRANSITIONS = [[1855, 1895], [1925, 1955], [1975, 2026]];
+let jemPlayFrame = null, jemPlayLast = 0, jemPlayValue = 1880, jemTimeKey = '';
+const jemDynamic = () => JEM.mode === 'time' || JEM.mode === 'compare';
+const jemLayerById = id => JEM_LAYERS.find(l => l.id === id);
+const jemStart = h => h.n === 7 ? 1774 : h.first;
+
+function jemBlend(y) {
+  for (let i = 0; i < JEM_TRANSITIONS.length; i++) {
+    const [a, b] = JEM_TRANSITIONS[i];
+    if (y <= a) return { from: JEM_TIME_IDS[i], to: JEM_TIME_IDS[i], t: 0 };
+    if (y < b) return { from: JEM_TIME_IDS[i], to: JEM_TIME_IDS[i + 1], t: (y - a) / (b - a) };
+  }
+  return { from: 'today', to: 'today', t: 0 };
+}
+function jemHouseState(h, y) {
+  if (y < jemStart(h)) return 'future';
+  if (y <= h.last + 5) return 'active';
+  return 'past';
+}
+function jemHouseTip(h, y) {
+  const s = jemHouseState(h, y);
+  const status = s === 'active' ? jt('Active', 'Aktivní') : s === 'past' ? jt('Earlier family record', 'Dřívější rodinný záznam') : jt('Not yet documented', 'Zatím nedoloženo');
+  return jt('Jemníky no. ', 'Jemníky č.p. ') + h.n + ' · ' + JEM_SURNAMES[h.n] + ' — ' + status + '. ' +
+    jt('Documented: ', 'Doloženo: ') + jemRange(h) + '. ' +
+    jt('Highlighted from ', 'Zvýrazněno od roku ') + jemStart(h) + jt(' to ', ' do roku ') + (h.last + 5) +
+    jt(' (including 5 years after the last record).', ' (včetně 5 let po posledním záznamu).') +
+    (h.n === 15 ? jt(' Location unknown ???', ' Poloha neznámá ???') : '');
+}
+function jemControls() {
+  if (!jemDynamic()) return '';
+  const opts = sel => JEM_TIME_IDS.map(id => {
+    const l = jemLayerById(id);
+    return '<option value="' + id + '"' + (id === sel ? ' selected' : '') + '>' + esc(l[JEM.lang]) + '</option>';
+  }).join('');
+  let html = '<section class="jem-timepanel" aria-label="' + jt('Village growth controls', 'Ovládání vývoje obce') + '">';
+  if (JEM.mode === 'compare') {
+    html += '<div class="jem-compare"><label>' + jt('Base map', 'Spodní mapa') + '<select id="jem-cmp-a">' + opts(JEM.cmpA) + '</select></label>' +
+      '<label>' + jt('Overlay map', 'Horní mapa') + '<select id="jem-cmp-b">' + opts(JEM.cmpB) + '</select></label>' +
+      '<label class="jem-compare-range"><span>' + jt('Overlay opacity', 'Krytí horní mapy') + ': <output id="jem-cmp-out">' + JEM.cmp + '%</output></span>' +
+      '<input type="range" id="jem-cmp-range" min="0" max="100" step="1" value="' + JEM.cmp + '" aria-label="' + jt('Overlay opacity', 'Krytí horní mapy') + '"></label></div>';
+  }
+  html += '<div class="jem-playrow"><button type="button" id="jem-play" class="jem-play" data-jem-time="play">▶ ' + jt('Play', 'Přehrát') + '</button>' +
+    '<button type="button" class="btn small" data-jem-time="restart" title="' + jt('Restart from 1770', 'Začít znovu od roku 1770') + '">↺ ' + jt('Restart', 'Znovu') + '</button>' +
+    '<label class="jem-yearlabel"><span class="jem-yearname">' + (JEM.mode === 'compare' ? jt('Year for family houses', 'Rok pro rodinné domy') : jt('Year', 'Rok')) + '</span>' +
+    '<input type="range" id="jem-year" min="1770" max="2026" step="1" value="' + JEM.year + '" aria-label="' + jt('Year', 'Rok') + '"></label>' +
+    '<output id="jem-year-out" for="jem-year">' + JEM.year + '</output>' +
+    '<label class="jem-speed"><span>' + jt('Speed', 'Rychlost') + '</span><select id="jem-speed" aria-label="' + jt('Playback speed', 'Rychlost přehrávání') + '">' +
+    [0.5, 1, 2].map(s => '<option value="' + s + '"' + (JEM.speed === s ? ' selected' : '') + '>' + String(s).replace('.', JEM.lang === 'cs' ? ',' : '.') + '×</option>').join('') +
+    '</select></label></div>' +
+    '<div class="jem-jumps" role="group" aria-label="' + jt('Jump to year', 'Přejít na rok') + '">' +
+    [1774, 1845, 1880, 1905, 1953, 2026].map(y => '<button type="button" data-jem-jump="' + y + '">' + (y === 2026 ? jt('Today', 'Dnes') : y) + '</button>').join('') +
+    '<label class="jem-check"><input type="checkbox" id="jem-showall"' + (JEM.showAll ? ' checked' : '') + '> ' + jt('Show all houses, including later ones', 'Zobrazit všechny domy včetně pozdějších') + '</label></div>' +
+    '<div class="jem-legend"><span><i class="jem-key active"></i>' + jt('Family documented in this period', 'Rodina doložená v tomto období') + '</span>' +
+    '<span><i class="jem-key past"></i>' + jt('Earlier family house', 'Dřívější rodinný dům') + '</span>' +
+    '<span><i class="jem-key future"></i>' + jt('Later house (when showing all)', 'Pozdější dům (při zobrazení všech)') + '</span></div></section>';
+  return html;
+}
+function jemStackHtml() {
+  return JEM_TIME_IDS.map((id, i) => {
+    const l = jemLayerById(id);
+    return '<img ' + (i === 0 ? 'id="jem-img" ' : '') + 'class="jem-layer" data-jem-image="' + id + '" draggable="false" src="' + esc(histAsset('media/jemniky/' + l.file)) + '" alt="' + (i === 0 ? esc(jt('Jemníky historical maps', 'Historické mapy Jemníků')) : '') + '">';
+  }).join('');
+}
+function jemYearPeople(h, y) {
+  const rows = h.people.map(x => {
+    const ys = x.events.filter(e => e.year != null).map(e => +e.year);
+    if (!ys.length) return null;
+    const nearest = ys.slice().sort((a, b) => Math.abs(a - y) - Math.abs(b - y))[0];
+    return { x, ys, nearest, dist: Math.abs(nearest - y), min: Math.min(...ys), max: Math.max(...ys) };
+  }).filter(Boolean);
+  let chosen = rows.filter(r => r.dist <= 5);
+  let kind = 'near';
+  if (!chosen.length) {
+    chosen = rows.filter(r => r.min <= y && r.max >= y);
+    kind = 'span';
+  }
+  if (!chosen.length && rows.length) {
+    const d = Math.min(...rows.map(r => r.dist));
+    chosen = rows.filter(r => r.dist === d);
+    kind = 'nearest';
+  }
+  chosen.sort((a, b) => a.dist - b.dist);
+  return { chosen, kind };
+}
+function jemYearStrip(y) {
+  const active = JEMNIKY.houses.filter(h => jemHouseState(h, y) === 'active');
+  let html = '<h3>' + jt('In ', 'Rok ') + y + '…</h3>';
+  if (!active.length) {
+    html += '<p>' + (y < 1774 ?
+      jt('No family house is highlighted yet. The main records for no. 7 begin in 1774; earlier attributions to 1715 and 1756 are uncertain ???', 'Zatím není zvýrazněn žádný rodinný dům. Hlavní záznamy k č.p. 7 začínají rokem 1774; dřívější přiřazení k letům 1715 a 1756 jsou nejistá ???') :
+      jt('No family house has records close to this year. Faded markers show houses where the family was recorded earlier.', 'K tomuto roku nejsou blízké záznamy o žádném rodinném domě. Ztlumené značky ukazují domy, kde byla rodina zaznamenána dříve.')) + '</p>';
+  } else {
+    html += '<div class="jem-yeargrid">' + active.map(h => {
+      const { chosen, kind } = jemYearPeople(h, y);
+      const label = kind === 'near' ? jt('Records within 5 years', 'Záznamy v rozmezí 5 let') :
+        kind === 'span' ? jt('Between each person’s first and last records', 'Mezi prvním a posledním záznamem dané osoby') :
+        jt('Nearest available records', 'Nejbližší dostupné záznamy');
+      const item = r => '<li>' + jemPersonName(r.x) + ' <span class="jem-small">(' +
+        esc(kind === 'span' ? r.min + '–' + r.max : Array.from(new Set(r.ys.filter(v => kind === 'near' ? Math.abs(v - y) <= 5 : v === r.nearest))).join(', ')) +
+        (r.x.events.some(e => e.year != null && e.certainty !== 'recorded' && (kind === 'span' || (kind === 'near' ? Math.abs(e.year - y) <= 5 : e.year === r.nearest))) ? ' ???' : '') + ')</span></li>';
+      return '<article class="jem-yearcard"><button type="button" class="jem-yearhouse" data-jem-marker="' + h.n + '">' +
+        jt('No. ', 'č.p. ') + h.n + ' · ' + esc(JEM_SURNAMES[h.n]) + '</button>' +
+        '<div class="jem-small">' + jt('Documented: ', 'Doloženo: ') + esc(jemRange(h)) + '</div>' +
+        (h.n === 15 ? '<div class="jem-small jem-uncertain">' + jt('Location unknown ???', 'Poloha neznámá ???') + '</div>' : '') +
+        '<div class="jem-small">' + label + '</div><ul>' + chosen.slice(0, 4).map(item).join('') + '</ul>' +
+        (chosen.length > 4 ? '<details><summary>' + jt('More people', 'Další osoby') + ' (' + (chosen.length - 4) + ')</summary><ul>' + chosen.slice(4).map(item).join('') + '</ul></details>' : '') +
+        '</article>';
+    }).join('') + '</div>';
+  }
+  const h15 = JEMNIKY.houses.find(h => h.n === 15);
+  if (h15 && jemHouseState(h15, y) === 'past') {
+    html += '<button type="button" class="jem-unlocated-inline" data-jem-marker="15">' + jt('No. 15 · 1905 · earlier record · location unknown ???', 'č.p. 15 · 1905 · dřívější záznam · poloha neznámá ???') + '</button>';
+  }
+  html += '<p class="jem-small jem-timenote">' + jt(
+    'Years reflect documented parish and family events, not the dates houses were built or demolished, and do not prove continuous residence. Houses appear in their first documented year and remain highlighted until 5 years after their last record. Map transitions are gradual illustrations between available surveys and photographs.',
+    'Roky označují doložené události z matrik a rodinných záznamů, nikoli data výstavby či zbourání domů, a neprokazují nepřetržité bydlení. Domy se objeví v roce prvního záznamu a zůstanou zvýrazněné ještě 5 let po posledním záznamu. Přechody mezi mapami jsou postupnou ilustrací mezi dostupnými mapami a fotografiemi.') + '</p>';
+  return html;
+}
+function jemVisibleLayer() {
+  if (JEM.mode === 'time') {
+    const b = jemBlend(JEM.year);
+    return jemLayerById(b.t >= 0.5 ? b.to : b.from);
+  }
+  if (JEM.mode === 'compare') return jemLayerById(JEM.cmp >= 50 ? JEM.cmpB : JEM.cmpA);
+  return jemLayerById(JEM.layer);
+}
+function jemUpdateTime(value, force) {
+  if (!jemDynamic()) return;
+  if (value != null) JEM.year = Math.max(1770, Math.min(2026, Math.round(value)));
+  const st = document.getElementById('jem-stage');
+  if (!st) return;
+  const y = value != null ? Math.max(1770, Math.min(2026, value)) : JEM.year;
+  const imgs = Array.from(st.querySelectorAll('[data-jem-image]'));
+  let badge = '', visible = [];
+  if (JEM.mode === 'compare') {
+    imgs.forEach(im => {
+      const id = im.dataset.jemImage;
+      im.style.zIndex = '0';
+      im.style.opacity = id === JEM.cmpA ? '1' : '0';
+      if (id === JEM.cmpB) {
+        im.style.zIndex = '1';
+        im.style.opacity = JEM.cmpA === JEM.cmpB ? '1' : String(JEM.cmp / 100);
+      }
+    });
+    const a = jemLayerById(JEM.cmpA), b = jemLayerById(JEM.cmpB);
+    badge = jl(JEM_SHORT[a.id]) + ' ↔ ' + jl(JEM_SHORT[b.id]) + ' · ' + JEM.cmp + '%';
+    if (JEM.cmp < 100 || a === b) visible.push(a);
+    if (JEM.cmp > 0 && a !== b) visible.push(b);
+    const out = document.getElementById('jem-cmp-out'); if (out) out.textContent = JEM.cmp + '%';
+  } else {
+    const b = jemBlend(y);
+    imgs.forEach(im => {
+      const id = im.dataset.jemImage;
+      im.style.zIndex = String(JEM_TIME_IDS.indexOf(id));
+      im.style.opacity = id === b.from ? '1' : id === b.to ? String(b.t) : '0';
+    });
+    visible.push(jemLayerById(b.from));
+    if (b.to !== b.from && b.t > 0) visible.push(jemLayerById(b.to));
+    badge = JEM.year + ' · ' + (b.from === b.to ? jl(JEM_SHORT[b.from]) :
+      jl(JEM_SHORT[b.from]) + ' → ' + jl(JEM_SHORT[b.to]));
+    if (JEM.year < 1836) badge += jt(' (earliest available map)', ' (nejstarší dostupná mapa)');
+  }
+  const bd = document.getElementById('jem-era-badge'); if (bd) bd.textContent = badge;
+  const slider = document.getElementById('jem-year'); if (slider && +slider.value !== JEM.year) slider.value = JEM.year;
+  const out = document.getElementById('jem-year-out'); if (out) out.textContent = JEM.year;
+  document.querySelectorAll('#jemniky [data-jem-jump]').forEach(b => {
+    const on = +b.dataset.jemJump === JEM.year;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+  });
+  const attr = document.querySelector('#jemniky .jem-attr');
+  if (attr) {
+    const parts = [];
+    if (visible.some(l => l.id !== 'today')) parts.push(jt('© CENIA (Czech Environmental Information Agency)', '© CENIA (Česká informační agentura životního prostředí)'));
+    if (visible.some(l => l.id === 'today')) parts.push(jt('Modern orthophoto © ČÚZK (Czech Office for Surveying, Mapping and Cadastre)', 'Současná ortofotomapa © ČÚZK (Český úřad zeměměřický a katastrální)'));
+    parts.push(jt('house coordinates © ČÚZK (RÚIAN)', 'souřadnice domů © ČÚZK (RÚIAN)'));
+    const text = jt('Source: ', 'Zdroj: ') + parts.join('; ');
+    if (attr.textContent !== text) attr.textContent = text;
+  }
+  const states = JEMNIKY.houses.map(h => h.n + ':' + jemHouseState(h, JEM.year)).join(',');
+  st.querySelectorAll('[data-jem-marker]').forEach(m => {
+    const h = JEMNIKY.houses.find(x => x.n === +m.dataset.jemMarker);
+    const s = jemHouseState(h, JEM.year);
+    const hidden = s === 'future' && !JEM.showAll;
+    m.classList.toggle('jem-active', s === 'active');
+    m.classList.toggle('jem-past', s === 'past');
+    m.classList.toggle('jem-later', s === 'future' && !hidden);
+    m.classList.toggle('jem-hidden', hidden);
+    m.setAttribute('aria-hidden', String(hidden));
+    m.tabIndex = hidden ? -1 : 0;
+    const tip = jemHouseTip(h, JEM.year);
+    m.title = tip; m.setAttribute('aria-label', tip);
+  });
+  const side = document.getElementById('jem-unlocated');
+  if (side) {
+    const h = JEMNIKY.houses.find(x => x.n === 15);
+    const s = jemHouseState(h, JEM.year);
+    side.hidden = !(JEM.markers && (s === 'active' || (s === 'future' && JEM.showAll)));
+    side.className = 'jem-unlocated ' + s;
+    side.textContent = jt('No. 15 · Landa · 1905 · location unknown ???', 'č.p. 15 · Landa · 1905 · poloha neznámá ???');
+    side.title = jemHouseTip(h, JEM.year);
+  }
+  const strip = document.getElementById('jem-yearstrip');
+  if (strip) {
+    const html = jemYearStrip(JEM.year);
+    if (force || strip._jemHtml !== html) {
+      // Preserve expanded details while the same houses remain active.
+      const opened = Array.from(strip.querySelectorAll('details[open]')).map(d => d.parentElement.querySelector('.jem-yearhouse').dataset.jemMarker);
+      strip.innerHTML = html; strip._jemHtml = html;
+      strip.querySelectorAll('details').forEach(d => {
+        if (opened.includes(d.parentElement.querySelector('.jem-yearhouse').dataset.jemMarker)) d.open = true;
+      });
+    }
+  }
+  const key = states + '|' + JEM.showAll + '|' + JEM.lang;
+  if (force || key !== jemTimeKey) {
+    jemTimeKey = key;
+    if (st.offsetWidth) jemSpreadMarkers(st, st.offsetWidth, st.offsetHeight);
+  }
+}
+function jemSpreadTime(st, w, h) {
+  const vp = document.getElementById('jem-viewport');
+  let svg = st.querySelector('svg.jem-lines');
+  if (!svg) {
+    svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'jem-lines'); st.appendChild(svg);
+  }
+  const preferred = { 33: [-1, -1], 8: [0, -1], 6: [1, -1], 9: [-1, 0], 7: [1, 0], 35: [1, 1], 45: [-1, 1] };
+  const left = vp.scrollLeft - st.offsetLeft, top = vp.scrollTop - st.offsetTop;
+  const right = left + vp.clientWidth, bottom = top + vp.clientHeight;
+  const placed = [];
+  let lines = '';
+  const ms = Array.from(st.querySelectorAll('.jem-marker'));
+  const rank = m => m.classList.contains('jem-active') ? 0 : m.classList.contains('jem-past') ? 1 : 2;
+  ms.sort((a, b) => rank(a) - rank(b) || +a.dataset.jemMarker - +b.dataset.jemMarker);
+  ms.forEach(m => {
+    if (m.classList.contains('jem-hidden')) return;
+    const hs = JEMNIKY.houses.find(x => x.n === +m.dataset.jemMarker);
+    const x = hs.xy[0] * w / 100, y = hs.xy[1] * h / 100;
+    const mw = m.offsetWidth || 28, mh = m.offsetHeight || 28;
+    const pref = preferred[hs.n] || [0, -1];
+    const candidates = [];
+    const mobile = vp.clientWidth < 600;
+    const radii = mobile ? [32, 55, 78, 102, 128] : [42, 68, 94, 120, 148];
+    radii.forEach(r => {
+      for (let k = 0; k < 16; k++) {
+        const a = k * Math.PI / 8;
+        candidates.push([Math.cos(a) * (r + mw * 0.25), Math.sin(a) * r]);
+      }
+    });
+    let best = null, bestScore = Infinity;
+    candidates.forEach(([dx, dy]) => {
+      const cx = x + dx, cy = y + dy;
+      const box = [cx - mw / 2 - 3, cy - mh / 2 - 3, cx + mw / 2 + 3, cy + mh / 2 + 3];
+      let score = Math.hypot(dx, dy) * 0.3;
+      const len = Math.hypot(pref[0], pref[1]), dl = Math.hypot(dx, dy);
+      score += (1 - (dx * pref[0] + dy * pref[1]) / (len * dl)) * 22;
+      placed.forEach(p => {
+        const ow = Math.min(box[2], p[2]) - Math.max(box[0], p[0]);
+        const oh = Math.min(box[3], p[3]) - Math.max(box[1], p[1]);
+        if (ow > 0 && oh > 0) score += 1000 + ow * oh;
+      });
+      if (box[0] < left || box[2] > right || box[1] < top + 38 || box[3] > bottom) score += 500;
+      if (score < bestScore) { bestScore = score; best = { dx, dy, box }; }
+    });
+    placed.push(best.box);
+    m.style.transform = 'translate(calc(-50% + ' + best.dx.toFixed(1) + 'px), calc(-50% + ' + best.dy.toFixed(1) + 'px))';
+    lines += '<g opacity="' + (m.classList.contains('jem-active') ? '1' : '.45') + '"><line x1="' + x + '" y1="' + y + '" x2="' + (x + best.dx) + '" y2="' + (y + best.dy) + '"/><circle cx="' + x + '" cy="' + y + '" r="3.5"/></g>';
+  });
+  svg.innerHTML = lines;
+}
+function jemPlayButton() {
+  const b = document.getElementById('jem-play'); if (!b) return;
+  const playing = jemPlayFrame !== null;
+  b.textContent = playing ? '❚❚ ' + jt('Pause', 'Pozastavit') : '▶ ' + jt('Play', 'Přehrát');
+  b.setAttribute('aria-pressed', String(playing));
+}
+function jemPause() {
+  if (jemPlayFrame !== null) cancelAnimationFrame(jemPlayFrame);
+  jemPlayFrame = null;
+  jemPlayButton();
+}
+function jemPlay() {
+  if (!jemDynamic()) return;
+  jemPause();
+  if (JEM.year >= 2026) JEM.year = 1770;
+  jemPlayValue = JEM.year;
+  jemPlayLast = performance.now();
+  const tick = now => {
+    const tab = document.getElementById('tab-jemniky');
+    if (!document.getElementById('jem-year') || !tab || !tab.classList.contains('active') || document.hidden) {
+      jemPlayFrame = null; jemPlayButton(); return;
+    }
+    const dt = Math.min(250, Math.max(0, now - jemPlayLast));
+    jemPlayLast = now;
+    // Give the years with most family records more time; full playback is about 18 seconds.
+    const rate = jemPlayValue < 1915 ? (1915 - 1770) / 12 : (2026 - 1915) / 6;
+    jemPlayValue = Math.min(2026, jemPlayValue + dt / 1000 * rate * JEM.speed);
+    jemUpdateTime(jemPlayValue);
+    if (jemPlayValue >= 2026) { jemPlayFrame = null; jemPlayButton(); return; }
+    jemPlayFrame = requestAnimationFrame(tick);
+  };
+  jemPlayFrame = requestAnimationFrame(tick);
+  jemPlayButton();
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-jem-person]')) jemPause();
+  const host = e.target.closest('#jemniky'); if (!host) return;
+  const mode = e.target.closest('[data-jem-mode]');
+  if (mode) {
+    jemPause(); jemRememberCenter();
+    const prev = jemLayerById(JEM.layer);
+    if (!prev.geo) { JEM.zoom = 4; JEM.cx = 52; JEM.cy = 54.5; }
+    JEM.layer = 'air'; JEM.mode = mode.dataset.jemMode;
+    jemRender(); return;
+  }
+  const jump = e.target.closest('[data-jem-jump]');
+  if (jump) { jemPause(); jemUpdateTime(+jump.dataset.jemJump); return; }
+  const act = e.target.closest('[data-jem-time]');
+  if (act) {
+    if (act.dataset.jemTime === 'play') {
+      if (jemPlayFrame !== null) jemPause(); else jemPlay();
+    } else if (act.dataset.jemTime === 'restart') {
+      jemPause(); jemUpdateTime(1770);
+    }
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'jem-year') { jemPause(); jemUpdateTime(+e.target.value); }
+  if (e.target.id === 'jem-cmp-range') { JEM.cmp = +e.target.value; jemUpdateTime(); }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'jem-speed') JEM.speed = +e.target.value || 1;
+  if (e.target.id === 'jem-showall') { JEM.showAll = e.target.checked; jemUpdateTime(null, true); }
+  if (e.target.id === 'jem-cmp-a') { JEM.cmpA = e.target.value; jemUpdateTime(); }
+  if (e.target.id === 'jem-cmp-b') { JEM.cmpB = e.target.value; jemUpdateTime(); }
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) jemPause(); });

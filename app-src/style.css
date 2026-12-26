@@ -490,3 +490,79 @@ footer.f{margin-top:30px;font-size:12.5px;color:var(--muted)}
 .jem-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
 .jem-lines line{stroke:#fff;stroke-width:2}
 .jem-lines circle{fill:#a33e2b;stroke:#fff;stroke-width:1.5}
+
+/* ================= Jemníky time-lapse ================= */
+#jemniky .jem-eras .jem-mode{border:2px solid #7b4b78;padding:7px 13px}
+#jemniky .jem-eras .jem-mode:not(.on){background:#f1e3ef}
+.jem-timepanel{margin-top:12px;padding:12px 14px;background:#fffaf0;border:1px solid #d6bf98;border-radius:12px}
+.jem-playrow{display:flex;align-items:center;gap:10px}
+#jemniky .jem-play{background:#7b4b78;color:#fff;border:1px solid #7b4b78;border-radius:9px;padding:9px 15px;font-size:14px;font-weight:700;min-width:112px;white-space:nowrap}
+.jem-yearlabel{display:flex;align-items:center;gap:9px;flex:1;min-width:0;font-size:13px;font-weight:600}
+.jem-yearlabel input{width:100%;min-width:0;accent-color:#7b4b78;cursor:pointer;margin:0;height:28px}
+#jem-year-out{font-size:27px;font-weight:750;color:#54265e;font-variant-numeric:tabular-nums;min-width:68px;text-align:center}
+.jem-speed{display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
+.jem-timepanel select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid #cdb690;border-radius:8px;background:#fffdf7;color:var(--ink);max-width:100%}
+.jem-jumps{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}
+#jemniky .jem-jumps button{border:1px solid #d6bf98;background:#fffdf7;color:var(--ink);border-radius:20px;padding:5px 12px;font-size:13px;font-weight:600}
+#jemniky .jem-jumps button.on{background:#7b4b78;border-color:#7b4b78;color:#fff}
+.jem-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted)}
+.jem-legend span{display:inline-flex;align-items:center;gap:6px}
+.jem-key{display:inline-block;width:12px;height:12px;border-radius:50%;box-sizing:border-box}
+.jem-key.active{background:#a83220;box-shadow:0 0 0 3px #ffdf70}
+.jem-key.past{background:#6d5b50;opacity:.5}
+.jem-key.future{border:2px dashed #6d5b50}
+.jem-compare{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:12px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #e2cfaa}
+.jem-compare label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;min-width:0}
+.jem-compare input{width:100%;accent-color:#7b4b78;margin:8px 0 0}
+.jem-mapwrap{position:relative}
+#jem-stage.jem-stacked{isolation:isolate}
+#jem-stage.jem-stacked>img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;user-select:none}
+#jem-stage.jem-stacked .jem-lines{z-index:5}
+#jem-era-badge{position:absolute;left:12px;top:12px;z-index:6;max-width:calc(100% - 48px);box-sizing:border-box;background:rgba(48,30,48,.9);color:#fff;padding:8px 13px;border-radius:9px;font-size:14px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none}
+#jemniky #jem-unlocated{position:absolute;right:24px;bottom:24px;z-index:6;max-width:calc(100% - 40px);border:2px solid #ffe08a;border-radius:10px;background:#a83220;color:#fff;padding:7px 11px;font-size:12px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#jemniky #jem-unlocated[hidden]{display:none}
+#jemniky #jem-unlocated.future{background:#fffaf0;color:var(--ink);border:2px dashed #7b6a58}
+#jemniky #jem-stage.jem-stacked .jem-marker{width:auto;min-width:30px;height:30px;padding:0 9px;border-radius:18px;white-space:nowrap;z-index:7;transition:opacity .35s ease,background-color .35s ease,visibility .35s;box-sizing:border-box}
+#jemniky #jem-stage.jem-stacked .jem-marker.jem-active{background:#ad321f;border:2px solid #fff;box-shadow:0 0 0 3px #ffdf70,0 0 16px 5px rgba(255,213,74,.95);z-index:9}
+#jemniky #jem-stage.jem-stacked .jem-marker.jem-past{opacity:.58;background:#51443c;min-width:25px;height:25px;padding:0 5px;font-size:11px;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+#jemniky #jem-stage.jem-stacked .jem-marker.jem-past .jem-surname{display:none}
+#jemniky #jem-stage.jem-stacked .jem-marker.jem-later{background:#fffaf0;color:#3a2a1f;border:2px dashed #51443c;opacity:.85}
+#jemniky #jem-stage.jem-stacked .jem-marker.jem-hidden{opacity:0;visibility:hidden;pointer-events:none}
+#jemniky #jem-stage.jem-stacked .jem-marker.on{outline:2px solid #54265e;outline-offset:3px}
+.jem-surname{margin-left:4px}
+.jem-yearstrip{margin:14px 0;padding:14px;background:#fffaf0;border:1px solid #e2cfaa;border-radius:12px}
+.jem-yearstrip h3{margin:0 0 10px;font-size:20px}
+.jem-yearstrip>p{margin:0}
+.jem-yeargrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.jem-yearcard{background:#fffdf7;border:1px solid #e8d8bb;border-top:3px solid #c58b35;border-radius:10px;padding:10px 12px;min-width:0;overflow-wrap:anywhere}
+#jemniky .jem-yearhouse{border:0;background:none;padding:0 0 4px;color:#54265e;font-size:16px;font-weight:700;text-align:left}
+.jem-yearcard ul{list-style:none;padding:0;margin:6px 0 0}
+.jem-yearcard li{margin:5px 0}
+#jemniky .jem-yearcard .jem-person{font-size:13.5px}
+.jem-yearcard summary{cursor:pointer;font-size:12px;color:var(--muted)}
+.jem-yearstrip .jem-timenote{margin-top:11px}
+#jemniky .jem-unlocated-inline{margin-top:10px;border:1px dashed #a98f70;background:transparent;color:var(--ink);border-radius:8px;padding:5px 9px;font-size:12px;text-align:left}
+@media(max-width:760px){
+ #jemniky .jem-eras .jem-mode{grid-column:1/-1}
+ .jem-timepanel{padding:10px}
+ .jem-playrow{display:grid;grid-template-columns:1fr auto auto;gap:8px}
+ #jemniky .jem-play{min-width:0;padding:8px 10px}
+ .jem-yearlabel{grid-column:1/3;grid-row:2}
+ .jem-yearname{display:none}
+ #jem-year-out{grid-column:3;grid-row:2;font-size:23px;min-width:58px}
+ .jem-speed{grid-column:3;grid-row:1;justify-content:flex-end;gap:3px}
+ .jem-speed>span{display:none}
+ .jem-playrow>[data-jem-time="restart"]{grid-column:2;grid-row:1}
+ .jem-compare{grid-template-columns:1fr 1fr;gap:9px}
+ .jem-compare-range{grid-column:1/-1}
+ .jem-jumps .jem-check{margin-left:0;flex-basis:100%}
+ #jem-era-badge{left:7px;top:7px;font-size:11.5px;padding:6px 8px;max-width:calc(100% - 28px)}
+ #jemniky #jem-unlocated{right:7px;bottom:7px;font-size:11px;padding:5px 7px}
+ #jemniky #jem-stage.jem-stacked .jem-marker{height:26px;padding:0 7px;font-size:11px}
+ #jemniky #jem-stage.jem-stacked .jem-marker.jem-past{height:23px;min-width:23px}
+ .jem-yearstrip{padding:10px}
+ .jem-yeargrid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ #jemniky #jem-stage.jem-stacked .jem-marker{transition:none}
+}
