@@ -332,11 +332,17 @@ function engFitBox(box, animate) {
   if (!box) { ENG.k = 1; ENG.tx = 0; ENG.ty = 0; engApply(animate); return; }
   const [x1, y1] = engXY({ lon: box[0], lat: box[3] }), [x2, y2] = engXY({ lon: box[2], lat: box[1] });
   const bw = (x2 - x1) / ENG_W * sw, bh = (y2 - y1) / ENG_H * sh;
-  ENG.k = Math.max(1, Math.min(40, Math.min(vw / bw, vh / bh) * 0.92));
+  // automatic framing never goes closer than ENG_AUTO_MAX, so the surrounding counties and coast stay in view
+  ENG.k = Math.max(1, Math.min(ENG_AUTO_MAX, Math.min(vw / bw, vh / bh) * 0.92));
   const cx = (x1 + x2) / 2 / ENG_W * sw, cy = (y1 + y2) / 2 / ENG_H * sh;
   ENG.tx = vw / 2 - cx * ENG.k; ENG.ty = vh / 2 - cy * ENG.k;
   engApply(animate);
 }
+// Automatic framing (region buttons, place clicks, clusters, era changes) stops at this zoom, so the view stays
+// wide and readable: roughly the south of England with neighbouring counties and the coast. Manual +, wheel,
+// pinch and double-click can still zoom in closer (up to 40x), and "All England" returns to the whole map.
+const ENG_AUTO_MAX = 2.4;
+const ENG_PLACE_ZOOM = 2.2;
 function engGoRegion(id, animate) {
   const r = ENG_REGIONS.find(x => x.id === id) || ENG_REGIONS[0];
   ENG.region = r.id;
@@ -347,9 +353,8 @@ function engZoomToPlace(p, animate) {
   const vp = document.getElementById('eng-viewport'), st = document.getElementById('eng-stage');
   if (!vp || !st || !st.offsetWidth) return;
   const [x, y] = engXY(p);
-  const target = p.region === 'london' ? 14 : 10;
-  ENG.k = Math.max(ENG.k, target);
-  ENG.k = Math.min(40, Math.max(ENG.k, target));
+  // frame the place at a readable regional zoom (never closer than the automatic cap), whatever the previous zoom
+  ENG.k = Math.min(ENG_AUTO_MAX, ENG_PLACE_ZOOM);
   const sw = st.offsetWidth, sh = st.offsetHeight;
   ENG.tx = vp.clientWidth / 2 - x / ENG_W * sw * ENG.k;
   ENG.ty = vp.clientHeight / 2 - y / ENG_H * sh * ENG.k;
@@ -440,7 +445,11 @@ function engZoomCluster(ids) {
   const box = [Math.min(...xs) - pad, Math.min(...ys) - pad * 0.7, Math.max(...xs) + pad, Math.max(...ys) + pad * 0.7];
   const before = ENG.k;
   engFitBox(box, true);
-  if (ENG.k < before * 1.3) { ENG.k = Math.min(40, before * 2); engFitBoxKeepCentre(ps); }
+  if (ENG.k < before * 1.3) {
+    // places on top of each other: zoom in a step, but never past the automatic cap
+    ENG.k = Math.min(ENG_AUTO_MAX, Math.max(ENG.k, before * 1.6));
+    engFitBoxKeepCentre(ps);
+  }
 }
 function engFitBoxKeepCentre(ps) {
   const vp = document.getElementById('eng-viewport'), st = document.getElementById('eng-stage');
@@ -449,6 +458,20 @@ function engFitBoxKeepCentre(ps) {
   ENG.tx = vp.clientWidth / 2 - x / ENG_W * st.offsetWidth * ENG.k;
   ENG.ty = vp.clientHeight / 2 - y / ENG_H * st.offsetHeight * ENG.k;
   engApply(true);
+}
+// After an era change, re-frame so the map is always viewable without pressing "All England":
+// keep the chosen region, otherwise show the places that have records in the new era.
+function engFrameEra() {
+  const region = ENG_REGIONS.find(x => x.id === ENG.region);
+  if (region && region.box) { engFitBox(region.box, true); return; }
+  const ps = engVisiblePlaces().filter(p => engPlaceEraEvents(p).length);
+  if (ps.length < 2) { engFitBox(null, true); return; }
+  const lons = ps.map(p => p.lon), lats = ps.map(p => p.lat);
+  const box = [Math.min(...lons) - 0.6, Math.min(...lats) - 0.4, Math.max(...lons) + 0.6, Math.max(...lats) + 0.4];
+  // if the era's places span most of the country, just show all of England
+  const [x1, y1] = engXY({ lon: box[0], lat: box[3] }), [x2, y2] = engXY({ lon: box[2], lat: box[1] });
+  if ((x2 - x1) / ENG_W > 0.6 || (y2 - y1) / ENG_H > 0.6) { engFitBox(null, true); return; }
+  engFitBox(box, true);
 }
 function engShow() {
   const host = document.getElementById('england'); if (!host) return;
@@ -477,6 +500,7 @@ document.addEventListener('click', e => {
     const c = document.getElementById('eng-count');
     if (c) c.textContent = engCountText(visible.filter(p => engPlaceEraEvents(p).length).length, new Set(visible.flatMap(p => engPlaceEraEvents(p).map(x => x.pid))).size);
     engUpdatePins(); engRenderList(); engRenderPanel();
+    engFrameEra();
     return;
   }
   const reg = e.target.closest('[data-eng-region]');
