@@ -1063,3 +1063,10 @@ body.ft-viewer #records .rv-what,
 body.ft-viewer .va-no-answer .qnote,
 body.ft-viewer .va-no-answer .aqnote,
 body.ft-viewer .va-no-answer .aqlabel{display:none!important}
+
+/* Bilingual blocks that follow the site EN | CZ switch, and the Cecil & Cyril Baker portrait */
+.ft-cz-only{display:none}
+html[lang="cs"] .ft-en-only{display:none}
+html[lang="cs"] .ft-cz-only{display:revert}
+.twin-photo{margin:10px 0 2px;max-width:340px}
+.twin-photo .hist-enlarge img{max-height:440px}

@@ -167,6 +167,7 @@ function openProfile(pid, opts) {
   h += renderOccupation(p);
   h += '</dl>';
   h += renderHistoricalPhotos(p);
+  if (typeof renderTwinPortrait === 'function') h += renderTwinPortrait(p);
   // relationships
   h += '<h4>Family</h4>';
   const sfRel = x => !sfResearchOnly() || sfMatches(x);

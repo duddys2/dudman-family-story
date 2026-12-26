@@ -1,3 +1,18 @@
+const TWIN_PHOTO_SRC = 'media/history/cecil-cyril-baker.jpg';
+const TWIN_PHOTO_ALT_EN = 'Vintage portrait of the twins Cecil and Cyril Baker in sailor suits';
+const TWIN_PHOTO_CAP_EN = 'Vintage portrait of Cecil and Cyril Baker, about 1926–1928, from the family collection.';
+const TWIN_PHOTO_CAP_CZ = 'Dobový portrét Cecila a Cyrila Bakerových, asi 1926–1928, z rodinné sbírky.';
+function renderTwinPortrait(p) {
+  if (!p || (p.id !== 'P304' && p.id !== 'P305')) return '';
+  const other = p.id === 'P304' ? 'P305' : 'P304';
+  const bi = (en, cz) => `<span class="ft-en-only">${en}</span><span class="ft-cz-only" lang="cs">${cz}</span>`;
+  return '<h4>' + bi('Family portrait', 'Rodinná fotografie') + '</h4><div class="hist-gallery"><figure class="hist-photo twin-photo"><button type="button" class="hist-enlarge" data-twin-photo aria-label="Enlarge image">' +
+    '<img loading="lazy" decoding="async" src="' + esc(histAsset(TWIN_PHOTO_SRC)) + '" alt="' + TWIN_PHOTO_ALT_EN + '"></button>' +
+    '<figcaption><span class="hist-desc">' + bi(TWIN_PHOTO_CAP_EN, TWIN_PHOTO_CAP_CZ) + '</span><span class="hist-credit">' +
+    bi('Family collection, photo supplied by Keith Dudman. Shown with ' + (P.has(other) ? link(other) : 'his twin') + ', his twin brother.',
+       'Rodinná sbírka, fotografii poskytl Keith Dudman. Zobrazeno spolu s jeho bratrem-dvojčetem' + (P.has(other) ? ': ' + link(other) : '') + '.') +
+    '</span></figcaption></figure></div>';
+}
 /* ================= Historical photos and self-hosted media ================= */
 function histAsset(path) {
   if (location.protocol === 'file:' || location.hostname === 'duddys2.github.io' || location.hostname === 'localhost' || location.hostname === '127.0.0.1') return path;
@@ -47,6 +62,12 @@ document.addEventListener('click', e => {
   if (b) {
     const p = P.get(b.dataset.histPerson), ph = p && (p.historicalPhotos || [])[+b.dataset.histIndex];
     if (ph) histOpenImage(histAsset(ph.src), ph.caption, histCaption(ph));
+    return;
+  }
+  const tp = e.target.closest('[data-twin-photo]');
+  if (tp) {
+    const cz = typeof ftIsCz === 'function' && ftIsCz();
+    histOpenImage(histAsset(TWIN_PHOTO_SRC), TWIN_PHOTO_ALT_EN, '<span class="hist-desc">' + esc(cz ? TWIN_PHOTO_CAP_CZ : TWIN_PHOTO_CAP_EN) + '</span>');
     return;
   }
   const v = e.target.closest('#hist-viewer');

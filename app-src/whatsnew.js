@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '26 Dec 2026', title: 'Twins fun fact: Cecil and Cyril Baker, with their portrait',
+    text: 'The twins Fun Fact now includes one more pair: Cecil Baker and Cyril Baker, the twin brothers of Alan Dudman’s mother Elizabeth Baker and Alan’s uncles, as Keith’s mum Hilary Tims confirmed. It explains the strong probable FreeBMD match (Axbridge, Somerset, 1921), which is not yet proved by a birth certificate, and shows the vintage portrait of the twins, about 1926–1928. The portrait is also on both brothers’ profiles. / Karta dvojčat v sekci Fun facts nově uvádí další pár: Cecila Bakera a Cyrila Bakera, bratry-dvojčata Elizabeth Bakerové, matky Alana Dudmana, a Alanovy strýce, jak potvrdila Keithova maminka Hilary Tims. Vysvětluje silnou pravděpodobnou shodu ve FreeBMD (Axbridge, Somerset, 1921), která zatím není doložena rodným listem, a ukazuje dobový portrét dvojčat z doby kolem let 1926–1928. Portrét je také na profilech obou bratrů.',
+    titleCs: 'Karta dvojčat: Cecil a Cyril Bakerovi a jejich portrét',
+    go: { tab: 'facts', anchor: 'twins-fact' } },
   { date: '26 Dec 2026', title: 'See how everyone is related to you, and new view-only accounts',
     text: 'Every profile now shows how that person is related to you, with a link to the connecting path. Use “Viewing as” near the top of the page to see the tree from anyone else’s perspective. Keith can also create view-only accounts for relatives who only want to browse, leave feedback and report problems. / Každý profil nyní ukazuje, jak jste s danou osobou příbuzní, a obsahuje odkaz na cestu mezi vámi. Pomocí volby „Prohlížím jako“ v horní části stránky se můžete na rodokmen podívat očima kohokoli jiného. Keith může také vytvářet účty pouze pro prohlížení pro příbuzné, kteří chtějí jen číst, zanechávat zpětnou vazbu a nahlašovat problémy.',
     titleCs: 'Zjistěte, jak jste s každým příbuzní, a nové účty pouze pro prohlížení',
