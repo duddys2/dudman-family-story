@@ -49,7 +49,7 @@ function arBirthSurname(p) {
 
 /* ---------- the four buttons in the person drawer ---------- */
 function arInject(pid) {
-  if (!EDIT.on || !P.get(pid)) return;
+  if (!EDIT.on || EDIT.role === 'viewer' || !P.get(pid)) return;
   const pb = $('#pb'); if (!pb || $('.arbar', pb)) return;
   const h4 = $$('h4', pb).find(h => h.textContent.trim() === 'Family'); if (!h4) return;
   let last = h4;

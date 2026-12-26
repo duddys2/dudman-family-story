@@ -205,7 +205,7 @@ function openProfile(pid, opts) {
   (p.sources || []).forEach(s => { const n = scanNo(s); h += n ? `<button class="src plink" data-scan="${n}" title="Open this scan">${esc(s)} \u2197</button>` : `<span class="src">${esc(srcLabel(s))}</span>`; });
   h += '</div>';
   if (p.confidence) h += `<div class="asw" style="margin-top:4px">Confidence note: ${esc(p.confidence)}</div>`;
-  h += `<div class="actions"><button class="btn primary" data-show="${pid}">Show on the tree</button><button class="btn" data-rel="${pid}">How are we related?</button></div>${EDIT.on ? `<div class="actions"><button class="btn" data-edit="${pid}">\u270e Edit</button><button class="btn" data-hist="${pid}">History</button></div>` : ''}`;
+  h += `<div class="actions"><button class="btn primary" data-show="${pid}">Show on the tree</button><button class="btn" data-rel="${pid}">How are we related?</button></div>${EDIT.on ? `<div class="actions">${EDIT.role === 'viewer' ? '' : '<button class="btn" data-edit="' + pid + '">\u270e Edit</button>'}<button class="btn" data-hist="${pid}">History</button></div>` : ''}`;
   $('#ph').insertAdjacentHTML('beforeend', '<div class="phzoom"><button class="btn small primary" data-zoomhere="' + pid + '" title="Zoom the tree in on this person and their immediate family"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg>Zoom in here</button></div>');
   $('#pb').innerHTML = h;
   if (EDIT.on && typeof phLoad === 'function') phLoad(pid);

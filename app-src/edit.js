@@ -1,5 +1,5 @@
 /* ================= In-app editing and shared notes (hosted version only) ================= */
-const EDIT = { on: !!(window.FT && D.me), me: D.me || '' };
+const EDIT = { on: !!(window.FT && D.me), me: D.me || '', role: D.role || '' };
 const firstOf = n => String(n || '').split(' ')[0];
 function whenStr(iso, withTime) {
   const d = new Date(iso); if (isNaN(d)) return '';
@@ -9,6 +9,12 @@ function whenStr(iso, withTime) {
   return d.toLocaleString('en-GB', o);
 }
 async function ftRpc(fn, args) {
+  if (EDIT.on && EDIT.role === 'viewer' && !(fn.startsWith('get_') || fn.startsWith('list_') ||
+      ['submit_problem_report','submit_item_feedback','change_password','logout','log_site_event','session_info'].includes(fn))) {
+    const e = new Error(typeof window.ftGetLang === 'function' && window.ftGetLang() === 'cz'
+      ? 'Tento účet je pouze pro prohlížení.' : 'This account is view-only.');
+    e.status = 403; throw e;
+  }
   const token = localStorage.getItem(FT.tokenKey);
   const r = await fetch(`${FT.url}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: FT.key, 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ p_token: token }, args)) });
   let body = null; try { body = await r.json(); } catch (_) {}

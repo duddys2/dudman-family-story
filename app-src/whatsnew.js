@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '26 Dec 2026', title: 'See how everyone is related to you, and new view-only accounts',
+    text: 'Every profile now shows how that person is related to you, with a link to the connecting path. Use “Viewing as” near the top of the page to see the tree from anyone else’s perspective. Keith can also create view-only accounts for relatives who only want to browse, leave feedback and report problems. / Každý profil nyní ukazuje, jak jste s danou osobou příbuzní, a obsahuje odkaz na cestu mezi vámi. Pomocí volby „Prohlížím jako“ v horní části stránky se můžete na rodokmen podívat očima kohokoli jiného. Keith může také vytvářet účty pouze pro prohlížení pro příbuzné, kteří chtějí jen číst, zanechávat zpětnou vazbu a nahlašovat problémy.',
+    titleCs: 'Zjistěte, jak jste s každým příbuzní, a nové účty pouze pro prohlížení',
+    go: { viewingAs: true } },
   { date: '26 Dec 2026', title: 'Enjoy, confirm and comment on family stories',
     text: 'Give a thumbs-up to profiles, Fun Facts stories and maps you enjoyed. On every person profile, you can also agree or disagree with the information, or leave a short family note or memory for other relatives. / Označte palcem nahoru profily, příběhy v Zajímavostech a mapy, které se vám líbily. U každého profilu můžete také vyjádřit souhlas či nesouhlas s uvedenými údaji nebo zanechat krátkou rodinnou poznámku či vzpomínku pro ostatní příbuzné.',
     titleCs: 'Hodnoťte rodinné příběhy, potvrzujte údaje a komentujte',
@@ -252,6 +256,7 @@ document.addEventListener('click', e => {
 /* Every site-update highlight jumps to the tab, story or person it describes. */
 function wnGoHighlight(go) {
   if (!go) return;
+  if (go.viewingAs) { window.vaOpenExample(); return; }
   if (go.feedback) { fbOpenItem('profile', go.feedback); return; }
   if (go.provenance) {
     const pid = go.provenance;

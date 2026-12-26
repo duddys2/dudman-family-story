@@ -9,7 +9,7 @@ const phRpc = (fn, args, ms, what) => phTimeout(ftRpc(fn, args), ms || 30000, wh
 const PH_MAC = /Mac/i.test(navigator.platform || '') && !(navigator.maxTouchPoints > 1);
 const PH_ACCEPT = PH_MAC ? '.jpg,.jpeg,.png,.webp,.gif,.heic,.heif' : 'image/*';
 const PH_MAX_FILE = 60 * 1024 * 1024;
-const phCanDelete = ph => EDIT.on && (String(ph.uploaded_by).toLowerCase() === String(EDIT.me).toLowerCase() || String(EDIT.me).trim().toLowerCase() === 'keith dudman');
+const phCanDelete = ph => EDIT.on && EDIT.role !== 'viewer' && (String(ph.uploaded_by).toLowerCase() === String(EDIT.me).toLowerCase() || String(EDIT.me).trim().toLowerCase() === 'keith dudman');
 const phWhen = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
 
 function phLoad(pid) {
@@ -28,13 +28,14 @@ function phRender(host, pid) {
   const th = PH.list.map((ph, i) => '<button type="button" class="phthumb" data-phi="' + i + '" aria-label="Open photo' + (ph.caption ? ': ' + esc(ph.caption) : '') + '">' +
     '<img src="' + esc(ph.data_url) + '" alt="' + esc(ph.caption || 'Family photo') + '" loading="lazy"></button>').join('');
   host.innerHTML = '<h4>Photos</h4>' +
-    (PH.list.length ? '<div class="phgrid">' + th + '</div>' : '<div class="asw">No photos yet. Add the first one!</div>') +
-    '<div class="actions"><button type="button" class="btn" id="phadd">\ud83d\udcf7 Add a photo</button></div><div id="phform"></div>';
+    (PH.list.length ? '<div class="phgrid">' + th + '</div>' : '<div class="asw">' + (EDIT.role === 'viewer' ? '<span class="pr-manual">' + (window.ftGetLang && window.ftGetLang() === 'cz' ? 'Zatím žádné fotografie.' : 'No photos yet.') + '</span>' : 'No photos yet. Add the first one!') + '</div>') +
+    (EDIT.role === 'viewer' ? '' : '<div class="actions"><button type="button" class="btn" id="phadd">\ud83d\udcf7 Add a photo</button></div>') + '<div id="phform"></div>';
   host.querySelectorAll('.phthumb').forEach(b => b.addEventListener('click', () => phOpen(+b.dataset.phi)));
-  $('#phadd', host).addEventListener('click', () => phForm(host, pid));
+  if ($('#phadd', host)) $('#phadd', host).addEventListener('click', () => phForm(host, pid));
 }
 
 function phForm(host, pid) {
+  if (EDIT.role === 'viewer') return;
   const box = $('#phform', host);
   if (box.firstChild) { box.innerHTML = ''; return; }
   box.innerHTML = '<div class="phform"><label>Choose a photo<input type="file" id="phfile" accept="' + PH_ACCEPT + '"></label>' +

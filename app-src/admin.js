@@ -17,6 +17,7 @@
       '<form id="admnew" autocomplete="off">' +
         '<label class="fld">Full name (their login)<input type="text" id="admname" maxlength="60" placeholder="e.g. Clive Dudman" required></label>' +
         '<label class="fld">Email address (optional, for the invite email)<input type="email" id="admemail" placeholder="e.g. clive@example.com"></label>' +
+        '<label class="fld pr-manual" id="admrolelabel"><span id="admroletext"></span><select id="admrole"><option value="editor" selected>Editor</option><option value="viewer">Viewer</option></select></label>' +
         '<div class="actions"><button class="btn primary big" type="submit">Create account</button><span class="admmsg" id="admnewmsg"></span></div>' +
       '</form>' +
       '<div id="adminvite"></div>' +
@@ -90,6 +91,9 @@
           '<div class="admwho"><b>' + esc(u.username) + '</b>' + (keith ? ' <span class="admnote">(you)</span>' : '') + '<br>' +
             '<span class="admnote">Last sign-in: ' + (u.last_login ? esc(whenStr(u.last_login, true)) : 'never') + '</span></div>' +
           pill(u) +
+          '<span class="admrolebox pr-manual"><span class="admpill admrole admrole-' + esc(u.role || 'editor') + '">' + esc(vaRoleLabel(u.role || 'editor')) + '</span>' +
+          (keith ? '' : ' <button class="btn small admtogglerole" type="button" data-next-role="' + (u.role === 'viewer' ? 'editor' : 'viewer') + '">' +
+            esc(u.role === 'viewer' ? vaT('Make editor', 'Povolit úpravy') : vaT('Make viewer', 'Nastavit pouze prohlížení')) + '</button>') + '</span>' +
           (keith ? '' : '<button class="btn small admreset" type="button">Reset password</button><span class="admconfirm" hidden>Give ' + esc(u.username) + ' a new starter password? <button class="btn small danger admresetok" type="button">Yes, reset</button> <button class="btn small admresetno" type="button">Cancel</button></span>') +
         '</div>';
       }).join('') + '</div>';
@@ -97,8 +101,32 @@
       host.innerHTML = '<p class="admmsg bad">Could not load the accounts: ' + esc(err.message) + '</p>';
     }
   }
+  function renderRoleChoice() {
+    $('#admroletext').textContent = vaT('Role', 'Role');
+    const sel = $('#admrole');
+    sel.options[0].textContent = vaT('Editor — can view and edit', 'Úpravy — může prohlížet a upravovat');
+    sel.options[1].textContent = vaT('Viewer — view only', 'Pouze prohlížení');
+  }
+  renderRoleChoice();
+  window.addEventListener('ft-lang', () => {
+    renderRoleChoice();
+    if ($('#tab-admin').classList.contains('active')) loadList();
+  });
   $('#admlist').addEventListener('click', async e => {
     const row = e.target.closest('.admrow'); if (!row) return;
+    const change = e.target.closest('.admtogglerole');
+    if (change) {
+      change.disabled = true;
+      try {
+        const r = await ftRpc('keith_set_user_role', { p_user_id: +row.dataset.id, p_role: change.dataset.nextRole });
+        if (!r || !r.ok) throw new Error((r && r.error) || vaT('Could not change the role.', 'Roli se nepodařilo změnit.'));
+        await loadList();
+      } catch (err) {
+        change.disabled = false;
+        alert(vaT('Could not change the role: ', 'Roli se nepodařilo změnit: ') + err.message);
+      }
+      return;
+    }
     if (e.target.closest('.admreset')) { $('.admreset', row).hidden = true; $('.admconfirm', row).hidden = false; return; }
     if (e.target.closest('.admresetno')) { $('.admreset', row).hidden = false; $('.admconfirm', row).hidden = true; return; }
     const ok = e.target.closest('.admresetok'); if (!ok) return;
@@ -117,18 +145,25 @@
   $('#admnew').addEventListener('submit', async e => {
     e.preventDefault();
     const name = $('#admname').value.trim(), email = $('#admemail').value.trim(), msg = $('#admnewmsg');
+    const role = $('#admrole').value;
     msg.classList.remove('bad');
     if (!name) { msg.textContent = "Please type the person's name."; return; }
     const btn = $('#admnew button[type=submit]'); btn.disabled = true; msg.textContent = 'Creating\u2026';
     try {
-      const r = await ftRpc('keith_create_user', { p_username: name });
+      const r = await ftRpc('keith_create_user_with_role', { p_username: name, p_role: role });
       if (!r || !r.ok) { msg.textContent = (r && r.error) || 'Could not create the account.'; msg.classList.add('bad'); return; }
       msg.textContent = '';
       const box = $('#adminvite');
       box.innerHTML = inviteCard(r.username, r.temp_password, email, false);
+      if (role === 'viewer') {
+        const ta = $('.admtext', box);
+        ta.value = ta.value.replace('so you can look at the tree and add what you know.', 'so you can look at the tree, leave feedback and report any problems.');
+        const mail = $('.admmail', box);
+        mail.href = 'mailto:' + encodeURIComponent(email || '') + '?subject=' + encodeURIComponent(subjectFor(false)) + '&body=' + encodeURIComponent(ta.value);
+      }
       wireInvite(box, r.username, r.temp_password, false);
       $('#admresetbox').innerHTML = '';
-      $('#admname').value = ''; $('#admemail').value = '';
+      $('#admname').value = ''; $('#admemail').value = ''; $('#admrole').value = 'editor';
       loadList();
       box.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch (err) { msg.textContent = 'Could not create the account: ' + err.message; msg.classList.add('bad'); }

@@ -135,6 +135,7 @@ async function loadApp() {
     return showLogin('Could not load the archive. Please try again.');
   }
   const data = content.data, bundle = content.bundle;
+  data.role = content.role || data.role;
   document.getElementById('lp').textContent = 'Loading Dad\u2019s scans';
   const scans = await Promise.all((content.scans || []).map(n => rpc('get_scan', { p_token: token, p_n: n }).catch(() => null)));
   scans.forEach(s => { if (s && data.scans[s.n - 1]) data.scans[s.n - 1].img = `data:${s.mime};base64,${s.b64}`; });

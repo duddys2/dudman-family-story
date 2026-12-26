@@ -1019,3 +1019,47 @@ button.st-druzecky-more{display:inline-flex;width:auto;max-width:100%;white-spac
 .fb-admin-num{display:block;font-size:12px;color:#75695c}
 #fb-admin h4{margin:18px 0 8px}
 @media(max-width:700px){.fb-btn{padding:7px 10px}.fb-form textarea{font-size:16px}.fb-profile-widget{padding:10px}}
+
+/* Viewing as and viewer-only accounts */
+#privacy{flex-wrap:wrap;row-gap:3px}
+#va-bar{display:flex;align-items:center;gap:6px;margin-right:10px;font:12px var(--sans,system-ui,sans-serif);min-width:0}
+#va-toggle{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid #d2b68b;border-radius:12px;background:#fffaf0;color:#4a2f21;padding:2px 9px;font:600 12px system-ui,sans-serif;cursor:pointer}
+#va-reset{border:0;background:none;color:#6b4620;text-decoration:underline;padding:2px 3px;font:12px system-ui,sans-serif;cursor:pointer}
+#va-reset[hidden],#va-popup[hidden]{display:none}
+#va-popup{position:fixed;z-index:200;display:flex;flex-direction:column;gap:6px;padding:8px;background:#fffaf0;color:#3e2b20;border:1px solid #c9a46b;border-radius:10px;box-shadow:0 8px 28px rgba(40,25,10,.25);box-sizing:border-box}
+#va-search{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #c9a46b;border-radius:6px;font-size:16px;background:#fff;color:#3e2b20}
+#va-list{overflow:auto;max-height:320px;min-height:0}
+#va-list button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;border-radius:5px;background:transparent;color:#3e2b20;padding:7px 8px;font:13px system-ui,sans-serif;cursor:pointer}
+#va-list button:hover,#va-list button:focus,#va-list button[aria-selected=true]{background:#f1dfbf;outline:none}
+#va-list small{color:#7b6a58;white-space:nowrap}
+.va-empty{padding:6px;margin:0;font-size:13px}
+.va-badge{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 9px;margin-top:8px;padding:6px 10px;border-radius:8px;background:#e8f0e8;color:#285544;font:600 13px/1.4 system-ui,sans-serif}
+.va-context{font-weight:400;font-size:11.5px;color:#526b5d}
+.va-path{border:0;background:none;padding:0;color:#285544;font:500 12px system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+#va-viewer-pill{display:inline-flex;align-items:center;border:1px solid rgba(249,232,204,.55);border-radius:16px;padding:3px 9px;color:#fbeedb;font:500 11.5px system-ui,sans-serif;white-space:nowrap}
+.admrolebox{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.admrole{background:#eee5d5;color:#4a2f21}
+.admrole-viewer{background:#e8f0e8;color:#285544}
+@media(max-width:700px){
+ #privacy{padding:3px 10px;gap:4px 6px}
+ #va-bar{gap:4px;font-size:11px}
+ #va-toggle{max-width:145px;font-size:11px;padding:2px 6px}
+ #va-reset{font-size:11px}
+}
+body.ft-viewer [data-edit],
+body.ft-viewer [data-ar],
+body.ft-viewer .arbar,
+body.ft-viewer [data-undo],
+body.ft-viewer #phadd,
+body.ft-viewer #phdel,
+body.ft-viewer #phform,
+body.ft-viewer .qsubmit,
+body.ft-viewer .aqsave,
+body.ft-viewer .rv-card .rv-btns:has([data-rv]),
+body.ft-viewer [data-rv],
+body.ft-viewer [data-withdraw],
+body.ft-viewer #records .rv-form,
+body.ft-viewer #records .rv-what,
+body.ft-viewer .va-no-answer .qnote,
+body.ft-viewer .va-no-answer .aqnote,
+body.ft-viewer .va-no-answer .aqlabel{display:none!important}
