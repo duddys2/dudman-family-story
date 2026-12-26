@@ -573,20 +573,23 @@
     "id": "F028",
     "sources": [
       "MFT9 file",
-      "Keith"
+      "Keith",
+      "Keith Dudman (family information, 26 Dec 2026)"
     ],
     "children": [
       "P089",
       "P088"
     ],
     "marriage": {
-      "date": null,
+      "date": "~2011–2016 ??? (asi před 10–15 lety / about 10–15 years ago)",
       "place": null
     },
     "partners": [
       "P086",
       "P087"
-    ]
+    ],
+    "notes": "Rodina doplnila 26. 12. 2026:\nTomáš Richter a Lenka Richterová (roz. Finková) se vzali přibližně před 10–15 lety (asi 2011–2016 ???). Mají dcery-dvojčata Annu a Emmu Richterovy (nar. ~2012 ???).",
+    "notesEn": "Family information from Keith Dudman, 26 Dec 2026:\nTomáš Richter and Lenka Richterová (née Finková) married roughly 10–15 years ago (about 2011–2016 ???). They have twin daughters, Anna and Emma Richterová (born ~2012 ???)."
   },
   {
     "id": "F029",
@@ -2162,5 +2165,26 @@
       "P335"
     ],
     "confidence": "marriage confirmed by Keith (26 Dec 2026); daughters' names unknown ???"
+  },
+  {
+    "id": "F110",
+    "notes": "Rodina doplnila 26. 12. 2026:\nRodiče dvojčat Lenky Finkové (nyní Richterové) a Aleny Finkové. Rodina žila v Kladně. Jména rodičů zatím nejsou známa ???, proto jsou uvedeni jako „??? Fink“ a „??? Finková“.",
+    "notesEn": "Family information from Keith Dudman, 26 Dec 2026:\nParents of the twins Lenka Finková (now Richterová) and Alena Finková. The family lived in Kladno. The parents' names are not yet known ???, so they are shown as \"??? Fink\" and \"??? Finková\".",
+    "sources": [
+      "Keith Dudman (family information, 26 Dec 2026)"
+    ],
+    "children": [
+      "P087",
+      "P338"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P339",
+      "P340"
+    ],
+    "confidence": "parents' names unknown ??? — placeholders"
   }
 ]

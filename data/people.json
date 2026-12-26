@@ -2068,16 +2068,21 @@
       "date": null,
       "place": null
     },
-    "given": "Tomas",
-    "notes": "Simona's brother.",
+    "given": "Tomáš",
+    "notes": "Bratr Simony.\n\nRodina doplnila 26. 12. 2026:\nTomáš Richter je synem Milana Richtera a bratrem Simony Dudmanové (roz. Richterové). Je ženatý s Lenkou Richterovou (roz. Finkovou); vzali se přibližně před 10–15 lety (asi 2011–2016 ???). Mají dcery-dvojčata Annu a Emmu Richterovy (asi 14 let, nar. ~2012 ???).",
     "gender": "M",
     "middle": null,
     "sources": [
       "MFT9 file",
-      "Keith"
+      "Keith",
+      "Keith Dudman (family information, 26 Dec 2026)"
     ],
     "surname": "Richter",
-    "maidenName": null
+    "maidenName": null,
+    "alternateNames": [
+      "Tomas Richter"
+    ],
+    "notesEn": "Tomáš Richter is Simona's brother.\n\nFamily information from Keith Dudman, 26 Dec 2026:\nTomáš Richter is the son of Milan Richter and the brother of Simona Dudman (née Richterová). He is married to Lenka Richterová (née Finková); they married roughly 10–15 years ago (about 2011–2016 ???). They have twin daughters, Anna and Emma Richterová (about 14, born ~2012 ???)."
   },
   {
     "id": "P087",
@@ -2090,20 +2095,22 @@
       "place": null
     },
     "given": "Lenka",
-    "notes": "MFT9 'finkova', additional surname 'richter'.",
+    "notes": "V souboru MFT9 uvedena jako „finkova“, další příjmení „richter“.\n\nRodina doplnila 26. 12. 2026:\nLenka Richterová, rozená Finková, je manželkou Tomáše Richtera; vzali se přibližně před 10–15 lety (asi 2011–2016 ???). Mají dcery-dvojčata Annu a Emmu Richterovy (asi 14 let, nar. ~2012 ???). Lenka má dvojče, sestru Alenu Finkovou. Lenka, Alena a jejich rodiče žili v Kladně (původní rodiště není známo ???). Jména rodičů zatím nejsou známa ???.",
     "gender": "F",
     "middle": null,
     "sources": [
       "MFT9 file",
-      "Keith"
+      "Keith",
+      "Keith Dudman (family information, 26 Dec 2026)"
     ],
     "surname": "Richter",
-    "maidenName": "Finková"
+    "maidenName": "Finková",
+    "notesEn": "Lenka Richterová, née Finková (MFT9 'finkova', additional surname 'richter').\n\nFamily information from Keith Dudman, 26 Dec 2026:\nLenka Richterová, née Finková, is the wife of Tomáš Richter; they married roughly 10–15 years ago (about 2011–2016 ???). They have twin daughters, Anna and Emma Richterová (about 14, born ~2012 ???). Lenka has a twin sister, Alena Finková. Lenka, Alena and their parents lived in Kladno (original birthplace unknown ???). Her parents' first names are not yet known ???."
   },
   {
     "id": "P088",
     "birth": {
-      "date": null,
+      "date": "~2012 ???",
       "place": null
     },
     "death": {
@@ -2111,20 +2118,26 @@
       "place": null
     },
     "given": "Emma",
-    "notes": "About 14 (Keith).",
+    "notes": "Asi 14 let (Keith).\n\nRodina doplnila 26. 12. 2026:\nEmma Richterová je dcerou Tomáše Richtera a Lenky Richterové (roz. Finkové) a dvojčetem Anny Richterové. V prosinci 2026 jí bylo asi 14 let, takže se narodila asi v roce 2012 (~2012 ???).",
     "gender": "F",
     "middle": null,
     "sources": [
       "MFT9 file",
-      "Keith"
+      "Keith",
+      "Keith Dudman (family information, 26 Dec 2026)"
     ],
-    "surname": "Richter",
-    "maidenName": null
+    "surname": "Richterová",
+    "maidenName": null,
+    "alternateNames": [
+      "Emma Richter"
+    ],
+    "notesEn": "Emma Richterová is about 14 (Keith).\n\nFamily information from Keith Dudman, 26 Dec 2026:\nEmma Richterová is a daughter of Tomáš Richter and Lenka Richterová (née Finková) and the twin of Anna Richterová. She was about 14 in December 2026, so she was born about 2012 (~2012 ???).",
+    "confidence": "birth year approximate ???"
   },
   {
     "id": "P089",
     "birth": {
-      "date": null,
+      "date": "~2012 ???",
       "place": null
     },
     "death": {
@@ -2132,15 +2145,21 @@
       "place": null
     },
     "given": "Anna",
-    "notes": "About 14 (Keith).",
+    "notes": "Asi 14 let (Keith).\n\nRodina doplnila 26. 12. 2026:\nAnna Richterová je dcerou Tomáše Richtera a Lenky Richterové (roz. Finkové) a dvojčetem Emmy Richterové. V prosinci 2026 jí bylo asi 14 let, takže se narodila asi v roce 2012 (~2012 ???).",
     "gender": "F",
     "middle": null,
     "sources": [
       "MFT9 file",
-      "Keith"
+      "Keith",
+      "Keith Dudman (family information, 26 Dec 2026)"
     ],
-    "surname": "Richter",
-    "maidenName": null
+    "surname": "Richterová",
+    "maidenName": null,
+    "alternateNames": [
+      "Anna Richter"
+    ],
+    "notesEn": "Anna Richterová is about 14 (Keith).\n\nFamily information from Keith Dudman, 26 Dec 2026:\nAnna Richterová is a daughter of Tomáš Richter and Lenka Richterová (née Finková) and the twin of Emma Richterová. She was about 14 in December 2026, so she was born about 2012 (~2012 ???).",
+    "confidence": "birth year approximate ???"
   },
   {
     "id": "P090",
@@ -7920,5 +7939,73 @@
     "surname": "Landová",
     "confidence": "placeholder name ??? — awaiting the daughter's real name",
     "maidenName": null
+  },
+  {
+    "id": "P338",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Alena",
+    "notes": "Rodina doplnila 26. 12. 2026:\nAlena Finková je dvojče Lenky Richterové (roz. Finkové), manželky Tomáše Richtera. Alena, Lenka a jejich rodiče žili v Kladně (původní rodiště není známo ???). Jména rodičů zatím nejsou známa ???.",
+    "gender": "F",
+    "middle": null,
+    "notesEn": "Family information from Keith Dudman, 26 Dec 2026:\nAlena Finková is the twin sister of Lenka Richterová (née Finková), the wife of Tomáš Richter. Alena, Lenka and their parents lived in Kladno (original birthplace unknown ???). Her parents' first names are not yet known ???.",
+    "sources": [
+      "Keith Dudman (family information, 26 Dec 2026)"
+    ],
+    "surname": "Finková",
+    "maidenName": null,
+    "confidence": "twin of Lenka (P087), confirmed by Keith (26 Dec 2026)"
+  },
+  {
+    "id": "P339",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "???",
+    "notes": "Rodina doplnila 26. 12. 2026:\nOtec Lenky Richterové (roz. Finkové) a jejího dvojčete Aleny Finkové. Křestní jméno zatím není známo ???. Podle Keitha byl masérem v Kladně a pravděpodobně je už v důchodu ???. Rodina žila v Kladně; původní rodiště není známo ???.",
+    "gender": "M",
+    "middle": null,
+    "notesEn": "Family information from Keith Dudman, 26 Dec 2026:\nFather of Lenka Richterová (née Finková) and her twin sister Alena Finková. His first name is not yet known ???. According to Keith he was a massage therapist (masér) in Kladno and is probably retired now ???. The family lived in Kladno; the original birthplace is unknown ???.",
+    "sources": [
+      "Keith Dudman (family information, 26 Dec 2026)"
+    ],
+    "surname": "Fink",
+    "maidenName": null,
+    "occupation": "masér, Kladno (podle Keitha) ???",
+    "occupationEn": "massage therapist (masér), Kladno (according to Keith) ???",
+    "confidence": "placeholder ??? — first name unknown"
+  },
+  {
+    "id": "P340",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "???",
+    "notes": "Rodina doplnila 26. 12. 2026:\nMatka Lenky Richterové (roz. Finkové) a jejího dvojčete Aleny Finkové. Křestní jméno ani rodné příjmení zatím nejsou známy ???. Rodina žila v Kladně; původní rodiště není známo ???.",
+    "gender": "F",
+    "middle": null,
+    "notesEn": "Family information from Keith Dudman, 26 Dec 2026:\nMother of Lenka Richterová (née Finková) and her twin sister Alena Finková. Her first name and maiden name are not yet known ???. The family lived in Kladno; the original birthplace is unknown ???.",
+    "sources": [
+      "Keith Dudman (family information, 26 Dec 2026)"
+    ],
+    "surname": "Finková",
+    "maidenName": null,
+    "confidence": "placeholder ??? — first name and maiden name unknown"
   }
 ]
