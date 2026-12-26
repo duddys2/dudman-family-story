@@ -641,7 +641,7 @@ function ftTranslate(text, cz, allowBi) {
 }
 
 /* ---------- applying to the DOM ---------- */
-const FT_SKIP_SEL = '.ft-lang, script, style, noscript, textarea, .st-body, .cz-fbody, .cz-text, .st-cap, .st-credit, .note:not(.cz-note), code, .trtext';
+const FT_SKIP_SEL = '.pr-manual, .ft-lang, script, style, noscript, textarea, .st-body, .cz-fbody, .cz-text, .st-cap, .st-credit, .note:not(.cz-note), code, .trtext';
 const ftTextOrig = new WeakMap();   // text node -> {o: original, a: last value we wrote}
 const ftAttrOrig = new WeakMap();   // element -> {attr: {o, a}}
 const FT_ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
@@ -675,7 +675,7 @@ function ftApplyText(node) {
   ftTextOrig.set(node, rec);
 }
 function ftApplyAttr(el, attr) {
-  if (!el.hasAttribute(attr) || !el || el.closest('.ft-lang, script, style, noscript, textarea')) return;
+  if (!el.hasAttribute(attr) || !el || el.closest('.pr-manual, .ft-lang, script, style, noscript, textarea')) return;
   let store = ftAttrOrig.get(el); if (!store) { store = {}; ftAttrOrig.set(el, store); }
   const cur = el.getAttribute(attr);
   let rec = store[attr];

@@ -141,3 +141,112 @@
     if (name === 'admin') loadList();
   };
 })();
+
+/* ================= Private Admin inbox: Keith Dudman only ================= */
+(function () {
+  if (typeof EDIT === 'undefined' || !EDIT.on || EDIT.me !== 'Keith Dudman') return;
+  const host = $('#admin');
+  if (!host) return;
+  const card = document.createElement('section');
+  card.id = 'pr-admin'; card.className = 'admcard pr-manual';
+  const heading = $('.lede', host) || $('h2', host);
+  heading.insertAdjacentElement('afterend', card);
+  const t = (en, cz) => (typeof window.ftGetLang === 'function' && window.ftGetLang() === 'cz') ? cz : en;
+  let reports = [], loaded = false, loading = false, error = '', copied = null, copyFailed = false, busy = null;
+  function date(iso) {
+    const d = new Date(iso);
+    if (isNaN(d)) return '';
+    return d.toLocaleString(t('en-GB', 'cs-CZ'), {
+      timeZone: 'Europe/Prague', day: 'numeric', month: 'short', year: 'numeric',
+      hour: '2-digit', minute: '2-digit', timeZoneName: 'short'
+    });
+  }
+  function reportText(r) {
+    return [
+      t('Problem report #', 'Hlášení problému č. ') + r.id,
+      t('Reported by: ', 'Nahlásil(a): ') + r.username,
+      t('Date: ', 'Datum: ') + date(r.created_at),
+      t('Tab: ', 'Karta: ') + (r.tab || '—'),
+      t('Profile: ', 'Profil: ') + (r.profile_pid ? (r.profile_name || '') + ' (' + r.profile_pid + ')' : t('None', 'Žádný')),
+      t('Language: ', 'Jazyk: ') + r.lang,
+      t('Screen size: ', 'Velikost obrazovky: ') + (r.viewport || '—'),
+      '',
+      t('Description:', 'Popis:'),
+      r.details
+    ].join('\n');
+  }
+  function render() {
+    const open = reports.filter(r => r.status === 'open').length;
+    card.innerHTML = '<div class="pr-admin-head"><h3>' + esc(t('Problem reports', 'Hlášení problémů')) +
+      (loaded ? ' <span class="admnote">(' + open + ' ' + esc(t('open', 'otevřených')) + ')</span>' : '') + '</h3>' +
+      '<button type="button" class="btn small" data-pr-refresh>' + esc(t('Refresh', 'Obnovit')) + '</button></div>' +
+      (error ? '<p class="admmsg bad" role="alert">' + esc(error) + '</p>' : '') +
+      (!loaded ? (error ? '' : '<p>' + esc(t('Loading…', 'Načítání…')) + '</p>') :
+        !reports.length ? '<p class="admnote">' + esc(t('No problem reports yet.', 'Zatím žádná hlášení problémů.')) + '</p>' :
+        reports.map(r => {
+          const resolved = r.status === 'resolved';
+          return '<article class="pr-report' + (resolved ? ' resolved' : '') + '" data-pr-id="' + esc(r.id) + '">' +
+            '<div class="pr-status">' + esc(resolved ? t('Resolved', 'Vyřešeno') : t('Open', 'Otevřeno')) + '</div>' +
+            '<pre class="pr-text">' + esc(reportText(r)) + '</pre>' +
+            '<div class="actions"><button type="button" class="btn small" data-pr-copy>' +
+              esc(String(copied) === String(r.id) ? (copyFailed ? t('Select the text to copy it', 'Označte text a zkopírujte jej') : t('Copied!', 'Zkopírováno!')) : t('Copy for bot', 'Kopírovat')) +
+            '</button><button type="button" class="btn small" data-pr-resolve' + (busy !== null ? ' disabled' : '') + '>' +
+              esc(resolved ? t('Reopen', 'Znovu otevřít') : t('Mark resolved', 'Vyřešeno')) + '</button></div></article>';
+        }).join(''));
+  }
+  async function load() {
+    if (loading) return;
+    loading = true;
+    try {
+      const r = await ftRpc('keith_list_problem_reports', {});
+      if (!Array.isArray(r)) throw new Error('Invalid response');
+      reports = r; loaded = true; error = '';
+    } catch (_) {
+      error = t('Could not load the problem reports. Please try again.', 'Hlášení problémů se nepodařilo načíst. Zkuste to prosím znovu.');
+    } finally { loading = false; render(); }
+  }
+  card.addEventListener('click', async e => {
+    if (e.target.closest('[data-pr-refresh]')) { load(); return; }
+    const article = e.target.closest('[data-pr-id]');
+    if (!article) return;
+    const r = reports.find(x => String(x.id) === article.dataset.prId);
+    if (!r) return;
+    if (e.target.closest('[data-pr-copy]')) {
+      const text = reportText(r);
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch (_) {}
+      if (!ok) {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand('copy'); } catch (_) {}
+        ta.remove();
+      }
+      copied = r.id; copyFailed = !ok; render();
+      if (!ok) {
+        const el = $$('[data-pr-id]', card).find(x => x.dataset.prId === String(r.id));
+        if (el) { const range = document.createRange(); range.selectNodeContents($('.pr-text', el)); const s = window.getSelection(); s.removeAllRanges(); s.addRange(range); }
+      }
+      return;
+    }
+    if (e.target.closest('[data-pr-resolve]') && busy === null) {
+      busy = r.id; error = '';
+      $$('[data-pr-resolve]', card).forEach(b => { b.disabled = true; });
+      try {
+        const result = await ftRpc('keith_resolve_problem_report', { p_id: r.id, p_resolved: r.status !== 'resolved' });
+        if (!result || !result.ok) throw new Error('Update failed');
+        r.status = result.status; r.resolved_at = result.resolved_at;
+      } catch (_) {
+        error = t('Could not update the report. Please try again.', 'Hlášení se nepodařilo aktualizovat. Zkuste to prosím znovu.');
+      } finally { busy = null; render(); }
+    }
+  });
+  const origSwitch = switchTab;
+  switchTab = function (name, keepProfile) {
+    origSwitch(name, keepProfile);
+    if (name === 'admin') load();
+  };
+  window.addEventListener('ft-lang', () => { copied = null; render(); });
+  window.addEventListener('storage', () => setTimeout(render, 0));
+  render();
+})();
