@@ -107,7 +107,7 @@
     sel.options[0].textContent = vaT('Editor — can view and edit', 'Úpravy — může prohlížet a upravovat');
     sel.options[1].textContent = vaT('Viewer — view only', 'Pouze prohlížení');
   }
-  renderRoleChoice();
+  queueMicrotask(renderRoleChoice);
   window.addEventListener('ft-lang', () => {
     renderRoleChoice();
     if ($('#tab-admin').classList.contains('active')) loadList();
