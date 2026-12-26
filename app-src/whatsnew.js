@@ -1,6 +1,8 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '26 Dec 2026', title: 'Switch Family info and Researched info on or off',
+    text: 'Two buttons at the top of the site let you show or hide information given by the family and information found through research, independently. Your choice is remembered in this browser. / Dvě tlačítka nahoře umožňují nezávisle zobrazit či skrýt informace od rodiny a informace z výzkumu.' },
   { date: '26 Dec 2026', title: 'Jemníky village growth time-lapse',
     text: 'The Jemníky Map / Mapa Jemníků tab now plays the village’s changes from 1770 to today, fading between historical maps and a modern aerial photograph while family houses appear and fade. You can also compare any two eras. / Nově lze přehrát vývoj Jemníků od roku 1770 do současnosti a porovnat libovolná dvě období.' },
   { date: '26 Dec 2026', title: 'Jemníky historical map, Richter ancestors, occupations and photos',

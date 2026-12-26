@@ -1,5 +1,5 @@
 'use strict';
-const D = window.APP_DATA;
+const D = Object.assign({}, window.APP_DATA); // Separate view container; the loaded records remain unchanged.
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -84,6 +84,7 @@ function findP(given, surname, midStart) {
   // Branch anchors are looked up by their fixed ids (built from the original dataset), so correcting a name never breaks the app.
   const key = [given, surname == null ? '' : surname, midStart || ''].join('|');
   if (typeof ANCHORS !== 'undefined' && ANCHORS[key] && P.get(ANCHORS[key])) return P.get(ANCHORS[key]);
+  if (typeof SF !== 'undefined' && !sfAll() && typeof ANCHORS !== 'undefined' && ANCHORS[key] && !P.get(ANCHORS[key])) return undefined;
   return D.people.find(p => p.given === given && (!surname || p.surname === surname || p.maidenName === surname) && (!midStart || (p.middle || '').startsWith(midStart)));
 }
 

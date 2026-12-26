@@ -142,43 +142,57 @@ function placeStr(pl) { return pl ? ` in ${esc(pl)}` : ''; }
 function openProfile(pid, opts) {
   opts = opts || {};
   const p = P.get(pid);
+  if (!sfAll() && SF_P.has(pid) && (!p || !sfMatches(pid))) {
+    const original = SF_P.get(pid);
+    $('#ph').innerHTML = '<button class="close" aria-label="Close" id="pclose">&times;</button><h3>' + esc(fullName(original)) + '</h3>' + sfBadge();
+    $('#pb').innerHTML = '<div class="sf-hidden-profile"><p>' + (sfNone() ? 'Turn on Family info or Researched info above to view this person.' : 'This person is hidden by the current information filter.') + '</p><button class="btn primary" data-sf-showall="' + esc(pid) + '">Show all</button></div>';
+    profile.dataset.pid = pid;
+    placeProfile(); profile.classList.add('open'); markSelection(null);
+    return;
+  }
   if (!p) return;
+  profile.dataset.pid = pid;
   const lv = levelOf(p);
   const b = dateOf(p, 'birth'), d = dateOf(p, 'death');
   const age = ageAt(b, d);
   const subtitle = [p.maidenName && p.maidenName !== p.surname ? `born ${p.maidenName}` : null, lifeYears(p)].filter(Boolean).join(' \u00b7 ');
-  $('#ph').innerHTML = `<button class="close" aria-label="Close" id="pclose">&times;</button><h3>${esc(fullName(p))}</h3><div class="sub">${esc(subtitle)}</div><div style="margin-top:6px">${badge(lv)} ${p.id === KEITH_ID ? '<span class="src">Start person of the old tree</span>' : ''}</div>${editedNote(p)}`;
+  $('#ph').innerHTML = `<button class="close" aria-label="Close" id="pclose">&times;</button><h3>${esc(fullName(p))}</h3><div class="sub">${esc(subtitle)}</div><div style="margin-top:6px">${sfResearchOnly() ? (p.confidence ? badge(confKey(p.confidence) || 'uncertain') : '<span class="src">Researched info</span>') : badge(lv)} ${p.id === KEITH_ID && !sfResearchOnly() ? '<span class="src">Start person of the old tree</span>' : ''}</div>${sfBadge()}${editedNote(p)}`;
   let h = '';
   if (p.alternateNames && p.alternateNames.length) h += `<div class="asw" style="margin-top:6px">Also written as: ${p.alternateNames.map(esc).join('; ')}</div>`;
   h += '<h4>Life</h4><dl class="kv">';
-  if (b) h += `<dt>Born</dt><dd>${esc(fmtDate(b))}${placeStr(p.birth.place)}${b.raw && fmtDate(b) !== b.raw ? ` <span class="asw">(as written: ${esc(b.raw)})</span>` : ''}</dd>`;
+  if (sfResearchOnly() && !sfEventResearched(pid, 'birth')) h += '<dt>Born</dt><dd><span class="asw">No researched birth record</span></dd>';
+  else if (b) h += `<dt>Born</dt><dd>${esc(fmtDate(b))}${placeStr(p.birth.place)}${b.raw && fmtDate(b) !== b.raw ? ` <span class="asw">(as written: ${esc(b.raw)})</span>` : ''}</dd>`;
   else h += '<dt>Born</dt><dd><span class="asw">not recorded</span></dd>';
-  if (d) h += `<dt>Died</dt><dd>${esc(fmtDate(d))}${placeStr(p.death.place)}${age != null ? ` <span class="asw">(aged about ${age})</span>` : ''}${d.raw && fmtDate(d) !== d.raw ? ` <span class="asw">(as written: ${esc(d.raw)})</span>` : ''}</dd>`;
+  if (d && (!sfResearchOnly() || sfEventResearched(pid, 'death'))) h += `<dt>Died</dt><dd>${esc(fmtDate(d))}${placeStr(p.death.place)}${age != null ? ` <span class="asw">(aged about ${age})</span>` : ''}${d.raw && fmtDate(d) !== d.raw ? ` <span class="asw">(as written: ${esc(d.raw)})</span>` : ''}</dd>`;
   h += renderOccupation(p);
   h += '</dl>';
   h += renderHistoricalPhotos(p);
   // relationships
   h += '<h4>Family</h4>';
-  const pars = parentFam[pid] ? FM.get(parentFam[pid]).partners.filter(x => x !== pid) : [];
+  const sfRel = x => !sfResearchOnly() || sfMatches(x);
+  const pars = parentFam[pid] ? FM.get(parentFam[pid]).partners.filter(x => x !== pid && sfRel(x)) : [];
   h += `<div class="rel"><small>Parents:</small> ${pars.length ? pars.map(x => link(x)).join(' and ') : '<span class="asw">not in the records</span>'}</div>`;
   if (parentFam[pid]) {
-    const sibs = FM.get(parentFam[pid]).children.filter(x => x !== pid);
+    const sibs = FM.get(parentFam[pid]).children.filter(x => x !== pid && sfRel(x));
     if (sibs.length) h += `<div class="rel"><small>Brothers &amp; sisters:</small> ${sibs.map(x => link(x)).join(', ')}</div>`;
   }
   h += renderRelatedHistory(p);
   (famsOf[pid] || []).forEach(fid => {
-    const f = FM.get(fid), other = f.partners.filter(x => x !== pid);
+    const f = FM.get(fid), other = f.partners.filter(x => x !== pid && sfRel(x));
+    const visibleChildren = f.children.filter(sfRel);
+    if (sfResearchOnly() && !other.length && !visibleChildren.length && !f.notes && !(f.publicRecords || []).length && !(f.marriage && f.marriage.date)) return;
     const md = f.marriage && f.marriage.date ? parseDate(f.marriage.date) : null;
     let line = `<div class="rel"><small>${other.length ? 'Partner:' : 'Children:'}</small> ${other.map(x => link(x)).join(' and ')}`;
     if (md) line += ` <small>married ${esc(fmtDate(md))}${f.marriage.place ? ' in ' + esc(f.marriage.place) : ''}</small>`;
     if (f.divorced) line += ` <small>(${esc(/^yes/.test(f.divorced) ? 'divorced' : 'end of marriage: ' + f.divorced)})</small>`;
     line += '</div>';
-    if (f.children.length) line += `<div class="rel" style="margin-left:14px"><small>Children${other.length ? ' together' : ''}:</small> ${f.children.map(x => link(x)).join(', ')}</div>`;
+    if (visibleChildren.length) line += `<div class="rel" style="margin-left:14px"><small>Children${other.length ? ' together' : ''}:</small> ${visibleChildren.map(x => link(x)).join(', ')}</div>`;
     h += line;
     if (f.notes) h += renderNote(f.notes, f.notesEn);
     (f.publicRecords || []).forEach(r => { h += `<div class="rec"><b>${esc(r.event)}</b> (${esc(r.source)}): ${esc(r.detail)} ${badge(confKey(r.confidence) || 'likely', r.confidence)}</div>`; });
   });
-  if (EDIT.on) h += '<div id="phsec"></div>';
+  if (EDIT.on && SF.family) h += '<div id="phsec"></div>';
+  if (sfResearchOnly() && !p.notes && !(p.publicRecords || []).length && !(p.historicalPhotos || []).length && !p.occupation) h += '<p class="asw">No separate researched notes for this person.</p>';
   if (p.notes) h += `<h4>Notes</h4>${renderNote(p.notes, p.notesEn)}`;
   if (p.publicRecords && p.publicRecords.length) {
     h += '<h4>Public records (FreeBMD index)</h4>';
@@ -208,10 +222,11 @@ function closeProfile() { profile.classList.remove('open'); markSelection(null);
 /* ================= Search ================= */
 (function () {
   const q = $('#q'), res = $('#results');
-  const idx = D.people.map(p => ({ id: p.id, text: (fullName(p) + ' ' + (p.maidenName || '') + ' ' + (p.alternateNames || []).join(' ')).toLowerCase() }));
+  let idx = D.people.map(p => ({ id: p.id, text: (fullName(p) + ' ' + (p.maidenName || '') + ' ' + (p.alternateNames || []).join(' ')).toLowerCase() }));
   const rank = (t, ws) => ws.every(w => t.includes(w)) ? (ws.every(w => t.split(/\s+/).some(x => x.startsWith(w))) ? 0 : 1) : 9;
   let items = [], act = -1;
   function render() {
+    idx = D.people.filter(p => sfMatches(p.id)).map(p => ({ id: p.id, text: (fullName(p) + ' ' + (p.maidenName || '') + ' ' + (p.alternateNames || []).join(' ')).toLowerCase() }));
     const ws = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     if (!ws.length) { res.style.display = 'none'; return; }
     items = idx.map(i => ({ id: i.id, r: rank(i.text, ws) })).filter(i => i.r < 9).sort((a, b) => a.r - b.r).slice(0, 9);
@@ -223,6 +238,7 @@ function closeProfile() { profile.classList.remove('open'); markSelection(null);
   function choose(id) { res.style.display = 'none'; q.value = ''; q.blur(); goPerson(id); }
   q.addEventListener('input', render);
   q.addEventListener('focus', render);
+  window.sfRefreshSearch = () => { act = -1; if (q.value.trim() && document.activeElement === q) render(); else res.style.display = 'none'; };
   q.addEventListener('keydown', e => {
     const bs = $$('button', res);
     if (e.key === 'ArrowDown') { act = Math.min(bs.length - 1, act + 1); } else if (e.key === 'ArrowUp') { act = Math.max(0, act - 1); }

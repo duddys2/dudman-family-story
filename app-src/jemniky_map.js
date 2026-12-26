@@ -32,7 +32,8 @@ const JEM_PERIODS = [
   ['1880', '1880–1910', '1880–1910', 1880, 1910]
 ];
 function jemRange(h) {
-  if (h.n === 7) return '1715 ??? / 1774–1886';
+  if (h.sfEmpty) return jt('No matching records', 'Žádné odpovídající záznamy');
+  if (h.n === 7 && (typeof SF === 'undefined' || sfAll() || sfNone())) return '1715 ??? / 1774–1886';
   if (h.first === h.last) return String(h.first);
   return h.first + '–' + h.last;
 }
@@ -85,10 +86,11 @@ function jemResident(item) {
     '<div class="jem-occ">' + jt('Occupation', 'Povolání') + ': ' + esc(jl(x.occupation)) + '</div><ul>' + evHtml + '</ul></article>';
 }
 function jemCard(h) {
+  if (h.sfEmpty) return '';
   const people = jemPeople(h.people);
   if (!people.length && (JEM.period !== 'all' || JEM.query.trim())) return '';
   let extra = '';
-  if (h.n === 7) extra = '<p class="jem-warn">' + jt(
+  if (h.n === 7 && (typeof SF === 'undefined' || !sfFamilyOnly())) extra = '<p class="jem-warn">' + jt(
     '??? The 1782 list of subjects records Václav Landa, a farmer aged 33, his wife Kateřina, 28, and children Ondřej (7), Anna (5), Jan (3), Václav (2) and infant Martin. The tree instead names Václav Landa’s wife as Magdalena Brožová. Jan Landa also appears under different names in different records ???',
     '??? Soupis poddaných z roku 1782 uvádí Václava Landu, sedláka ve věku 33 let, jeho manželku Kateřinu (28) a děti Ondřeje (7), Annu (5), Jana (3), Václava (2) a malého Martina. Rodokmen však jako manželku Václava Landy uvádí Magdalenu Brožovou. Jan Landa se v různých záznamech objevuje také pod jinými jmény ???') + '</p>';
   const undated = h.people.some(x => x.events.some(e => e.year == null));
@@ -224,6 +226,9 @@ function jemRender() {
   jemRenderCards();
   jemBindMap();
   jemUpdateTime(null, true);
+  JEMNIKY.houses.filter(h => h.sfEmpty).forEach(h => {
+    host.querySelectorAll('[data-jem-marker="' + h.n + '"], [data-jem-select="' + h.n + '"]').forEach(el => { el.style.display = 'none'; });
+  });
   requestAnimationFrame(jemApplyView);
 }
 function jemBindMap() {
@@ -361,6 +366,7 @@ function jemBlend(y) {
   return { from: 'today', to: 'today', t: 0 };
 }
 function jemHouseState(h, y) {
+  if (h.sfEmpty) return 'future';
   if (y < jemStart(h)) return 'future';
   if (y <= h.last + 5) return 'active';
   return 'past';

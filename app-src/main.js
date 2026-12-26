@@ -60,6 +60,7 @@ $('#treebox').addEventListener('dblclick', e => { const c = e.target.closest('.c
 $('#treebox').addEventListener('click', e => { if (!e.target.closest('.card,.pill') && !tpz.wasDrag() && window.innerWidth <= 700) closeProfile(); });
 
 initLightbox(); buildRelate(); buildTimeline(); buildFacts(); buildScans(); buildQuestions(); buildAlanQuestions(); buildRecords(); buildAbout();
+sfInit();
 const doFit = () => { if (window.innerWidth <= 700) focusPerson(KEITH_ID, 0); else showKeithFamily(0); };
 requestAnimationFrame(() => { doFit(); });
 setTimeout(() => { const h = $('#hint'); if (h) h.remove(); }, 9000);
@@ -71,4 +72,4 @@ window.addEventListener('resize', () => { if (!selPid) doFit(); });
   if (tab) switchTab(tab);
   else if (pid && P.get(pid)) setTimeout(() => goPerson(pid), 350);
 })();
-window.__app = { tpz, cardsAll, instances, relate, P, FM, openProfile, switchTab, D, showAll, focusPerson, zoomHere, setOrient, get orient() { return ORIENT; } };
+window.__app = { sfSet, SF, SF_ORIGINAL, edgesAll, pillsAll, tpz, cardsAll, instances, relate, P, FM, openProfile, switchTab, D, showAll, focusPerson, zoomHere, setOrient, get orient() { return ORIENT; } };

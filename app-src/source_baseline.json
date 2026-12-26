@@ -1,0 +1,764 @@
+{
+ "P001": {
+  "alternateNames": {
+   "before": null,
+   "after": [
+    "David Deadman"
+   ]
+  },
+  "birth.date": {
+   "before": "1834 ?",
+   "after": "c. 1837 ??? (chart: 1834 ?)"
+  },
+  "birth.place": {
+   "before": null,
+   "after": "Dean, Hampshire ???"
+  },
+  "conflicts": {
+   "before": null,
+   "after": [
+    "??? Birth: chart 1834 ?, consistent with age 76 at death in 1910; the probable 1861 census gives age 24 (born about 1837), and the Orys tree gives 30 Apr 1837.",
+    "??? The family chart note \"Medical Rubber in 1877\" probably refers to David Dudman of Brighton, brother of Frank Dudman."
+   ]
+  },
+  "death.place": {
+   "before": null,
+   "after": "Islington (registration district)"
+  },
+  "occupation": {
+   "before": null,
+   "after": "Stonemason (family chart); able seaman, HMS Dauntless (1861); general labourer (1891, 1901 ???)"
+  }
+ },
+ "P002": {
+  "birth.date": {
+   "before": null,
+   "after": "Q1 1839"
+  },
+  "birth.place": {
+   "before": null,
+   "after": "Lockerley, Hampshire"
+  },
+  "death.date": {
+   "before": null,
+   "after": "Q4 1901 ???"
+  },
+  "death.place": {
+   "before": null,
+   "after": "Edmonton (registration district) ???"
+  },
+  "occupation": {
+   "before": null,
+   "after": "Mantle maker (1891 ???)"
+  }
+ },
+ "P003": {
+  "alternateNames": {
+   "before": null,
+   "after": [
+    "Frank Henry Dudman ??? (Emory exhibition)"
+   ]
+  },
+  "conflicts": {
+   "before": null,
+   "after": [
+    "??? Parentage: the family chart shows David Dudman and Ellen Moody; Brighton census records and the Emory exhibition identify Eliza Dudman of Brighton as his mother.",
+    "??? Middle name: Frank Leslie in the family tree; Frank Henry in the Emory exhibition."
+   ]
+  },
+  "death.date": {
+   "before": null,
+   "after": "Q4 1918 ???"
+  },
+  "death.place": {
+   "before": null,
+   "after": "Eastbourne (registration district) ???"
+  },
+  "occupation": {
+   "before": null,
+   "after": "Artist (1877); photographer (1879–1887); branch manager, Hellis and Sons photography studio, Camden Town (before 1892)"
+  },
+  "relatedPeople": {
+   "before": null,
+   "after": [
+    "P318",
+    "P319",
+    "P321",
+    "P322"
+   ]
+  }
+ },
+ "P004": {
+  "death.date": {
+   "before": null,
+   "after": "Q1 1914 ???"
+  },
+  "death.place": {
+   "before": null,
+   "after": "Pancras (registration district) ???"
+  }
+ },
+ "P005": {
+  "birth.date": {
+   "before": "1867 ?",
+   "after": "1867"
+  },
+  "death.date": {
+   "before": null,
+   "after": "Q3 1938 ???"
+  },
+  "death.place": {
+   "before": null,
+   "after": "Pembroke (registration district) ???"
+  },
+  "middle": {
+   "before": null,
+   "after": "Henry Upson ???"
+  }
+ },
+ "P006": {
+  "death.date": {
+   "before": null,
+   "after": "1933 ???"
+  },
+  "occupation": {
+   "before": null,
+   "after": "Case maker (1891 ???)"
+  }
+ },
+ "P007": {
+  "birth.date": {
+   "before": "1878 ?",
+   "after": "1878"
+  },
+  "middle": {
+   "before": "E",
+   "after": "Ellen"
+  },
+  "occupation": {
+   "before": null,
+   "after": "Charwoman (1901 ???)"
+  }
+ },
+ "P008": {
+  "birth.date": {
+   "before": "7.11.1877",
+   "after": "7.11.1877 (baptism transcription: 7.11.1878 ???)"
+  },
+  "conflicts": {
+   "before": null,
+   "after": [
+    "??? Birth: chart 7.11.1877 and FreeBMD Dec quarter 1877; baptism transcription says 7 Nov 1878."
+   ]
+  },
+  "occupation": {
+   "before": null,
+   "after": "Photographer ??? (1902, 1910 family margin notes)"
+  }
+ },
+ "P009": {
+  "birth.date": {
+   "before": "1880 ?",
+   "after": "Q3 1876 ??? (chart: 1880 ?)"
+  },
+  "birth.place": {
+   "before": null,
+   "after": "Shoreditch (registration district) ???"
+  },
+  "conflicts": {
+   "before": null,
+   "after": [
+    "??? Birth: chart 1880 ?; probable birth registration Sep quarter 1876, Shoreditch.",
+    "??? Death: chart 20.10.1964; death index Dec quarter 1960, Croydon, aged 84."
+   ]
+  },
+  "death.date": {
+   "before": "20.10.1964",
+   "after": "Q4 1960 ??? (chart: 20.10.1964)"
+  }
+ },
+ "P011": {
+  "maidenName": {
+   "before": "Church",
+   "after": "Church (???)"
+  }
+ },
+ "P012": {
+  "birth.date": {
+   "before": "1886 ?",
+   "after": "Q4 1879 ??? (chart: 1886 ?)"
+  },
+  "conflicts": {
+   "before": null,
+   "after": [
+    "??? Birth: chart 1886 ?, Eastbourne; probable civil registration Dec quarter 1879, Eastbourne, as Norman Spencer Dudman."
+   ]
+  },
+  "middle": {
+   "before": null,
+   "after": "Spencer ???"
+  }
+ },
+ "P013": {
+  "conflicts": {
+   "before": null,
+   "after": [
+    "??? Death unknown: two unconfirmed candidates, Sep quarter 1950 (Amy M Dudman, Ealing) and Dec quarter 1953 (Amy Mellish, Surrey N)."
+   ]
+  },
+  "middle": {
+   "before": null,
+   "after": "Mary ???"
+  }
+ },
+ "P014": {
+  "death.date": {
+   "before": null,
+   "after": "Q3 1968 ???"
+  },
+  "death.place": {
+   "before": null,
+   "after": "Richmond upon Thames (registration district) ???"
+  }
+ },
+ "P017": {
+  "birth.date": {
+   "before": "1905",
+   "after": "1905 (chart) / 21.12.1907 ???"
+  },
+  "conflicts": {
+   "before": null,
+   "after": [
+    "??? Birth: chart 1905; probable civil records give Charles Harold, born 21 Dec 1907 and registered Mar quarter 1908."
+   ]
+  }
+ },
+ "P020": {
+  "conflicts": {
+   "before": null,
+   "after": [
+    "??? Marriage: FreeBMD Dec quarter 1936, Barnet; family charts 4 Dec 1937."
+   ]
+  }
+ },
+ "P023": {
+  "conflicts": {
+   "before": null,
+   "after": [
+    "??? Death: family chart 2 Oct 1989; death index Mar quarter 1989, Truro."
+   ]
+  },
+  "death.date": {
+   "before": "2.10.1989",
+   "after": "Q1 1989 ??? (chart: 2.10.1989)"
+  }
+ },
+ "P090": {
+  "occupation": {
+   "before": null,
+   "after": "Electrician (1956)"
+  }
+ },
+ "P108": {
+  "birth.date": {
+   "before": "1853",
+   "after": "1853 (chart; registered Q1 1853 Chelsea ???)"
+  }
+ },
+ "P109": {
+  "conflicts": {
+   "before": [
+    "Born 1.10.1881 but his parents’ marriage is written as 22.12.1887 on the same chart: one of the years may be misread, or he was born before they married."
+   ],
+   "after": [
+    "Born 1.10.1881 but his parents’ marriage is written as 22.12.1887 on the same chart: one of the years may be misread, or he was born before they married.",
+    "??? Death: chart 28.12.1952, aged 72; probable civil registration Dec quarter 1953, Barnet, aged 72."
+   ]
+  },
+  "death.date": {
+   "before": "28.12.1952",
+   "after": "Q4 1953 ??? (chart: 28.12.1952)"
+  },
+  "death.place": {
+   "before": null,
+   "after": "Barnet (registration district) ???"
+  }
+ },
+ "P110": {
+  "death.place": {
+   "before": null,
+   "after": "The General Hospital, Barnet, Hertfordshire"
+  }
+ },
+ "P113": {
+  "surname": {
+   "before": "Watson",
+   "after": "Watson (???)"
+  }
+ },
+ "P114": {
+  "surname": {
+   "before": "Watson",
+   "after": "Watson (???)"
+  }
+ },
+ "P115": {
+  "surname": {
+   "before": "Watson",
+   "after": "Watson (???)"
+  }
+ },
+ "P117": {
+  "alternateNames": {
+   "before": null,
+   "after": [
+    "Lilian Constance Barnes"
+   ]
+  }
+ },
+ "P119": {
+  "alternateNames": {
+   "before": null,
+   "after": [
+    "Hannah Maria Slater"
+   ]
+  }
+ },
+ "P120": {
+  "death.date": {
+   "before": null,
+   "after": "26.4.1983"
+  },
+  "death.place": {
+   "before": null,
+   "after": "Barnet (registration district)"
+  }
+ },
+ "P121": {
+  "death.date": {
+   "before": null,
+   "after": "4.11.1981"
+  },
+  "death.place": {
+   "before": null,
+   "after": "Barnet (registration district)"
+  },
+  "middle": {
+   "before": null,
+   "after": "Thomas"
+  }
+ },
+ "P125": {
+  "middle": {
+   "before": null,
+   "after": "Jane"
+  }
+ },
+ "P126": {
+  "middle": {
+   "before": null,
+   "after": "J"
+  }
+ },
+ "P127": {
+  "birth.date": {
+   "before": "22.8.1932",
+   "after": "22.8.1938 (smudged chart: 1932 or 1938 ???)"
+  },
+  "middle": {
+   "before": null,
+   "after": "G"
+  }
+ },
+ "P021": {
+  "conflicts": {
+   "before": null,
+   "after": [
+    "??? Marriage: FreeBMD Dec quarter 1936, Barnet; family charts 4 Dec 1937."
+   ]
+  }
+ },
+ "P148": {
+  "occupation": {
+   "before": null,
+   "after": "Rolník (1856); Debř 1 (1879)"
+  },
+  "occupationEn": {
+   "before": null,
+   "after": "Rolník / farmer (1856); Debř 1 (1879)"
+  }
+ },
+ "P149": {
+  "alternateNames": {
+   "before": null,
+   "after": [
+    "Marie Anna"
+   ]
+  }
+ },
+ "P150": {
+  "alternateNames": {
+   "before": null,
+   "after": [
+    "Johann Richter",
+    "Jan Rychter"
+   ]
+  },
+  "birth.date": {
+   "before": null,
+   "after": "c. 1825–1826"
+  },
+  "occupation": {
+   "before": null,
+   "after": "Amtsdiener / úřední sluha, Horka 1 (1848); šafář panský, dvůr Onšovec č. 1 (1855); šafář, Chabeřice 11 (1879)"
+  },
+  "occupationEn": {
+   "before": null,
+   "after": "Amtsdiener / office attendant or messenger, Horka 1 (1848); manor farm steward, Onšovec manor farm 1 (1855); farm steward, Chabeřice 11 (1879)"
+  }
+ },
+ "P151": {
+  "birth.date": {
+   "before": null,
+   "after": "c. 1824–1825"
+  },
+  "conflicts": {
+   "before": null,
+   "after": [
+    "??? Mother's name conflicts: 1848 Rosalia, née Twarozky; 1855 apparently Karolína, née Tvarožková ???."
+   ]
+  }
+ },
+ "P155": {
+  "death.date": {
+   "before": null,
+   "after": "before 2.1853"
+  }
+ },
+ "P181": {
+  "occupation": {
+   "before": null,
+   "after": "Rolník, Buda 5 (1855–1856)"
+  },
+  "occupationEn": {
+   "before": null,
+   "after": "Rolník / farmer, Buda 5 (1855–1856)"
+  }
+ },
+ "P183": {
+  "alternateNames": {
+   "before": null,
+   "after": [
+    "Jan Rychter"
+   ]
+  },
+  "confidence": {
+   "before": null,
+   "after": "confirmed as father of Jan Richter (P150) by parish records"
+  },
+  "occupation": {
+   "before": null,
+   "after": "Domkář, Horní Třešňovec 18"
+  },
+  "occupationEn": {
+   "before": null,
+   "after": "Domkář / cottager, Horní Třešňovec 18"
+  }
+ },
+ "P184": {
+  "alternateNames": {
+   "before": null,
+   "after": [
+    "Rosalie"
+   ]
+  },
+  "confidence": {
+   "before": null,
+   "after": "confirmed as mother of Jan Richter (P150); maiden name unknown ???"
+  },
+  "conflicts": {
+   "before": null,
+   "after": [
+    "??? Maiden name unreadable: machine transcriptions suggest Neugebauer (1855) or Wagenknecht (1848); neither is established."
+   ]
+  },
+  "maidenName": {
+   "before": null,
+   "after": "unknown ???"
+  }
+ },
+ "P185": {
+  "death.date": {
+   "before": null,
+   "after": "before 2.1853"
+  }
+ },
+ "P186": {
+  "conflicts": {
+   "before": null,
+   "after": [
+    "??? House number: 1853 baptism gives Banín 37; compiled tree gives Banín 26."
+   ]
+  }
+ },
+ "P191": {
+  "surname": {
+   "before": "Killer",
+   "after": "Killer (???)"
+  }
+ },
+ "P192": {
+  "surname": {
+   "before": "Killer",
+   "after": "Killer (???)"
+  }
+ },
+ "P193": {
+  "surname": {
+   "before": "Felkl",
+   "after": "Felkl (???)"
+  }
+ },
+ "P194": {
+  "surname": {
+   "before": "Felkel",
+   "after": "Felkel (???)"
+  }
+ },
+ "P199": {
+  "conflicts": {
+   "before": null,
+   "after": [
+    "??? 1782 list of subjects names Václav's wife Kateřina; the tree records Magdalena Brožová."
+   ]
+  }
+ },
+ "P216": {
+  "birth.date": {
+   "before": null,
+   "after": "c. 1685–1686 ???"
+  }
+ },
+ "P217": {
+  "birth.date": {
+   "before": null,
+   "after": "c. 1679–1680 ???"
+  }
+ },
+ "F001": {
+  "children": {
+   "before": [
+    "P003",
+    "P005",
+    "P006",
+    "P007"
+   ],
+   "after": [
+    "P003",
+    "P005",
+    "P006",
+    "P007",
+    "P287",
+    "P288",
+    "P289"
+   ]
+  },
+  "conflicts": {
+   "before": null,
+   "after": [
+    "??? Frank Leslie Dudman is shown as a child of David and Ellen on the family chart, but earlier research points to Eliza Dudman of Brighton as his mother."
+   ]
+  },
+  "marriage.date": {
+   "before": null,
+   "after": "Q1 1861"
+  },
+  "marriage.place": {
+   "before": null,
+   "after": "Southampton (registration district)"
+  }
+ },
+ "F002": {
+  "marriage.place": {
+   "before": null,
+   "after": "Kensington (registration district)"
+  }
+ },
+ "F004": {
+  "marriage.place": {
+   "before": null,
+   "after": "Croydon (registration district)"
+  }
+ },
+ "F011": {
+  "conflicts": {
+   "before": [
+    "Marriage date: scans 1 and 4 'm 4.12.1937' vs FreeBMD Q4 1936 Barnet."
+   ],
+   "after": [
+    "??? Marriage date: scans 1 and 4 'm 4.12.1937' vs FreeBMD Q4 1936 Barnet."
+   ]
+  },
+  "marriage.date": {
+   "before": "4.12.1937",
+   "after": "4.12.1937 (chart) / Q4 1936 (FreeBMD) ???"
+  },
+  "marriage.place": {
+   "before": null,
+   "after": "Barnet (registration district)"
+  }
+ },
+ "F012": {
+  "marriage.place": {
+   "before": null,
+   "after": "Bromley (registration district)"
+  }
+ },
+ "F035": {
+  "confidence": {
+   "before": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
+   "after": "uncertain ??? — chart link not supported by free records"
+  },
+  "conflicts": {
+   "before": null,
+   "after": [
+    "??? Chart relationship not supported by the free records found."
+   ]
+  }
+ },
+ "F036": {
+  "confidence": {
+   "before": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
+   "after": "uncertain ??? — chart link not supported by free records"
+  },
+  "conflicts": {
+   "before": null,
+   "after": [
+    "??? Chart relationship not supported by the free records found."
+   ]
+  }
+ },
+ "F037": {
+  "marriage.date": {
+   "before": null,
+   "after": "Q4 1877"
+  },
+  "marriage.place": {
+   "before": null,
+   "after": "Hackney (registration district)"
+  }
+ },
+ "F038": {
+  "children": {
+   "before": [
+    "P124",
+    "P120",
+    "P091"
+   ],
+   "after": [
+    "P124",
+    "P120",
+    "P091",
+    "P290",
+    "P291"
+   ]
+  },
+  "marriage.date": {
+   "before": null,
+   "after": "Q4 1902"
+  },
+  "marriage.place": {
+   "before": null,
+   "after": "Shoreditch (registration district)"
+  }
+ },
+ "F039": {
+  "conflicts": {
+   "before": null,
+   "after": [
+    "??? Marriage: chart 22.12.1887; civil index Dec quarter 1878, Kensington."
+   ]
+  },
+  "marriage.date": {
+   "before": "22.12.1887",
+   "after": "Q4 1878 (chart: 22.12.1887 ???)"
+  },
+  "marriage.place": {
+   "before": null,
+   "after": "Kensington (registration district)"
+  }
+ },
+ "F041": {
+  "marriage.place": {
+   "before": null,
+   "after": "Fulham (registration district)"
+  }
+ },
+ "F042": {
+  "marriage.date": {
+   "before": null,
+   "after": "Q4 1945"
+  },
+  "marriage.place": {
+   "before": null,
+   "after": "Barnet (registration district)"
+  }
+ },
+ "F044": {
+  "marriage.date": {
+   "before": null,
+   "after": "Q1 1936"
+  },
+  "marriage.place": {
+   "before": null,
+   "after": "Brentford (registration district)"
+  }
+ },
+ "F058": {
+  "marriage.place": {
+   "before": "Horka II",
+   "after": "Horka chapel (Horka II)"
+  }
+ },
+ "F072": {
+  "partners": {
+   "before": [
+    "P181"
+   ],
+   "after": [
+    "P181",
+    "P317"
+   ]
+  }
+ },
+ "F074": {
+  "confidence": {
+   "before": null,
+   "after": "confirmed"
+  }
+ },
+ "P063": {
+  "birth.place": {
+   "before": null,
+   "after": "Barnet (registration district)"
+  }
+ },
+ "P072": {
+  "birth.place": {
+   "before": null,
+   "after": "Barnet (registration district)"
+  }
+ },
+ "P076": {
+  "birth.place": {
+   "before": null,
+   "after": "Barnet (registration district)"
+  }
+ },
+ "P062": {
+  "birth.place": {
+   "before": null,
+   "after": "Hampstead (registration district)"
+  }
+ }
+}

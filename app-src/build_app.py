@@ -44,7 +44,7 @@ for n in range(1, 6):
     b = base64.b64encode(open(root/f'app-src/scan{n}.jpg', 'rb').read()).decode()
     scans.append({'id': n, 'title': meta[n][0], 'desc': meta[n][1], 'img': 'data:image/jpeg;base64,' + b, 'html': md2html(sections[n][1])})
 data = {'people': people, 'families': families, 'scans': scans}
-JS_FILES = ['core', 'tree', 'profile', 'photos', 'historical_media', 'jemniky_map', 'tabs', 'rest', 'edit', 'add_relative', 'records', 'admin', 'whatsnew', 'main']
+JS_FILES = ['core', 'source_filter', 'tree', 'profile', 'photos', 'historical_media', 'jemniky_map', 'tabs', 'rest', 'edit', 'add_relative', 'records', 'admin', 'whatsnew', 'main']
 js_body = ''.join(open(root/f'app-src/{f}.js', encoding='utf-8').read() + '\n' for f in JS_FILES)
 # Branch anchors (people the layout and the jump buttons look up by name) are pinned to their ids from the ORIGINAL dataset,
 # so that correcting a name in the app can never break the app.
@@ -57,6 +57,9 @@ for g, s_, m_ in re.findall(r"(?:findP|\bid)\(\s*'([^']*)'\s*(?:,\s*(null|'[^']*
     pid = py_findp(g, s_, m_)
     if pid: anchors['|'.join([g, s_, m_])] = pid
 js = "'use strict';\nconst ANCHORS = " + json.dumps(anchors) + ';\n' + js_body
+source_baseline = json.load(open(root/'app-src/source_baseline.json', encoding='utf-8'))
+source_baseline_js = json.dumps(source_baseline, ensure_ascii=False).replace('</', '<' + chr(92) + '/')
+js = js.replace('const ANCHORS = ', 'const SOURCE_BASELINE = ' + source_baseline_js + ';' + chr(10) + 'const ANCHORS = ', 1)
 css = open(root/'app-src/style.css', encoding='utf-8').read()
 tpl = open(root/'app-src/template.html', encoding='utf-8').read()
 dj = json.dumps(data, ensure_ascii=False).replace('</', '<\\/').replace('<!--', '<\\!--')

@@ -1,4 +1,5 @@
 /* ================= Tree layout ================= */
+// Build the original roots first so every filtered view can return to the exact default layout.
 const CW = 156, CH = 66, ROWH = 158, TOPY = 90, COLW = 270, LEFTX = 440;
 // Orientation: 'v' = generations run top-to-bottom (default), 'h' = generations run left-to-right (cards stay upright).
 // The layout works in an abstract (spread, generation) space; addCard maps it onto x/y for the chosen orientation.
@@ -49,6 +50,7 @@ const ROOTS = [
 // The relationship data itself (parentFam) is untouched, so profiles and "How are we related?" still see the real links.
 const lpf = Object.assign({}, parentFam);
 const owner = {};
+const SF_DEFAULT_ROOTS = ROOTS.map(r => Object.assign({}, r));
 function computeOwners() {
   D.families.forEach(f => {
     const wp = f.partners.filter(id => lpf[id]);
@@ -69,13 +71,112 @@ function reachablePrimaries() {
   ROOTS.forEach(r => walk(r.pid));
   return seen;
 }
-for (let i = 0; i < 8; i++) {
+function sfComputeLayoutLinks() {
+  Object.keys(lpf).forEach(k => delete lpf[k]);
+  Object.assign(lpf, parentFam);
+  Object.keys(owner).forEach(k => delete owner[k]);
+  for (let i = 0; i < 8; i++) {
+    computeOwners();
+    const R = reachablePrimaries(); let changed = false;
+    Object.keys(lpf).forEach(pid => { if (lpf[pid] && !R.has(owner[lpf[pid]])) { delete lpf[pid]; changed = true; } });
+    if (!changed) break;
+  }
   computeOwners();
-  const R = reachablePrimaries(); let changed = false;
-  Object.keys(lpf).forEach(pid => { if (lpf[pid] && !R.has(owner[lpf[pid]])) { delete lpf[pid]; changed = true; } });
-  if (!changed) break;
 }
-computeOwners();
+function sfSetTreeRoots() {
+  ROOTS.splice(0, ROOTS.length);
+  if (sfAll() || sfNone()) {
+    SF_DEFAULT_ROOTS.forEach(r => ROOTS.push(Object.assign({}, r)));
+    sfComputeLayoutLinks();
+    return;
+  }
+  const meta = SF_DEFAULT_META;
+  const add = (pid, tree, row) => {
+    if (!P.has(pid) || ROOTS.some(r => r.pid === pid)) return;
+    const m = meta[pid] || { tree: tree || 'other', row: row == null ? 9 : row };
+    ROOTS.push({ tree: tree || m.tree, pid, row: row == null ? m.row : row });
+  };
+  SF_DEFAULT_ROOTS.forEach(r => {
+    if (P.has(r.pid)) {
+      // If this original root is now below another visible root, keep the original structure
+      // only when its parents are not part of another branch.
+      add(r.pid, r.tree, r.row);
+      return;
+    }
+    // Replace a hidden research root with the first visible descendants.
+    const seen = new Set();
+    const walk = pid => {
+      if (seen.has(pid)) return;
+      seen.add(pid);
+      SF_ORIGINAL.families.forEach(f => {
+        if (!f.partners.includes(pid)) return;
+        f.partners.forEach(sp => {
+          if (sp !== pid && P.has(sp) && !parentFam[sp]) add(sp, r.tree, (meta[sp] || r).row);
+        });
+        f.children.forEach(ch => {
+          if (P.has(ch)) add(ch, r.tree, (meta[ch] || r).row);
+          else walk(ch);
+        });
+      });
+    };
+    walk(r.pid);
+  });
+  if (sfFamilyOnly()) {
+    const david = findP('David', 'Dudman');
+    if (david && P.has(david.id)) {
+      const i = ROOTS.findIndex(r => r.pid === david.id);
+      if (i >= 0) ROOTS.splice(i, 1);
+      ROOTS.unshift({ tree: 'dudman', pid: david.id, row: 5 });
+    }
+  }
+
+  // Keep default roots that are themselves descendants only if no other root reaches them.
+  sfComputeLayoutLinks();
+  const initial = ROOTS.slice();
+  ROOTS.splice(0, ROOTS.length);
+  const covered = new Set();
+  const cover = pid => {
+    if (covered.has(pid)) return;
+    covered.add(pid);
+    (famsOf[pid] || []).forEach(fid => {
+      if (owner[fid] !== pid) return;
+      const f = FM.get(fid);
+      f.partners.forEach(x => { if (x !== pid && !lpf[x]) covered.add(x); });
+      f.children.forEach(cover);
+    });
+  };
+
+  // Prefer people without visible parents, then preserve existing branch order.
+  const ordered = initial.slice().sort((x, y) => Number(!!parentFam[x.pid]) - Number(!!parentFam[y.pid]));
+  const chosen = new Set();
+  ordered.forEach(r => {
+    if (covered.has(r.pid)) return;
+    chosen.add(r.pid);
+    cover(r.pid);
+  });
+  initial.forEach(r => { if (chosen.has(r.pid)) ROOTS.push(r); });
+  sfComputeLayoutLinks();
+
+  // Any remaining linked group becomes its own branch; isolated people use the existing unlinked area.
+  for (let guard = 0; guard <= D.people.length; guard++) {
+    const R = reachablePrimaries();
+    const drawn = new Set(R);
+    R.forEach(pid => (famsOf[pid] || []).forEach(fid => {
+      if (owner[fid] === pid) FM.get(fid).partners.forEach(x => drawn.add(x));
+    }));
+    const left = D.people.filter(p => !drawn.has(p.id));
+    const linked = left.filter(p => parentFam[p.id] || (famsOf[p.id] || []).length);
+    if (!linked.length) break;
+    const next = linked.find(p => !parentFam[p.id]) ||
+      linked.find(p => !FM.get(parentFam[p.id]).partners.some(x => linked.some(y => y.id === x))) ||
+      linked[0];
+    if (ROOTS.some(r => r.pid === next.id)) break;
+    add(next.id);
+    sfComputeLayoutLinks();
+  }
+}
+const SF_DEFAULT_META = {};
+sfComputeLayoutLinks();
 function sortedKids(f) {
   const ys = f.children.map(c => yearOf(P.get(c), 'birth'));
   if (ys.every(y => y)) return f.children.slice().sort((a, b) => yearOf(P.get(a), 'birth') - yearOf(P.get(b), 'birth'));
@@ -175,6 +276,7 @@ function buildAll() {
   return treeBoxes;
 }
 const treeBoxes = buildAll();
+cardsAll.forEach(c => { if (!SF_DEFAULT_META[c.pid] || c.role === 'primary') SF_DEFAULT_META[c.pid] = { tree: c.tree, row: c.row }; });
 function resetLayout() {
   cardsAll.length = 0; edgesAll.length = 0; pillsAll.length = 0; treeBoxes.length = 0;
   Object.keys(instances).forEach(k => delete instances[k]);
@@ -269,6 +371,13 @@ function drawTree() {
     if (c.pid === KEITH_ID) { const st = S('text', { x: CW - 22, y: 58, class: 'star', 'font-size': 13, 'text-anchor': 'end' }, g); st.textContent = 'start person'; st.setAttribute('style', 'font:700 10px var(--sans);fill:#b07d10'); }
     c.el = g; cardEls.push(g);
     const tt = S('title', {}, g); tt.textContent = fullName(p) + ' \u2013 ' + LEVELS[lv][0];
+    if (sfResearchOnly()) {
+      if (SF.connectors.has(c.pid)) {
+        g.classList.add('sf-connector');
+        cc.textContent = 'Connecting relative';
+        tt.textContent = fullName(p) + ' \u2013 connecting relative; no researched details';
+      } else g.classList.add('sf-researched');
+    }
   });
   // pills
   pillsAll.forEach(pl => {
@@ -417,7 +526,7 @@ function descendantCards(pid) {
 }
 const allBox = () => { const b = bboxOf(cardsAll); if (isH() && b.x > 20) { b.w += b.x - 20; b.x = 20; } return b; }; // horizontal: keep the branch names (left of the first generation) in view
 function showAll(ms) { treeBox.getBoundingClientRect(); const b = allBox(); tpz.fitBox({ x: b.x - 40, y: isH() ? b.y - 40 : 0, w: b.w + 80, h: isH() ? b.h + 80 : b.h + TOPY }, 20, ms, 1); }
-function showKeithFamily(ms) { tpz.fitBox(bboxOf(descendantCards(findP('Alan', 'Dudman').id).filter(c => c.tree === 'dudman')), 40, ms, 1); }
+function showKeithFamily(ms) { if (!findP('Alan', 'Dudman')) { showAll(ms); return; } tpz.fitBox(bboxOf(descendantCards(findP('Alan', 'Dudman').id).filter(c => c.tree === 'dudman')), 40, ms, 1); }
 // where the visible middle of the canvas is (the profile panel covers part of it on desktop; the bottom sheet covers the lower part on a phone)
 function viewCentre() {
   const r = treeBox.getBoundingClientRect(), open = $('#profile').classList.contains('open'), mobile = window.innerWidth <= 700;

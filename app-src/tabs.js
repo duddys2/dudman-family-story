@@ -1,18 +1,23 @@
 /* ================= How are we related ================= */
 function personOptions(sel) {
-  const sorted = D.people.slice().sort((a, b) => fullName(a).localeCompare(fullName(b)));
+  const sorted = D.people.filter(p => sfMatches(p.id)).slice().sort((a, b) => fullName(a).localeCompare(fullName(b)));
   return sorted.map(p => `<option value="${p.id}"${p.id === sel ? ' selected' : ''}>${esc(displayName(p))}${lifeYears(p) ? ' \u00b7 ' + esc(lifeYears(p)) : ''}</option>`).join('');
 }
 function buildRelate() {
   const keith = KEITH_ID;
+  if (!sfAll() && !sfNone()) {
+    const available = D.people.filter(p => sfMatches(p.id));
+    if (!available.length) { $('#relate').innerHTML = '<h2>How are we related?</h2><p>No people match this selection.</p>'; return; }
+  }
   const ex = [['Keith', 'Neil'], ['Keith', 'David'], ['Keith', 'Tomas'], ['Keith', 'Terry'], ['Keith', 'Mabel'], ['Jonas', 'Frank Harold'], ['Keith', 'Philip John'], ['Clive', 'Emma']];
   const find = n => D.people.find(p => (p.given + (p.middle ? ' ' + p.middle : '')).startsWith(n) && (p.given !== 'Robert' || true));
   $('#relate').innerHTML = `<h2>How are we related?</h2><p class="lede">Pick any two people. The app works the relationship out from the parent and partner links in the records. It never guesses beyond them.</p>
-  <div class="relbox"><select id="relA" aria-label="First person">${personOptions(keith)}</select><button class="btn" id="relSwap" title="Swap">&#8646;</button><select id="relB" aria-label="Second person">${personOptions(findP('David', 'Dudman').id)}</select></div>
+  <div class="relbox"><select id="relA" aria-label="First person">${personOptions(sfAll() || sfNone() || sfMatches(keith) ? keith : D.people.find(p => sfMatches(p.id)).id)}</select><button class="btn" id="relSwap" title="Swap">&#8646;</button><select id="relB" aria-label="Second person">${personOptions(sfAll() || sfNone() || sfMatches('P001') ? findP('David', 'Dudman').id : D.people.find(p => sfMatches(p.id)).id)}</select></div>
   <div class="ex" id="relEx">Try: ${ex.map(([a, b], i) => `<button data-i="${i}">${esc(a)} &amp; ${esc(b)}</button>`).join('')}</div>
   <div class="relout panel" id="relOut"></div>`;
   const A = $('#relA'), B = $('#relB');
   function go() {
+    if (!P.get(A.value) || !P.get(B.value)) { $('#relOut').innerHTML = '<p>Choose two people shown by the current information filter.</p>'; return; }
     const r = relate(A.value, B.value), a = P.get(A.value), b = P.get(B.value);
     const parts = r.text.split(': ');
     let h = `<div class="answer">${esc(parts[0])}</div>`;
@@ -34,7 +39,9 @@ function buildRelate() {
   }
   A.onchange = B.onchange = go;
   $('#relSwap').onclick = () => { const t = A.value; A.value = B.value; B.value = t; go(); };
-  $('#relEx').onclick = e => { const b = e.target.closest('button'); if (!b) return; const [x, y] = ex[+b.dataset.i]; const pa = pick(x), pb = pick(y); A.value = pa.id; B.value = pb.id; go(); };
+  $('#relEx').onclick = e => { const b = e.target.closest('button'); if (!b) return; const [x, y] = ex[+b.dataset.i]; const pa = pick(x), pb = pick(y);
+    if (!pa || !pb || (!sfAll() && !sfNone() && (!sfMatches(pa.id) || !sfMatches(pb.id)))) { $('#relOut').innerHTML = '<p>One of these people is hidden by the current information filter. <button class="btn" data-sf-showall="">Show all</button></p>'; return; }
+    A.value = pa.id; B.value = pb.id; go(); };
   function pick(n) {
     const map = { 'Keith': KEITH_ID, 'Neil': findP('Neil').id, 'David': findP('David', 'Dudman').id, 'Tomas': findP('Tomas').id, 'Terry': findP('Terry').id, 'Mabel': findP('Mabel').id, 'Jonas': findP('Jonas').id, 'Frank Harold': findP('Frank', 'Dudman', 'Harold').id, 'Philip John': findP('Philip', 'Franklin', 'John').id, 'Clive': findP('Clive').id, 'Emma': findP('Emma').id };
     return P.get(map[n]);
@@ -79,11 +86,18 @@ function familyEvents() {
   });
   D.families.forEach(f => {
     const m = parseDate(f.marriage && f.marriage.date);
-    if (m && m.y && f.partners.length === 2) ev.push({ y: m.y, m: m.m || 0, dd: m.d || 0, text: `${displayShort(P.get(f.partners[0]))} & ${displayShort(P.get(f.partners[1]))} married`, pid: f.partners[0], kind: 'marriage', approx: m.approx });
+    if (m && m.y && f.partners.length === 2) ev.push({ y: m.y, m: m.m || 0, dd: m.d || 0, text: `${displayShort(P.get(f.partners[0]))} & ${displayShort(P.get(f.partners[1]))} married`, pid: f.partners[0], fid: f.id, kind: 'marriage', approx: m.approx });
   });
   return ev;
 }
 const FAMILY_EVENTS = familyEvents();
+function sfRefreshEvents() {
+  let ev = familyEvents();
+  if (sfResearchOnly()) ev = ev.filter(e => e.kind === 'marriage'
+    ? sfEventResearched(e.fid, 'marriage') && FM.get(e.fid).partners.some(sfMatches)
+    : sfMatches(e.pid) && sfEventResearched(e.pid, e.kind));
+  FAMILY_EVENTS.splice(0, FAMILY_EVENTS.length, ...ev);
+}
 function buildTimeline() {
   const el = $('#timeline');
   el.innerHTML = `<h2>The family against the world</h2><p class="lede">Lifespans of everyone with a recorded birth year. The <span style="color:#3b5a85;font-weight:700">blue</span> items are <b>general history</b>, added for context. They are not from the family records.</p>
@@ -91,10 +105,18 @@ function buildTimeline() {
   <div class="tlwrap" id="tlchart"></div>
   <div class="yl" id="yearlist"></div>`;
   const branchOf = pid => { const i = (instances[pid] || []).find(c => c.role === 'primary') || (instances[pid] || [])[0]; return i ? i.tree : 'other'; };
-  const state = { branches: new Set(Object.keys(TREES)), world: true };
+  const state = window.sfTimelineState || (window.sfTimelineState = { branches: new Set(Object.keys(TREES)), world: true });
+  $$('#tlf button').forEach(b => {
+    const on = b.dataset.w ? state.world : state.branches.has(b.dataset.b);
+    b.classList.toggle('on', on);
+  });
   const x0 = 1830, x1 = 2030, PX = 7.2, ROW = 22, LEFT = 14, TOP = 112;
   function chart() {
-    const ppl = D.people.filter(p => yearOf(p, 'birth') && state.branches.has(branchOf(p.id))).sort((a, b) => yearOf(a, 'birth') - yearOf(b, 'birth') || fullName(a).localeCompare(fullName(b)));
+    const ppl = D.people.filter(p => {
+      if (!yearOf(p, 'birth') || !state.branches.has(branchOf(p.id))) return false;
+      if (sfAll() || sfNone()) return true;
+      return sfMatches(p.id) && (!sfResearchOnly() || sfEventResearched(p.id, 'birth'));
+    }).sort((a, b) => yearOf(a, 'birth') - yearOf(b, 'birth') || fullName(a).localeCompare(fullName(b)));
     const W = LEFT + (x1 - x0) * PX + 360, H = TOP + ppl.length * ROW + 20;
     const X = y => LEFT + (y - x0) * PX;
     let s = `<svg xmlns="${SVGNS}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Lifespans of family members against world events">`;
@@ -115,7 +137,7 @@ function buildTimeline() {
       });
     }
     ppl.forEach((p, i) => {
-      const b = yearOf(p, 'birth'), dthy = yearOf(p, 'death'), y = TOP + i * ROW, col = TREES[branchOf(p.id)].color;
+      const b = yearOf(p, 'birth'), dthy = (!sfResearchOnly() || sfEventResearched(p.id, 'death')) ? yearOf(p, 'death') : null, y = TOP + i * ROW, col = TREES[branchOf(p.id)].color;
       const nm = esc(displayShort(p));
       if (dthy) {
         s += `<g class="tlp" data-pid="${p.id}" style="cursor:pointer"><rect x="${X(b)}" y="${y}" width="${Math.max(4, (dthy - b) * PX)}" height="14" rx="7" fill="${col}" opacity=".85"/><text x="${X(dthy) + 6}" y="${y + 11}" font-size="12" fill="#3a2a1f">${nm} <tspan fill="#7b6a58">${b}\u2013${dthy}</tspan></text><title>${esc(fullName(p))} ${b}\u2013${dthy}</title></g>`;
@@ -163,6 +185,10 @@ function longestChain() {
 }
 function buildFacts() {
   const facts = [];
+  if (!sfAll() && !sfNone() && (!D.people.length || !D.people.some(p => yearOf(p, 'birth')))) {
+    $('#facts').innerHTML = '<h2>Fun facts</h2><p>No facts are available for this selection.</p>';
+    return;
+  }
   const L = pid => `<button class="plink" data-pid="${pid}">${esc(displayShort(P.get(pid)))}</button>`;
   // twins
   const twinSets = [];
@@ -176,19 +202,19 @@ function buildFacts() {
     facts.push({ big: d.y, title: 'Christmas Day, ' + d.y, tag: 'Family', html: `<p>${L(p.id)} died on Christmas Day ${d.y} (${esc(d.raw)})${sp ? `, in the same year as ${L(sp)}, who died on ${esc(fmtDate(dateOf(P.get(sp), 'death')))}` : ''}.</p>` }); } });
   // generations
   const ch = longestChain();
-  facts.push({ big: ch.n, title: 'generations on the longest line', tag: 'Family', html: `<p>From ${L(ch.path[0])} down to ${L(ch.path[ch.path.length - 1])}: ${ch.path.map(L).join(' &rarr; ')}.</p>` });
+  if (ch.path) facts.push({ big: ch.n, title: 'generations on the longest line', tag: 'Family', html: `<p>From ${L(ch.path[0])} down to ${L(ch.path[ch.path.length - 1])}: ${ch.path.map(L).join(' &rarr; ')}.</p>` });
   // oldest ancestor
   let old = null; D.people.forEach(p => { const y = yearOf(p, 'birth'); if (y && (!old || y < old.y)) old = { y, p }; });
-  const kr = relate(KEITH_ID, old.p.id);
+  const kr = P.has(KEITH_ID) ? relate(KEITH_ID, old.p.id) : {};
   const oldNote = (old.p.notesEn || old.p.notes || '').split('\n')[0];
   facts.push({ big: old.y, title: 'oldest recorded birth', tag: 'Family', html: `<p>${L(old.p.id)} has the earliest recorded birth in the tree (born ${esc(fmtDate(dateOf(old.p, 'birth')))}). ${esc(kr.short ? 'Relation to Keith: ' + kr.short + '.' : '')} ${oldNote ? esc(oldNote) : ''}</p>` });
   // longest life
   let ll = null; D.people.forEach(p => { const a = ageAt(dateOf(p, 'birth'), dateOf(p, 'death')); if (a != null && (!ll || a > ll.a)) ll = { a, p }; });
-  facts.push({ big: ll.a, title: 'longest recorded life', tag: 'Family', html: `<p>${L(ll.p.id)} (${esc(lifeYears(ll.p))}) lived the longest of anyone with both dates written down.</p>` });
+  if (ll) facts.push({ big: ll.a, title: 'longest recorded life', tag: 'Family', html: `<p>${L(ll.p.id)} (${esc(lifeYears(ll.p))}) lived the longest of anyone with both dates written down.</p>` });
   // names
   const cnt = {}; D.people.forEach(p => new Set([p.given, ...(p.middle || '').split(/\s+/)].filter(w => w && w.length > 2 && /^[A-Za-z]+$/.test(w))).forEach(w => { cnt[w] = (cnt[w] || 0) + 1; }));
   const top = Object.entries(cnt).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5);
-  facts.push({ big: top[0][1], title: `people have \u201c${top[0][0]}\u201d in their name`, tag: 'Family', html: `<p>The most-used first and middle names: ${top.map(([w, n]) => `<b>${esc(w)}</b> (${n})`).join(', ')}.</p>` });
+  if (top.length) facts.push({ big: top[0][1], title: `people have \u201c${top[0][0]}\u201d in their name`, tag: 'Family', html: `<p>The most-used first and middle names: ${top.map(([w, n]) => `<b>${esc(w)}</b> (${n})`).join(', ')}.</p>` });
   // middle names
   const midPeople = D.people.filter(p => (p.middle || '').split(/\s+/).some(w => w === 'Fraser' || w === 'Spencer'));
   facts.push({ big: 'Fraser & Spencer', small: true, title: 'surnames that became middle names', tag: 'Family', html: `<p>Dad\u2019s scan 1 shows Emily Spencer marrying Frank Leslie Dudman and, by its connecting lines (a probable reading), their son Frank Harold marrying Emily Grace Fraser. Frank Harold\u2019s children carry the middle names <b>Fraser</b> and <b>Spencer</b>: ${midPeople.map(p => L(p.id)).join(', ')}.</p>` });
@@ -296,8 +322,19 @@ function buildFacts() {
     <div class="cards">${czCardsHtml}</div>
   </div>`;
   const el = $('#facts');
+  if (!sfAll() && !sfNone()) {
+    for (let i = facts.length - 1; i >= 0; i--) {
+      const f = facts[i];
+      const html = f.html || '';
+      const hiddenLink = Array.from(html.matchAll(/data-pid="([^"]+)"/g)).some(m => !sfMatches(m[1]));
+      const fixedFamily = ['surnames that became middle names'].includes(f.title);
+      const fixedResearch = f.title === 'public-record entries mention Barnet';
+      if (hiddenLink || (sfFamilyOnly() && fixedResearch) || (sfResearchOnly() && fixedFamily)) facts.splice(i, 1);
+      else if (f.title === 'sets of twins') f.html = html.replace(/<p class="asw">[\s\S]*?<\/p>/, '');
+    }
+  }
   el.innerHTML = `<h2>Fun facts</h2><p class="lede">Worked out from the records in this app. Items marked <span style="color:#3b5a85;font-weight:700">Family + history</span> mix in general history for fun.</p>
-  <div class="cards">${facts.map(f => `<div class="panel fact" style="${f.wide ? 'grid-column:1/-1' : ''}"><span class="tag" ${f.tag !== 'Family' ? '' : 'style="background:#f3e3c3;color:#7a4a1c"'}>${esc(f.tag)}</span><div class="big" ${f.small ? 'style="font-size:26px"' : ''}>${esc(f.big)}</div><h3 style="font-size:17px;margin-top:2px">${esc(f.title)}</h3>${f.html}</div>`).join('')}</div>` + czSectionHtml;
+  <div class="cards">${facts.map(f => `<div class="panel fact" style="${f.wide ? 'grid-column:1/-1' : ''}"><span class="tag" ${f.tag !== 'Family' ? '' : 'style="background:#f3e3c3;color:#7a4a1c"'}>${esc(f.tag)}</span><div class="big" ${f.small ? 'style="font-size:26px"' : ''}>${esc(f.big)}</div><h3 style="font-size:17px;margin-top:2px">${esc(f.title)}</h3>${f.html}</div>`).join('')}</div>` + (SF.family ? czSectionHtml : '');
   function setCzCardLang(card, lang) {
     const isCz = lang === 'cz';
     card.dataset.lang = lang;
