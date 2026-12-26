@@ -32,7 +32,11 @@ const ROOTS = [
     ['dudman', 'P295', 6], // George Baker ???
     ['dudman', 'P292', 6], // Evan Long ???
     ['gilbert', 'P307', 7], // Harry John Nash ???
-    ['richter', 'P311', 0] // Jakub Šíma
+    ['richter', 'P311', 0], // Jakub Šíma
+    ['richter', 'P313', 4], // Josef Suntych
+    ['richter', 'P315', 3], // František Wagenknecht
+    ['dudman', 'P318', 5], // Eliza Dudman of Brighton ???
+    ['dudman', 'P326', 5] // Alfred Long ???
   ].filter(([, pid]) => P.has(pid)).map(([tree, pid, row]) => ({ tree, pid, row })),
   ...(P.has('P264') ? [] : [{ tree: 'dudman', pid: findP('David', 'Dudman').id, row: 5 }]),
   ...gilbertRoots,

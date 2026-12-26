@@ -1,7 +1,7 @@
 [
   {
     "id": "F001",
-    "notes": "Horizontal line under David & Ellen spans row 2, with a downward tick at its left end near Frank Leslie.\n\nResearch added 26 Dec 2026:\nMarriage registered Mar quarter 1861, Southampton (FreeBMD M Mar 1861 2c 39). The Orys tree gives the exact day as 5 Mar 1861 ???.\nFrank Leslie Dudman ???: kept here as drawn on the family chart, but the Orys tree does not list him among David and Ellen's children, and earlier research concluded he was probably the son of Eliza Dudman of Brighton.\nChildren added from civil indexes and census transcriptions are marked ??? where the link is inferred.",
+    "notes": "Horizontal line under David & Ellen spans row 2, with a downward tick at its left end near Frank Leslie.\n\nResearch added 26 Dec 2026:\nMarriage registered Mar quarter 1861, Southampton (FreeBMD M Mar 1861 2c 39). The Orys tree gives the exact day as 5 Mar 1861 ???.\nFrank Leslie Dudman ???: kept here as drawn on the family chart, but the Orys tree does not list him among David and Ellen's children, and earlier research concluded he was probably the son of Eliza Dudman of Brighton.\nChildren added from civil indexes and census transcriptions are marked ??? where the link is inferred.\n\nOccupations and life stories added 26 Dec 2026:\n??? Frank Leslie Dudman grew up in Brighton with his mother Eliza Dudman and his brothers Daniel, Henry and David (1861 and 1871 censuses). The original family chart link is retained here but is doubtful.",
     "sources": [
       "Dad's scan 1",
       "FreeBMD",
@@ -1158,7 +1158,8 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
     ]
   },
   {
@@ -1176,11 +1177,14 @@
     ],
     "marriage": {
       "date": "18.9.1848",
-      "place": "Horka II"
+      "place": "Horka chapel (Horka II)"
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
-    ]
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
+    ],
+    "notes": "Matriční výzkum doplněný 26. 12. 2026:\nSňatek 18. 9. 1848 v kapli v Horce, po ohláškách 20. a 27. 8. a 3. 9. 1848. Oba snoubenci byli katolíci a svobodní; ženichovi bylo 22 a nevěstě 23 let. Souhlas dali oba otcové. Svatební doklady byly uloženy ve farním archivu pod č. 6, 1848, položka 136.\nSvědci: Jan Turek, svobodník z Horky č. 5; Antonín Tvarožek (Twarozky ??? pravopis), mistr sklenářský z Horky č. 40.\n??? Jan Turek z Horky č. 5 mohl být tentýž muž jako Jan Turek, rolník z Budy č. 5 (1855–1856); obce se liší, proto nejsou sloučeni.\n??? Poznámka na okraji zřejmě odkazuje na Bystré u Poličky; nebyla celá přečtena.\nSOA Praha, Zruč nad Sázavou 12, oddání 1830–1873, snímek 65, zápis 1: https://ebadatelna.soapraha.cz/d/9531/65",
+    "notesEn": "Parish research added 26 Dec 2026:\nMarried 18 Sep 1848 in the Horka chapel, after banns on 20 and 27 Aug and 3 Sep 1848. Both were Catholic and unmarried; the groom was 22 and the bride 23. Both fathers gave consent. The marriage papers were kept in the parish archive under register no. 6, 1848, item 136.\nWitnesses: Jan Turek, svobodník (freeholder) of Horka no. 5; Antonín Tvarožek (Twarozky ??? spelling), master glazier of Horka no. 40.\n??? Jan Turek of Horka no. 5 may be the same man as Jan Turek, farmer of Buda no. 5 (1855–1856); the villages differ, so they have not been merged.\n??? A marginal note apparently refers to Bystré near Polička; it was not fully read.\nSOA Praha, Zruč nad Sázavou 12, marriages 1830–1873, scan 65, entry 1: https://ebadatelna.soapraha.cz/d/9531/65"
   },
   {
     "id": "F059",
@@ -1425,7 +1429,8 @@
   {
     "id": "F072",
     "partners": [
-      "P181"
+      "P181",
+      "P317"
     ],
     "children": [
       "P149"
@@ -1435,8 +1440,11 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
-    ]
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
+    ],
+    "notes": "Matriční výzkum doplněný 26. 12. 2026:\nPotvrzeno křtem Anny Wagenknechtové v roce 1856: Jan Turek, rolník z Budy č. 5, a Barbora rozená Černíková byli rodiči Marie Anny (P149).",
+    "notesEn": "Parish research added 26 Dec 2026:\nConfirmed by Anna Wagenknechtová's 1856 baptism: Jan Turek, farmer of Buda no. 5, and Barbora née Černíková were the parents of Marie Anna (P149)."
   },
   {
     "id": "F073",
@@ -1469,8 +1477,12 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
-    ]
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
+    ],
+    "notes": "Matriční výzkum doplněný 26. 12. 2026:\nPotvrzeno matrikami z let 1848 a 1855: Jan Richter a Rosalie z Horního Třešňovce byli rodiči Jana Richtera (P150). ??? Rosaliino rodné příjmení zůstává neznámé.",
+    "notesEn": "Parish research added 26 Dec 2026:\nConfirmed by the 1848 and 1855 parish registers: Jan Richter and Rosalie of Horní Třešňovec were the parents of Jan Richter (P150). ??? Rosalie's maiden name remains unknown.",
+    "confidence": "confirmed"
   },
   {
     "id": "F075",
@@ -1906,7 +1918,9 @@
     ],
     "children": [
       "P294",
-      "P298"
+      "P298",
+      "P330",
+      "P331"
     ],
     "marriage": {
       "date": null,
@@ -1925,7 +1939,10 @@
       "FreeREG"
     ],
     "children": [
-      "P297"
+      "P297",
+      "P323",
+      "P324",
+      "P325"
     ],
     "marriage": {
       "date": null,
@@ -2007,5 +2024,100 @@
     "confidence": "probable",
     "notes": "Výzkum doplněný 26. 12. 2026:\nRodiče Anny podle křtu 8. 7. 1715 v Jemníkách (Pchery 01, snímek 54). Totožnost pokřtěné Anny s manželkou Josefa Landy vychází ze shody data a obce.",
     "notesEn": "Research added 26 Dec 2026:\nAnna's parents according to her baptism on 8 Jul 1715 at Jemníky (Pchery 01, scan 54). Identifying the baptised Anna with Josef Landa's wife rests on the matching date and village."
+  },
+  {
+    "id": "F103",
+    "sources": [
+      "SOA Praha parish registers"
+    ],
+    "children": [
+      "P151"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P313",
+      "P314"
+    ],
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Matriční výzkum doplněný 26. 12. 2026:\nJosef Suntych je potvrzeným otcem Marie Suntychové. Jméno její matky se v matrikách liší: Rosalia (1848) / Karolína ??? (1855).",
+    "notesEn": "Parish research added 26 Dec 2026:\nJosef Suntych is the confirmed father of Marie Suntychová. The registers differ on her mother's name: Rosalia (1848) / Karolína ??? (1855)."
+  },
+  {
+    "id": "F104",
+    "sources": [
+      "SOA Praha parish registers"
+    ],
+    "children": [
+      "P148"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P315",
+      "P316"
+    ],
+    "confidence": "confirmed"
+  },
+  {
+    "id": "F105",
+    "sources": [
+      "FreeCEN"
+    ],
+    "children": [
+      "P319",
+      "P321",
+      "P322"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P318"
+    ],
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Occupations and life stories added 26 Dec 2026:\n??? Brighton household of Eliza Dudman. Frank Dudman (P003) was also recorded as her son in 1861 and 1871. He remains shown under David Dudman and Ellen Moody as drawn on the original family chart; that chart link is doubtful ???."
+  },
+  {
+    "id": "F106",
+    "sources": [
+      "FreeCEN"
+    ],
+    "children": [],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P319",
+      "P320"
+    ],
+    "confidence": "uncertain ??? — see notes"
+  },
+  {
+    "id": "F107",
+    "sources": [
+      "FreeCEN"
+    ],
+    "children": [
+      "P328",
+      "P292",
+      "P329"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P326",
+      "P327"
+    ],
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Occupations and life stories added 26 Dec 2026:\n??? Probable parents of Evan Long (P292), inferred from the 1861 and 1871 Bitton censuses."
   }
 ]

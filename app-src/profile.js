@@ -154,7 +154,9 @@ function openProfile(pid, opts) {
   if (b) h += `<dt>Born</dt><dd>${esc(fmtDate(b))}${placeStr(p.birth.place)}${b.raw && fmtDate(b) !== b.raw ? ` <span class="asw">(as written: ${esc(b.raw)})</span>` : ''}</dd>`;
   else h += '<dt>Born</dt><dd><span class="asw">not recorded</span></dd>';
   if (d) h += `<dt>Died</dt><dd>${esc(fmtDate(d))}${placeStr(p.death.place)}${age != null ? ` <span class="asw">(aged about ${age})</span>` : ''}${d.raw && fmtDate(d) !== d.raw ? ` <span class="asw">(as written: ${esc(d.raw)})</span>` : ''}</dd>`;
+  h += renderOccupation(p);
   h += '</dl>';
+  h += renderHistoricalPhotos(p);
   // relationships
   h += '<h4>Family</h4>';
   const pars = parentFam[pid] ? FM.get(parentFam[pid]).partners.filter(x => x !== pid) : [];
@@ -163,6 +165,7 @@ function openProfile(pid, opts) {
     const sibs = FM.get(parentFam[pid]).children.filter(x => x !== pid);
     if (sibs.length) h += `<div class="rel"><small>Brothers &amp; sisters:</small> ${sibs.map(x => link(x)).join(', ')}</div>`;
   }
+  h += renderRelatedHistory(p);
   (famsOf[pid] || []).forEach(fid => {
     const f = FM.get(fid), other = f.partners.filter(x => x !== pid);
     const md = f.marriage && f.marriage.date ? parseDate(f.marriage.date) : null;
