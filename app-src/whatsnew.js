@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '26 Dec 2026', title: 'English / Czech switch for the whole site',
+    text: 'A compact EN | CZ switch in the top-right corner of the header now switches the whole site between English and Czech, including the tabs, search, profiles, maps, Fun facts, stories and What’s New. Your choice is remembered in this browser. The EN/CZ buttons on individual stories, village cards, notes and maps still switch just that one item. / Kompaktní přepínač EN | CZ v pravém horním rohu záhlaví nyní přepne celý web mezi angličtinou a češtinou, včetně záložek, vyhledávání, profilů, map, Zajímavostí, příběhů a sekce Co je nového. Vaše volba se v tomto prohlížeči zapamatuje. Tlačítka EN/CZ u jednotlivých příběhů, karet obcí, poznámek a map dál přepínají jen danou položku.',
+    titleCs: 'Přepínač angličtiny a češtiny pro celý web',
+    go: { tab: 'tree', top: true } },
   { date: '26 Dec 2026', title: 'Village histories, ancestral villages, new stories and clickable What’s New',
     text: 'New in Fun facts: the history of Jemníky from 1228 with 15 old photographs from the village chronicles and almanacs (also on the Jemníky Map), an Ancestral Czech villages showcase of the places where the Czech ancestors lived, with links to the ancestors from each village, the open family mystery “A first lady from Smečno?”, and Frank Dudman’s 1884 Artists at Home photographs. Stories now also appear on the profiles of the people involved. Every highlight in this list can be clicked to jump straight to it. / Nově v sekci Fun facts: historie Jemníků od roku 1228 s 15 starými fotografiemi z obecních kronik a almanachů (také na mapě Jemníků), přehled rodových českých obcí s odkazy na předky z každé obce, otevřená rodinná záhada „První dáma ze Smečna?“ a fotografie Franka Dudmana z knihy Artists at Home (1884). Příběhy se nově zobrazují i na profilech osob, kterých se týkají. Na každou novinku v tomto seznamu lze kliknout a přejít přímo k ní.',
     go: { tab: 'facts', anchor: 'village-stories' } },
@@ -184,7 +188,7 @@ function wnRender(d, err) {
     '<section class="wncard"><h3>Site updates &amp; research highlights</h3><ol class="wntl">' +
     WHATS_NEW_HIGHLIGHTS.map((h, i) => h.go
       ? '<li class="wnitem wnclick"><span class="wnicon" aria-hidden="true">\u2726</span><button type="button" class="wnbody wnopen" data-wnhl="' + i + '" title="Open this update / Otevřít tuto novinku">' +
-        '<span class="wntext"><b>' + esc(h.title) + '</b></span><span class="wndesc">' + esc(h.text) + '</span><span class="wnfoot"><span class="wnwhen">' + esc(h.date) + '</span><span class="wngo">Open → / Otevřít →</span></span></button></li>'
+        '<span class="wntext"><b' + (h.titleCs ? ' data-en="' + esc(h.title) + '" data-cs="' + esc(h.titleCs) + '"' : '') + '>' + esc(h.title) + '</b></span><span class="wndesc">' + esc(h.text) + '</span><span class="wnfoot"><span class="wnwhen">' + esc(h.date) + '</span><span class="wngo">Open → / Otevřít →</span></span></button></li>'
       : '<li class="wnitem"><span class="wnicon" aria-hidden="true">\u2726</span><div class="wnbody">' +
         '<div class="wntext"><b>' + esc(h.title) + '</b></div><div class="wndesc">' + esc(h.text) + '</div><div class="wnwhen">' + esc(h.date) + '</div></div></li>').join('') +
     '</ol></section>';

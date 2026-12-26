@@ -806,3 +806,30 @@ button.wnopen:hover .wngo{text-decoration:underline}
 .st-stories [hidden], .st-onmap [hidden], .st-profile [hidden]{display:none!important}
 .st-vnav .chip,.st-jump .chip,.st-links .chip,.st-more .chip{display:inline-flex;width:auto}
 .st-vnav div{line-height:2.1}
+
+/* Whole-site English / Czech switch, top-right of the header */
+.ft-topright{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+.ft-lang{display:inline-flex;align-items:center;gap:1px;border:1px solid #c9a46b;border-radius:16px;padding:2px;background:rgba(255,248,234,.10);flex:none}
+.ft-lang span{color:#c9a46b;font-size:12px;padding:0 1px}
+.ft-lang button{background:transparent;color:#fbeedb;border:0;border-radius:13px;padding:4px 8px;font:700 12px var(--sans);line-height:1.2;cursor:pointer;min-width:30px}
+.ft-lang button:hover{background:rgba(255,248,234,.22)}
+.ft-lang button.on{background:#f2d9a8;color:#4a2f21}
+.ft-lang button:focus-visible{outline:2px solid #f2d9a8;outline-offset:1px}
+.ft-topright .ft-acct{flex-wrap:nowrap}
+@media(max-width:700px){
+ .top{grid-template-columns:minmax(0,1fr) auto}
+ .top .brand{grid-column:1;grid-row:1}
+ .top .ft-topright{grid-column:2;grid-row:1;margin-left:0;align-self:center;gap:5px}
+ .top #sf-controls{grid-column:1/-1;grid-row:2}
+ .top .search{grid-column:1/-1;grid-row:3}
+ .ft-lang button{padding:4px 7px;font-size:11.5px;min-width:27px}
+ .ft-topright .ft-acct button{padding:5px 8px;font-size:11.5px}
+}
+@media(max-width:700px){
+ .top .brand>div{min-width:0}
+ .top .ft-topright{display:contents}
+ .top .ft-lang{grid-column:2;grid-row:1;justify-self:end;align-self:start;margin-top:2px}
+ .top .ft-acct{grid-column:1/-1;grid-row:2;justify-content:flex-end}
+ .top #sf-controls{grid-row:3}
+ .top .search{grid-row:4}
+}

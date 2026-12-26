@@ -44,7 +44,7 @@ for n in range(1, 6):
     b = base64.b64encode(open(root/f'app-src/scan{n}.jpg', 'rb').read()).decode()
     scans.append({'id': n, 'title': meta[n][0], 'desc': meta[n][1], 'img': 'data:image/jpeg;base64,' + b, 'html': md2html(sections[n][1])})
 data = {'people': people, 'families': families, 'scans': scans}
-JS_FILES = ['core', 'source_filter', 'tree', 'profile', 'photos', 'historical_media', 'jemniky_map', 'england_map', 'tabs', 'rest', 'edit', 'add_relative', 'records', 'admin', 'stories', 'whatsnew', 'main']
+JS_FILES = ['core', 'source_filter', 'tree', 'profile', 'photos', 'historical_media', 'jemniky_map', 'england_map', 'tabs', 'rest', 'edit', 'add_relative', 'records', 'admin', 'stories', 'whatsnew', 'main', 'i18n']
 js_body = ''.join(open(root/f'app-src/{f}.js', encoding='utf-8').read() + '\n' for f in JS_FILES)
 # Branch anchors (people the layout and the jump buttons look up by name) are pinned to their ids from the ORIGINAL dataset,
 # so that correcting a name in the app can never break the app.

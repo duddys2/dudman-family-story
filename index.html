@@ -29,10 +29,15 @@
 .ft-acct{display:flex;gap:6px;align-items:center}
 .ft-acct button{background:rgba(255,248,234,.12);color:#fbeedb;border:1px solid #c9a46b;border-radius:16px;padding:6px 11px;font:600 12.5px system-ui,sans-serif;cursor:pointer}
 .ft-acct button:hover{background:rgba(255,248,234,.25)}
+#ft-lang-auth{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:1100;display:inline-flex;align-items:center;gap:1px;border:1px solid #c9a46b;border-radius:16px;padding:2px;background:#fffaf0;box-shadow:0 4px 14px rgba(70,40,15,.15)}
+#ft-lang-auth span{color:#a98f70;font-size:12px;padding:0 1px}
+#ft-lang-auth button{width:auto;margin:0;background:transparent;color:#4a2f21;border:0;border-radius:13px;padding:5px 9px;font:700 12.5px system-ui,sans-serif;cursor:pointer}
+#ft-lang-auth button.on{background:#4a2f21;color:#fbeedb}
 </style>
 </head>
 <body>
 <div id="auth" role="dialog" aria-modal="true"><div class="box" id="authbox"></div></div>
+<div id="ft-lang-auth" role="group" aria-label="Language / Jazyk"><button type="button" data-l="en" lang="en">EN</button><span aria-hidden="true">|</span><button type="button" data-l="cz" lang="cs">CZ</button></div>
 <noscript>This private archive needs JavaScript.</noscript>
 <script>
 (function () {
@@ -151,6 +156,85 @@ async function loadApp() {
   }
 }
 
+
+/* Login screens follow the whole-site language (localStorage ft_lang), shared with the EN | CZ switch in the app header. */
+let AUTH_LANG = 'en';
+try { const v = localStorage.getItem('ft_lang'); if (v === 'cz' || v === 'cs') AUTH_LANG = 'cz'; } catch (_) {}
+const AUTH_CS = {
+  'Family Story': 'Rodinný příběh',
+  'A private family archive. Please log in with the name and password you were given.': 'Soukromý rodinný archiv. Přihlaste se prosím jménem a heslem, které jste dostali.',
+  'Name': 'Jméno', 'Password': 'Heslo', 'Log in': 'Přihlásit se',
+  'Login failed.': 'Přihlášení se nezdařilo.',
+  'Could not reach the server. Please check your connection and try again.': 'Server není dostupný. Zkontrolujte prosím připojení a zkuste to znovu.',
+  'Could not reach the server. Please try again.': 'Server není dostupný. Zkuste to prosím znovu.',
+  'Choose your own password': 'Zvolte si vlastní heslo', 'Change password': 'Změnit heslo',
+  'Set a new password for your account.': 'Nastavte si nové heslo ke svému účtu.',
+  'Current password': 'Současné heslo', 'New password': 'Nové heslo', 'New password again': 'Nové heslo znovu',
+  'At least 8 characters': 'Alespoň 8 znaků', 'Must not be or contain “admin”': 'Nesmí být ani obsahovat „admin“', 'Must not be your name': 'Nesmí být vaše jméno',
+  'Save new password': 'Uložit nové heslo', 'Cancel': 'Zrušit', 'Log out': 'Odhlásit se',
+  'The two new passwords do not match.': 'Nová hesla se neshodují.',
+  'The new password must be at least 8 characters.': 'Nové heslo musí mít alespoň 8 znaků.',
+  'The new password cannot contain “admin”.': 'Nové heslo nesmí obsahovat „admin“.',
+  'Could not change the password.': 'Heslo se nepodařilo změnit.',
+  'Please log in again.': 'Přihlaste se prosím znovu.', 'Please log in.': 'Přihlaste se prosím.',
+  'Password changed.': 'Heslo bylo změněno.',
+  'Could not load the archive. Please try again.': 'Archiv se nepodařilo načíst. Zkuste to prosím znovu.',
+  'Opening the archive…': 'Otevírání archivu…', 'Loading the family records': 'Načítání rodinných záznamů',
+  'Loading Dad’s scans': 'Načítání tátových skenů'
+};
+const AUTH_PAT = [
+  [/^Welcome(?:, (.+))?! Before you continue, please replace the starter password with one only you know\.$/, m => 'Vítejte' + (m[1] ? ', ' + m[1] : '') + '! Než budete pokračovat, nahraďte prosím počáteční heslo takovým, které znáte jen vy.'],
+  [/^Signed in as (.+)$/, m => 'Přihlášen(a) jako ' + m[1]]
+];
+function authTr(t) {
+  if (AUTH_LANG !== 'cz' || !t) return t;
+  const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(t); const core = m[2];
+  if (Object.prototype.hasOwnProperty.call(AUTH_CS, core)) return m[1] + AUTH_CS[core] + m[3];
+  for (const [re, fn] of AUTH_PAT) { const x = re.exec(core); if (x) return m[1] + fn(x) + m[3]; }
+  return t;
+}
+const authOrig = new WeakMap();
+function authApply() {
+  const roots = [document.getElementById('auth'), document.querySelector('.ft-acct')].filter(Boolean);
+  roots.forEach(root => {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) {
+      let rec = authOrig.get(n);
+      if (!rec || (n.nodeValue !== rec.a)) rec = { o: n.nodeValue };
+      const want = authTr(rec.o);
+      if (n.nodeValue !== want) n.nodeValue = want;
+      rec.a = want; authOrig.set(n, rec);
+    }
+    root.querySelectorAll('[title]').forEach(el => {
+      let rec = authOrig.get(el);
+      const cur = el.getAttribute('title');
+      if (!rec || cur !== rec.a) rec = { o: cur };
+      const want = authTr(rec.o);
+      if (cur !== want) el.setAttribute('title', want);
+      rec.a = want; authOrig.set(el, rec);
+    });
+  });
+  document.querySelectorAll('.ft-lang button, #ft-lang-auth button').forEach(b => {
+    const l = b.dataset.ftLang || b.dataset.l; const on = l === AUTH_LANG;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const la = document.getElementById('ft-lang-auth');
+  if (la) la.style.display = document.getElementById('auth').style.display === 'none' ? 'none' : 'inline-flex';
+  document.documentElement.lang = AUTH_LANG === 'cz' ? 'cs' : 'en';
+}
+function authSetLang(l) {
+  AUTH_LANG = l === 'cz' ? 'cz' : 'en';
+  try { localStorage.setItem('ft_lang', AUTH_LANG); } catch (_) {}
+  if (typeof window.ftSetLang === 'function' && document.querySelector('header.top')) window.ftSetLang(AUTH_LANG);
+  authApply();
+}
+document.getElementById('ft-lang-auth').addEventListener('click', e => { const b = e.target.closest('button[data-l]'); if (b) authSetLang(b.dataset.l); });
+window.addEventListener('ft-lang', e => { AUTH_LANG = e.detail === 'cz' ? 'cz' : 'en'; authApply(); });
+let authPending = false;
+new MutationObserver(() => {
+  if (authPending) return; authPending = true;
+  requestAnimationFrame(() => { authPending = false; authApply(); });
+}).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['style', 'title'] });
 (async function start() {
   const t = localStorage.getItem(TOKEN_KEY);
   if (!t) return showLogin();
