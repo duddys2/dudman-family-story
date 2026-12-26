@@ -1,0 +1,1710 @@
+[
+  {
+    "id": "F001",
+    "notes": "Horizontal line under David & Ellen spans row 2, with a downward tick at its left end near Frank Leslie.",
+    "sources": [
+      "Dad's scan 1"
+    ],
+    "children": [
+      "P003",
+      "P005",
+      "P006",
+      "P007"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P001",
+      "P002"
+    ],
+    "confidence": "Frank Leslie: probable. John, David (1872) and Sarah: uncertain (position only)"
+  },
+  {
+    "id": "F002",
+    "notes": "Vertical line from row 2 down to the horizontal bar above row 3, which has downward ticks over Frank Harold, Norman and the right end.",
+    "sources": [
+      "Dad's scan 1"
+    ],
+    "children": [
+      "P008",
+      "P010",
+      "P012",
+      "P013",
+      "P014"
+    ],
+    "marriage": {
+      "date": "6.1.1877",
+      "place": null
+    },
+    "partners": [
+      "P003",
+      "P004"
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "F003",
+    "sources": [
+      "Dad's scan 1"
+    ],
+    "children": [],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P010",
+      "P011"
+    ],
+    "confidence": "uncertain"
+  },
+  {
+    "id": "F004",
+    "notes": "Vertical line from Frank Harold & Emily drops to the bar above row 4. Children's middle names Fraser (mother) and Spencer (grandmother) support this.",
+    "sources": [
+      "Dad's scan 1"
+    ],
+    "children": [
+      "P015",
+      "P017",
+      "P019",
+      "P020",
+      "P022"
+    ],
+    "marriage": {
+      "date": "25.12.1900",
+      "place": null
+    },
+    "partners": [
+      "P008",
+      "P009"
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "F005",
+    "notes": "'no children'.",
+    "sources": [
+      "Dad's scan 1"
+    ],
+    "children": [],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P015",
+      "P016"
+    ]
+  },
+  {
+    "id": "F006",
+    "notes": "Vertical line from below Charles Spencer & Maude lands on the bar over John, Anne and David.",
+    "sources": [
+      "Dad's scan 1"
+    ],
+    "children": [
+      "P024",
+      "P026",
+      "P028"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P017",
+      "P018"
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "F007",
+    "sources": [
+      "Dad's scan 1"
+    ],
+    "children": [],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P024",
+      "P025"
+    ]
+  },
+  {
+    "id": "F008",
+    "sources": [
+      "Dad's scan 1"
+    ],
+    "children": [
+      "P030",
+      "P032",
+      "P033"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P026",
+      "P027"
+    ]
+  },
+  {
+    "id": "F009",
+    "sources": [
+      "Dad's scan 1"
+    ],
+    "children": [],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P028",
+      "P029"
+    ]
+  },
+  {
+    "id": "F010",
+    "sources": [
+      "Dad's scan 1"
+    ],
+    "children": [
+      "P034",
+      "P035",
+      "P036",
+      "P037"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P030",
+      "P031"
+    ]
+  },
+  {
+    "id": "F011",
+    "notes": "Paternal grandparents of Keith. Sibling bar under them has a solid bracket over Roy and Joan; horizontal dashes above Robert Charles; a dashed vertical continues down and steps left to Alan George at the bottom. MFT9 family F5: Robert + Elizabeth → Joan, Robert, Alan.",
+    "sources": [
+      "Dad's scan 1",
+      "Dad's scan 3",
+      "Dad's scan 4",
+      "MFT9 file",
+      "Keith",
+      "FreeBMD"
+    ],
+    "children": [
+      "P038",
+      "P039",
+      "P041",
+      "P062"
+    ],
+    "marriage": {
+      "date": "4.12.1937",
+      "place": null
+    },
+    "partners": [
+      "P020",
+      "P021"
+    ],
+    "conflicts": [
+      "Marriage date: scans 1 and 4 'm 4.12.1937' vs FreeBMD Q4 1936 Barnet."
+    ],
+    "confidence": "confirmed",
+    "publicRecords": [
+      {
+        "event": "Marriage registered",
+        "detail": "Q4 1936, Barnet (scans say 4.12.1937).",
+        "source": "FreeBMD",
+        "confidence": "probable"
+      }
+    ]
+  },
+  {
+    "id": "F012",
+    "notes": "Solid vertical from Frederick Alexander down to William m Kay Anne.",
+    "sources": [
+      "Dad's scan 1"
+    ],
+    "children": [
+      "P058"
+    ],
+    "marriage": {
+      "date": "7.11.1942",
+      "place": null
+    },
+    "partners": [
+      "P022",
+      "P023"
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "F013",
+    "sources": [
+      "Dad's scan 1"
+    ],
+    "children": [
+      "P060",
+      "P061"
+    ],
+    "marriage": {
+      "date": "3.1.1970",
+      "place": null
+    },
+    "partners": [
+      "P058",
+      "P059"
+    ]
+  },
+  {
+    "id": "F014",
+    "sources": [
+      "Dad's scan 1",
+      "Dad's scan 4",
+      "MFT9 file"
+    ],
+    "children": [
+      "P043",
+      "P047",
+      "P051"
+    ],
+    "marriage": {
+      "date": "4.6.1960",
+      "place": null
+    },
+    "partners": [
+      "P040",
+      "P039"
+    ]
+  },
+  {
+    "id": "F015",
+    "sources": [
+      "Dad's scan 4"
+    ],
+    "children": [
+      "P045",
+      "P046"
+    ],
+    "marriage": {
+      "date": "25.8.1983",
+      "place": null
+    },
+    "partners": [
+      "P043",
+      "P044"
+    ]
+  },
+  {
+    "id": "F016",
+    "sources": [
+      "Dad's scan 4"
+    ],
+    "children": [
+      "P049",
+      "P050"
+    ],
+    "marriage": {
+      "date": "15.7.1989",
+      "place": null
+    },
+    "partners": [
+      "P047",
+      "P048"
+    ]
+  },
+  {
+    "id": "F017",
+    "sources": [
+      "Dad's scan 1",
+      "Dad's scan 3",
+      "MFT9 file"
+    ],
+    "children": [
+      "P052",
+      "P055"
+    ],
+    "divorced": "1970 ? (scan 1)",
+    "marriage": {
+      "date": "26.6.1965",
+      "place": null
+    },
+    "partners": [
+      "P041",
+      "P042"
+    ],
+    "conflicts": [
+      "Scan 3 writes 'd 1970/2'"
+    ]
+  },
+  {
+    "id": "F018",
+    "sources": [
+      "Dad's scan 3"
+    ],
+    "children": [
+      "P054"
+    ],
+    "marriage": {
+      "date": "20.6.1987",
+      "place": null
+    },
+    "partners": [
+      "P052",
+      "P053"
+    ]
+  },
+  {
+    "id": "F019",
+    "sources": [
+      "Dad's scan 3"
+    ],
+    "children": [
+      "P057"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P055",
+      "P056"
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "F020",
+    "notes": "FreeBMD: Alan George Dudman m. Hilary M. Gilbert Q2 1970 Hatfield (confirmed), consistent with scan 'm 27.6.1970'. Mum's photo album caption 'HILARY & DAD 17-6-1970' gives 17 June 1970; Dad's scan read as 27.6.1970 (kept as conflict). Both fit FreeBMD Q2 1970.",
+    "sources": [
+      "Dad's scan 1",
+      "Dad's scan 2",
+      "Dad's scan 3",
+      "MFT9 file",
+      "Keith",
+      "FreeBMD",
+      "Mum’s photo album (caption)"
+    ],
+    "children": [
+      "P072",
+      "P075",
+      "P076"
+    ],
+    "divorced": "yes (scan 1)",
+    "marriage": {
+      "date": "17.6.1970",
+      "place": "Hatfield (registration district)"
+    },
+    "partners": [
+      "P062",
+      "P063"
+    ],
+    "conflicts": [
+      "Wedding day: Mum's photo album says 17.6.1970; Dad's scan read as 27.6.1970."
+    ],
+    "confidence": "confirmed",
+    "publicRecords": [
+      {
+        "event": "Marriage registered",
+        "detail": "Q2 1970, Hatfield.",
+        "source": "FreeBMD",
+        "confidence": "confirmed"
+      }
+    ]
+  },
+  {
+    "id": "F021",
+    "sources": [
+      "Dad's scan 2",
+      "Dad's scan 3"
+    ],
+    "children": [],
+    "divorced": "yes (scan 2 '(divorced)')",
+    "marriage": {
+      "date": "29.4.1989",
+      "place": null
+    },
+    "partners": [
+      "P062",
+      "P064"
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "F022",
+    "sources": [
+      "Dad's scan 2"
+    ],
+    "children": [
+      "P067",
+      "P069"
+    ],
+    "marriage": {
+      "date": "4.2.1971",
+      "place": null
+    },
+    "partners": [
+      "P065",
+      "P066"
+    ]
+  },
+  {
+    "id": "F023",
+    "notes": "Gemma's husband Keith Gladwin (scan 2 was misread as 'Kathy'); the two children are linked by lines below Gemma.",
+    "sources": [
+      "Dad's scan 2",
+      "Keith"
+    ],
+    "children": [
+      "P070",
+      "P071"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P067",
+      "P068"
+    ],
+    "confidence": "uncertain"
+  },
+  {
+    "id": "F024",
+    "sources": [
+      "MFT9 file"
+    ],
+    "children": [
+      "P074"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P072",
+      "P073"
+    ]
+  },
+  {
+    "id": "F025",
+    "notes": "Keith says married 2000; scan 2 'mar 8 Sept 2000'.",
+    "sources": [
+      "Dad's scan 2",
+      "MFT9 file",
+      "Keith",
+      "Mum’s scan 5"
+    ],
+    "children": [
+      "P078",
+      "P079",
+      "P080"
+    ],
+    "marriage": {
+      "date": "8.9.2000",
+      "place": null
+    },
+    "partners": [
+      "P075",
+      "P077"
+    ],
+    "confidence": "confirmed"
+  },
+  {
+    "id": "F026",
+    "sources": [
+      "Dad's scan 2",
+      "MFT9 file",
+      "Mum’s scan 5"
+    ],
+    "children": [
+      "P082",
+      "P083"
+    ],
+    "marriage": {
+      "date": "19.6.2004",
+      "place": null
+    },
+    "partners": [
+      "P076",
+      "P081"
+    ]
+  },
+  {
+    "id": "F027",
+    "sources": [
+      "MFT9 file",
+      "Keith"
+    ],
+    "children": [
+      "P077",
+      "P086"
+    ],
+    "divorced": "yes (Keith)",
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P084",
+      "P085"
+    ]
+  },
+  {
+    "id": "F028",
+    "sources": [
+      "MFT9 file",
+      "Keith"
+    ],
+    "children": [
+      "P089",
+      "P088"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P086",
+      "P087"
+    ]
+  },
+  {
+    "id": "F029",
+    "notes": "FreeBMD: Cyril H. Gilbert m. Watson Q1 1938 Brentford (likely). Mum's photo album: wedding photo captioned '5th March 1938 Northolt Church' (Hollywood Studios, S. Harrow). Keith Dudman (9 Dec 2026): photo of Cyril and May at their 50th wedding anniversary (c. 5 March 1988, provisional, inferred from the 5.3.1938 marriage).",
+    "sources": [
+      "MFT9 file",
+      "Keith",
+      "FreeBMD",
+      "Mum’s scan 5",
+      "Mum’s photo album (caption)"
+    ],
+    "children": [
+      "P092",
+      "P063"
+    ],
+    "marriage": {
+      "date": "5.3.1938",
+      "place": "Northolt Church (Middlesex)"
+    },
+    "partners": [
+      "P090",
+      "P091"
+    ],
+    "confidence": "confirmed",
+    "publicRecords": [
+      {
+        "event": "Marriage registered",
+        "detail": "Q1 1938, Brentford.",
+        "source": "FreeBMD",
+        "confidence": "likely"
+      }
+    ]
+  },
+  {
+    "id": "F030",
+    "notes": "MFT9 lists only Deirdre as parent.",
+    "sources": [
+      "MFT9 file"
+    ],
+    "children": [
+      "P093",
+      "P094"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P092"
+    ]
+  },
+  {
+    "id": "F031",
+    "notes": "MFT9 lists only Malcom as parent.",
+    "sources": [
+      "MFT9 file"
+    ],
+    "children": [
+      "P095"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P094"
+    ]
+  },
+  {
+    "id": "F032",
+    "sources": [
+      "MFT9 file",
+      "Keith"
+    ],
+    "children": [],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P096",
+      "P063"
+    ]
+  },
+  {
+    "id": "F033",
+    "sources": [
+      "MFT9 file"
+    ],
+    "children": [
+      "P096"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P098"
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "F034",
+    "sources": [
+      "MFT9 file"
+    ],
+    "children": [
+      "P099",
+      "P100",
+      "P101",
+      "P102"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P096",
+      "P097"
+    ]
+  },
+  {
+    "id": "F035",
+    "notes": null,
+    "sources": [
+      "Mum’s scan 5"
+    ],
+    "children": [
+      "P115"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P113",
+      "P114"
+    ],
+    "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)"
+  },
+  {
+    "id": "F036",
+    "notes": "Only Augustus is shown as parent; no wife is drawn.",
+    "sources": [
+      "Mum’s scan 5"
+    ],
+    "children": [
+      "P116"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P115"
+    ],
+    "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)"
+  },
+  {
+    "id": "F037",
+    "notes": null,
+    "sources": [
+      "Mum’s scan 5"
+    ],
+    "children": [
+      "P117"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P118",
+      "P119"
+    ],
+    "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)"
+  },
+  {
+    "id": "F038",
+    "notes": "Children in the order drawn on the chart: George (1907), Lillian May (1911), Mabel Constance (1913).",
+    "sources": [
+      "Mum’s scan 5"
+    ],
+    "children": [
+      "P124",
+      "P120",
+      "P091"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P116",
+      "P117"
+    ],
+    "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)"
+  },
+  {
+    "id": "F039",
+    "notes": null,
+    "sources": [
+      "Mum’s scan 5"
+    ],
+    "children": [
+      "P109"
+    ],
+    "marriage": {
+      "date": "22.12.1887",
+      "place": null
+    },
+    "partners": [
+      "P107",
+      "P108"
+    ],
+    "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)"
+  },
+  {
+    "id": "F040",
+    "notes": null,
+    "sources": [
+      "Mum’s scan 5"
+    ],
+    "children": [
+      "P110"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P111",
+      "P112"
+    ],
+    "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)"
+  },
+  {
+    "id": "F041",
+    "notes": null,
+    "sources": [
+      "Mum’s scan 5"
+    ],
+    "children": [
+      "P090"
+    ],
+    "marriage": {
+      "date": "4.4.1908",
+      "place": null
+    },
+    "partners": [
+      "P109",
+      "P110"
+    ],
+    "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)"
+  },
+  {
+    "id": "F042",
+    "notes": null,
+    "sources": [
+      "Mum’s scan 5"
+    ],
+    "children": [
+      "P122"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P120",
+      "P121"
+    ],
+    "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)"
+  },
+  {
+    "id": "F043",
+    "notes": "Only Rita is shown as parent; “HEROD” is written beside Maya and may be Rita’s husband.",
+    "sources": [
+      "Mum’s scan 5"
+    ],
+    "children": [
+      "P123"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P122"
+    ],
+    "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)"
+  },
+  {
+    "id": "F044",
+    "notes": null,
+    "sources": [
+      "Mum’s scan 5"
+    ],
+    "children": [
+      "P126",
+      "P127"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P124",
+      "P125"
+    ],
+    "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)"
+  },
+  {
+    "id": "F045",
+    "notes": "Marriage written “4 8 …”: the year is cut off at the edge of the photo.",
+    "sources": [
+      "Mum’s scan 5"
+    ],
+    "children": [
+      "P129"
+    ],
+    "marriage": {
+      "date": "4.8.",
+      "place": null
+    },
+    "partners": [
+      "P127",
+      "P128"
+    ],
+    "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)"
+  },
+  {
+    "id": "F046",
+    "notes": "Alan's third marriage (1st Hilary Gilbert 1970, 2nd Susan 1989). Wife known as Chris; year 2002 from Keith. Exact date and place unknown.",
+    "sources": [
+      "Keith"
+    ],
+    "children": [],
+    "marriage": {
+      "date": "2002",
+      "place": null
+    },
+    "partners": [
+      "P062",
+      "P065"
+    ],
+    "confidence": "confirmed (Keith)"
+  },
+  {
+    "id": "F047",
+    "notes": null,
+    "sources": [
+      "Added by Alan Dudman"
+    ],
+    "children": [
+      "P103"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P130"
+    ],
+    "confidence": null
+  },
+  {
+    "id": "F048",
+    "notes": null,
+    "sources": [
+      "Added by Alan Dudman"
+    ],
+    "children": [
+      "P131"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P069"
+    ],
+    "confidence": null
+  },
+  {
+    "id": "F049",
+    "partners": [
+      "P132",
+      "P133"
+    ],
+    "children": [
+      "P084",
+      "P144",
+      "P179"
+    ],
+    "marriage": {
+      "date": "7.2.1948",
+      "place": "Pchery"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F050",
+    "partners": [
+      "P135",
+      "P134"
+    ],
+    "children": [
+      "P133",
+      "P170"
+    ],
+    "marriage": {
+      "date": "23.2.1924",
+      "place": "Pchery"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F051",
+    "partners": [
+      "P136",
+      "P137"
+    ],
+    "children": [
+      "P135",
+      "P238",
+      "P239",
+      "P252",
+      "P253",
+      "P254"
+    ],
+    "marriage": {
+      "date": "18.11.1893",
+      "place": "Motyčín"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F052",
+    "partners": [
+      "P138",
+      "P140"
+    ],
+    "children": [
+      "P134",
+      "P174",
+      "P262"
+    ],
+    "marriage": {
+      "date": "21.10.1901",
+      "place": "Jedomělice"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F053",
+    "partners": [
+      "P139",
+      "P145"
+    ],
+    "children": [
+      "P132",
+      "P141",
+      "P142",
+      "P143"
+    ],
+    "marriage": {
+      "date": "2.6.1919",
+      "place": "Banín, Neubielau 2, Polička"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ],
+    "notes": "Oddáni 2. června 1919 ve farním kostele v Baníně (Bohnau), SOA Hradec Králové sign. M-16 8435, str. 25, fol. 22, záznam 2. Oddávající kněz: František Horáček. Svědci: Josef Heger (domkař v Baníně č. 103) a Franz Killer (tovární dělník v Baníně č. 60). Ohlášky v Baníně a Bělé nad Svitavou 25. a 29. května a 1. června 1919.\nOdkaz (O): https://aron.vychodoceskearchivy.cz/apu/46753b15-d86f-410d-8757-08efe4f32d54/dao/46753b15-d86f-410d-8757-08efe4f32d54/file/70719735-00fb-4b45-b3f2-39d9c8396ba2",
+    "notesEn": "Married 2 June 1919 at the parish church in Banín (Bohnau), SOA Hradec Králové call no. M-16 8435, p. 25, fol. 22, entry 2. Officiating priest: František Horáček. Witnesses: Josef Heger (cottager, Banín no. 103) and Franz Killer (factory worker, Banín no. 60). Banns called in Banín and Bělá nad Svitavou on 25 & 29 May and 1 June 1919.\nArchive link (Marriage): https://aron.vychodoceskearchivy.cz/apu/46753b15-d86f-410d-8757-08efe4f32d54/dao/46753b15-d86f-410d-8757-08efe4f32d54/file/70719735-00fb-4b45-b3f2-39d9c8396ba2"
+  },
+  {
+    "id": "F054",
+    "partners": [
+      "P240",
+      "P142"
+    ],
+    "children": [
+      "P233",
+      "P234"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F055",
+    "partners": [
+      "P231",
+      "P143"
+    ],
+    "children": [
+      "P232"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F056",
+    "partners": [
+      "P146",
+      "P147"
+    ],
+    "children": [
+      "P139",
+      "P244",
+      "P245"
+    ],
+    "marriage": {
+      "date": "17.11.1879",
+      "place": "Pohled"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ],
+    "notes": "Oddáni 17.11.1879 v Pohledu č. 1, hejtmanství Ledečské (matrika Zruč nad Sázavou 26, str. 154). Ženich 24 let, nevěsta 23 let.",
+    "notesEn": "Married 17 Nov 1879 at Pohled no. 1, Ledeč district (Zruč nad Sázavou register book 26, p. 154). Groom aged 24, bride aged 23."
+  },
+  {
+    "id": "F057",
+    "partners": [
+      "P148",
+      "P149"
+    ],
+    "children": [
+      "P147"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F058",
+    "partners": [
+      "P150",
+      "P151"
+    ],
+    "children": [
+      "P146",
+      "P241",
+      "P242",
+      "P243",
+      "P246"
+    ],
+    "marriage": {
+      "date": "18.9.1848",
+      "place": "Horka II"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F059",
+    "partners": [
+      "P152",
+      "P153"
+    ],
+    "children": [
+      "P145",
+      "P156",
+      "P157"
+    ],
+    "marriage": {
+      "date": "6.7.1885",
+      "place": "Banín 60"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F060",
+    "partners": [
+      "P154",
+      "P180"
+    ],
+    "children": [
+      "P152"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F061",
+    "partners": [
+      "P155",
+      "P190"
+    ],
+    "children": [
+      "P180"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F062",
+    "partners": [
+      "P158",
+      "P161"
+    ],
+    "children": [
+      "P138",
+      "P166",
+      "P255",
+      "P256",
+      "P257",
+      "P258",
+      "P259",
+      "P260",
+      "P261",
+      "P263"
+    ],
+    "marriage": {
+      "date": "23.11.1869",
+      "place": "Jemníky 7, 8"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F063",
+    "partners": [
+      "P159",
+      "P160"
+    ],
+    "children": [
+      "P158"
+    ],
+    "marriage": {
+      "date": "2.3.1835",
+      "place": null
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F064",
+    "partners": [
+      "P162",
+      "P163"
+    ],
+    "children": [
+      "P161"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F065",
+    "partners": [
+      "P164",
+      "P165"
+    ],
+    "children": [
+      "P140",
+      "P172",
+      "P173",
+      "P175",
+      "P176",
+      "P177",
+      "P178"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F066",
+    "partners": [
+      "P210",
+      "P166"
+    ],
+    "children": [
+      "P220"
+    ],
+    "marriage": {
+      "date": "15.11.1909",
+      "place": "Jemníky 35"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F067",
+    "partners": [
+      "P209",
+      "P167"
+    ],
+    "children": [
+      "P159",
+      "P208",
+      "P211",
+      "P212"
+    ],
+    "marriage": {
+      "date": "4.9.1804",
+      "place": "Slatina"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F068",
+    "partners": [
+      "P213",
+      "P167"
+    ],
+    "children": [],
+    "marriage": {
+      "date": "8.11.1814",
+      "place": "Jemníky 7"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F069",
+    "partners": [
+      "P168",
+      "P169"
+    ],
+    "children": [
+      "P160"
+    ],
+    "marriage": {
+      "date": "18.6.1789",
+      "place": "Jemníky"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F070",
+    "partners": [
+      "P170",
+      "P235"
+    ],
+    "children": [
+      "P236",
+      "P237"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F071",
+    "partners": [
+      "P171",
+      "P222"
+    ],
+    "children": [
+      "P137"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F072",
+    "partners": [
+      "P181"
+    ],
+    "children": [
+      "P149"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F073",
+    "partners": [
+      "P182",
+      "P189"
+    ],
+    "children": [
+      "P153"
+    ],
+    "marriage": {
+      "date": "3.6.1856",
+      "place": "Banín 78"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F074",
+    "partners": [
+      "P183",
+      "P184"
+    ],
+    "children": [
+      "P150"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F075",
+    "partners": [
+      "P185",
+      "P186"
+    ],
+    "children": [
+      "P154"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F076",
+    "partners": [
+      "P187",
+      "P188"
+    ],
+    "children": [
+      "P136",
+      "P229",
+      "P230"
+    ],
+    "marriage": {
+      "date": null,
+      "place": "Praha ?"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F077",
+    "partners": [
+      "P191",
+      "P192"
+    ],
+    "children": [
+      "P182"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F078",
+    "partners": [
+      "P193",
+      "P194"
+    ],
+    "children": [
+      "P189"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F079",
+    "partners": [
+      "P195",
+      "P196"
+    ],
+    "children": [
+      "P164"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F080",
+    "partners": [
+      "P197",
+      "P198"
+    ],
+    "children": [
+      "P165"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F081",
+    "partners": [
+      "P199",
+      "P200"
+    ],
+    "children": [
+      "P201",
+      "P202",
+      "P203",
+      "P204",
+      "P205",
+      "P206",
+      "P209",
+      "P214"
+    ],
+    "marriage": {
+      "date": "1.2.1774",
+      "place": "Jemníky 7"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F082",
+    "partners": [
+      "P215",
+      "P218"
+    ],
+    "children": [
+      "P199",
+      "P219"
+    ],
+    "marriage": {
+      "date": "21.5.1736",
+      "place": "Jemníky"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F083",
+    "partners": [
+      "P216",
+      "P217"
+    ],
+    "children": [
+      "P215"
+    ],
+    "marriage": {
+      "date": "12.9.1706",
+      "place": "Vinařice"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F084",
+    "partners": [
+      "P221",
+      "P220"
+    ],
+    "children": [],
+    "marriage": {
+      "date": "11.11.1935",
+      "place": "Pchery"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F085",
+    "partners": [
+      "P223",
+      "P224"
+    ],
+    "children": [
+      "P222"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F086",
+    "partners": [
+      "P225"
+    ],
+    "children": [
+      "P188"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F087",
+    "partners": [
+      "P226",
+      "P227"
+    ],
+    "children": [
+      "P187",
+      "P228"
+    ],
+    "marriage": {
+      "date": "8.8.1837",
+      "place": "Hnidousy"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F088",
+    "partners": [
+      "P246",
+      "P247"
+    ],
+    "children": [
+      "P248",
+      "P249"
+    ],
+    "marriage": {
+      "date": "24.9.1877",
+      "place": "Chabeřice"
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  },
+  {
+    "id": "F089",
+    "partners": [
+      "P250",
+      "P251"
+    ],
+    "children": [
+      "P226"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "sources": [
+      "Milan Richter's family tree (2026)"
+    ]
+  }
+]

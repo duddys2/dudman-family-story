@@ -1,0 +1,485 @@
+/* ================= Tree layout ================= */
+const CW = 156, CH = 66, ROWH = 158, TOPY = 90, COLW = 270, LEFTX = 440;
+// Orientation: 'v' = generations run top-to-bottom (default), 'h' = generations run left-to-right (cards stay upright).
+// The layout works in an abstract (spread, generation) space; addCard maps it onto x/y for the chosen orientation.
+let ORIENT = 'v';
+try { if (localStorage.getItem('ft_tree_orient') === 'h') ORIENT = 'h'; } catch (_) {}
+const isH = () => ORIENT === 'h';
+let SW = CW, SPG = 46, SIBG = 24, FAMG = 54, TREEGAP = 170; // SW = how much room a card needs along the "spread" axis
+function applyMetrics() { if (isH()) { SW = 112; SPG = 10; SIBG = 6; FAMG = 26; TREEGAP = 90; } else { SW = CW; SPG = 46; SIBG = 24; FAMG = 54; TREEGAP = 170; } }
+applyMetrics();
+const TREES = {
+  dudman:   { label: 'Dudman family (Keith\u2019s father\u2019s side)', color: '#b4532f' },
+  gilbert:  { label: 'Gilbert & Watson (Keith\u2019s mother\u2019s side)', color: '#2f6b66' },
+  tims:     { label: 'Tims (Hilary\u2019s second husband\u2019s family)', color: '#b8862b' },
+  richter:  { label: 'Richter (Simona\u2019s side)', color: '#7b4b78' },
+  moriarty: { label: 'Moriarty & Gladwin (from Dad\u2019s extras sheet)', color: '#5c6f8f' },
+  other:    { label: 'Names with no clear link yet', color: '#8a8a80' }
+};
+// Gilbert & Watson branch: once Dad's scan 5 (the Gilbert-Watson chart) is merged, the branch is drawn from its four oldest couples
+// (ids are fixed, so renaming anyone never breaks the layout); before that, from Cyril as before.
+const G5_ROOTS = [['P107', 6], ['P111', 6], ['P113', 5], ['P118', 6]];
+const gilbertRoots = G5_ROOTS.every(([id]) => P.has(id)) ? G5_ROOTS.map(([id, row]) => ({ tree: 'gilbert', pid: id, row })) : [{ tree: 'gilbert', pid: findP('Cyril', 'Gilbert').id, row: 8 }];
+const R_ROOTS = [['P216', 0], ['P168', 3], ['P250', 3], ['P183', 4], ['P181', 4], ['P185', 4], ['P155', 4], ['P191', 4], ['P193', 4], ['P162', 4], ['P195', 4], ['P197', 4], ['P223', 4], ['P225', 4]];
+const richterRoots = R_ROOTS.every(([id]) => P.has(id)) ? R_ROOTS.map(([id, row]) => ({ tree: 'richter', pid: id, row })) : [{ tree: 'richter', pid: findP('Milan', 'Richter').id, row: 9 }];
+const ROOTS = [
+  { tree: 'dudman', pid: findP('David', 'Dudman').id, row: 5 },
+  ...gilbertRoots,
+  { tree: 'tims', pid: findP('Gladis').id, row: 8 },
+  ...richterRoots,
+  { tree: 'moriarty', pid: findP('Christine', 'Moriarty').id, row: 9 }
+];
+// Layout-only view of parentFam (lpf): a parent family that no branch root can reach (e.g. a newly added parent, or a sibling group
+// that has no parents yet) must not hide its children from the layout, so those people are drawn as ordinary unlinked cards instead.
+// The relationship data itself (parentFam) is untouched, so profiles and "How are we related?" still see the real links.
+const lpf = Object.assign({}, parentFam);
+const owner = {};
+function computeOwners() {
+  D.families.forEach(f => {
+    const wp = f.partners.filter(id => lpf[id]);
+    if (wp.length === 0) owner[f.id] = null;
+    else if (wp.length === 1) owner[f.id] = wp[0];
+    else owner[f.id] = wp.find(id => P.get(id).gender === 'M') || wp[0];
+  });
+  // root families are owned by the chosen root person (or by the male/first partner)
+  D.families.forEach(f => {
+    if (owner[f.id] !== null) return;
+    const root = ROOTS.find(r => f.partners.includes(r.pid));
+    owner[f.id] = root ? root.pid : (f.partners.find(id => P.get(id).gender === 'M') || f.partners[0]);
+  });
+}
+function reachablePrimaries() {
+  const seen = new Set();
+  const walk = pid => { if (seen.has(pid)) return; seen.add(pid); (famsOf[pid] || []).forEach(fid => { if (owner[fid] === pid) FM.get(fid).children.forEach(walk); }); };
+  ROOTS.forEach(r => walk(r.pid));
+  return seen;
+}
+for (let i = 0; i < 8; i++) {
+  computeOwners();
+  const R = reachablePrimaries(); let changed = false;
+  Object.keys(lpf).forEach(pid => { if (lpf[pid] && !R.has(owner[lpf[pid]])) { delete lpf[pid]; changed = true; } });
+  if (!changed) break;
+}
+computeOwners();
+function sortedKids(f) {
+  const ys = f.children.map(c => yearOf(P.get(c), 'birth'));
+  if (ys.every(y => y)) return f.children.slice().sort((a, b) => yearOf(P.get(a), 'birth') - yearOf(P.get(b), 'birth'));
+  return f.children.slice();
+}
+const placedPrimary = new Set(), placedSpouse = new Set();
+function buildUnit(pid, tree) {
+  placedPrimary.add(pid);
+  const u = { pid, tree, fams: [], pills: [] };
+  (famsOf[pid] || []).forEach(fid => {
+    const f = FM.get(fid);
+    if (owner[fid] === pid) {
+      const sp = f.partners.find(x => x !== pid) || null;
+      const entry = { fid, spouse: sp, spouseGhost: !!(sp && lpf[sp]), children: [] };
+      if (sp && !lpf[sp]) placedSpouse.add(sp);
+      sortedKids(f).forEach(c => entry.children.push(buildUnit(c, tree)));
+      u.fams.push(entry);
+    } else {
+      const other = f.partners.find(x => x !== pid);
+      if (other) u.pills.push({ fid, other });
+    }
+  });
+  return u;
+}
+function layoutUnit(u) {
+  u.fams.forEach(f => f.children.forEach(layoutUnit));
+  const spouseFams = u.fams.filter(f => f.spouse);
+  spouseFams.forEach((f, i) => {
+    const step = SW + SPG;
+    f.off = spouseFams.length >= 2 ? (i === 0 ? -step : i * step) : step;
+  });
+  u.fams.forEach(f => { f.j = f.spouse ? f.off / 2 : 0; });
+  let cur = 0, blocks = 0;
+  u.fams.forEach(f => {
+    if (!f.children.length) return;
+    if (blocks++) cur += FAMG;
+    const start = cur;
+    f.children.forEach((c, i) => { if (i) cur += SIBG; c.rel = cur; cur += c.w; });
+    f.bx0 = start; f.bx1 = cur;
+    const first = f.children[0], last = f.children[f.children.length - 1];
+    f.center = (first.rel + first.px + last.rel + last.px) / 2;
+  });
+  const kidsW = cur;
+  const cards = [0].concat(spouseFams.map(f => f.off));
+  const minC = Math.min(...cards) - SW / 2, maxC = Math.max(...cards) + SW / 2;
+  const withKids = u.fams.filter(f => f.children.length);
+  let px;
+  if (withKids.length) px = withKids.reduce((s, f) => s + (f.center - f.j), 0) / withKids.length;
+  else px = -minC;
+  const left = Math.min(0, px + minC), right = Math.max(kidsW, px + maxC);
+  const shift = -left;
+  u.w = right - left;
+  u.px = px + shift;
+  u.fams.forEach(f => f.children.forEach(c => { c.rel += shift; }));
+}
+const cardsAll = [], edgesAll = [], pillsAll = [], instances = {};
+function addCard(pid, s, row, role, tree) {
+  // s = position along the spread axis (x when vertical, vertical centre when horizontal)
+  const c = isH() ? { pid, s, row, x: LEFTX + row * COLW, y: s - CH / 2, role, tree } : { pid, s, row, x: s, y: TOPY + row * ROWH, role, tree };
+  cardsAll.push(c); (instances[pid] = instances[pid] || []).push(c);
+  return c;
+}
+function placeUnit(u, x0, row) {
+  const pc = addCard(u.pid, x0 + u.px, row, 'primary', u.tree);
+  u.pills.forEach((pl, i) => pillsAll.push({ card: pc, to: pl.other, text: `m. ${firstName(P.get(pl.other))} ${P.get(pl.other).surname || ''}`.trim(), idx: i, fid: pl.fid }));
+  u.fams.forEach(f => {
+    const fam = FM.get(f.fid);
+    let sc = null;
+    if (f.spouse) {
+      sc = addCard(f.spouse, pc.s + f.off, row, f.spouseGhost ? 'ghost' : 'spouse', u.tree);
+      if (f.spouseGhost) pillsAll.push({ card: sc, to: f.spouse, text: '\u2197 see their own family', idx: 0, fid: f.fid, ghostPill: true });
+    }
+    const e = { fid: f.fid, js: pc.s + f.j, a: pc, b: sc, kids: [], div: !!fam.divorced };
+    f.children.forEach(c => { placeUnit(c, x0 + c.rel, row + 1); });
+    e.kids = f.children.map(c => instances[c.pid].find(i => i.role === 'primary'));
+    edgesAll.push(e);
+  });
+}
+function buildAll() {
+  const units = [];
+  ROOTS.forEach(r => { const u = buildUnit(r.pid, r.tree); layoutUnit(u); units.push({ u, row: r.row, tree: r.tree }); });
+  // anyone left over with no parents and no spouse role is shown as an unlinked name
+  const orphans = D.people.filter(p => !placedPrimary.has(p.id) && !placedSpouse.has(p.id) && !lpf[p.id]);
+  const treeBoxes = [];
+  let x = 60;
+  units.forEach(({ u, row, tree }) => {
+    const x0 = x; placeUnit(u, x0, row);
+    treeBoxes.push({ tree, x0, x1: x0 + u.w, row });
+    x += u.w + TREEGAP;
+  });
+  if (orphans.length) {
+    const x0 = x;
+    if (isH()) orphans.forEach((p, i) => addCard(p.id, x0 + SW / 2 + Math.floor(i / 2) * (SW + 6), 9.2 + (i % 2) * 0.75, 'primary', 'other'));
+    else orphans.forEach((p, i) => addCard(p.id, x0 + CW / 2 + (i % 2) * (CW + 20), 9 + Math.floor(i / 2) * 0.9 + 0.2, 'primary', 'other'));
+    treeBoxes.push({ tree: 'other', x0, x1: x0 + 2 * CW + 20, row: 9 });
+  }
+  return treeBoxes;
+}
+const treeBoxes = buildAll();
+function resetLayout() {
+  cardsAll.length = 0; edgesAll.length = 0; pillsAll.length = 0; treeBoxes.length = 0;
+  Object.keys(instances).forEach(k => delete instances[k]);
+  placedPrimary.clear(); placedSpouse.clear();
+}
+const missing = D.people.filter(p => !instances[p.id]);
+if (missing.length) console.warn('People not drawn on the tree:', missing.map(p => p.id));
+
+/* ================= Drawing ================= */
+const SVGNS = 'http://www.w3.org/2000/svg';
+function S(tag, attrs, parent) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const world = $('#world'), svg = $('#treesvg');
+const gEdges = S('g', { id: 'edges' }, world), gLinks = S('g', { id: 'links' }, world), gBoxes = S('g', {}, world), gCards = S('g', { id: 'cards' }, world), gPills = S('g', {}, world);
+world.insertBefore(gBoxes, gEdges);
+const cardEls = [];
+function drawTree() {
+  [gEdges, gLinks, gBoxes, gCards, gPills].forEach(g => { while (g.firstChild) g.removeChild(g.firstChild); });
+  cardEls.length = 0;
+  const labelled = new Set();
+  treeBoxes.forEach(tb => {
+    if (labelled.has(tb.tree)) return; labelled.add(tb.tree);
+    const t = TREES[tb.tree];
+    const rootCard = cardsAll.find(c => c.tree === tb.tree && c.role === 'primary' && c.row === tb.row);
+    let lx, ly, anchor = 'start';
+    if (!isH()) { lx = rootCard ? rootCard.x - CW / 2 : tb.x0; ly = TOPY + tb.row * ROWH - 30; }
+    else if (rootCard) { lx = rootCard.x - CW / 2 - 14; ly = rootCard.y + CH / 2 + 5; anchor = 'end'; }
+    else { lx = LEFTX + tb.row * COLW - CW / 2; ly = tb.x0 + 4; }
+    const lbl = S('text', { x: lx, y: ly, class: 'treelabel', 'text-anchor': anchor }, gBoxes); lbl.textContent = t.label; lbl.setAttribute('fill', t.color);
+    lbl.style.fill = t.color;
+  });
+  // edges (vertical: couple line is horizontal, children hang below; horizontal: couple line is vertical, children go out to the right with elbow connectors)
+  edgesAll.forEach(e => {
+    const cls = 'edge' + (e.div ? ' div' : '');
+    const H = isH();
+    const jx = H ? e.a.x : e.js, jy = H ? e.js : e.a.y + CH / 2;
+    if (e.b) {
+      if (!H) {
+        const x1 = Math.min(e.a.x, e.b.x) + CW / 2, x2 = Math.max(e.a.x, e.b.x) - CW / 2;
+        S('line', { x1, x2, y1: jy, y2: jy, class: cls }, gEdges);
+      } else {
+        const y1 = Math.min(e.a.y, e.b.y) + CH, y2 = Math.max(e.a.y, e.b.y);
+        S('line', { x1: jx, x2: jx, y1, y2, class: cls }, gEdges);
+      }
+      S('circle', { cx: jx, cy: jy, r: 5, class: 'mjoin' }, gEdges);
+      const fam = FM.get(e.fid), md = parseDate(fam.marriage && fam.marriage.date);
+      if (md && md.y) {
+        const t = H ? S('text', { x: jx + 11, y: jy - 6, class: 'mtext', 'text-anchor': 'start' }, gEdges) : S('text', { x: jx, y: jy - 10, class: 'mtext' }, gEdges);
+        t.textContent = 'm. ' + md.y;
+      }
+    }
+    if (e.kids.length) {
+      let d;
+      if (!H) {
+        const startY = e.b ? jy : e.a.y + CH;
+        const busY = e.a.y + CH + 40;
+        const xs = e.kids.map(k => k.x).concat([jx]);
+        const minX = Math.min(...xs), maxX = Math.max(...xs);
+        d = `M${jx},${startY}V${busY}`;
+        if (maxX > minX) d += `M${minX},${busY}H${maxX}`;
+        e.kids.forEach(k => { d += `M${k.x},${busY}V${k.y}`; });
+      } else {
+        const startX = e.b ? jx : e.a.x + CW / 2;
+        const busX = e.a.x + CW / 2 + 46;
+        const ys = e.kids.map(k => k.y + CH / 2).concat([jy]);
+        const minY = Math.min(...ys), maxY = Math.max(...ys);
+        d = `M${startX},${jy}H${busX}`;
+        if (maxY > minY) d += `M${busX},${minY}V${maxY}`;
+        e.kids.forEach(k => { d += `M${busX},${k.y + CH / 2}H${k.x - CW / 2}`; });
+      }
+      S('path', { d, class: 'edge' }, gEdges);
+    }
+  });
+  // cards
+  cardsAll.forEach(c => {
+    const p = P.get(c.pid), t = TREES[c.tree];
+    const g = S('g', { class: `card ${c.role}`, 'data-pid': c.pid, transform: `translate(${c.x - CW / 2},${c.y})`, tabindex: 0, role: 'button', 'aria-label': fullName(p) }, gCards);
+    S('rect', { class: 'bg', width: CW, height: CH, rx: 11, stroke: t.color }, g);
+    S('rect', { class: 'strip', width: 9, height: CH, rx: 5, fill: t.color }, g);
+    S('rect', { width: 5, height: CH, x: 4, fill: t.color }, g);
+    const [l1, l2] = cardName(p);
+    const a = S('text', { class: 'n1', x: 17, y: 22 }, g); a.textContent = l1;
+    const b = S('text', { class: 'n2', x: 17, y: 39 }, g); b.textContent = l2;
+    const cc = S('text', { class: 'n3', x: 17, y: 56 }, g); cc.textContent = lifeYears(p);
+    const lv = levelOf(p);
+    const col = { confirmed: '#3b7a4b', probable: '#b9801f', likely: '#c0902f', uncertain: '#a63d2f', unlinked: '#6f6a62', scans: '#7b5a3c', mft: '#5c6f8f', keith: '#2f6b66', corrected: '#1f7a8c', added: '#1f7a8c' }[lv];
+    S('circle', { class: 'cdot', cx: CW - 12, cy: 13, r: 5.5, fill: col }, g);
+    if (c.pid === KEITH_ID) { const st = S('text', { x: CW - 22, y: 58, class: 'star', 'font-size': 13, 'text-anchor': 'end' }, g); st.textContent = 'start person'; st.setAttribute('style', 'font:700 10px var(--sans);fill:#b07d10'); }
+    c.el = g; cardEls.push(g);
+    const tt = S('title', {}, g); tt.textContent = fullName(p) + ' \u2013 ' + LEVELS[lv][0];
+  });
+  // pills
+  pillsAll.forEach(pl => {
+    const w = 128, h = 19;
+    const x = pl.card.x - w / 2, y = pl.card.y + CH + 5 + (pl.idx || 0) * 24;
+    const g = S('g', { class: 'pill', 'data-go': pl.to, transform: `translate(${x},${y})`, role: 'button' }, gPills);
+    S('rect', { width: w, height: h }, g);
+    const t = S('text', { x: w / 2, y: 13.5 }, g);
+    t.textContent = pl.text.length > 22 ? pl.text.slice(0, 21) + '\u2026' : pl.text;
+    pl.el = g;
+  });
+  // cross-tree links: from every ghost to the person's own card
+  cardsAll.filter(c => c.role === 'ghost').forEach(gh => {
+    const prim = instances[gh.pid].find(i => i.role === 'primary');
+    if (!prim) return;
+    const x1 = gh.x, y1 = gh.y + CH + 28, x2 = prim.x, y2 = prim.y + CH + 28;
+    const dx = Math.abs(x2 - x1);
+    S('path', { class: 'xlink', d: `M${x1},${y1} C${x1},${y1 + 70 + dx * 0.04} ${x2},${y2 + 70 + dx * 0.04} ${x2},${y2}` }, gLinks);
+  });
+}
+const KEITH_ID = findP('Keith', 'Dudman').id;
+drawTree();
+function rebuildTree() {
+  resetLayout(); applyMetrics();
+  buildAll().forEach(b => treeBoxes.push(b)); drawTree();
+}
+
+/* legend + jump chips */
+(function () {
+  const lg = $('#legend');
+  lg.innerHTML = '<b>Colours show the branch</b><div class="row">' +
+    Object.entries(TREES).filter(([k]) => k !== 'other').map(([k, t]) => `<span><span class="sw" style="border-color:${t.color};background:${t.color}22"></span>${esc(t.label.split(' (')[0])}</span>`).join('') +
+    '</div><div class="row"><span><span class="sw" style="border-color:#999;border-style:dashed"></span>dashed card = same person shown again (married in); the dashed teal line leads to their own family</span></div>' +
+    '<div class="row"><span>Dot: <span style="color:#3b7a4b">&#9679;</span> confirmed &middot; <span style="color:#b9801f">&#9679;</span> probable/likely &middot; <span style="color:#a63d2f">&#9679;</span> uncertain (needs checking) &middot; <span style="color:#1f7a8c">&#9679;</span> corrected/added online &middot; <span style="color:#7b5a3c">&#9679;</span> Mum &amp; Dad\u2019s scans &middot; <span style="color:#2f6b66">&#9679;</span> Keith &middot; <span style="color:#5c6f8f">&#9679;</span> old file</span></div>';
+})();
+
+/* ================= Pan & zoom ================= */
+function PanZoom(el, apply, opt) {
+  opt = opt || {};
+  const s = { x: 0, y: 0, k: 1 }, min = opt.min || 0.04, max = opt.max || 4;
+  const pts = new Map(); let moved = false, startDist = 0, startK = 1, anim = 0, downPos = null, lastMid = null, tgt = null, lastTrackpad = 0, gestK = 1;
+  const clampK = k => Math.max(min, Math.min(max, k));
+  const set = (x, y, k) => { s.x = x; s.y = y; s.k = clampK(k); apply(s); };
+  const stop = () => { cancelAnimationFrame(anim); tgt = null; };
+  function zoomAt(cx, cy, f) {
+    const r = el.getBoundingClientRect();
+    const px = cx - r.left, py = cy - r.top;
+    const k2 = clampK(s.k * f), ff = k2 / s.k;
+    set(px - (px - s.x) * ff, py - (py - s.y) * ff, k2);
+  }
+  // Wheel: pinch on a Mac trackpad (ctrlKey) and a classic mouse wheel zoom under the cursor;
+  // two-finger trackpad scrolling pans in BOTH directions.
+  el.addEventListener('wheel', e => {
+    e.preventDefault(); stop();
+    let dx = e.deltaX, dy = e.deltaY;
+    if (e.deltaMode === 1) { dx *= 33; dy *= 33; } else if (e.deltaMode === 2) { dx *= el.clientWidth; dy *= el.clientHeight; }
+    if (e.ctrlKey || e.metaKey) { zoomAt(e.clientX, e.clientY, Math.exp(-dy * (Math.abs(dy) >= 50 ? 0.0025 : 0.01))); return; }
+    const now = performance.now();
+    const wd = e.wheelDeltaY;
+    const mouseLike = dx === 0 && (e.deltaMode !== 0 || (Number.isInteger(dy) && Math.abs(dy) >= 50 && (!wd || wd % 120 === 0)));
+    if (!mouseLike) lastTrackpad = now;
+    if (mouseLike && now - lastTrackpad > 450) zoomAt(e.clientX, e.clientY, Math.exp(-dy * 0.0016));
+    else set(s.x - dx, s.y - dy, s.k);
+  }, { passive: false });
+  // Safari trackpad pinch
+  el.addEventListener('gesturestart', e => { e.preventDefault(); gestK = s.k; });
+  el.addEventListener('gesturechange', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, (gestK * e.scale) / s.k); });
+  el.addEventListener('gestureend', e => e.preventDefault());
+  el.addEventListener('pointerdown', e => {
+    if (e.button && e.button !== 0) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) { moved = false; downPos = { x: e.clientX, y: e.clientY }; }
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; startDist = Math.hypot(a.x - b.x, a.y - b.y) || 1; startK = s.k; lastMid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; moved = true; }
+    stop();
+  });
+  window.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    const prev = pts.get(e.pointerId);
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) {
+      if (!moved && Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 5) { moved = true; el.classList.add('drag'); }
+      if (moved) set(s.x + e.clientX - prev.x, s.y + e.clientY - prev.y, s.k);
+    } else if (pts.size === 2) {
+      // pinch to zoom around the fingers' midpoint, and drag the midpoint to pan at the same time
+      const [a, b] = [...pts.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y) || 1, mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      zoomAt(mid.x, mid.y, (startK * d / startDist) / s.k);
+      if (lastMid) set(s.x + mid.x - lastMid.x, s.y + mid.y - lastMid.y, s.k);
+      lastMid = mid;
+    }
+  });
+  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) lastMid = null; if (pts.size === 1) { const [a] = [...pts.values()]; downPos = { x: a.x, y: a.y }; } if (!pts.size) setTimeout(() => el.classList.remove('drag'), 0); };
+  window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  el.addEventListener('dblclick', e => { if (!e.target.closest('.card,.pill')) zoomAt(e.clientX, e.clientY, 1.6); });
+  const api = {
+    s, set, zoomAt, min, max, wasDrag: () => moved,
+    zoomBy(f) { // smooth button zoom around the middle of the canvas; repeated presses build on the previous target
+      const r = el.getBoundingClientRect(), b = tgt || { x: s.x, y: s.y, k: s.k };
+      const px = r.width / 2, py = r.height / 2, k2 = clampK(b.k * f), ff = k2 / b.k;
+      api.animateTo(px - (px - b.x) * ff, py - (py - b.y) * ff, k2, 220);
+    },
+    animateTo(x, y, k, ms) {
+      cancelAnimationFrame(anim);
+      if (ms === 0) { tgt = null; set(x, y, k); return; }
+      k = clampK(k);
+      const from = { x: s.x, y: s.y, k: s.k }, t0 = performance.now(); ms = ms == null ? 450 : ms;
+      tgt = { x, y, k };
+      const tick = t => {
+        const q = Math.min(1, (t - t0) / ms), e = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
+        const lk = Math.exp(Math.log(from.k) + (Math.log(k) - Math.log(from.k)) * e);
+        set(from.x + (x - from.x) * e, from.y + (y - from.y) * e, lk);
+        if (q < 1) anim = requestAnimationFrame(tick); else tgt = null;
+      };
+      anim = requestAnimationFrame(tick);
+    },
+    fitBox(b, pad, ms, maxK) {
+      const r = el.getBoundingClientRect();
+      pad = pad == null ? 50 : pad;
+      const k = Math.min((r.width - 2 * pad) / b.w, (r.height - 2 * pad) / b.h, maxK || 1.1);
+      const x = r.width / 2 - (b.x + b.w / 2) * k, y = r.height / 2 - (b.y + b.h / 2) * k;
+      if (ms === 0) set(x, y, k); else api.animateTo(x, y, k, ms);
+    }
+  };
+  return api;
+}
+const treeBox = $('#treebox');
+const tpz = PanZoom(treeBox, s => {
+  world.setAttribute('transform', `translate(${s.x},${s.y}) scale(${s.k})`);
+  const z = document.getElementById('zpct'); if (z) z.textContent = Math.round(s.k * 100) + '%';
+}, { min: 0.04, max: 4 });
+function bboxOf(cards, extraBottom) {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  cards.forEach(c => { x0 = Math.min(x0, c.x - CW / 2); x1 = Math.max(x1, c.x + CW / 2); y0 = Math.min(y0, c.y); y1 = Math.max(y1, c.y + CH + (extraBottom || 30)); });
+  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+}
+function personUnitCards(pid) {
+  // the person's own card, their spouses, children and grandchildren nearby
+  const set = new Set([pid]);
+  (famsOf[pid] || []).forEach(fid => { const f = FM.get(fid); f.partners.concat(f.children).forEach(x => set.add(x)); });
+  return cardsAll.filter(c => set.has(c.pid));
+}
+function descendantCards(pid) {
+  const set = new Set(), walk = id => { if (set.has(id)) return; set.add(id); (famsOf[id] || []).forEach(fid => { const f = FM.get(fid); f.partners.forEach(x => set.add(x)); f.children.forEach(walk); }); };
+  walk(pid);
+  return cardsAll.filter(c => set.has(c.pid));
+}
+const allBox = () => { const b = bboxOf(cardsAll); if (isH() && b.x > 20) { b.w += b.x - 20; b.x = 20; } return b; }; // horizontal: keep the branch names (left of the first generation) in view
+function showAll(ms) { treeBox.getBoundingClientRect(); const b = allBox(); tpz.fitBox({ x: b.x - 40, y: isH() ? b.y - 40 : 0, w: b.w + 80, h: isH() ? b.h + 80 : b.h + TOPY }, 20, ms, 1); }
+function showKeithFamily(ms) { tpz.fitBox(bboxOf(descendantCards(findP('Alan', 'Dudman').id).filter(c => c.tree === 'dudman')), 40, ms, 1); }
+// where the visible middle of the canvas is (the profile panel covers part of it on desktop; the bottom sheet covers the lower part on a phone)
+function viewCentre() {
+  const r = treeBox.getBoundingClientRect(), open = $('#profile').classList.contains('open'), mobile = window.innerWidth <= 700;
+  return { r, cx: (open && !mobile) ? (r.width - 440) / 2 : r.width / 2, cy: (open && mobile) ? r.height * 0.18 : r.height / 2 };
+}
+function primaryInst(pid) { return (instances[pid] || []).find(i => i.role === 'primary') || (instances[pid] || [])[0]; }
+function focusPerson(pid, ms) {
+  const inst = primaryInst(pid);
+  if (!inst) return;
+  const { r, cx, cy } = viewCentre();
+  const H = isH();
+  const near = personUnitCards(pid).filter(c => Math.abs(c.x - inst.x) < (H ? 450 : 700) && Math.abs(c.y - inst.y) < (H ? 700 : 400));
+  const b = bboxOf(near.length ? near : [inst]);
+  let k = Math.min((r.width - 100) / b.w, (r.height - 140) / b.h, 1);
+  k = Math.max(k, Math.min(0.75, (r.width - 40) / (CW * 2)));
+  tpz.animateTo(cx - inst.x * k, cy - (inst.y + CH / 2) * k, k, ms);
+}
+// "Zoom in here": close-up (about 1.6x to 2x) on a person and their immediate family (parents, partners, children)
+function zoomHere(pid, opts) {
+  opts = opts || {};
+  const inst = primaryInst(pid);
+  if (!inst) return;
+  if (opts.closeDrawer && window.innerWidth <= 700) $('#profile').classList.remove('open');
+  const ids = new Set([pid]);
+  (typeof parentsOf === 'function' ? parentsOf(pid) : []).forEach(x => ids.add(x));
+  (typeof spousesOf === 'function' ? spousesOf(pid) : []).forEach(x => ids.add(x));
+  (typeof childrenOf === 'function' ? childrenOf(pid) : []).forEach(x => ids.add(x));
+  const fam = [];
+  ids.forEach(id => { const list = instances[id] || []; if (!list.length) return; fam.push(list.slice().sort((a, b) => Math.hypot(a.x - inst.x, a.y - inst.y) - Math.hypot(b.x - inst.x, b.y - inst.y))[0]); });
+  const b = bboxOf(fam);
+  const { r, cx, cy } = viewCentre();
+  const kfit = Math.min((r.width - 60 - (window.innerWidth > 700 ? 0 : 0)) / b.w, (r.height - 120) / b.h);
+  const k = Math.max(1.6, Math.min(2.0, kfit));
+  tpz.animateTo(cx - inst.x * k, cy - (inst.y + CH / 2) * k, k, opts.ms == null ? 600 : opts.ms);
+  markSelection(pid);
+}
+let selPid = null;
+function markSelection(pid, hlSet) {
+  cardEls.forEach(el => el.classList.remove('sel', 'kin'));
+  selPid = pid;
+  if (pid) {
+    const kin = new Set();
+    const pf = parentFam[pid]; if (pf) FM.get(pf).partners.forEach(x => kin.add(x));
+    (famsOf[pid] || []).forEach(fid => { const f = FM.get(fid); f.partners.forEach(x => kin.add(x)); f.children.forEach(x => kin.add(x)); });
+    cardsAll.forEach(c => { if (c.pid === pid) c.el.classList.add('sel'); else if (kin.has(c.pid)) c.el.classList.add('kin'); });
+  }
+}
+function highlightPath(ids) {
+  const set = new Set(ids);
+  cardsAll.forEach(c => c.el.classList.toggle('hl', set.has(c.pid)));
+  world.classList.toggle('dimmed', set.size > 0);
+  document.querySelector('#treebox').classList.toggle('dimmed', set.size > 0);
+}
+function clearHighlight() { highlightPath([]); }
+
+/* ================= Vertical / Horizontal orientation ================= */
+function setOrient(o, opts) {
+  opts = opts || {};
+  if (o !== 'v' && o !== 'h') return;
+  try { localStorage.setItem('ft_tree_orient', o); } catch (_) {}
+  const syncBtns = () => $$('#orient button').forEach(b => b.classList.toggle('on', b.dataset.o === ORIENT));
+  if (o === ORIENT && !opts.force) { syncBtns(); return; }
+  // remember what the viewer is looking at: the selected person, else whoever is closest to the middle of the canvas
+  const { r, cx, cy } = viewCentre(), s = tpz.s;
+  let anchor = selPid && primaryInst(selPid) ? selPid : null;
+  if (!anchor) {
+    const wx = (r.width / 2 - s.x) / s.k, wy = (r.height / 2 - s.y) / s.k;
+    let best = 1e18;
+    cardsAll.forEach(c => { const d = Math.hypot(c.x - wx, c.y + CH / 2 - wy); if (d < best) { best = d; anchor = c.pid; } });
+  }
+  const zoomedOut = s.k < 0.3, k0 = s.k;
+  const hl = cardsAll.filter(c => c.el && c.el.classList.contains('hl')).map(c => c.pid);
+  ORIENT = o;
+  rebuildTree();
+  syncBtns();
+  if (selPid) markSelection(selPid);
+  if (hl.length) highlightPath(hl);
+  if (zoomedOut) showAll(0);
+  else { const inst = anchor && primaryInst(anchor); if (inst) tpz.set(cx - inst.x * k0, cy - (inst.y + CH / 2) * k0, k0); }
+}

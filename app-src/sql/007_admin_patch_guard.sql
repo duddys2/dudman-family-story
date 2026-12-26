@@ -1,0 +1,5 @@
+-- 12 Dec 2026: admin_apply_patch REPLACES whole person/family records. A notes-only patch on 11 Dec (edit_log 276)
+-- replaced P021 and P062 with {notes: ...}, leaving records without id, which crashed the tree
+-- ("Cannot read properties of undefined (reading 'gender')") so the signed-in page was blank.
+-- Guard: refuse person records that are not the full record (id must equal the key, given and gender present),
+-- and family records whose id does not equal the key. Applied live on 12 Dec 2026.

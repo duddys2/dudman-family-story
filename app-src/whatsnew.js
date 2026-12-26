@@ -1,0 +1,178 @@
+/* ================= What's New =================
+   To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
+const WHATS_NEW_HIGHLIGHTS = [
+  { date: '26 Dec 2026', title: 'Milan Richter’s 10-generation Czech family branch & click-to-translate',
+    text: 'Added 132 relatives and 41 families from Milan Richter’s genealogy research, tracing Simona’s father’s side back 10 generations to Václav Landa and Dorota Kalinová (married 1706 in Vinařice, living at Jemníky 7), along with Czech parish register transcripts and archive links. Wherever Czech notes appear on a profile, click “Show English translation” to toggle between the original Czech and English.' },
+  { date: '17 Dec 2026', title: 'More on Nan’s Baker family in Questions for Alan',
+    text: 'The question about Elizabeth Baker’s Somerset family and the twins Cecil and Cyril now sets out what the free records and Dad’s scans confirm, the unconfirmed Axbridge (Baker and Long) lead, and four questions for Alan. No possible relatives have been added to the tree.' },
+  { date: '12 Dec 2026', title: 'Zoom right into the tree',
+    text: 'The tree now zooms much deeper (up to 400%) and glides smoothly: two-finger scroll on a trackpad moves it in every direction, pinch or the + / \u2212 buttons zoom, and a live percentage shows where you are. New Vertical / Horizontal switch above the tree, and a \u201cZoom in here\u201d button on every person (or double-click their card) to dive into their immediate family.' },
+  { date: '12 Dec 2026', title: 'Add a relative in one tap',
+    text: 'Every person\u2019s card now has + Parent, + Spouse, + Sibling and + Child buttons, so anyone signed in can add a mother, father, wife, husband, sister, brother, son or daughter straight into the tree. Each addition is linked automatically, shows up here and in Edit history, and can be undone.' },
+  { date: '12 Dec 2026', title: 'Family photo uploads',
+    text: 'Everyone signed in can now add photos directly to any person\u2019s card, from a phone or a computer. The first two family photos, Alan and Elizabeth\u2019s 1950s camping trip and Cyril and May\u2019s 50th anniversary, are now live on their cards.' },
+  { date: '12 Dec 2026', title: "What's New & Admin invites",
+    text: "Added this live What's New tab, plus an Admin tab for Keith to invite family members by name so they can pick their own password on first sign-in." },
+  { date: '12 Dec 2026', title: 'Brighton Dudman breakthrough (~1810)',
+    text: 'Public records point to Frank Dudman (b. ~1854 Brighton) being the son of Eliza Dudman of Brighton (baptised 1821, daughter of John & Elizabeth Dudman), with David Dudman & Ellen Moody marrying in Southampton in 1861 (pending family review).' },
+  { date: '11 Dec 2026', title: 'Questions for Alan',
+    text: 'Added a dedicated "Questions for Alan" tab with 7 questions, answer boxes, and the confirmed 1950s vintage camping photo of Alan and his mum Elizabeth.' },
+  { date: '11 Dec 2026', title: 'Interactive New Relatives & Suggested Relatives',
+    text: 'Rebuilt the "New relatives from public records" tab so anyone in the family can Verify, mark Needs more info, Reject, flag Worth pursuing, or suggest a relative to research.' },
+  { date: '11 Dec 2026', title: 'Extended 5-line public-records search',
+    text: 'Found ~50 new citations across the Baker (including twins Cecil & Cyril Baker, 1921), Furr (Hitchin), Watson (back to 1845), Gilbert, and Dudman lines (awaiting family review).' },
+  { date: '9\u201310 Dec 2026', title: 'Family logins & first updates',
+    text: "Alan Dudman and Hilary Tims signed in, Alan added 5 relatives on his branch, and Mum's album wedding/family notes were added." }
+];
+
+const WN = { data: null, prevSeen: null, loaded: false };
+const wnKey = () => 'dudman-whatsnew-seen:' + String((typeof EDIT !== 'undefined' && EDIT.me) || '').toLowerCase();
+function wnGetSeen() { try { return localStorage.getItem(wnKey()); } catch (_) { return null; } }
+function wnSetSeen(ts) { try { if (ts) localStorage.setItem(wnKey(), ts); } catch (_) {} }
+const wnTime = iso => { const t = Date.parse(iso); return isNaN(t) ? 0 : t; };
+function wnWhen(iso) {
+  const d = new Date(iso); if (isNaN(d)) return '';
+  return d.toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+const wnFirst = n => String(n || '').trim().split(/\s+/)[0] || 'Someone';
+
+function wnCheckBadge() {
+  if (!(typeof EDIT !== 'undefined' && EDIT.on) || typeof ftRpc !== 'function') return;
+  ftRpc('get_whats_new', {}).then(d => {
+    WN.data = d;
+    const seen = wnGetSeen(), dot = $('#wnbadge');
+    if (dot) dot.hidden = !(d.latest_ts && (!seen || wnTime(d.latest_ts) > wnTime(seen)));
+  }).catch(() => {});
+}
+
+function wnBuildTab() {
+  if (!(typeof EDIT !== 'undefined' && EDIT.on)) return;
+  const nav = $('#tabs'), main = $('main');
+  if (!nav || !main || $('#tab-whatsnew')) return;
+  const nb = document.createElement('button');
+  nb.dataset.tab = 'whatsnew'; nb.className = 'wn-tab';
+  nb.innerHTML = 'What\u2019s New <span class="wndot" id="wnbadge" title="New since your last visit" hidden></span>';
+  const tree = nav.querySelector('button[data-tab="tree"]');
+  if (tree && tree.nextSibling) nav.insertBefore(nb, tree.nextSibling); else nav.appendChild(nb);
+  const sec = document.createElement('section');
+  sec.id = 'tab-whatsnew'; sec.className = 'tab';
+  sec.innerHTML = '<div class="wrap" id="whatsnew"></div>';
+  main.appendChild(sec);
+  wnRender(null);
+  wnCheckBadge();
+}
+
+function wnItems(d) {
+  const out = [];
+  // edits: merge several field changes to the same person made together
+  const groups = [];
+  (d.edits || []).forEach(e => {
+    const last = groups[groups.length - 1];
+    if (last && e.kind === 'field' && last.kind === 'field' && last.person_id === e.person_id && last.username === e.username && wnTime(last.ts) === wnTime(e.ts)) { last.n++; return; }
+    groups.push(Object.assign({ n: 1 }, e));
+  });
+  groups.forEach(e => {
+    const who = esc(wnFirst(e.username) === 'Import' ? 'The import' : wnFirst(e.username));
+    const name = e.person_id && P.get(e.person_id)
+      ? '<button class="plink" data-pid="' + esc(e.person_id) + '">' + esc(e.label || displayName(P.get(e.person_id))) + '</button>'
+      : esc(e.label || '');
+    let text;
+    if (e.kind === 'field') text = who + ' updated the details of ' + name + (e.n > 1 ? ' (' + e.n + ' changes)' : '');
+    else if (e.kind === 'delete') text = who + ' removed ' + name + ' from the tree';
+    else if (e.person_id && e.summary) text = who + ': ' + (e.label && e.summary.includes(e.label) ? esc(e.summary).replace(esc(e.label), name) : esc(e.summary) + ' \u2013 ' + name);
+    else if (e.person_id) text = who + ' added ' + name + ' to the tree';
+    else text = who + ': ' + esc(e.summary || e.label || 'updated the tree');
+    out.push({ ts: e.ts, icon: e.kind === 'delete' ? '\u2716' : e.kind === 'field' ? '\u270e' : '\u2795', text });
+  });
+  (d.answers || []).forEach(a => {
+    const q = (typeof ALAN_Q !== 'undefined') ? ALAN_Q.find(x => x.k === a.k) : null;
+    const where = q ? 'Question for Alan: \u201c' + esc(q.t) + '\u201d' : 'an open question';
+    const note = String(a.note || '');
+    out.push({ ts: a.updated_at, icon: '\ud83d\udcac',
+      text: esc(wnFirst(a.updated_by)) + ' answered ' + (q ? '<button class="plink" data-wngo="alanq">' + where + '</button>' : where) +
+        ': \u201c' + esc(note.length > 220 ? note.slice(0, 217) + '\u2026' : note) + '\u201d' });
+  });
+  (d.leads || []).forEach(l => {
+    const title = '<button class="plink" data-wngo="records">' + esc(l.title || 'a public record') + '</button>';
+    const parts = [];
+    if (l.status === 'approved') parts.push('verified ' + title + ' and put it in the tree');
+    else if (l.status === 'rejected') parts.push('rejected ' + title);
+    else if (l.status === 'needs_more_info') parts.push('marked ' + title + ' as needing more info');
+    if (l.worth_pursuing) parts.push((parts.length ? 'and ' : '') + 'flagged ' + (parts.length ? 'it' : title) + ' as worth pursuing');
+    const by = l.decided_by || l.pursued_by;
+    const ts = [l.decided_at, l.pursued_at, l.at].filter(Boolean).sort((a, b) => wnTime(b) - wnTime(a))[0];
+    out.push({ ts, icon: l.status === 'approved' ? '\u2714' : l.worth_pursuing ? '\u2605' : '\u25cf',
+      text: esc(wnFirst(by)) + ' ' + (parts.join(' ') || ('reviewed ' + title)) });
+  });
+  const phg = [];
+  (d.photos || []).forEach(p => {
+    const k = p.uploaded_by + '|' + (p.caption || '') + '|' + p.uploaded_at;
+    let g = phg.find(x => x.k === k); if (!g) { g = { k, p, ids: [] }; phg.push(g); } g.ids.push(p.person_id);
+  });
+  phg.forEach(g => {
+    const who = g.ids.map(id => P.get(id) ? '<button class="plink" data-pid="' + esc(id) + '">' + esc(displayName(P.get(id))) + '</button>' : '').filter(Boolean).join(' and ');
+    out.push({ ts: g.p.uploaded_at, icon: '\ud83d\udcf7',
+      text: esc(wnFirst(g.p.uploaded_by)) + ' added a photo' + (who ? ' to ' + who : '') + (g.p.caption ? ': \u201c' + esc(g.p.caption) + '\u201d' : '') });
+  });
+  (d.suggestions || []).forEach(s => {
+    const st = { being_researched: ' (being researched)', found: ' (found)', not_found: ' (not found)' }[s.status] || '';
+    out.push({ ts: s.at || s.suggested_at, icon: '\u2728',
+      text: esc(wnFirst(s.suggested_by)) + ' suggested a relative to research: <button class="plink" data-wngo="sugg">' + esc(s.name) + '</button>' + st });
+  });
+  return out.filter(x => x.ts).sort((a, b) => wnTime(b.ts) - wnTime(a.ts));
+}
+
+function wnRender(d, err) {
+  const host = $('#whatsnew'); if (!host) return;
+  const prev = WN.prevSeen;
+  let act;
+  if (err) act = '<div class="note">Could not load recent activity: ' + esc(err) + '</div>';
+  else if (!d) act = '<p class="lede">Loading\u2026</p>';
+  else {
+    const items = wnItems(d);
+    act = items.length ? '<ol class="wntl">' + items.map(it => {
+      const isNew = prev && wnTime(it.ts) > wnTime(prev);
+      return '<li class="wnitem' + (isNew ? ' isnew' : '') + '"><span class="wnicon" aria-hidden="true">' + it.icon + '</span>' +
+        '<div class="wnbody"><div class="wntext">' + it.text + (isNew ? ' <span class="wnnew">New</span>' : '') + '</div>' +
+        '<div class="wnwhen">' + esc(wnWhen(it.ts)) + '</div></div></li>';
+    }).join('') + '</ol>' : '<p class="lede">No family activity yet.</p>';
+  }
+  host.innerHTML = '<h2>What\u2019s New</h2>' +
+    '<p class="lede">The latest changes, answers and reviews from the family, updated every time you open this tab, followed by the site updates and research highlights.</p>' +
+    '<section class="wncard"><h3>Recent family activity</h3>' + act + '</section>' +
+    '<section class="wncard"><h3>Site updates &amp; research highlights</h3><ol class="wntl">' +
+    WHATS_NEW_HIGHLIGHTS.map(h => '<li class="wnitem"><span class="wnicon" aria-hidden="true">\u2726</span><div class="wnbody">' +
+      '<div class="wntext"><b>' + esc(h.title) + '</b></div><div class="wndesc">' + esc(h.text) + '</div><div class="wnwhen">' + esc(h.date) + '</div></div></li>').join('') +
+    '</ol></section>';
+}
+
+async function wnOpen() {
+  if (!(typeof EDIT !== 'undefined' && EDIT.on)) return;
+  if (WN.prevSeen === null || !$('#tab-whatsnew').dataset.visited) WN.prevSeen = wnGetSeen() || '';
+  $('#tab-whatsnew').dataset.visited = '1';
+  if (!WN.loaded) wnRender(WN.data);
+  try {
+    const d = await ftRpc('get_whats_new', {});
+    WN.data = d; WN.loaded = true;
+    wnRender(d);
+    if (d.latest_ts) wnSetSeen(d.latest_ts); else wnSetSeen(new Date().toISOString());
+    const dot = $('#wnbadge'); if (dot) dot.hidden = true;
+  } catch (e) { wnRender(WN.data, e.message); }
+}
+
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-wngo]'); if (!g) return;
+  const to = g.dataset.wngo;
+  if (to === 'alanq' && typeof goAlanQuestions === 'function') { goAlanQuestions(); return; }
+  switchTab('records');
+  if (to === 'sugg') { const b = document.querySelector('.rv-lane[data-lane="sugg"]'); if (b) b.click(); }
+});
+
+(function wnHook() {
+  wnBuildTab();
+  const orig = switchTab;
+  switchTab = function (name, keepProfile) {
+    orig(name, keepProfile);
+    if (name === 'whatsnew') wnOpen();
+  };
+})();

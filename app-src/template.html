@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Dudman Family Story</title>
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="crest" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#c9a46b" opacity=".25"/><path d="M24 43V26M24 30l-9-7M24 26l9-8M24 34l-6-4" stroke="#f2d9a8" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="24" cy="14" r="9" fill="#d9774a"/><circle cx="14" cy="21" r="6" fill="#7aa88f"/><circle cx="34" cy="19" r="6" fill="#e0a21a"/></svg>
+    <div><h1>The Dudman Family Story</h1><p>Keith's family tree, from Dad's 2010 hand-drawn tree, the old MacFamilyTree file and public records</p></div>
+  </div>
+  <div class="search">
+    <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+    <input id="q" type="search" placeholder="Search a name…" autocomplete="off" aria-label="Search people">
+    <div id="results"></div>
+  </div>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-tab="tree" class="on">Family tree</button>
+  <button data-tab="timeline">Timeline</button>
+  <button data-tab="relate">How are we related?</button>
+  <button data-tab="facts">Fun facts</button>
+  <button data-tab="scans">Mum and Dad's original tree information</button>
+  <button data-tab="records">New relatives from public records <span class="badge" id="rcount"></span></button>
+  <button data-alanq="1" class="alanq-tab">Questions for Alan <span class="badge" id="aqcount"></span></button>
+  <button data-tab="questions">Open questions <span class="badge" id="qcount"></span></button>
+  <button data-tab="history">Edit history</button>
+</nav>
+<div id="privacy">Private family archive<span class="long">: it contains birth dates of living people, so please do not share it or copy it anywhere public</span>. <button class="plink" id="aboutbtn">About &amp; confidence guide</button></div>
+<main>
+  <section id="tab-tree" class="tab active">
+    <div id="treebox"><svg id="treesvg" xmlns="http://www.w3.org/2000/svg"><g id="world"></g></svg></div>
+    <div class="jump" id="jump"></div>
+    <div class="ctrl">
+      <button id="zin" aria-label="Zoom in">+</button><button id="zpct" aria-label="Current zoom level (tap for 100%)" title="Current zoom (tap for 100%)">100%</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zfit" aria-label="Show whole tree" title="Show whole tree" style="font-size:13px">All</button>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="hint" id="hint">Drag or two-finger scroll to move, pinch to zoom, double-click a card to zoom right in, tap a card for the person's story</div>
+  </section>
+  <section id="tab-timeline" class="tab"><div class="wrap" id="timeline"></div></section>
+  <section id="tab-relate" class="tab"><div class="wrap" id="relate"></div></section>
+  <section id="tab-facts" class="tab"><div class="wrap" id="facts"></div></section>
+  <section id="tab-scans" class="tab"><div class="wrap" id="scans"></div></section>
+  <section id="tab-records" class="tab"><div class="wrap" id="records"></div></section>
+  <section id="tab-questions" class="tab"><div class="wrap" id="questions"></div></section>
+  <section id="tab-history" class="tab"><div class="wrap" id="history"></div></section>
+</main>
+<aside id="profile" aria-live="polite"><div class="ph" id="ph"></div><div class="pb" id="pb"></div></aside>
+<div id="lightbox"><div class="lbbar"><b id="lbtitle"></b><button class="btn" id="lbprev">&larr; Prev</button><button class="btn" id="lbnext">Next &rarr;</button><button class="btn" id="lbzin">+</button><button class="btn" id="lbzout">&minus;</button><button class="btn" id="lbfit">Fit</button><button class="btn" id="lbclose">Close</button></div><div id="lbstage"><img id="lbimg" alt=""></div></div>
+<div class="modal" id="about"><div class="box" id="aboutbox"></div></div>
+<script>
+window.APP_DATA = /*DATA*/null;
+</script>
+<script>
+/*JS*/
+</script>
+</body>
+</html>
