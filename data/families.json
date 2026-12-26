@@ -24,10 +24,10 @@
       "P001",
       "P002"
     ],
-    "confidence": "Frank Leslie: probable. John, David (1872) and Sarah: uncertain (position only)",
     "conflicts": [
       "??? Frank Leslie Dudman is shown as a child of David and Ellen on the family chart, but earlier research points to Eliza Dudman of Brighton as his mother."
-    ]
+    ],
+    "confidence": "Frank Leslie: probable. John, David (1872) and Sarah: uncertain (position only)"
   },
   {
     "id": "F002",
@@ -55,6 +55,7 @@
   },
   {
     "id": "F003",
+    "notes": "Research added 26 Dec 2026:\n??? The marriage of Charles Dudman and Louise ('Louise Church ?') is recorded only on the family chart; no matching civil marriage was found.",
     "sources": [
       "Dad's scan 1"
     ],
@@ -67,8 +68,7 @@
       "P010",
       "P011"
     ],
-    "confidence": "uncertain",
-    "notes": "Research added 26 Dec 2026:\n??? The marriage of Charles Dudman and Louise ('Louise Church ?') is recorded only on the family chart; no matching civil marriage was found."
+    "confidence": "uncertain"
   },
   {
     "id": "F004",
@@ -725,10 +725,10 @@
       "P113",
       "P114"
     ],
-    "confidence": "uncertain ??? — chart link not supported by free records",
     "conflicts": [
       "??? Chart relationship not supported by the free records found."
-    ]
+    ],
+    "confidence": "uncertain ??? — chart link not supported by free records"
   },
   {
     "id": "F036",
@@ -746,10 +746,10 @@
     "partners": [
       "P115"
     ],
-    "confidence": "uncertain ??? — chart link not supported by free records",
     "conflicts": [
       "??? Chart relationship not supported by the free records found."
-    ]
+    ],
+    "confidence": "uncertain ??? — chart link not supported by free records"
   },
   {
     "id": "F037",
@@ -813,10 +813,10 @@
       "P107",
       "P108"
     ],
-    "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
     "conflicts": [
       "??? Marriage: chart 22.12.1887; civil index Dec quarter 1878, Kensington."
-    ]
+    ],
+    "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)"
   },
   {
     "id": "F040",
@@ -990,9 +990,8 @@
   },
   {
     "id": "F049",
-    "partners": [
-      "P132",
-      "P133"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P084",
@@ -1003,15 +1002,15 @@
       "date": "7.2.1948",
       "place": "Pchery"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P132",
+      "P133"
     ]
   },
   {
     "id": "F050",
-    "partners": [
-      "P135",
-      "P134"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P133",
@@ -1021,15 +1020,15 @@
       "date": "23.2.1924",
       "place": "Pchery"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P135",
+      "P134"
     ]
   },
   {
     "id": "F051",
-    "partners": [
-      "P136",
-      "P137"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P135",
@@ -1043,15 +1042,15 @@
       "date": "18.11.1893",
       "place": "Motyčín"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P136",
+      "P137"
     ]
   },
   {
     "id": "F052",
-    "partners": [
-      "P138",
-      "P140"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P134",
@@ -1062,15 +1061,17 @@
       "date": "21.10.1901",
       "place": "Jedomělice"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P138",
+      "P140"
     ]
   },
   {
     "id": "F053",
-    "partners": [
-      "P139",
-      "P145"
+    "notes": "Oddáni 2. června 1919 ve farním kostele v Baníně (Bohnau), SOA Hradec Králové sign. M-16 8435, str. 25, fol. 22, záznam 2. Oddávající kněz: František Horáček. Svědci: Josef Heger (domkař v Baníně č. 103) a Franz Killer (tovární dělník v Baníně č. 60). Ohlášky v Baníně a Bělé nad Svitavou 25. a 29. května a 1. června 1919.\nOdkaz (O): https://aron.vychodoceskearchivy.cz/apu/46753b15-d86f-410d-8757-08efe4f32d54/dao/46753b15-d86f-410d-8757-08efe4f32d54/file/70719735-00fb-4b45-b3f2-39d9c8396ba2",
+    "notesEn": "Married 2 June 1919 at the parish church in Banín (Bohnau), SOA Hradec Králové call no. M-16 8435, p. 25, fol. 22, entry 2. Officiating priest: František Horáček. Witnesses: Josef Heger (cottager, Banín no. 103) and Franz Killer (factory worker, Banín no. 60). Banns called in Banín and Bělá nad Svitavou on 25 & 29 May and 1 June 1919.\nArchive link (Marriage): https://aron.vychodoceskearchivy.cz/apu/46753b15-d86f-410d-8757-08efe4f32d54/dao/46753b15-d86f-410d-8757-08efe4f32d54/file/70719735-00fb-4b45-b3f2-39d9c8396ba2",
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P132",
@@ -1082,17 +1083,15 @@
       "date": "2.6.1919",
       "place": "Banín, Neubielau 2, Polička"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
-    ],
-    "notes": "Oddáni 2. června 1919 ve farním kostele v Baníně (Bohnau), SOA Hradec Králové sign. M-16 8435, str. 25, fol. 22, záznam 2. Oddávající kněz: František Horáček. Svědci: Josef Heger (domkař v Baníně č. 103) a Franz Killer (tovární dělník v Baníně č. 60). Ohlášky v Baníně a Bělé nad Svitavou 25. a 29. května a 1. června 1919.\nOdkaz (O): https://aron.vychodoceskearchivy.cz/apu/46753b15-d86f-410d-8757-08efe4f32d54/dao/46753b15-d86f-410d-8757-08efe4f32d54/file/70719735-00fb-4b45-b3f2-39d9c8396ba2",
-    "notesEn": "Married 2 June 1919 at the parish church in Banín (Bohnau), SOA Hradec Králové call no. M-16 8435, p. 25, fol. 22, entry 2. Officiating priest: František Horáček. Witnesses: Josef Heger (cottager, Banín no. 103) and Franz Killer (factory worker, Banín no. 60). Banns called in Banín and Bělá nad Svitavou on 25 & 29 May and 1 June 1919.\nArchive link (Marriage): https://aron.vychodoceskearchivy.cz/apu/46753b15-d86f-410d-8757-08efe4f32d54/dao/46753b15-d86f-410d-8757-08efe4f32d54/file/70719735-00fb-4b45-b3f2-39d9c8396ba2"
+    "partners": [
+      "P139",
+      "P145"
+    ]
   },
   {
     "id": "F054",
-    "partners": [
-      "P240",
-      "P142"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P233",
@@ -1102,15 +1101,15 @@
       "date": null,
       "place": null
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P240",
+      "P142"
     ]
   },
   {
     "id": "F055",
-    "partners": [
-      "P231",
-      "P143"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P232"
@@ -1119,15 +1118,17 @@
       "date": null,
       "place": null
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P231",
+      "P143"
     ]
   },
   {
     "id": "F056",
-    "partners": [
-      "P146",
-      "P147"
+    "notes": "Oddáni 17.11.1879 v Pohledu č. 1, hejtmanství Ledečské (matrika Zruč nad Sázavou 26, str. 154). Ženich 24 let, nevěsta 23 let.",
+    "notesEn": "Married 17 Nov 1879 at Pohled no. 1, Ledeč district (Zruč nad Sázavou register book 26, p. 154). Groom aged 24, bride aged 23.",
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P139",
@@ -1138,17 +1139,16 @@
       "date": "17.11.1879",
       "place": "Pohled"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
-    ],
-    "notes": "Oddáni 17.11.1879 v Pohledu č. 1, hejtmanství Ledečské (matrika Zruč nad Sázavou 26, str. 154). Ženich 24 let, nevěsta 23 let.",
-    "notesEn": "Married 17 Nov 1879 at Pohled no. 1, Ledeč district (Zruč nad Sázavou register book 26, p. 154). Groom aged 24, bride aged 23."
+    "partners": [
+      "P146",
+      "P147"
+    ]
   },
   {
     "id": "F057",
-    "partners": [
-      "P148",
-      "P149"
+    "sources": [
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
     ],
     "children": [
       "P147"
@@ -1157,16 +1157,18 @@
       "date": null,
       "place": null
     },
-    "sources": [
-      "Milan Richter's family tree (2026)",
-      "SOA Praha parish registers"
+    "partners": [
+      "P148",
+      "P149"
     ]
   },
   {
     "id": "F058",
-    "partners": [
-      "P150",
-      "P151"
+    "notes": "Matriční výzkum doplněný 26. 12. 2026:\nSňatek 18. 9. 1848 v kapli v Horce, po ohláškách 20. a 27. 8. a 3. 9. 1848. Oba snoubenci byli katolíci a svobodní; ženichovi bylo 22 a nevěstě 23 let. Souhlas dali oba otcové. Svatební doklady byly uloženy ve farním archivu pod č. 6, 1848, položka 136.\nSvědci: Jan Turek, svobodník z Horky č. 5; Antonín Tvarožek (Twarozky ??? pravopis), mistr sklenářský z Horky č. 40.\n??? Jan Turek z Horky č. 5 mohl být tentýž muž jako Jan Turek, rolník z Budy č. 5 (1855–1856); obce se liší, proto nejsou sloučeni.\n??? Poznámka na okraji zřejmě odkazuje na Bystré u Poličky; nebyla celá přečtena.\nSOA Praha, Zruč nad Sázavou 12, oddání 1830–1873, snímek 65, zápis 1: https://ebadatelna.soapraha.cz/d/9531/65",
+    "notesEn": "Parish research added 26 Dec 2026:\nMarried 18 Sep 1848 in the Horka chapel, after banns on 20 and 27 Aug and 3 Sep 1848. Both were Catholic and unmarried; the groom was 22 and the bride 23. Both fathers gave consent. The marriage papers were kept in the parish archive under register no. 6, 1848, item 136.\nWitnesses: Jan Turek, svobodník (freeholder) of Horka no. 5; Antonín Tvarožek (Twarozky ??? spelling), master glazier of Horka no. 40.\n??? Jan Turek of Horka no. 5 may be the same man as Jan Turek, farmer of Buda no. 5 (1855–1856); the villages differ, so they have not been merged.\n??? A marginal note apparently refers to Bystré near Polička; it was not fully read.\nSOA Praha, Zruč nad Sázavou 12, marriages 1830–1873, scan 65, entry 1: https://ebadatelna.soapraha.cz/d/9531/65",
+    "sources": [
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
     ],
     "children": [
       "P146",
@@ -1179,18 +1181,15 @@
       "date": "18.9.1848",
       "place": "Horka chapel (Horka II)"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)",
-      "SOA Praha parish registers"
-    ],
-    "notes": "Matriční výzkum doplněný 26. 12. 2026:\nSňatek 18. 9. 1848 v kapli v Horce, po ohláškách 20. a 27. 8. a 3. 9. 1848. Oba snoubenci byli katolíci a svobodní; ženichovi bylo 22 a nevěstě 23 let. Souhlas dali oba otcové. Svatební doklady byly uloženy ve farním archivu pod č. 6, 1848, položka 136.\nSvědci: Jan Turek, svobodník z Horky č. 5; Antonín Tvarožek (Twarozky ??? pravopis), mistr sklenářský z Horky č. 40.\n??? Jan Turek z Horky č. 5 mohl být tentýž muž jako Jan Turek, rolník z Budy č. 5 (1855–1856); obce se liší, proto nejsou sloučeni.\n??? Poznámka na okraji zřejmě odkazuje na Bystré u Poličky; nebyla celá přečtena.\nSOA Praha, Zruč nad Sázavou 12, oddání 1830–1873, snímek 65, zápis 1: https://ebadatelna.soapraha.cz/d/9531/65",
-    "notesEn": "Parish research added 26 Dec 2026:\nMarried 18 Sep 1848 in the Horka chapel, after banns on 20 and 27 Aug and 3 Sep 1848. Both were Catholic and unmarried; the groom was 22 and the bride 23. Both fathers gave consent. The marriage papers were kept in the parish archive under register no. 6, 1848, item 136.\nWitnesses: Jan Turek, svobodník (freeholder) of Horka no. 5; Antonín Tvarožek (Twarozky ??? spelling), master glazier of Horka no. 40.\n??? Jan Turek of Horka no. 5 may be the same man as Jan Turek, farmer of Buda no. 5 (1855–1856); the villages differ, so they have not been merged.\n??? A marginal note apparently refers to Bystré near Polička; it was not fully read.\nSOA Praha, Zruč nad Sázavou 12, marriages 1830–1873, scan 65, entry 1: https://ebadatelna.soapraha.cz/d/9531/65"
+    "partners": [
+      "P150",
+      "P151"
+    ]
   },
   {
     "id": "F059",
-    "partners": [
-      "P152",
-      "P153"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P145",
@@ -1201,15 +1200,15 @@
       "date": "6.7.1885",
       "place": "Banín 60"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P152",
+      "P153"
     ]
   },
   {
     "id": "F060",
-    "partners": [
-      "P154",
-      "P180"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P152"
@@ -1218,15 +1217,15 @@
       "date": null,
       "place": null
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P154",
+      "P180"
     ]
   },
   {
     "id": "F061",
-    "partners": [
-      "P155",
-      "P190"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P180"
@@ -1235,15 +1234,15 @@
       "date": null,
       "place": null
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P155",
+      "P190"
     ]
   },
   {
     "id": "F062",
-    "partners": [
-      "P158",
-      "P161"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P138",
@@ -1261,15 +1260,15 @@
       "date": "23.11.1869",
       "place": "Jemníky 7, 8"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P158",
+      "P161"
     ]
   },
   {
     "id": "F063",
-    "partners": [
-      "P159",
-      "P160"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P158"
@@ -1278,15 +1277,15 @@
       "date": "2.3.1835",
       "place": null
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P159",
+      "P160"
     ]
   },
   {
     "id": "F064",
-    "partners": [
-      "P162",
-      "P163"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P161"
@@ -1295,15 +1294,15 @@
       "date": null,
       "place": null
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P162",
+      "P163"
     ]
   },
   {
     "id": "F065",
-    "partners": [
-      "P164",
-      "P165"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P140",
@@ -1318,15 +1317,15 @@
       "date": null,
       "place": null
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P164",
+      "P165"
     ]
   },
   {
     "id": "F066",
-    "partners": [
-      "P210",
-      "P166"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P220"
@@ -1335,15 +1334,15 @@
       "date": "15.11.1909",
       "place": "Jemníky 35"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P210",
+      "P166"
     ]
   },
   {
     "id": "F067",
-    "partners": [
-      "P209",
-      "P167"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P159",
@@ -1355,30 +1354,30 @@
       "date": "4.9.1804",
       "place": "Slatina"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P209",
+      "P167"
     ]
   },
   {
     "id": "F068",
-    "partners": [
-      "P213",
-      "P167"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [],
     "marriage": {
       "date": "8.11.1814",
       "place": "Jemníky 7"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P213",
+      "P167"
     ]
   },
   {
     "id": "F069",
-    "partners": [
-      "P168",
-      "P169"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P160"
@@ -1387,15 +1386,15 @@
       "date": "18.6.1789",
       "place": "Jemníky"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P168",
+      "P169"
     ]
   },
   {
     "id": "F070",
-    "partners": [
-      "P170",
-      "P235"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P236",
@@ -1405,15 +1404,15 @@
       "date": null,
       "place": null
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P170",
+      "P235"
     ]
   },
   {
     "id": "F071",
-    "partners": [
-      "P171",
-      "P222"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P137"
@@ -1422,15 +1421,18 @@
       "date": null,
       "place": null
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P171",
+      "P222"
     ]
   },
   {
     "id": "F072",
-    "partners": [
-      "P181",
-      "P317"
+    "notes": "Matriční výzkum doplněný 26. 12. 2026:\nPotvrzeno křtem Anny Wagenknechtové v roce 1856: Jan Turek, rolník z Budy č. 5, a Barbora rozená Černíková byli rodiči Marie Anny (P149).",
+    "notesEn": "Parish research added 26 Dec 2026:\nConfirmed by Anna Wagenknechtová's 1856 baptism: Jan Turek, farmer of Buda no. 5, and Barbora née Černíková were the parents of Marie Anna (P149).",
+    "sources": [
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
     ],
     "children": [
       "P149"
@@ -1439,18 +1441,15 @@
       "date": null,
       "place": null
     },
-    "sources": [
-      "Milan Richter's family tree (2026)",
-      "SOA Praha parish registers"
-    ],
-    "notes": "Matriční výzkum doplněný 26. 12. 2026:\nPotvrzeno křtem Anny Wagenknechtové v roce 1856: Jan Turek, rolník z Budy č. 5, a Barbora rozená Černíková byli rodiči Marie Anny (P149).",
-    "notesEn": "Parish research added 26 Dec 2026:\nConfirmed by Anna Wagenknechtová's 1856 baptism: Jan Turek, farmer of Buda no. 5, and Barbora née Černíková were the parents of Marie Anna (P149)."
+    "partners": [
+      "P181",
+      "P317"
+    ]
   },
   {
     "id": "F073",
-    "partners": [
-      "P182",
-      "P189"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P153"
@@ -1459,15 +1458,18 @@
       "date": "3.6.1856",
       "place": "Banín 78"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P182",
+      "P189"
     ]
   },
   {
     "id": "F074",
-    "partners": [
-      "P183",
-      "P184"
+    "notes": "Matriční výzkum doplněný 26. 12. 2026:\nPotvrzeno matrikami z let 1848 a 1855: Jan Richter a Rosalie z Horního Třešňovce byli rodiči Jana Richtera (P150). ??? Rosaliino rodné příjmení zůstává neznámé.",
+    "notesEn": "Parish research added 26 Dec 2026:\nConfirmed by the 1848 and 1855 parish registers: Jan Richter and Rosalie of Horní Třešňovec were the parents of Jan Richter (P150). ??? Rosalie's maiden name remains unknown.",
+    "sources": [
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
     ],
     "children": [
       "P150"
@@ -1476,19 +1478,16 @@
       "date": null,
       "place": null
     },
-    "sources": [
-      "Milan Richter's family tree (2026)",
-      "SOA Praha parish registers"
+    "partners": [
+      "P183",
+      "P184"
     ],
-    "notes": "Matriční výzkum doplněný 26. 12. 2026:\nPotvrzeno matrikami z let 1848 a 1855: Jan Richter a Rosalie z Horního Třešňovce byli rodiči Jana Richtera (P150). ??? Rosaliino rodné příjmení zůstává neznámé.",
-    "notesEn": "Parish research added 26 Dec 2026:\nConfirmed by the 1848 and 1855 parish registers: Jan Richter and Rosalie of Horní Třešňovec were the parents of Jan Richter (P150). ??? Rosalie's maiden name remains unknown.",
     "confidence": "confirmed"
   },
   {
     "id": "F075",
-    "partners": [
-      "P185",
-      "P186"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P154"
@@ -1497,15 +1496,15 @@
       "date": null,
       "place": null
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P185",
+      "P186"
     ]
   },
   {
     "id": "F076",
-    "partners": [
-      "P187",
-      "P188"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P136",
@@ -1516,15 +1515,15 @@
       "date": null,
       "place": "Praha ?"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P187",
+      "P188"
     ]
   },
   {
     "id": "F077",
-    "partners": [
-      "P191",
-      "P192"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P182"
@@ -1533,15 +1532,15 @@
       "date": null,
       "place": null
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P191",
+      "P192"
     ]
   },
   {
     "id": "F078",
-    "partners": [
-      "P193",
-      "P194"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P189"
@@ -1550,15 +1549,15 @@
       "date": null,
       "place": null
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P193",
+      "P194"
     ]
   },
   {
     "id": "F079",
-    "partners": [
-      "P195",
-      "P196"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P164"
@@ -1567,15 +1566,15 @@
       "date": null,
       "place": null
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P195",
+      "P196"
     ]
   },
   {
     "id": "F080",
-    "partners": [
-      "P197",
-      "P198"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P165"
@@ -1584,15 +1583,15 @@
       "date": null,
       "place": null
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P197",
+      "P198"
     ]
   },
   {
     "id": "F081",
-    "partners": [
-      "P199",
-      "P200"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P201",
@@ -1608,15 +1607,15 @@
       "date": "1.2.1774",
       "place": "Jemníky 7"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P199",
+      "P200"
     ]
   },
   {
     "id": "F082",
-    "partners": [
-      "P215",
-      "P218"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P199",
@@ -1626,15 +1625,18 @@
       "date": "21.5.1736",
       "place": "Jemníky"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P215",
+      "P218"
     ]
   },
   {
     "id": "F083",
-    "partners": [
-      "P216",
-      "P217"
+    "notes": "Výzkum doplněný 26. 12. 2026:\nSňatek je zapsán pod rokem 1706 v matrice Pchery 01, str. 4–5, snímek 134: https://ebadatelna.soapraha.cz/d/11329/134 . Na okraji jsou zřejmě Jemníky, první řádek je však přeškrtnut. Přesné datum 12. 9. 1706 a místo Vinařice uvádí sestavený rodokmen; název kostela v rukopisu není dostatečně čitelný ???. Svědci: zřejmě Václav, Dorota, muž patrně jménem Berger, Matěj a Michal ???; žádný svědek není označen jako rodič.",
+    "notesEn": "Research added 26 Dec 2026:\nThe marriage is recorded under 1706 in Pchery 01, pp. 4–5, scan 134: https://ebadatelna.soapraha.cz/d/11329/134 . The margin appears to include Jemníky, but its first line is crossed out. The exact date 12 Sep 1706 and the place Vinařice come from the compiled tree; the church name in the manuscript is not clear enough to verify ???. Witnesses appear to include Václav, Dorota, a man apparently named Berger, Matěj and Michal ???; no witness is identified as a parent.",
+    "sources": [
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
     ],
     "children": [
       "P215"
@@ -1643,33 +1645,30 @@
       "date": "12.9.1706",
       "place": "Vinařice"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)",
-      "SOA Praha parish registers"
-    ],
-    "notes": "Výzkum doplněný 26. 12. 2026:\nSňatek je zapsán pod rokem 1706 v matrice Pchery 01, str. 4–5, snímek 134: https://ebadatelna.soapraha.cz/d/11329/134 . Na okraji jsou zřejmě Jemníky, první řádek je však přeškrtnut. Přesné datum 12. 9. 1706 a místo Vinařice uvádí sestavený rodokmen; název kostela v rukopisu není dostatečně čitelný ???. Svědci: zřejmě Václav, Dorota, muž patrně jménem Berger, Matěj a Michal ???; žádný svědek není označen jako rodič.",
-    "notesEn": "Research added 26 Dec 2026:\nThe marriage is recorded under 1706 in Pchery 01, pp. 4–5, scan 134: https://ebadatelna.soapraha.cz/d/11329/134 . The margin appears to include Jemníky, but its first line is crossed out. The exact date 12 Sep 1706 and the place Vinařice come from the compiled tree; the church name in the manuscript is not clear enough to verify ???. Witnesses appear to include Václav, Dorota, a man apparently named Berger, Matěj and Michal ???; no witness is identified as a parent."
+    "partners": [
+      "P216",
+      "P217"
+    ]
   },
   {
     "id": "F084",
-    "partners": [
-      "P221",
-      "P220"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [],
     "marriage": {
       "date": "11.11.1935",
       "place": "Pchery"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P221",
+      "P220"
     ]
   },
   {
     "id": "F085",
-    "partners": [
-      "P223",
-      "P224"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P222"
@@ -1678,14 +1677,15 @@
       "date": null,
       "place": null
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P223",
+      "P224"
     ]
   },
   {
     "id": "F086",
-    "partners": [
-      "P225"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P188"
@@ -1694,15 +1694,14 @@
       "date": null,
       "place": null
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P225"
     ]
   },
   {
     "id": "F087",
-    "partners": [
-      "P226",
-      "P227"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P187",
@@ -1712,15 +1711,15 @@
       "date": "8.8.1837",
       "place": "Hnidousy"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P226",
+      "P227"
     ]
   },
   {
     "id": "F088",
-    "partners": [
-      "P246",
-      "P247"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P248",
@@ -1730,15 +1729,15 @@
       "date": "24.9.1877",
       "place": "Chabeřice"
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P246",
+      "P247"
     ]
   },
   {
     "id": "F089",
-    "partners": [
-      "P250",
-      "P251"
+    "sources": [
+      "Milan Richter's family tree (2026)"
     ],
     "children": [
       "P226"
@@ -1747,12 +1746,14 @@
       "date": null,
       "place": null
     },
-    "sources": [
-      "Milan Richter's family tree (2026)"
+    "partners": [
+      "P250",
+      "P251"
     ]
   },
   {
     "id": "F090",
+    "notes": "Research added 26 Dec 2026:\n??? Couple recorded together in the 1861 census at Houghton (FreeCEN RG9/688 p.8).",
     "sources": [
       "FreeCEN"
     ],
@@ -1765,11 +1766,11 @@
       "P266",
       "P267"
     ],
-    "confidence": "uncertain ??? — see notes",
-    "notes": "Research added 26 Dec 2026:\n??? Couple recorded together in the 1861 census at Houghton (FreeCEN RG9/688 p.8)."
+    "confidence": "uncertain ??? — see notes"
   },
   {
     "id": "F091",
+    "notes": "Research added 26 Dec 2026:\n??? Possible parents of Charlotte Kemish. Her 1798 baptism index names no parents; see the parents' notes.",
     "sources": [
       "WikiTree"
     ],
@@ -1784,11 +1785,11 @@
       "P268",
       "P269"
     ],
-    "confidence": "uncertain ??? — see notes",
-    "notes": "Research added 26 Dec 2026:\n??? Possible parents of Charlotte Kemish. Her 1798 baptism index names no parents; see the parents' notes."
+    "confidence": "uncertain ??? — see notes"
   },
   {
     "id": "F092",
+    "notes": "Research added 26 Dec 2026:\n??? Thomas is linked to Jonathan and Mary only by the Orys tree's citation of his 1792 Lockerley baptism. William (born Lockerley about 1791) is an even weaker possibility: no record names his parents.",
     "sources": [
       "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
     ],
@@ -1804,11 +1805,11 @@
       "P264",
       "P265"
     ],
-    "confidence": "uncertain ??? — see notes",
-    "notes": "Research added 26 Dec 2026:\n??? Thomas is linked to Jonathan and Mary only by the Orys tree's citation of his 1792 Lockerley baptism. William (born Lockerley about 1791) is an even weaker possibility: no record names his parents."
+    "confidence": "uncertain ??? — see notes"
   },
   {
     "id": "F093",
+    "notes": "Research added 26 Dec 2026:\n??? Charlotte's first marriage, from the Orys compiled tree only.",
     "sources": [
       "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
     ],
@@ -1821,11 +1822,11 @@
       "P272",
       "P271"
     ],
-    "confidence": "uncertain ??? — see notes",
-    "notes": "Research added 26 Dec 2026:\n??? Charlotte's first marriage, from the Orys compiled tree only."
+    "confidence": "uncertain ??? — see notes"
   },
   {
     "id": "F094",
+    "notes": "Research added 26 Dec 2026:\n??? FreeBMD M Sep 1846, Stockbridge 7 313: 'Dedman Charlotte' and 'England Henry' on the same page. The Orys tree places the marriage at West Dean.",
     "sources": [
       "FreeBMD",
       "FreeCEN",
@@ -1840,8 +1841,7 @@
       "P273",
       "P271"
     ],
-    "confidence": "uncertain ??? — see notes",
-    "notes": "Research added 26 Dec 2026:\n??? FreeBMD M Sep 1846, Stockbridge 7 313: 'Dedman Charlotte' and 'England Henry' on the same page. The Orys tree places the marriage at West Dean."
+    "confidence": "uncertain ??? — see notes"
   },
   {
     "id": "F095",
@@ -1861,6 +1861,7 @@
   },
   {
     "id": "F096",
+    "notes": "Research added 26 Dec 2026:\n??? Probable family. Thomas married Charlotte Moody, widow, according to the Orys tree. David's christening on 27 Feb 1842 at West Tytherley as son of Thomas and Charlotte, and the 1841 and 1851 census households, are cited by that compiled tree. The 1861 marriage index, as cited there, names David's father as Thomas Dudman.",
     "sources": [
       "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)",
       "FreeBMD",
@@ -1880,11 +1881,11 @@
       "P270",
       "P271"
     ],
-    "confidence": "uncertain ??? — see notes",
-    "notes": "Research added 26 Dec 2026:\n??? Probable family. Thomas married Charlotte Moody, widow, according to the Orys tree. David's christening on 27 Feb 1842 at West Tytherley as son of Thomas and Charlotte, and the 1841 and 1851 census households, are cited by that compiled tree. The 1861 marriage index, as cited there, names David's father as Thomas Dudman."
+    "confidence": "uncertain ??? — see notes"
   },
   {
     "id": "F097",
+    "notes": "Research added 26 Dec 2026:\nCharles and Sarah Moody were Ellen Dudman's parents in the 1861 census (FreeCEN RG9/686 p.9), which also names Emily and George. Siblings marked ??? come from the Orys tree's 1841 and 1851 transcriptions and Romsey birth indexes.",
     "sources": [
       "FreeCEN",
       "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
@@ -1907,11 +1908,11 @@
       "P278",
       "P279"
     ],
-    "confidence": "confirmed",
-    "notes": "Research added 26 Dec 2026:\nCharles and Sarah Moody were Ellen Dudman's parents in the 1861 census (FreeCEN RG9/686 p.9), which also names Emily and George. Siblings marked ??? come from the Orys tree's 1841 and 1851 transcriptions and Romsey birth indexes."
+    "confidence": "confirmed"
   },
   {
     "id": "F098",
+    "notes": "Research added 26 Dec 2026:\n??? Evan Long and Anna Maria are named as Alice Amelia Long's parents at her 1880 baptism. The identification of that Alice with Alice Amelia Baker is probable.",
     "sources": [
       "FreeREG",
       "FreeCEN"
@@ -1930,11 +1931,11 @@
       "P292",
       "P293"
     ],
-    "confidence": "uncertain ??? — see notes",
-    "notes": "Research added 26 Dec 2026:\n??? Evan Long and Anna Maria are named as Alice Amelia Long's parents at her 1880 baptism. The identification of that Alice with Alice Amelia Baker is probable."
+    "confidence": "uncertain ??? — see notes"
   },
   {
     "id": "F099",
+    "notes": "Research added 26 Dec 2026:\n??? Candidate parents only: based on the 1881 Highbridge baptism, which is not explicitly linked to the Henry William Baker who married in 1902.",
     "sources": [
       "FreeREG"
     ],
@@ -1952,11 +1953,11 @@
       "P295",
       "P296"
     ],
-    "confidence": "uncertain ??? — see notes",
-    "notes": "Research added 26 Dec 2026:\n??? Candidate parents only: based on the 1881 Highbridge baptism, which is not explicitly linked to the Henry William Baker who married in 1902."
+    "confidence": "uncertain ??? — see notes"
   },
   {
     "id": "F100",
+    "notes": "Research added 26 Dec 2026:\n??? Probable family of Elizabeth Dudman née Baker. Eight Baker births were registered at Axbridge in 1912–1923 with mother's maiden name Long. This fits the Somerset births of Elizabeth's children Joan and Robert C. in 1940–1941 and Keith's recollection that Elizabeth had many brothers and sisters, including twins Cyril and Cecil. Elizabeth's birth certificate would prove the link. Albert Ernest Baker (1906) is a weaker possibility ???.",
     "sources": [
       "FreeBMD",
       "England and Wales National Probate Calendar"
@@ -1980,11 +1981,11 @@
       "P297",
       "P298"
     ],
-    "confidence": "uncertain ??? — see notes",
-    "notes": "Research added 26 Dec 2026:\n??? Probable family of Elizabeth Dudman née Baker. Eight Baker births were registered at Axbridge in 1912–1923 with mother's maiden name Long. This fits the Somerset births of Elizabeth's children Joan and Robert C. in 1940–1941 and Keith's recollection that Elizabeth had many brothers and sisters, including twins Cyril and Cecil. Elizabeth's birth certificate would prove the link. Albert Ernest Baker (1906) is a weaker possibility ???."
+    "confidence": "uncertain ??? — see notes"
   },
   {
     "id": "F101",
+    "notes": "Research added 26 Dec 2026:\n??? Probable family. Ernest's probable birth index gives mother's maiden name Ball, and WikiTree names Harry John Nash and Sophia Ball as his parents. No free record viewed names both Ernest and his father.",
     "sources": [
       "FreeBMD",
       "WikiTree"
@@ -2002,11 +2003,12 @@
       "P307",
       "P308"
     ],
-    "confidence": "uncertain ??? — see notes",
-    "notes": "Research added 26 Dec 2026:\n??? Probable family. Ernest's probable birth index gives mother's maiden name Ball, and WikiTree names Harry John Nash and Sophia Ball as his parents. No free record viewed names both Ernest and his father."
+    "confidence": "uncertain ??? — see notes"
   },
   {
     "id": "F102",
+    "notes": "Výzkum doplněný 26. 12. 2026:\nRodiče Anny podle křtu 8. 7. 1715 v Jemníkách (Pchery 01, snímek 54). Totožnost pokřtěné Anny s manželkou Josefa Landy vychází ze shody data a obce.",
+    "notesEn": "Research added 26 Dec 2026:\nAnna's parents according to her baptism on 8 Jul 1715 at Jemníky (Pchery 01, scan 54). Identifying the baptised Anna with Josef Landa's wife rests on the matching date and village.",
     "sources": [
       "SOA Praha parish registers"
     ],
@@ -2021,12 +2023,12 @@
       "P311",
       "P312"
     ],
-    "confidence": "probable",
-    "notes": "Výzkum doplněný 26. 12. 2026:\nRodiče Anny podle křtu 8. 7. 1715 v Jemníkách (Pchery 01, snímek 54). Totožnost pokřtěné Anny s manželkou Josefa Landy vychází ze shody data a obce.",
-    "notesEn": "Research added 26 Dec 2026:\nAnna's parents according to her baptism on 8 Jul 1715 at Jemníky (Pchery 01, scan 54). Identifying the baptised Anna with Josef Landa's wife rests on the matching date and village."
+    "confidence": "probable"
   },
   {
     "id": "F103",
+    "notes": "Matriční výzkum doplněný 26. 12. 2026:\nJosef Suntych je potvrzeným otcem Marie Suntychové. Jméno její matky se v matrikách liší: Rosalia (1848) / Karolína ??? (1855).",
+    "notesEn": "Parish research added 26 Dec 2026:\nJosef Suntych is the confirmed father of Marie Suntychová. The registers differ on her mother's name: Rosalia (1848) / Karolína ??? (1855).",
     "sources": [
       "SOA Praha parish registers"
     ],
@@ -2041,9 +2043,7 @@
       "P313",
       "P314"
     ],
-    "confidence": "uncertain ??? — see notes",
-    "notes": "Matriční výzkum doplněný 26. 12. 2026:\nJosef Suntych je potvrzeným otcem Marie Suntychové. Jméno její matky se v matrikách liší: Rosalia (1848) / Karolína ??? (1855).",
-    "notesEn": "Parish research added 26 Dec 2026:\nJosef Suntych is the confirmed father of Marie Suntychová. The registers differ on her mother's name: Rosalia (1848) / Karolína ??? (1855)."
+    "confidence": "uncertain ??? — see notes"
   },
   {
     "id": "F104",
@@ -2065,6 +2065,7 @@
   },
   {
     "id": "F105",
+    "notes": "Occupations and life stories added 26 Dec 2026:\n??? Brighton household of Eliza Dudman. Frank Dudman (P003) was also recorded as her son in 1861 and 1871. He remains shown under David Dudman and Ellen Moody as drawn on the original family chart; that chart link is doubtful ???.",
     "sources": [
       "FreeCEN"
     ],
@@ -2080,8 +2081,7 @@
     "partners": [
       "P318"
     ],
-    "confidence": "uncertain ??? — see notes",
-    "notes": "Occupations and life stories added 26 Dec 2026:\n??? Brighton household of Eliza Dudman. Frank Dudman (P003) was also recorded as her son in 1861 and 1871. He remains shown under David Dudman and Ellen Moody as drawn on the original family chart; that chart link is doubtful ???."
+    "confidence": "uncertain ??? — see notes"
   },
   {
     "id": "F106",
@@ -2101,6 +2101,7 @@
   },
   {
     "id": "F107",
+    "notes": "Occupations and life stories added 26 Dec 2026:\n??? Probable parents of Evan Long (P292), inferred from the 1861 and 1871 Bitton censuses.",
     "sources": [
       "FreeCEN"
     ],
@@ -2117,7 +2118,49 @@
       "P326",
       "P327"
     ],
-    "confidence": "uncertain ??? — see notes",
-    "notes": "Occupations and life stories added 26 Dec 2026:\n??? Probable parents of Evan Long (P292), inferred from the 1861 and 1871 Bitton censuses."
+    "confidence": "uncertain ??? — see notes"
+  },
+  {
+    "id": "F108",
+    "notes": "Rodina doplnila 26. 12. 2026:\nKeith se domnívá, že Josef „Pepa“ Landa je otcem Jiřího Landy ???. Věroslava Landová je pravděpodobně Pepova manželka a Jirkova matka ???.",
+    "notesEn": "Family information from Keith Dudman, 26 Dec 2026:\nKeith believes Josef \"Pepa\" Landa is the father of Jiří Landa ???. Věroslava Landová is probably Pepa's wife and Jirka's mother ???.",
+    "sources": [
+      "Keith Dudman (family information, 26 Dec 2026)",
+      "ARES public business register (research)"
+    ],
+    "children": [
+      "P334"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P332",
+      "P333"
+    ],
+    "confidence": "uncertain ??? — see notes"
+  },
+  {
+    "id": "F109",
+    "notes": "Rodina doplnila 26. 12. 2026:\nKeith potvrdil, že Monika Landová je manželkou Jiřího „Jirky“ Landy a že mají dvě dcery. Jména dcer zatím nejsou známa ???.",
+    "notesEn": "Family information from Keith Dudman, 26 Dec 2026:\nKeith confirmed that Monika Landová is the wife of Jiří \"Jirka\" Landa and that they have two daughters. The daughters' names are not yet known ???.",
+    "sources": [
+      "Keith Dudman (family information, 26 Dec 2026)",
+      "ARES public business register (research)"
+    ],
+    "children": [
+      "P336",
+      "P337"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P334",
+      "P335"
+    ],
+    "confidence": "marriage confirmed by Keith (26 Dec 2026); daughters' names unknown ???"
   }
 ]
