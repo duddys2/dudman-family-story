@@ -190,6 +190,14 @@ function longestChain() {
   let top = { n: 0 }; D.people.forEach(p => { if (!parentFam[p.id]) { const r = depth(p.id); if (r.n > top.n) top = r; } });
   return top;
 }
+function fbFactSlug(s) {
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 150) || 'item';
+}
+function fbFactId(f) {
+  const title = String(f.title || '');
+  const dated = title === 'a Christmas Day wedding' || /^Christmas Day, /.test(title);
+  return fbFactSlug(dated ? title + '-' + f.big : title);
+}
 function buildFacts() {
   const facts = [];
   if (!sfAll() && !sfNone() && (!D.people.length || !D.people.some(p => yearOf(p, 'birth')))) {
@@ -305,7 +313,7 @@ function buildFacts() {
       cz: `<p>Milanův rodokmen spojuje dvě různé části Čech: předkové po otci (<b>Richterovi a Wagenknechtovi</b>) žili v Posázaví (Chabeřice, Onšovec, Debř, Horka II) a na Poličsku a Svitavsku (Pomezí, Banín, Jedlová u Poličky), než se ${Lp('P139','Julius Richter')} přestěhoval na západ do Slatiny a Buštěhradu. Dne <b>7. února 1948</b> v Pcherech si jeho syn ${Lp('P132','Josef Richter')} vzal ${Lp('P133','Drahoslavu Dajčovou')}, čímž se jejich rod spojil s <b>Landovými a Dajčovými</b>, kteří kolem Jemník, Slaného a Motyčína žili už přes 240 let.</p>`
     }
   ];
-  const czCardsHtml = czFacts.map((f, i) => `<div class="panel fact cz-fact" data-lang="en">
+  const czCardsHtml = czFacts.map((f, i) => `<div class="panel fact cz-fact" data-lang="en" data-fb-fact="cz-fact-${esc(fbFactSlug(f.titleEn))}" data-fb-title="${esc(f.titleEn)}">
     <div class="cz-fbar">
       <span class="tag cz-ftag" data-en="${esc(f.tagEn)}" data-cz="${esc(f.tagCz)}">${esc(f.tagEn)}</span>
       <button type="button" class="cz-btn cz-fbtn" data-czf-toggle aria-expanded="false">🇨🇿 Česky</button>
@@ -341,7 +349,7 @@ function buildFacts() {
     }
   }
   el.innerHTML = `<h2>Fun facts</h2><p class="lede">Worked out from the records in this app. Items marked <span style="color:#3b5a85;font-weight:700">Family + history</span> mix in general history for fun.</p>
-  <div class="cards">${facts.map(f => `<div class="panel fact" style="${f.wide ? 'grid-column:1/-1' : ''}"><span class="tag" ${f.tag !== 'Family' ? '' : 'style="background:#f3e3c3;color:#7a4a1c"'}>${esc(f.tag)}</span><div class="big" ${f.small ? 'style="font-size:26px"' : ''}>${esc(f.big)}</div><h3 style="font-size:17px;margin-top:2px">${esc(f.title)}</h3>${f.html}</div>`).join('')}</div>` + (SF.family ? czSectionHtml : '');
+  <div class="cards">${facts.map(f => `<div class="panel fact" data-fb-fact="fact-${esc(fbFactId(f))}" data-fb-title="${esc(f.title)}" style="${f.wide ? 'grid-column:1/-1' : ''}"><span class="tag" ${f.tag !== 'Family' ? '' : 'style="background:#f3e3c3;color:#7a4a1c"'}>${esc(f.tag)}</span><div class="big" ${f.small ? 'style="font-size:26px"' : ''}>${esc(f.big)}</div><h3 style="font-size:17px;margin-top:2px">${esc(f.title)}</h3>${f.html}</div>`).join('')}</div>` + (SF.family ? czSectionHtml : '');
   function setCzCardLang(card, lang) {
     const isCz = lang === 'cz';
     card.dataset.lang = lang;

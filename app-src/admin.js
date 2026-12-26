@@ -250,3 +250,93 @@
   window.addEventListener('storage', () => setTimeout(render, 0));
   render();
 })();
+
+/* ================= Private usage and feedback statistics: Keith Dudman only ================= */
+(function () {
+  if (typeof EDIT === 'undefined' || !EDIT.on || EDIT.me !== 'Keith Dudman') return;
+  const host = $('#admin');
+  if (!host) return;
+  const card = document.createElement('section');
+  card.id = 'fb-admin'; card.className = 'admcard pr-manual';
+  const reports = $('#pr-admin', host);
+  if (reports) reports.insertAdjacentElement('afterend', card); else host.appendChild(card);
+  const t = (en, cz) => fbCz() ? cz : en;
+  let data = null, loading = false, error = false;
+
+  function itemLink(type, id, label) {
+    let text = label || id;
+    if (type === 'profile') {
+      const p = P.get(id) || (typeof SF_P !== 'undefined' && SF_P.get(id));
+      if (p) text = fullName(p);
+    } else if (type === 'tab') text = window.fbTabLabel ? window.fbTabLabel(id) : id;
+    else if (type === 'map') text = id === 'england' ? t('English Maps', 'Anglické mapy') : t('Jemníky Map', 'Mapa Jemníků');
+    return '<button type="button" class="fb-link" data-fb-open-type="' + esc(type) + '" data-fb-open-id="' + esc(id) + '">' + esc(text) + '</button>';
+  }
+  const empty = () => '<p class="admnote">' + esc(t('No data yet.', 'Zatím žádná data.')) + '</p>';
+  const views = n => esc(n) + ' ' + esc(t(Number(n) === 1 ? 'view' : 'views', Number(n) === 1 ? 'zobrazení' : 'zobrazení'));
+  function ranked(rows, type, field) {
+    if (!rows || !rows.length) return empty();
+    return '<ol class="fb-admin-list">' + rows.map(r => {
+      const id = r.target_id != null ? r.target_id : r.item_id;
+      return '<li>' + itemLink(type || r.item_type, id, r.target_label || r.item_label) +
+        '<span class="fb-admin-num">' + (field === 'likes' ? '👍 ' + esc(r.likes) : views(r.views)) + '</span></li>';
+    }).join('') + '</ol>';
+  }
+  function render() {
+    let h = '<div class="pr-admin-head"><h3>' + esc(t('Usage & feedback', 'Statistiky a zpětná vazba')) + '</h3>' +
+      '<button type="button" class="btn small" data-fb-refresh' + (loading ? ' disabled' : '') + '>' + esc(t('Refresh', 'Obnovit')) + '</button></div>' +
+      '<p class="admnote">' + esc(t('Only you can see these statistics. They record visits, tabs and profiles viewed by signed-in family members.', 'Tyto statistiky vidíte pouze vy. Zaznamenávají návštěvy, karty a profily zobrazené přihlášenými členy rodiny.')) + '</p>';
+    if (error) h += '<p class="admmsg bad" role="alert">' + esc(t('Could not load usage statistics. Please try again.', 'Statistiky se nepodařilo načíst. Zkuste to prosím znovu.')) + '</p>';
+    if (!data) {
+      if (!error) h += '<p>' + esc(t('Loading…', 'Načítání…')) + '</p>';
+      card.innerHTML = h; return;
+    }
+    h += '<p class="fb-admin-total">' + esc(t('Total tab and profile views: ', 'Celkem zobrazení karet a profilů: ')) + '<b>' + esc(data.total_views) + '</b></p>';
+    h += '<h4>' + esc(t('Visits per user', 'Návštěvy podle uživatelů')) + '</h4><div class="fb-users">' +
+      (data.users || []).map(u => '<div class="fb-user"><div class="fb-user-head"><b>' + esc(u.username) + '</b><span>' + views(u.total_views) + '</span></div>' +
+        '<div class="admnote">' + esc(t('Site visits: ', 'Návštěvy webu: ')) + esc(u.visits) + ' · ' + esc(t('Last active: ', 'Naposledy aktivní: ')) + esc(u.last_active ? fbDate(u.last_active) : t('Never', 'Nikdy')) + '</div>' +
+        '<div class="admnote">' + esc(t('Favourite tabs: ', 'Oblíbené karty: ')) +
+        ((u.favourite_tabs || []).length ? u.favourite_tabs.map(x => itemLink('tab', x.target_id) + ' (' + esc(x.views) + ')').join(', ') : '—') + '</div></div>').join('') + '</div>';
+    h += '<div class="fb-admin-grid"><div><h4>' + esc(t('Most-viewed profiles', 'Nejčastěji zobrazené profily')) + '</h4>' + ranked(data.profiles, 'profile') + '</div>' +
+      '<div><h4>' + esc(t('Most-viewed tabs', 'Nejčastěji zobrazené karty')) + '</h4>' + ranked(data.tabs, 'tab') + '</div>' +
+      '<div><h4>' + esc(t('Top-rated stories and profiles', 'Nejlépe hodnocené příběhy a profily')) + '</h4>' + ranked(data.top_rated, null, 'likes') + '</div></div>';
+    const names = {
+      agree: t('✓ Agree', '✓ Souhlasím'), disagree: t('✗ Disagree', '✗ Nesouhlasím'), comment: t('💬 Comment', '💬 Komentář')
+    };
+    h += '<h4>' + esc(t('Recent agreements, disagreements and comments', 'Nedávné souhlasy, nesouhlasy a komentáře')) + '</h4>';
+    h += (data.recent_feedback || []).length ? '<ul class="fb-list">' + data.recent_feedback.map(f =>
+      '<li><div class="fb-meta">' + itemLink(f.item_type, f.item_id, f.item_label) + '<span class="fb-kind fb-kind-' + esc(f.reaction) + '">' + esc(names[f.reaction] || f.reaction) + '</span></div>' +
+      '<div class="fb-meta"><b>' + esc(f.username) + '</b><time datetime="' + esc(f.updated_at) + '">' + esc(fbDate(f.updated_at)) + '</time></div>' +
+      (f.comment_text ? '<div class="fb-comment">' + esc(f.comment_text) + '</div>' : '') + '</li>').join('') + '</ul>' : empty();
+    card.innerHTML = h;
+  }
+  async function load() {
+    if (loading) return;
+    loading = true;
+    try {
+      const r = await ftRpc('keith_usage_stats', {});
+      if (!r || !r.ok) throw new Error('Invalid response');
+      data = r; error = false;
+    } catch (_) {
+      error = true; data = null;
+    } finally { loading = false; render(); }
+  }
+  card.addEventListener('click', e => {
+    if (e.target.closest('[data-fb-refresh]')) { load(); return; }
+    const b = e.target.closest('[data-fb-open-type]');
+    if (!b) return;
+    e.stopPropagation();
+    const type = b.dataset.fbOpenType, id = b.dataset.fbOpenId;
+    if (type === 'tab') {
+      if (id === 'alanq' && typeof goAlanQuestions === 'function') goAlanQuestions();
+      else switchTab(id);
+    } else fbOpenItem(type, id);
+  });
+  const origSwitch = switchTab;
+  switchTab = function (name, keepProfile) {
+    origSwitch.apply(this, arguments);
+    if (name === 'admin') setTimeout(load, 250);
+  };
+  window.addEventListener('ft-lang', render);
+  render();
+})();

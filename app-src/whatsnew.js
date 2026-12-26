@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '26 Dec 2026', title: 'Enjoy, confirm and comment on family stories',
+    text: 'Give a thumbs-up to profiles, Fun Facts stories and maps you enjoyed. On every person profile, you can also agree or disagree with the information, or leave a short family note or memory for other relatives. / Označte palcem nahoru profily, příběhy v Zajímavostech a mapy, které se vám líbily. U každého profilu můžete také vyjádřit souhlas či nesouhlas s uvedenými údaji nebo zanechat krátkou rodinnou poznámku či vzpomínku pro ostatní příbuzné.',
+    titleCs: 'Hodnoťte rodinné příběhy, potvrzujte údaje a komentujte',
+    go: { feedback: 'P146' } },
   { date: '26 Dec 2026', title: 'See where each person’s information came from',
     text: 'Every profile now shows which information came from the family, what was added through research, and any recorded changes or discrepancies. Coloured markers on the tree and in the Legend distinguish these sources. / Každý profil nyní ukazuje, které údaje pocházejí od rodiny, co bylo doplněno z výzkumu a jaké jsou zaznamenané změny či nesrovnalosti. Barevné značky v rodokmenu a v legendě tyto zdroje rozlišují.',
     titleCs: 'Zjistěte, odkud pocházejí údaje o jednotlivých osobách',
@@ -248,6 +252,7 @@ document.addEventListener('click', e => {
 /* Every site-update highlight jumps to the tab, story or person it describes. */
 function wnGoHighlight(go) {
   if (!go) return;
+  if (go.feedback) { fbOpenItem('profile', go.feedback); return; }
   if (go.provenance) {
     const pid = go.provenance;
     closeProfile();
