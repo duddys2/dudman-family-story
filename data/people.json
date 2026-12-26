@@ -2,40 +2,52 @@
   {
     "id": "P001",
     "birth": {
-      "date": "1834 ?",
-      "place": null
+      "date": "c. 1837 ??? (chart: 1834 ?)",
+      "place": "Dean, Hampshire ???"
     },
     "death": {
       "date": "28.4.1910",
-      "place": null
+      "place": "Islington (registration district)"
     },
     "given": "David",
-    "notes": "Earliest known Dudman on Dad's main sheet. Notes beside him: 'Stonemason', '63 Rhodes St Islington', 'Medical Rubber in 1877', and a small unclear word 'Toys?'. His death year is later than the 1887 photographer note on the left margin, so that note may be about his son.",
+    "notes": "Earliest known Dudman on Dad's main sheet. Notes beside him: 'Stonemason', '63 Rhodes St Islington', 'Medical Rubber in 1877', and a small unclear word 'Toys?'. His death year is later than the 1887 photographer note on the left margin, so that note may be about his son.\n\nResearch added 26 Dec 2026:\nDeath registered Jun quarter 1910, Islington, aged 76 (FreeBMD D Jun 1910 1b 145). This age gives a birth about 1833/34, the basis of the chart's '1834 ?'.\nMarriage registered Mar quarter 1861, Southampton 2c 39: 'DUDMAN David' and 'Moody Ellen' on the same page (also 'Dadman David', 'Munday Ellen') (FreeBMD).\n1861 census ???: David Dudman, married, 24, able seaman (AB), born 'Deane (or Dean)', Hampshire, on HMS Dauntless, Port of Southampton (FreeCEN RG9/4485 p.2: https://www.freecen.org.uk/search_records/67b73ceab18f7ce8c910a087/david-dudman-1861-england-and-wales-shipping-merchants-at-home-1837- ). Probably this David: Ellen was at Dean Gate, East Dean, in 1861. His age gives a birth about 1837, conflicting with the death age ???.\nWeaker alternative: David Dudman, 14, in 1851 at North Ambersham, Sussex, son of Thomas and Maria (FreeCEN HO107/1654 p.4), born in Sussex.\nNot this David: the London Gazette, 9 Dec 1845, issue 20549 p.7150, records dissolution of 'Dudman and Kemp', publicans of the Wheatsheaf, 51 Red Lion Street, Holborn; that David was already an adult.\nOrys compiled tree ??? (secondary): born 30 Apr 1837, West Dean / Dean near Romsey, cited to naval service record ADM 139/554/15324, service no. 15324A (not checked); christened 27 Feb 1842, West Tytherley, son of Thomas Dudman and Charlotte; married 5 Mar 1861, Southampton, aged 24, father Thomas Dudman (FHL film 1041730).\n1841 ???: David 4, with Thomas and Charlotte at Finchmoor (HO107/401 f.4 p.2). 1851 ???: David Deadman 14, stepson of Henry England, born Frenchmoor, West Dean (HO107/1672 f.7 p.6).\n1871 ???: 1 Millfield Place, Green Lanes, Stoke Newington, RG10/311 f.19 p.31: David 34, Ellen 31, sons Thomas 6, John Henry 4, George Jesse 1.\n1881 ???: Myddleton Road, Hornsey, RG11/1374 f.48 p.24: David 44, Ellen 41, John 14, David 8, Sarah E 3.\n1891 ???: 15 Havelock Street, Islington, RG12/157 f.6 p.6: David 55, general labourer, born Winchester, Hampshire; Ellen 51, mantle maker; David 18; Sarah E 13.\n1901 ???: 78 Rhodes Street, Islington, RG13/175 f.20 p.32: David 66, general labourer, Hampshire; Ellen 63; Sarah E 24, charwoman; granddaughter Ellen 4. The chart gives 63 and 76 Rhodes Street.\nSource: https://www.genealogieonline.nl/en/the-orys-and-cook-family-tree/I2204.php\nNo probate entry was found for David or Ellen.",
     "gender": "M",
     "middle": null,
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD",
+      "FreeCEN",
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
     ],
     "surname": "Dudman",
     "confidence": "probable (single handwritten source)",
-    "maidenName": null
+    "maidenName": null,
+    "alternateNames": [
+      "David Deadman"
+    ],
+    "conflicts": [
+      "??? Birth: chart 1834 ?, consistent with age 76 at death in 1910; the probable 1861 census gives age 24 (born about 1837), and the Orys tree gives 30 Apr 1837."
+    ]
   },
   {
     "id": "P002",
     "birth": {
-      "date": null,
-      "place": null
+      "date": "Q1 1839",
+      "place": "Lockerley, Hampshire"
     },
     "death": {
-      "date": null,
-      "place": null
+      "date": "Q4 1901 ???",
+      "place": "Edmonton (registration district) ???"
     },
     "given": "Ellen",
-    "notes": null,
+    "notes": "Research added 26 Dec 2026:\nBirth registered Mar quarter 1839, Romsey district, as 'Moody Ellen Moody' (FreeBMD B Mar 1839 7 151).\n1861 census, Dean Gate, East Dean, Romsey: Ellen Dudman, daughter, married, 22, born Lockerley, living with her parents Charles and Sarah Moody and siblings Emily and George (FreeCEN RG9/686 p.9: https://www.freecen.org.uk/search_records/66551255f493fd7dde0c6ccc/ellen-dudman-1861-hampshire-east-dean-1839- ).\nMarriage registered Mar quarter 1861, Southampton 2c 39 (FreeBMD).\nDeath ???: Ellen Dudman, Dec quarter 1901, Edmonton, aged 65 (FreeBMD D Dec 1901 3a 242). That age gives a birth about 1836, three years off; Edmonton includes Hornsey, where the family lived in 1881. The Orys tree gives the same death.\nOrys tree ???: 1851 Lockerley Green, Ellen 12 (HO107/1671 f.355 p.21); 1871, 1881, 1891 and 1901 with David (see his notes); mantle maker in 1891. https://www.genealogieonline.nl/the-orys-and-cook-family-tree/I3193.php\nNo probate entry found.",
     "gender": "F",
     "middle": null,
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD",
+      "FreeCEN",
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
     ],
     "surname": "Dudman",
     "maidenName": "Moody"
@@ -47,15 +59,17 @@
       "place": "Brighton"
     },
     "death": {
-      "date": null,
-      "place": null
+      "date": "Q4 1918 ???",
+      "place": "Eastbourne (registration district) ???"
     },
     "given": "Frank",
-    "notes": "Left-margin notes near his row: 'Census 1881 photographer aged 27', 'Jan 1877 Artist 12 Ladbroke Crescent', '1887 Photographer … Kensington d'. The notes name no one, but aged 27 in 1881 fits b 1854. Emily's note: '@ 76 Rhodes St — 1910 at death of David'.",
+    "notes": "Left-margin notes near his row: 'Census 1881 photographer aged 27', 'Jan 1877 Artist 12 Ladbroke Crescent', '1887 Photographer … Kensington d'. The notes name no one, but aged 27 in 1881 fits b 1854. Emily's note: '@ 76 Rhodes St — 1910 at death of David'.\n\nResearch added 26 Dec 2026:\nFrank Leslie Dudman was a photographer. His son Frank Harold was baptised 21 Jan 1879 at Brighton St Nicholas, entry 1761; father Frank, photographer, mother Emily, abode 65 Upper North St (FreeREG).\nMarriage to Emily Spencer registered Mar quarter 1877, Kensington 1a 79 (FreeBMD), consistent with 6.1.1877.\nDeath candidate ???: Frank Dudman, Dec quarter 1918, Eastbourne, aged 64 (FreeBMD 2b 173), fitting a birth about 1854.\nParentage ???: the family chart places him with David Dudman and Ellen Moody, but the Orys tree does not list him among their children, and earlier research concluded he was probably the son of Eliza Dudman of Brighton.",
     "gender": "M",
     "middle": "Leslie",
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD",
+      "FreeREG"
     ],
     "surname": "Dudman",
     "confidence": "probable",
@@ -68,15 +82,17 @@
       "place": null
     },
     "death": {
-      "date": null,
-      "place": null
+      "date": "Q1 1914 ???",
+      "place": "Pancras (registration district) ???"
     },
     "given": "Emily",
-    "notes": null,
+    "notes": "Research added 26 Dec 2026:\nMarriage to Frank Dudman registered Mar quarter 1877, Kensington 1a 79 (FreeBMD), consistent with 6.1.1877.\nNamed as mother Emily in Frank Harold's baptism, 21 Jan 1879, Brighton St Nicholas, entry 1761; family abode 65 Upper North St (FreeREG).\nDeath candidate ???: Emily Dudman, Mar quarter 1914, Pancras, aged 60 (FreeBMD 1b 123).\nHer birth, birthplace and parents were not identified: there are dozens of Emily Spencer births between 1848 and 1862.",
     "gender": "F",
     "middle": null,
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD",
+      "FreeREG"
     ],
     "surname": "Dudman",
     "maidenName": "Spencer"
@@ -84,19 +100,21 @@
   {
     "id": "P005",
     "birth": {
-      "date": "1867 ?",
+      "date": "1867",
       "place": null
     },
     "death": {
-      "date": null,
-      "place": null
+      "date": "Q3 1938 ???",
+      "place": "Pembroke (registration district) ???"
     },
     "given": "John",
-    "notes": "Row 2, between Frank Leslie and David/Sarah. Notes: '24-2-', 'Henry Upson' (below the name; meaning unclear, perhaps a middle name or another person), 'b ? 20 Mitford Rd West, Islington', 'Dad … stonemason'. Placed as a child of David & Ellen by position only.",
+    "notes": "Row 2, between Frank Leslie and David/Sarah. Notes: '24-2-', 'Henry Upson' (below the name; meaning unclear, perhaps a middle name or another person), 'b ? 20 Mitford Rd West, Islington', 'Dad … stonemason'. Placed as a child of David & Ellen by position only.\n\nResearch added 26 Dec 2026:\nBirth registered as John Henry U Dudman, Jun quarter 1867, Islington (FreeBMD 1b 288 and 1b 298).\nThe chart note 'Henry Upson' is probably explained by this name: U most likely stands for Upson ???, after John Henry Upson, who married David Dudman's probable sister Jane in 1863.\nDeath ???: John H U Dudman, Sep quarter 1938, Pembroke, aged 71 (FreeBMD D Sep 1938 11a 1058).\nOrys tree ???: John Henry, 4, in 1871 (RG10/311 f.19 p.31); John, 14, in 1881 (RG11/1374 f.48 p.24).",
     "gender": "M",
-    "middle": null,
+    "middle": "Henry Upson ???",
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD",
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
     ],
     "surname": "Dudman",
     "confidence": "uncertain",
@@ -109,15 +127,17 @@
       "place": null
     },
     "death": {
-      "date": null,
+      "date": "1933 ???",
       "place": null
     },
     "given": "David",
-    "notes": "The entry reads 'b 16 8 1872' above 'David 1873 ?'. '@ 26 Putney St, Islington'. Position suggests a child of David & Ellen.",
+    "notes": "The entry reads 'b 16 8 1872' above 'David 1873 ?'. '@ 26 Putney St, Islington'. Position suggests a child of David & Ellen.\n\nResearch added 26 Dec 2026:\nBirth registered Sep quarter 1872, Islington (FreeBMD 1b 283), supporting 1872 rather than 1873.\nOrys tree ???: David 8 in 1881 (RG11/1374 f.48 p.24); David 18 in 1891 (RG12/157 f.6 p.6); died 1933.",
     "gender": "M",
     "middle": null,
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD",
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
     ],
     "surname": "Dudman",
     "conflicts": [
@@ -129,7 +149,7 @@
   {
     "id": "P007",
     "birth": {
-      "date": "1878 ?",
+      "date": "1878",
       "place": null
     },
     "death": {
@@ -137,11 +157,13 @@
       "place": null
     },
     "given": "Sarah",
-    "notes": "Position suggests a child of David & Ellen.",
+    "notes": "Position suggests a child of David & Ellen.\n\nResearch added 26 Dec 2026:\nBirth registered as Sarah Ellen Dudman, Mar quarter 1878, Islington (FreeBMD 1b 234).\nOrys tree ???: Sarah E 3 in 1881; Sarah E 13 in 1891; Sarah E 24, charwoman, in 1901 at 78 Rhodes Street (RG13/175 f.20 p.32).\nMarriage ???: Sarah Ellen Dudman married Sep quarter 1905, Islington 1b 772. The same page lists William Gibson Campbell and Stanley Alfred Carpenter, so the spouse is not certain.\nEllen Dudman, born Mar quarter 1897, Islington 1b 266, may be the granddaughter Ellen, aged 4, in David and Ellen's 1901 household ???; her parents are not identified.",
     "gender": "F",
-    "middle": "E",
+    "middle": "Ellen",
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD",
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
     ],
     "surname": "Dudman",
     "confidence": "uncertain",
@@ -150,7 +172,7 @@
   {
     "id": "P008",
     "birth": {
-      "date": "7.11.1877",
+      "date": "7.11.1877 (baptism transcription: 7.11.1878 ???)",
       "place": null
     },
     "death": {
@@ -158,35 +180,45 @@
       "place": "Stoke (well Norwich) Streatham Park Crematorium"
     },
     "given": "Frank",
-    "notes": "Died aged 75ys. Left-margin photographer addresses at this level: '1902 Photographer 14 Bruce Rd South Norwood', '1910 Photographer 65 Sutherland St Pimlico', '1914 … Westminster 4H Peabody', '1942 6K'. The person they refer to is not named.",
+    "notes": "Died aged 75ys. Left-margin photographer addresses at this level: '1902 Photographer 14 Bruce Rd South Norwood', '1910 Photographer 65 Sutherland St Pimlico', '1914 … Westminster 4H Peabody', '1942 6K'. The person they refer to is not named.\n\nResearch added 26 Dec 2026:\nBirth registered Dec quarter 1877, Kensington (FreeBMD 1a 145), supporting the chart date 7.11.1877.\nBaptised 21 Jan 1879, Brighton St Nicholas, entry 1761; father Frank, photographer; mother Emily; abode 65 Upper North St. The baptism transcription gives birth as '_7 Nov 1878' ???, probably a transcription slip or a delayed baptism. FreeREG: https://www.freereg.org.uk/search_records/5dfd0021f493fd31b3789aac/frank-harold-dudman-baptism-sussex-brighton-1879-01-21\nMarriage to Emily Grace Fraser registered Dec quarter 1900, Croydon 2a 540 (FreeBMD).",
     "gender": "M",
     "middle": "Harold",
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD",
+      "FreeREG"
     ],
     "surname": "Dudman",
     "confidence": "probable",
-    "maidenName": null
+    "maidenName": null,
+    "conflicts": [
+      "??? Birth: chart 7.11.1877 and FreeBMD Dec quarter 1877; baptism transcription says 7 Nov 1878."
+    ]
   },
   {
     "id": "P009",
     "birth": {
-      "date": "1880 ?",
-      "place": null
+      "date": "Q3 1876 ??? (chart: 1880 ?)",
+      "place": "Shoreditch (registration district) ???"
     },
     "death": {
-      "date": "20.10.1964",
+      "date": "Q4 1960 ??? (chart: 20.10.1964)",
       "place": "9 Duppas Hill, Croydon Nursing Home"
     },
     "given": "Emily",
-    "notes": "Address '152 Moffatt Rd Thornton Heath Upper Norwood'. Age at death '8? yrs' unclear.",
+    "notes": "Address '152 Moffatt Rd Thornton Heath Upper Norwood'. Age at death '8? yrs' unclear.\n\nResearch added 26 Dec 2026:\nBirth ???: Emily Grace Fraser, Sep quarter 1876, Shoreditch 1c 178 (FreeBMD), the only Emily Grace Fraser birth in 1870–1885. She would have been 24 at her marriage in December 1900, fitting the unclear scan note 'aged 24'.\nMarriage registered Dec quarter 1900, Croydon 2a 540 (FreeBMD), consistent with 25.12.1900.\nDeath ???: Emily G Dudman, Dec quarter 1960, Croydon, aged 84 (FreeBMD 5g 131). No Emily Dudman death in 1964 was found. The chart's 20.10.1964 is preserved; it may be a misreading of 1960, but that is unproven. Leslie's note 'Oct 1960 19 Murchison Ave' is not evidence either way.\nHer parents, 1881/1891 census household and probate entry were not found.",
     "gender": "F",
     "middle": "Grace",
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD"
     ],
     "surname": "Dudman",
-    "maidenName": "Fraser"
+    "maidenName": "Fraser",
+    "conflicts": [
+      "??? Birth: chart 1880 ?; probable birth registration Sep quarter 1876, Shoreditch.",
+      "??? Death: chart 20.10.1964; death index Dec quarter 1960, Croydon, aged 84."
+    ]
   },
   {
     "id": "P010",
@@ -199,11 +231,12 @@
       "place": null
     },
     "given": "Charles",
-    "notes": "Row 3 sibling of Frank Harold.",
+    "notes": "Row 3 sibling of Frank Harold.\n\nResearch added 26 Dec 2026:\nNo Charles Dudman birth about 1880 was found in Kensington, Fulham, Eastbourne, Cuckfield or Brighton.\nMarriage candidates ???: Charles Dudman married Marion Weetman, Sep quarter 1912, Fulham 1a 863 (paired in the index); Charles Dudman, Dec quarter 1901, Wandsworth 1d 958 (same page lists Lily Kitchen and Emma Shipman). Neither matches the chart's 'Louise Church ?'.",
     "gender": "M",
     "middle": null,
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD"
     ],
     "surname": "Dudman",
     "confidence": "probable",
@@ -220,20 +253,21 @@
       "place": null
     },
     "given": "Louise",
-    "notes": "Written 'Louise Church ?' (writer unsure of surname).",
+    "notes": "Written 'Louise Church ?' (writer unsure of surname).\n\nResearch added 26 Dec 2026:\n??? Louise remains unidentified. No Dudman–Church marriage was found in FreeBMD for 1898–1925. A Louise Church married in Kensington in Sep quarter 1907 (1a 421), but the groom is not shown to be a Dudman. The family chart itself marks her surname as uncertain.",
     "gender": "F",
     "middle": null,
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD"
     ],
     "surname": null,
     "confidence": "uncertain",
-    "maidenName": "Church"
+    "maidenName": "Church (???)"
   },
   {
     "id": "P012",
     "birth": {
-      "date": "1886 ?",
+      "date": "Q4 1879 ??? (chart: 1886 ?)",
       "place": "Eastbourne"
     },
     "death": {
@@ -241,15 +275,19 @@
       "place": null
     },
     "given": "Norman",
-    "notes": null,
+    "notes": "Research added 26 Dec 2026:\nBirth ???: Norman Spencer Dudman, Dec quarter 1879, Eastbourne 2b 74 (FreeBMD). The middle name Spencer and the Eastbourne birthplace support this identification, but the chart gives 1886.\nMarriage ???: Norman S Dudman, Sep quarter 1911, Brentford 3a 231. The page lists Agnes K Birkett and Annie T Bonnewell, so the spouse is not certain.",
     "gender": "M",
-    "middle": null,
+    "middle": "Spencer ???",
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD"
     ],
     "surname": "Dudman",
     "confidence": "probable",
-    "maidenName": null
+    "maidenName": null,
+    "conflicts": [
+      "??? Birth: chart 1886 ?, Eastbourne; probable civil registration Dec quarter 1879, Eastbourne, as Norman Spencer Dudman."
+    ]
   },
   {
     "id": "P013",
@@ -262,15 +300,19 @@
       "place": null
     },
     "given": "Amy",
-    "notes": "'b' and 'd' written with no dates.",
+    "notes": "'b' and 'd' written with no dates.\n\nResearch added 26 Dec 2026:\nMarriage ???: Amy Mary Dudman, Jun quarter 1899, Fulham 1a 567 (FreeBMD). The page also lists Charles Cooper Mellish, Albert William Poole and Florence Jane Ward. With two brides and two grooms, a pairing with Charles Cooper Mellish is likely but not proved.\nNo Amy Dudman birth was found under Amy, Amelia or Annie in the relevant districts between 1877 and 1895.\nDeath candidates ???: Amy M Dudman, Sep quarter 1950, Ealing, aged 65; Amy Mellish, Dec quarter 1953, Surrey N, aged 69. No Mellish birth with mother's maiden name Dudman was found.",
     "gender": "F",
-    "middle": null,
+    "middle": "Mary ???",
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD"
     ],
     "surname": "Dudman",
     "confidence": "probable",
-    "maidenName": null
+    "maidenName": null,
+    "conflicts": [
+      "??? Death unknown: two unconfirmed candidates, Sep quarter 1950 (Amy M Dudman, Ealing) and Dec quarter 1953 (Amy Mellish, Surrey N)."
+    ]
   },
   {
     "id": "P014",
@@ -279,15 +321,16 @@
       "place": null
     },
     "death": {
-      "date": null,
-      "place": null
+      "date": "Q3 1968 ???",
+      "place": "Richmond upon Thames (registration district) ???"
     },
     "given": "Violet",
-    "notes": "'Violet's (death certificate 1937 for insurance etc' written on row 2; may relate to her.",
+    "notes": "'Violet's (death certificate 1937 for insurance etc' written on row 2; may relate to her.\n\nResearch added 26 Dec 2026:\nBirth ???: Violet Emily Dudman, Dec quarter 1887, Cuckfield 2b 166 (FreeBMD), fitting 17.10.1887. Cuckfield district includes Hassocks; the scan lists 'Rose Villa, Hassocks, Sussex'.\nMarriage candidate ???: Violet E Dudman married Frank E Charles, Dec quarter 1920, Wandsworth 1d 1349. However, Violet E Charles died Jun quarter 1950, Wandsworth, aged 50 (born about 1900), so this was probably a different Violet.\nDeath candidate ???: Violet E Dudman, Sep quarter 1968, Richmond upon Thames, aged 80 (FreeBMD 5d 723), born about 1888.\nNo Violet Dudman death in 1937 was found in FreeBMD to match the scan note about Violet's death certificate in 1937.",
     "gender": "F",
     "middle": "Emily",
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD"
     ],
     "surname": "Dudman",
     "confidence": "probable",
@@ -304,11 +347,12 @@
       "place": null
     },
     "given": "Leslie",
-    "notes": "Marked 'no children'. Addresses 'Feb 1953 / Oct 1960 19 Murchison Ave, Bexley, Kent'.",
+    "notes": "Marked 'no children'. Addresses 'Feb 1953 / Oct 1960 19 Murchison Ave, Bexley, Kent'.\n\nResearch added 26 Dec 2026:\nBirth registered as Leslie Edward F S Dudman, Sep quarter 1902, Croydon (FreeBMD 2a 284).",
     "gender": "M",
     "middle": "Edward Fraser Spencer",
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD"
     ],
     "surname": "Dudman",
     "maidenName": null
@@ -336,7 +380,7 @@
   {
     "id": "P017",
     "birth": {
-      "date": "1905",
+      "date": "1905 (chart) / 21.12.1907 ???",
       "place": null
     },
     "death": {
@@ -344,14 +388,18 @@
       "place": null
     },
     "given": "Charles",
-    "notes": null,
+    "notes": "Research added 26 Dec 2026:\nBirth registered as Charles Harold Dudman, Mar quarter 1908, St Geo H Sq (FreeBMD 1a 432).\n??? Charles Spencer may be Charles Harold S Dudman, born 21 Dec 1907, died Jun quarter 1983, Sutton (FreeBMD). The death fits the chart's 6.4.1983, but the birth year does not match the chart's 1905.",
     "gender": "M",
     "middle": "Spencer",
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD"
     ],
     "surname": "Dudman",
-    "maidenName": null
+    "maidenName": null,
+    "conflicts": [
+      "??? Birth: chart 1905; probable civil records give Charles Harold, born 21 Dec 1907 and registered Mar quarter 1908."
+    ]
   },
   {
     "id": "P018",
@@ -384,11 +432,12 @@
       "place": null
     },
     "given": "Mary",
-    "notes": "Died as an infant.",
+    "notes": "Died as an infant.\n\nResearch added 26 Dec 2026:\nBirth registered as Mary A V Dudman, Sep quarter 1910, St Geo H Sq (FreeBMD 1a 383). Death registered Sep quarter 1912, aged 2 (FreeBMD 1a 419).",
     "gender": "F",
     "middle": "Amy Violet",
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD"
     ],
     "surname": "Dudman",
     "maidenName": null
@@ -404,7 +453,7 @@
       "place": null
     },
     "given": "Robert",
-    "notes": "Paternal grandfather (father of Keith's father Alan). Scan 4 adds 'Fraser' above with a caret between Spencer and Dudman: Robert Albert Fraser Spencer Dudman. FreeBMD: 'Robert Albert F. S. Dudman' d. Q2 1976 Barnet (probable). Initials F. S. = Fraser Spencer.",
+    "notes": "Paternal grandfather (father of Keith's father Alan). Scan 4 adds 'Fraser' above with a caret between Spencer and Dudman: Robert Albert Fraser Spencer Dudman. FreeBMD: 'Robert Albert F. S. Dudman' d. Q2 1976 Barnet (probable). Initials F. S. = Fraser Spencer.\n\nResearch added 26 Dec 2026:\nBirth registered as Robert A F S Dudman, Sep quarter 1912, St Geo H Sq, vol 1a page 757, mother's maiden name Fraser (FreeBMD).\nDeath registered Jun quarter 1976, Barnet, vol 11 page 284, born 23 Jul 1912 (FreeBMD), consistent with the chart date 17 Jun 1976.\nMarriage ???: Robert A. Dudman to Baker, Dec quarter 1936, Barnet, vol 3a page 1580 (FreeBMD); scans 1 and 4 give 4 Dec 1937.\nNo probate grant found in the 1976–1996 calendars searched.",
     "gender": "M",
     "middle": "Albert Fraser Spencer",
     "sources": [
@@ -439,6 +488,9 @@
     ],
     "alternateNames": [
       "Robert (MFT9)"
+    ],
+    "conflicts": [
+      "??? Marriage: FreeBMD Dec quarter 1936, Barnet; family charts 4 Dec 1937."
     ]
   },
   {
@@ -452,11 +504,12 @@
       "place": "Tyneke Hosp Truro"
     },
     "given": "Frederick",
-    "notes": "Surname not written; he is on the row of siblings of Robert Albert, so Dudman is likely. Surname spelling on scan could be 'Fraser' or 'Frose'. Death place hospital name unclear.",
+    "notes": "Surname not written; he is on the row of siblings of Robert Albert, so Dudman is likely. Surname spelling on scan could be 'Fraser' or 'Frose'. Death place hospital name unclear.\n\nResearch added 26 Dec 2026:\nBirth registered as Frederick A F Dudman, Dec quarter 1914, Lambeth, vol 1d page 565, mother's maiden name Fraser (FreeBMD).\nMarried Evelyn P. Walker, Dec quarter 1942, Bromley, vol 2a page 1771 (FreeBMD).",
     "gender": "M",
     "middle": "Alexander Fraser",
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD"
     ],
     "surname": null,
     "confidence": "probable",
@@ -469,18 +522,22 @@
       "place": null
     },
     "death": {
-      "date": "2.10.1989",
+      "date": "Q1 1989 ??? (chart: 2.10.1989)",
       "place": null
     },
     "given": "Evelyn",
-    "notes": "'Dunn General lying in Hosp York Rd Lambeth' written below (possibly a birthplace).",
+    "notes": "'Dunn General lying in Hosp York Rd Lambeth' written below (possibly a birthplace).\n\nResearch added 26 Dec 2026:\nBirth ???: Evelyn P. Walker, mother's maiden name Lee ???, Mar quarter 1914, St Olave, vol 1d page 297 (FreeBMD). The only Evelyn Walker birth with middle initial P in 1913–1914.\nMarriage: Evelyn P. Walker to Dudman, Dec quarter 1942, Bromley, vol 2a page 1771 (FreeBMD), agreeing with 7 Nov 1942.\nDeath ???: Evelyn Pricilla Dudman (spelled 'PRICILLA'), born 2 Dec 1913, registered Mar quarter 1989, Truro, vol 21 page 614 (FreeBMD). The family chart gives 2 Oct 1989. The birth date and distinctive name identify the same person; the index does not give the exact day.\nNo probate grant found.\nParents unknown ???. Two possible but unlinked Walker–Lee marriages: Charles Christopher Walker and Hannah Matilda Lee, Jun quarter 1906, Lambeth, vol 1d page 620; William Edward S. Walker and Martha Lee, Sep quarter 1909, Lambeth, vol 1d page 865.\nOther Walker births with mother's maiden name Lee, unconfirmed as siblings ???: Albert L., Sep 1912, Southwark 1d 6; Frederick E., Dec 1914, Lambeth 1d 651; Lily M., Jun 1915, Southwark 1d 14; Doris E., Jun 1918, Lambeth 1d 521; Alice P., Jun 1921, Lambeth 1d 611; Dulcie G., Jun 1922, Lambeth 1d 736; Frederick B., Sep 1924, Lambeth 1d 602.",
     "gender": "F",
     "middle": "Priscilla",
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD"
     ],
     "surname": null,
-    "maidenName": "Walker"
+    "maidenName": "Walker",
+    "conflicts": [
+      "??? Death: family chart 2 Oct 1989; death index Mar quarter 1989, Truro."
+    ]
   },
   {
     "id": "P024",
@@ -774,7 +831,7 @@
       "place": null
     },
     "given": "Roy",
-    "notes": "Died as an infant: 'died … St Georges Hosp Hanover Square, Belgravia Pneumococcal meningitis'. FreeBMD: candidate Roy A. H. Dudman b. Q1 1938 Westminster, mother Baker. This matches the scan's birth 2.1938.",
+    "notes": "Died as an infant: 'died … St Georges Hosp Hanover Square, Belgravia Pneumococcal meningitis'. FreeBMD: candidate Roy A. H. Dudman b. Q1 1938 Westminster, mother Baker. This matches the scan's birth 2.1938.\n\nResearch added 26 Dec 2026:\nBirth registered as Roy A. H. Dudman, Mar quarter 1938, Westminster, vol 1a page 569, mother's maiden name Baker (FreeBMD). Death registered Dec quarter 1938, Hampstead, age 0, vol 1a page 583 (FreeBMD).",
     "gender": "M",
     "middle": "Albert Henry",
     "sources": [
@@ -805,7 +862,7 @@
       "place": null
     },
     "given": "Joan",
-    "notes": "Aunt (Keith: maybe 4–8 years older than Alan). Additional surname in MFT9: 'franklin'. Scan 4 marks 'Joan 2.' (maybe second child). FreeBMD: likely Joan Dudman b. Q1 1940 Weston (Somerset), mother Baker.\n\nPublic record verified by Alan Dudman, 17 Dec 2026: Birth registered Mar quarter 1940 in Weston (Somerset), mother’s maiden name Baker, so 18.12.1940 was probably 18.12.1939. Source: Birth index, Mar quarter 1940, Weston (Somerset), vol 5c page 1298 (Joan Dudman, mother’s maiden name Baker) (FreeBMD).",
+    "notes": "Aunt (Keith: maybe 4–8 years older than Alan). Additional surname in MFT9: 'franklin'. Scan 4 marks 'Joan 2.' (maybe second child). FreeBMD: likely Joan Dudman b. Q1 1940 Weston (Somerset), mother Baker.\n\nPublic record verified by Alan Dudman, 17 Dec 2026: Birth registered Mar quarter 1940 in Weston (Somerset), mother’s maiden name Baker, so 18.12.1940 was probably 18.12.1939. Source: Birth index, Mar quarter 1940, Weston (Somerset), vol 5c page 1298 (Joan Dudman, mother’s maiden name Baker) (FreeBMD).\n\nResearch added 26 Dec 2026:\nBirth registration citation: FreeBMD Mar quarter 1940, Weston (Somerset), vol 5c page 1298, mother's maiden name Baker.",
     "gender": "F",
     "middle": null,
     "sources": [
@@ -872,7 +929,7 @@
       "place": null
     },
     "given": "Robert",
-    "notes": "Uncle Bob (Keith: maybe 4–8 years older than Alan). FreeBMD: likely Robert C. Dudman b. Q2 1941 Weston (Somerset), mother Baker.",
+    "notes": "Uncle Bob (Keith: maybe 4–8 years older than Alan). FreeBMD: likely Robert C. Dudman b. Q2 1941 Weston (Somerset), mother Baker.\n\nResearch added 26 Dec 2026:\nBirth registered as Robert C. Dudman, Jun quarter 1941, Weston (Somerset), vol 5c page 1262, mother's maiden name Baker (FreeBMD).",
     "gender": "M",
     "middle": "Charles",
     "sources": [
@@ -1246,11 +1303,12 @@
       "place": null
     },
     "given": "William",
-    "notes": "Far-right column on scan 1; a vertical line drops to him from Frederick Alexander & Evelyn, so he is probably their son (Alan's first cousin). Note beside him: '…al Brosnley – Army Signalman … GT Yarmouth home 6K Peabody' (unclear). 'Bromley Kent'.",
+    "notes": "Far-right column on scan 1; a vertical line drops to him from Frederick Alexander & Evelyn, so he is probably their son (Alan's first cousin). Note beside him: '…al Brosnley – Army Signalman … GT Yarmouth home 6K Peabody' (unclear). 'Bromley Kent'.\n\nResearch added 26 Dec 2026:\nBirth registered as William A. Dudman, mother's maiden name Walker, Dec quarter 1946, Bromley, vol 5b page 171 (FreeBMD), agreeing with 3 Dec 1946.",
     "gender": "M",
     "middle": null,
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD"
     ],
     "surname": null,
     "confidence": "probable",
@@ -2014,14 +2072,15 @@
       "place": null
     },
     "given": "Cyril",
-    "notes": "Maternal grandfather. Middle initial H. from FreeBMD: Cyril H. Gilbert m. Watson Q1 1938 Brentford (likely). Scan 5: “94 years”. Scan 5 gives his middle name as Henry and his marriage to Mabel as 5.3.1938, matching FreeBMD (Cyril H. Gilbert m. Watson, Q1 1938). Keith Dudman (9 Dec 2026): Cyril owned a motorbike with a sidecar. Keith Dudman (9 Dec 2026): Cyril and Nan (May) used to go camping together.",
+    "notes": "Maternal grandfather. Middle initial H. from FreeBMD: Cyril H. Gilbert m. Watson Q1 1938 Brentford (likely). Scan 5: “94 years”. Scan 5 gives his middle name as Henry and his marriage to Mabel as 5.3.1938, matching FreeBMD (Cyril H. Gilbert m. Watson, Q1 1938). Keith Dudman (9 Dec 2026): Cyril owned a motorbike with a sidecar. Keith Dudman (9 Dec 2026): Cyril and Nan (May) used to go camping together.\n\nResearch added 26 Dec 2026:\nBirth registered as Cyril H Gilbert, Mar quarter 1911, Fulham, vol 1a page 304 (FreeBMD), fitting 15.1.1911.\nHis mother Ethel's 1956 probate names 'Cyril Henry Gilbert electrician' as administrator (London, 25 Sep 1956), confirming his middle name Henry and recording his occupation.",
     "gender": "M",
     "middle": "Henry",
     "sources": [
       "MFT9 file",
       "Keith",
       "FreeBMD",
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "England and Wales National Probate Calendar"
     ],
     "surname": "Gilbert",
     "confidence": "confirmed (Keith, FreeBMD and Mum’s scan 5 agree)",
@@ -2046,7 +2105,7 @@
       "place": null
     },
     "given": "Mabel",
-    "notes": "Maternal grandmother. MFT9 person is 'mayble watson', female, additional surname 'gilbert'. Keith calls her Mabel May. FreeBMD: Hilary M. Gilbert's mother's maiden name is Watson (confirmed), so MFT9's 'mayble watson' is grandmother Mabel May (née Watson). Scan 5: “79 years”. Scan 5 calls her “Mabel Constance Watson”. Keith Dudman (9 Dec 2026): her name is Mabel (May) Constance Watson. May is simply the short form of Mabel, not a separate middle name; Constance is her middle name and Watson her maiden surname; married Cyril Gilbert. Agrees with FreeBMD (maiden name Watson) and the Gilbert–Watson chart. Keith Dudman (11 Dec 2026): confirmed birth date as 11 December 1913 (matches existing record 11.12.1913).\n\nPublic record verified by Keith Dudman, 14 Dec 2026: Birth index entry found: Mabel C. Watson, mother’s maiden name Barnes, registered Mar quarter 1914 in Southwark. Agrees with her birth date of 11.12.1913. Source: Birth index, Mar quarter 1914, Southwark, vol 1d page 39 (FreeBMD).",
+    "notes": "Maternal grandmother. MFT9 person is 'mayble watson', female, additional surname 'gilbert'. Keith calls her Mabel May. FreeBMD: Hilary M. Gilbert's mother's maiden name is Watson (confirmed), so MFT9's 'mayble watson' is grandmother Mabel May (née Watson). Scan 5: “79 years”. Scan 5 calls her “Mabel Constance Watson”. Keith Dudman (9 Dec 2026): her name is Mabel (May) Constance Watson. May is simply the short form of Mabel, not a separate middle name; Constance is her middle name and Watson her maiden surname; married Cyril Gilbert. Agrees with FreeBMD (maiden name Watson) and the Gilbert–Watson chart. Keith Dudman (11 Dec 2026): confirmed birth date as 11 December 1913 (matches existing record 11.12.1913).\n\nPublic record verified by Keith Dudman, 14 Dec 2026: Birth index entry found: Mabel C. Watson, mother’s maiden name Barnes, registered Mar quarter 1914 in Southwark. Agrees with her birth date of 11.12.1913. Source: Birth index, Mar quarter 1914, Southwark, vol 1d page 39 (FreeBMD).\n\nResearch added 26 Dec 2026:\nBirth registered as Mabel C Watson, Mar quarter 1914, Southwark, vol 1d page 39, mother's maiden name Barnes (FreeBMD), fitting 11.12.1913.",
     "gender": "F",
     "middle": "Constance",
     "sources": [
@@ -2460,11 +2519,12 @@
       "place": null
     },
     "given": "Henry",
-    "notes": "Cyril’s grandfather. Top left of the chart.",
+    "notes": "Cyril’s grandfather. Top left of the chart.\n\nResearch added 26 Dec 2026:\nMarried Fanny Ryder in Dec quarter 1878, Kensington (FreeBMD M Dec 1878 1a 18). The chart's marriage date 22.12.1887 is preserved as a conflict ???; the 1878 marriage explains how their son Henry James could be born in 1881.\nBirth candidates ???: Henry Gilbert, Jun 1851, Islington 3 257; Sep 1851, Whitechapel 2 652. None can be linked.\nDeath candidates ???: Jun 1902, Chelsea, aged 50 (1a 221); Dec 1919, Chelsea, aged 70 (1a 403); Sep 1920, Barnet, aged 68 (3a 319). Ages do not reliably match and nothing ties them to him.\nParents, siblings and birthplace not found.",
     "gender": "M",
     "middle": null,
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD"
     ],
     "surname": "Gilbert",
     "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
@@ -2473,7 +2533,7 @@
   {
     "id": "P108",
     "birth": {
-      "date": "1853",
+      "date": "1853 (chart; registered Q1 1853 Chelsea ???)",
       "place": null
     },
     "death": {
@@ -2481,11 +2541,12 @@
       "place": null
     },
     "given": "Fanny",
-    "notes": "Written “Fanny Ryder”, born 1853; shown here under her married surname.",
+    "notes": "Written “Fanny Ryder”, born 1853; shown here under her married surname.\n\nResearch added 26 Dec 2026:\nMarried Henry Gilbert in Dec quarter 1878, Kensington (FreeBMD M Dec 1878 1a 18).\nBirth ???: Fanny Ryder, Mar quarter 1853, Chelsea 1a 146 (FreeBMD). Matches the chart year and west London location, but is not proven.\nDeath candidates ???: Fanny S, Sep 1942, Kensington, aged 78 (1a 111); Fanny, Jun 1947, Edmonton, aged 80 (5e 439). Nothing links either.\nParents, siblings and birthplace not found.",
     "gender": "F",
     "middle": null,
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD"
     ],
     "surname": "Gilbert",
     "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
@@ -2498,19 +2559,21 @@
       "place": null
     },
     "death": {
-      "date": "28.12.1952",
-      "place": null
+      "date": "Q4 1953 ??? (chart: 28.12.1952)",
+      "place": "Barnet (registration district) ???"
     },
     "given": "Henry",
-    "notes": "Cyril’s father. Chart: “72 years”. The middle name is written “JAMSS”, read as James (the second letter is unclear). He was born in 1881, six years before his parents’ recorded marriage on this chart (22.12.1887).",
+    "notes": "Cyril’s father. Chart: “72 years”. The middle name is written “JAMSS”, read as James (the second letter is unclear). He was born in 1881, six years before his parents’ recorded marriage on this chart (22.12.1887).\n\nResearch added 26 Dec 2026:\nBirth registered Dec quarter 1881, Fulham, vol 1a page 278, as Henry James Gilbert (FreeBMD), fitting 1.10.1881.\nMarried Ethel Furr, Jun quarter 1908, Fulham, vol 1a page 473 (FreeBMD), consistent with 4.4.1908.\nDeath ???: Henry J Gilbert, Dec quarter 1953, Barnet, vol 5a page 615, aged 72 (FreeBMD). The chart says 28.12.1952, aged 72. A death on 28 Dec 1952 would normally be registered in Dec 1952 or Mar 1953, so the death was probably 28.12.1953 ???. Another Henry J Gilbert died Mar 1953, Lewes, aged 90.\nNo probate entry found in the 1953, 1954 or 1955 calendars.\nNo Gilbert birth with mother's maiden name Furr (or Fur) was found for 1908–1930; older siblings of Cyril cannot be ruled out because mothers' maiden names were indexed only from Sep 1911.",
     "gender": "M",
     "middle": "James",
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD"
     ],
     "surname": "Gilbert",
     "conflicts": [
-      "Born 1.10.1881 but his parents’ marriage is written as 22.12.1887 on the same chart: one of the years may be misread, or he was born before they married."
+      "Born 1.10.1881 but his parents’ marriage is written as 22.12.1887 on the same chart: one of the years may be misread, or he was born before they married.",
+      "??? Death: chart 28.12.1952, aged 72; probable civil registration Dec quarter 1953, Barnet, aged 72."
     ],
     "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
     "maidenName": null
@@ -2523,14 +2586,16 @@
     },
     "death": {
       "date": "19.7.1956",
-      "place": null
+      "place": "The General Hospital, Barnet, Hertfordshire"
     },
     "given": "Ethel",
-    "notes": "Cyril’s mother. Chart: “70 years”.",
+    "notes": "Cyril’s mother. Chart: “70 years”.\n\nResearch added 26 Dec 2026:\nDeath registered Sep quarter 1956, Barnet, vol 5a page 483, aged 70 (FreeBMD).\nProbate calendar 1956: 'GILBERT Ethel of 14 Rushdene-avenue East Barnet Hertfordshire widow died 19 July 1956 at The General Hospital Barnet Hertfordshire Administration London 25 September to Cyril Henry Gilbert electrician. Effects £2911 8s. 2d.'",
     "gender": "F",
     "middle": null,
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD",
+      "England and Wales National Probate Calendar"
     ],
     "surname": "Gilbert",
     "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
@@ -2589,13 +2654,14 @@
       "place": null
     },
     "given": "John",
-    "notes": "Top of the chart; no dates.",
+    "notes": "Top of the chart; no dates.\n\nResearch added 26 Dec 2026:\n??? The chart's Watson ancestry above George Watson (died 1928) is not supported by the free records found. The only Augustus William Watson identified was the son of William Watson and Mary Neilson Hyde. The chart relationship is preserved pending further evidence.\nLead only ???: John Edward Watson married Mar quarter 1845, St Saviour, vol 4 page 431 (FreeBMD). Mary Elizabeth Brown is on the same page, but that page lists eight names, so the pairing is not proven and the entry is not linked to this family.",
     "gender": "M",
     "middle": "Edward",
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD"
     ],
-    "surname": "Watson",
+    "surname": "Watson (???)",
     "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
     "maidenName": null
   },
@@ -2610,13 +2676,13 @@
       "place": null
     },
     "given": "Mary",
-    "notes": "Written “MARY ELIZABETH” only; the surname Watson is assumed from her husband. The second word of her name is badly written and may not be “Elizabeth”.",
+    "notes": "Written “MARY ELIZABETH” only; the surname Watson is assumed from her husband. The second word of her name is badly written and may not be “Elizabeth”.\n\nResearch added 26 Dec 2026:\n??? The chart's Watson ancestry above George Watson (died 1928) is not supported by the free records found. The only Augustus William Watson identified was the son of William Watson and Mary Neilson Hyde. The chart relationship is preserved pending further evidence.",
     "gender": "F",
     "middle": "Elizabeth",
     "sources": [
       "Mum’s scan 5"
     ],
-    "surname": "Watson",
+    "surname": "Watson (???)",
     "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
     "maidenName": null
   },
@@ -2631,13 +2697,15 @@
       "place": null
     },
     "given": "Augustus",
-    "notes": "Son of John Edward and Mary Elizabeth Watson. His wife is not shown on the chart.",
+    "notes": "Son of John Edward and Mary Elizabeth Watson. His wife is not shown on the chart.\n\nResearch added 26 Dec 2026:\n??? The free records do not support the chart's line making Augustus William Watson the father of George Watson (died 1928). The chart links are preserved.\nThe only Augustus William Watson found was born in 1845 at Berkhamsted: birth registered Mar quarter 1845, Berkhampstead, vol 6 page 518; baptised 7 Jun 1845 at St Peter's, Berkhamsted, son of William Watson and Mary Neilson Hyde (not John Edward and Mary Elizabeth). William and Mary married 16 Feb 1843 at St Pancras.\n1851 census, Great Berkhamsted: Augustus William Watson, grandson, 6, born Berkhamsted, in the household of John Hyde, 69, and Mary Hyde, 67, with William Watson, 56, 'Secretary Merchant Seaman Office', born Stanhope, Durham, and Mary Watson, 37, born Bristol. https://www.freecen.org.uk/search_records/67f70492b18f7c6120d2af13/augustus-william-watson-1851-hertfordshire-great-berkhamsted-1845-\nHe married Emily Jane Longstaffe on 19 Jul 1873 at Egham (FreeBMD Sep quarter 1873, Windsor 2c 747). The Rectory Lane Cemetery biography calls her Emily Jane Wagstaffe ???: https://www.rectorylanecemetery.org.uk/biographies/william-watson-188-21-01-1850/\nHe became Vicar of Churt and Frensham in 1884. 1891 census, Churt Vicarage, Frensham (FreeCEN RG12/570): Augustus William Watson, 46, vicar; Emily Jane, 48, born Fiskerton, Lincolnshire; daughters Evelyn May Emily, 14, and Frances Marjory, 10, both born Dunsfold; sister-in-law Harriette Frances Longstaffe. Probable son ???: Cecil Francis W Watson, Jun quarter 1875, Hambledon 2a 131. He died Jun quarter 1917, Farnham, aged 72 (FreeBMD 2a 247). No son George born about 1883 is known.\nOther unlinked entries: Augustus William Watson married Dec quarter 1877, St Olave 1d 439 (spouse uncertain); Augustus W Watson died Jun quarter 1920, St Olave, aged 61 (1d 170).\nEither the chart's Augustus is a different man, or the relationship is wrong.",
     "gender": "M",
     "middle": "William",
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD",
+      "FreeCEN"
     ],
-    "surname": "Watson",
+    "surname": "Watson (???)",
     "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
     "maidenName": null
   },
@@ -2652,11 +2720,12 @@
       "place": null
     },
     "given": "George",
-    "notes": "Mabel’s father. Chart: “died 21-6 1928, 45 years”, so born about 1883. Not the same person as his son George (b. 1907).",
+    "notes": "Mabel’s father. Chart: “died 21-6 1928, 45 years”, so born about 1883. Not the same person as his son George (b. 1907).\n\nResearch added 26 Dec 2026:\nMarried Lilian Constance Barnes, Dec quarter 1902, Shoreditch, vol 1c page 195 (FreeBMD).\nDeath registered Jun quarter 1928, Brentford, vol 3a page 132, aged 45 (FreeBMD), fitting 21.6.1928.\nBirth and parents not identified: there were 34 London George Watson births in 1881–1885.\n??? The chart's link to Augustus William Watson as his father is not supported by the free records found.\nNo probate entry found in the 1928 or 1929 calendars.",
     "gender": "M",
     "middle": null,
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD"
     ],
     "surname": "Watson",
     "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
@@ -2673,15 +2742,19 @@
       "place": null
     },
     "given": "Lillian",
-    "notes": "Mabel’s mother. Chart: “42 years”.",
+    "notes": "Mabel’s mother. Chart: “42 years”.\n\nResearch added 26 Dec 2026:\nBirth registered as Lilian Constance Barnes, Mar quarter 1881, St Saviour (Southwark), vol 1d page 24 (FreeBMD), fitting 25.1.1881.\nMarried George Watson, Dec quarter 1902, Shoreditch, vol 1c page 195 (FreeBMD).\nDeath registered as Lilian C Watson, Mar quarter 1923, Shoreditch, vol 1c page 84, aged 42 (FreeBMD), fitting 1.2.1923.\nSiblings not identified. No probate entry found in 1923 or 1924.",
     "gender": "F",
     "middle": "Constance",
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD"
     ],
     "surname": "Watson",
     "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
-    "maidenName": "Barnes"
+    "maidenName": "Barnes",
+    "alternateNames": [
+      "Lilian Constance Barnes"
+    ]
   },
   {
     "id": "P118",
@@ -2694,11 +2767,12 @@
       "place": null
     },
     "given": "Samuel",
-    "notes": "Lillian Constance’s father; no dates on the chart.",
+    "notes": "Lillian Constance’s father; no dates on the chart.\n\nResearch added 26 Dec 2026:\nMarried Hannah Maria Slater, Dec quarter 1877, Hackney, vol 1b page 866 (FreeBMD). The index spells her name Hannah Maria; the chart reads Hannah Marie.\nHis death was not identified.",
     "gender": "M",
     "middle": null,
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD"
     ],
     "surname": "Barnes",
     "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
@@ -2715,15 +2789,19 @@
       "place": null
     },
     "given": "Hannah",
-    "notes": "Lillian Constance’s mother. Written “HANNAH MARIE SLATER” with “MARIE” floating at the right end of the line.",
+    "notes": "Lillian Constance’s mother. Written “HANNAH MARIE SLATER” with “MARIE” floating at the right end of the line.\n\nResearch added 26 Dec 2026:\nMarried Samuel Barnes, Dec quarter 1877, Hackney, vol 1b page 866 (FreeBMD), indexed as Hannah Maria Slater. The chart spelling 'Hannah Marie' is preserved.\nDeath candidate ???: Hannah M Barnes, Sep quarter 1918, Hackney, aged 59 (1b 468), born about 1859. Nothing links this entry to her.",
     "gender": "F",
     "middle": "Marie",
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD"
     ],
     "surname": "Barnes",
     "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
-    "maidenName": "Slater"
+    "maidenName": "Slater",
+    "alternateNames": [
+      "Hannah Maria Slater"
+    ]
   },
   {
     "id": "P120",
@@ -2732,15 +2810,17 @@
       "place": null
     },
     "death": {
-      "date": null,
-      "place": null
+      "date": "26.4.1983",
+      "place": "Barnet (registration district)"
     },
     "given": "Lillian",
-    "notes": "Mabel’s sister. On the chart as “LILLIAN MAY WATSON”, married to Ernest Nash.",
+    "notes": "Mabel’s sister. On the chart as “LILLIAN MAY WATSON”, married to Ernest Nash.\n\nResearch added 26 Dec 2026:\nBirth registered as Lilian M Watson, Mar quarter 1912, Croydon, vol 2a page 539, mother's maiden name Barnes (FreeBMD), fitting 17.12.1911.\nMarried Ernest T. Nash, Dec quarter 1945, Barnet, vol 3a page 2832 (FreeBMD).\nDeath registered as Lilian May Nash, Jun quarter 1983, Barnet, vol 11 page 262, born 17 Dec 1911 (FreeBMD).\nProbate calendar 1984, printed page 6727: Lilian May Nash of 60 Jackson Rd, East Barnet, Herts, died 26 April 1983. Probate Oxford 31 July [1984]. Estate £32473. Reference 8452207107Q. Executor not named. https://probatesearch.service.gov.uk/api/csp/nxfile/default/83490b8d-36e6-403a-96d0-2ea72bda9018/file:content/006728_nash_1984.pdf",
     "gender": "F",
     "middle": "May",
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD",
+      "England and Wales National Probate Calendar"
     ],
     "surname": "Nash",
     "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
@@ -2753,15 +2833,17 @@
       "place": null
     },
     "death": {
-      "date": null,
-      "place": null
+      "date": "4.11.1981",
+      "place": "Barnet (registration district)"
     },
     "given": "Ernest",
-    "notes": "Husband of Lillian May Watson.",
+    "notes": "Husband of Lillian May Watson.\n\nResearch added 26 Dec 2026:\nBirth ???: Ernest T. Nash, mother's maiden name Ball, Dec quarter 1911, Kensington, vol 1a page 269 (FreeBMD).\nMarried Lilian M. Watson, Dec quarter 1945, Barnet, vol 3a page 2832 (FreeBMD).\nDeath registered Dec quarter 1981, Barnet, vol 11 page 249, born 7 Nov 1911 (FreeBMD).\nProbate calendar 1984, printed page 6725: Ernest Thomas Nash of 60 Jackson Rd, East Barnet, Herts, died 4 November 1981. Administration with Will, Oxford, 1 August [1984]. Estate £29511. Reference 8452207108K. Administrator not named. https://probatesearch.service.gov.uk/api/csp/nxfile/default/882b86cb-a5d5-4e7d-aab8-17f9676a4e69/file:content/006726_nash_1984.pdf\nProbable parents ???: Harry John Nash and Sophia Ball. WikiTree (secondary) identifies Ernest Thomas Nash, born 7 Nov 1911 in Kensington, as their son, citing the 1939 Register, RG 101/324C, and describes him as single in 1939; the register itself was not viewed. https://www.wikitree.com/wiki/Nash-10520",
     "gender": "M",
-    "middle": null,
+    "middle": "Thomas",
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD",
+      "England and Wales National Probate Calendar"
     ],
     "surname": "Nash",
     "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
@@ -2778,11 +2860,12 @@
       "place": null
     },
     "given": "Rita",
-    "notes": "Daughter of Lillian May and Ernest. Her married name, if any, is not on the chart.",
+    "notes": "Daughter of Lillian May and Ernest. Her married name, if any, is not on the chart.\n\nResearch added 26 Dec 2026:\nBirth registered as Rita J. Nash, mother's maiden name Watson, Sep quarter 1951, Barnet, vol 11 page 888 (FreeBMD), fitting 1.7.1951.",
     "gender": "F",
     "middle": "Joy",
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD"
     ],
     "surname": "Nash",
     "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
@@ -2823,11 +2906,13 @@
       "place": null
     },
     "given": "George",
-    "notes": "Mabel’s brother (son of George and Lillian Constance). The death year is written very small and could be 1985 or 1983.",
+    "notes": "Mabel’s brother (son of George and Lillian Constance). The death year is written very small and could be 1985 or 1983.\n\nResearch added 26 Dec 2026:\nBirth ???: George Watson, Mar quarter 1907, Southwark, vol 1d page 86 (FreeBMD).\nMarried Alice J Gregory, Mar quarter 1936, Brentford, vol 3a page 246 (FreeBMD).\nDeath registered 1985, Barnet, vol 11 page 319, birth date 7 Jan 1907 (FreeBMD; the 1985 index is annual).\nProbate calendar 1986: 'WATSON, George of 102 The Larches Palmers Green London N13 died 15 December 1985 Probate Ipswich 10 March £59336'. This confirms the chart reading 15-12-1985 rather than 1983.",
     "gender": "M",
     "middle": null,
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD",
+      "England and Wales National Probate Calendar"
     ],
     "surname": "Watson",
     "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
@@ -2844,11 +2929,13 @@
       "place": null
     },
     "given": "Alice",
-    "notes": "Wife of George Watson (b. 1907). Written “17-6-05”, read as 1905.",
+    "notes": "Wife of George Watson (b. 1907). Written “17-6-05”, read as 1905.\n\nResearch added 26 Dec 2026:\nFull name Alice Jane Gregory.\nBirth ???: Alice Jane Gregory, Sep quarter 1905, Brentford, vol 3a page 193 (FreeBMD). Brentford is where she married in 1936. The only other Alice Jane Gregory birth in 1905 was Jun 1905, Newport, Shropshire, 6a 781. Her parents were not found.\nMarried George Watson, Mar quarter 1936, Brentford, vol 3a page 246 (FreeBMD).\nDeath registered Sep quarter 1977, Enfield, vol 12 page 371, born 17 Jun 1905 (FreeBMD).\nProbate calendar 1986: 'WATSON, Alice Jane of 102 The Larches Palmers Green London N13 died 20 September 1977 Administration: Ipswich 17 April £18158'. The grant in 1986 was probably part of settling the estate after George's death ???.",
     "gender": "F",
-    "middle": null,
+    "middle": "Jane",
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD",
+      "England and Wales National Probate Calendar"
     ],
     "surname": "Watson",
     "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
@@ -2865,11 +2952,12 @@
       "place": null
     },
     "given": "Audrey",
-    "notes": "Daughter of George and Alice. Written “3.12.36”. Her married name, if any, is not on the chart.",
+    "notes": "Daughter of George and Alice. Written “3.12.36”. Her married name, if any, is not on the chart.\n\nResearch added 26 Dec 2026:\nBirth registered as Audrey J Watson, mother's maiden name Gregory, Dec quarter 1936, Islington, vol 1b page 314 (FreeBMD), fitting 3.12.1936.",
     "gender": "F",
-    "middle": null,
+    "middle": "J",
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD"
     ],
     "surname": "Watson",
     "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
@@ -2878,7 +2966,7 @@
   {
     "id": "P127",
     "birth": {
-      "date": "22.8.1932",
+      "date": "22.8.1938 (smudged chart: 1932 or 1938 ???)",
       "place": null
     },
     "death": {
@@ -2886,11 +2974,12 @@
       "place": null
     },
     "given": "James",
-    "notes": "Son of George and Alice. The last digit of the year is smudged on the photo (1932 or 1938).",
+    "notes": "Son of George and Alice. The last digit of the year is smudged on the photo (1932 or 1938).\n\nResearch added 26 Dec 2026:\nBirth registered as James G Watson, mother's maiden name Gregory, Sep quarter 1938, Islington, vol 1b page 370 (FreeBMD). This supports 1938 for the smudged year on the chart, which could be read as 1932 or 1938.",
     "gender": "M",
-    "middle": null,
+    "middle": "G",
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD"
     ],
     "surname": "Watson",
     "conflicts": [
@@ -3000,14 +3089,15 @@
       "place": null
     },
     "given": "Elizabeth",
-    "notes": "Paternal grandmother. MFT9 gives no surname; additional surname 'dudman'. FreeBMD: Elizabeth Dudman b. 29 Dec 1911, d. Q4 1976 Barnet (probable). Her maiden name Baker is on scans 1 and 3, and FreeBMD gives Baker as the mother's maiden name for Alan, Joan, Robert C. and Roy.\nVintage camping photo (saved 11 Dec 2026, early-to-mid 1950s): Elizabeth Dudman née Baker with her young son Alan George Dudman, sitting on the running board of a dark late-1930s/1940s British saloon car beside a white canvas tent (confirmed by Keith Dudman; photo file saved ready to attach).",
+    "notes": "Paternal grandmother. MFT9 gives no surname; additional surname 'dudman'. FreeBMD: Elizabeth Dudman b. 29 Dec 1911, d. Q4 1976 Barnet (probable). Her maiden name Baker is on scans 1 and 3, and FreeBMD gives Baker as the mother's maiden name for Alan, Joan, Robert C. and Roy.\nVintage camping photo (saved 11 Dec 2026, early-to-mid 1950s): Elizabeth Dudman née Baker with her young son Alan George Dudman, sitting on the running board of a dark late-1930s/1940s British saloon car beside a white canvas tent (confirmed by Keith Dudman; photo file saved ready to attach).\n\nResearch added 26 Dec 2026:\nDeath registered Dec quarter 1976, Barnet, vol 11 page 302, born 29 Dec 1911 (FreeBMD).\nProbate calendar 1977, printed page 2326: 'DUDMAN, Elizabeth of St Stephens Hospital Mays La Barnet Herts died 25 December 1976 Administration London 4 April £4273 770203330B.' This confirms the chart date. The entry does not separately state a home address or place of death, and does not name the administrator. https://probatesearch.service.gov.uk/api/csp/nxfile/default/9360576f-eeb6-45d6-b695-cd8e3b92da04/file:content/002330_dudley-wallis_1977.pdf\nBirth ???: Elizabeth Baker, mother's maiden name Long, Mar quarter 1912, Axbridge, vol 5c page 778 (FreeBMD). This is the only Somerset birth of an Elizabeth Baker for 1911–1912. Her probable parents are Henry William Baker and Alice Amelia Long ???.\nMarriage ???: Elizabeth Baker to Dudman, Dec quarter 1936, Barnet, vol 3a page 1580 (FreeBMD); Alan's scans 1 and 4 give 4 Dec 1937.",
     "gender": "F",
     "middle": null,
     "sources": [
       "Dad's scan 1",
       "Dad's scan 3",
       "MFT9 file",
-      "FreeBMD"
+      "FreeBMD",
+      "England and Wales National Probate Calendar"
     ],
     "surname": "Dudman",
     "confidence": "confirmed",
@@ -3031,6 +3121,9 @@
         "source": "FreeBMD",
         "confidence": "probable"
       }
+    ],
+    "conflicts": [
+      "??? Marriage: FreeBMD Dec quarter 1936, Barnet; family charts 4 Dec 1937."
     ]
   },
   {
@@ -3044,7 +3137,7 @@
       "place": null
     },
     "given": "Alan",
-    "notes": "Keith's father. Drew the hand-made family tree in 2010. FreeBMD: Alan George Dudman b. Q4 1946 Hampstead, mother's maiden name Baker (confirmed); m. Hilary M. Gilbert Q2 1970 Hatfield (confirmed). Third wife: Chris (Christine), married 2002 (Keith).\nVintage camping photo (saved 11 Dec 2026, early-to-mid 1950s): Alan George Dudman as a young boy with his mother Elizabeth Dudman née Baker, sitting on the running board of a dark late-1930s/1940s British saloon car beside a white canvas tent (confirmed by Keith Dudman; photo file saved ready to attach).",
+    "notes": "Keith's father. Drew the hand-made family tree in 2010. FreeBMD: Alan George Dudman b. Q4 1946 Hampstead, mother's maiden name Baker (confirmed); m. Hilary M. Gilbert Q2 1970 Hatfield (confirmed). Third wife: Chris (Christine), married 2002 (Keith).\nVintage camping photo (saved 11 Dec 2026, early-to-mid 1950s): Alan George Dudman as a young boy with his mother Elizabeth Dudman née Baker, sitting on the running board of a dark late-1930s/1940s British saloon car beside a white canvas tent (confirmed by Keith Dudman; photo file saved ready to attach).\n\nResearch added 26 Dec 2026:\nBirth registered as Alan G. Dudman, Dec quarter 1946, Hampstead, vol 5c page 1536 (as returned by FreeBMD), mother's maiden name Baker.",
     "gender": "M",
     "middle": "George",
     "sources": [
@@ -3175,8 +3268,11 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
-    ]
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
+    ],
+    "notes": "Výzkum doplněný 26. 12. 2026:\nMotyčín patřil pod Kladno. Dlouhodobé indexy: Kladno 23, narození 1663–1860: https://ebadatelna.soapraha.cz/d/6389/1 ; Kladno 24, oddavky 1667–1861: https://ebadatelna.soapraha.cz/d/6390/1 ; Kladno 25, zemřelí 1667–1861: https://ebadatelna.soapraha.cz/d/6391/1 . Nejstarší matrika Kladno 01 pokrývá roky 1663–1676: https://ebadatelna.soapraha.cz/d/6367/1",
+    "notesEn": "Research added 26 Dec 2026:\nMotyčín belonged to Kladno. Long-range indexes: Kladno 23, births 1663–1860: https://ebadatelna.soapraha.cz/d/6389/1 ; Kladno 24, marriages 1667–1861: https://ebadatelna.soapraha.cz/d/6390/1 ; Kladno 25, deaths 1667–1861: https://ebadatelna.soapraha.cz/d/6391/1 . The earliest Kladno register, book 01, covers 1663–1676: https://ebadatelna.soapraha.cz/d/6367/1"
   },
   {
     "id": "P137",
@@ -3232,10 +3328,11 @@
       "place": "Buštěhrad ?"
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Hradec Králové parish registers (ARON)"
     ],
-    "notes": "Povolání: řeznický tovaryš (1919 v Bělé nad Svitavou 2), později šafář ve Slatině, poté bydlel v Buštěhradě. Úmrtí: asi 1951 (Buštěhrad nebo Kladno).\nMatriční záznam narození (SOA Hradec Králové, sign. 5465, str. 299, fol. 297): dne 21.1.1889 narozen v Pomezí (Laubendorf) č. 160, dne 24.1.1889 pokřtěn od P. Josefa Janische – faráře. Porodní bába: Amalia Junela z Poličky č. 111. Otec: Josef Richter, c. a k. šafář/ovčák v Pomezí č. 160, syn Jana Richtera z Chabeřic č. 11 a Marie roz. Suntychové z Horky č. 13. Matka: Anna, dcera Jana Wagenknechta, statkáře v Debři č. 1, a Marie roz. Turkové z Bud č. 5.\nOdkaz (N): https://aron.vychodoceskearchivy.cz/apu/0840df9e-9446-441d-b4f1-0a0ebc20d83b/dao/0840df9e-9446-441d-b4f1-0a0ebc20d83b/file/e8f14865-2398-40d4-98ea-e63e196e50b2",
-    "notesEn": "Occupation: journeyman butcher (in Bělá nad Svitavou 2 in 1919), later estate farm steward (šafář) in Slatina, later lived in Buštěhrad. Died c. 1951 (Buštěhrad or Kladno).\nBaptism register transcript (SOA Hradec Králové, call no. 5465, p. 299, fol. 297): born 21 Jan 1889 in Pomezí (Laubendorf) house no. 160, baptised 24 Jan 1889 by parish priest Fr. Josef Janisch. Midwife: Amalia Junela of Polička no. 111. Father: Josef Richter, Imperial & Royal (k.u.k.) farm steward/shepherd in Pomezí no. 160, son of Jan Richter of Chabeřice no. 11 and Marie née Suntychová of Horka no. 13. Mother: Anna, daughter of Jan Wagenknecht, landowner in Debř no. 1, and Marie née Turková of Budy no. 5.\nArchive link (Birth): https://aron.vychodoceskearchivy.cz/apu/0840df9e-9446-441d-b4f1-0a0ebc20d83b/dao/0840df9e-9446-441d-b4f1-0a0ebc20d83b/file/e8f14865-2398-40d4-98ea-e63e196e50b2"
+    "notes": "Povolání: řeznický tovaryš (1919 v Bělé nad Svitavou 2), později šafář ve Slatině, poté bydlel v Buštěhradě. Úmrtí: asi 1951 (Buštěhrad nebo Kladno).\nMatriční záznam narození (SOA Hradec Králové, sign. 5465, str. 299, fol. 297): dne 21.1.1889 narozen v Pomezí (Laubendorf) č. 160, dne 24.1.1889 pokřtěn od P. Josefa Janische – faráře. Porodní bába: Amalia Junela z Poličky č. 111. Otec: Josef Richter, c. a k. šafář/ovčák v Pomezí č. 160, syn Jana Richtera z Chabeřic č. 11 a Marie roz. Suntychové z Horky č. 13. Matka: Anna, dcera Jana Wagenknechta, statkáře v Debři č. 1, a Marie roz. Turkové z Bud č. 5.\nOdkaz (N): https://aron.vychodoceskearchivy.cz/apu/0840df9e-9446-441d-b4f1-0a0ebc20d83b/dao/0840df9e-9446-441d-b4f1-0a0ebc20d83b/file/e8f14865-2398-40d4-98ea-e63e196e50b2\n\nVýzkum doplněný 26. 12. 2026:\nNarození 1889: Pomezí, sign. 5465 (1868–září 1891), str. 299, fol. 297, zápis 6: https://aron.vychodoceskearchivy.cz/apu/0840df9e-9446-441d-b4f1-0a0ebc20d83b . Milan uvádí inventární číslo 8679, ARON nyní 8886; signatura je stejná.",
+    "notesEn": "Occupation: journeyman butcher (in Bělá nad Svitavou 2 in 1919), later estate farm steward (šafář) in Slatina, later lived in Buštěhrad. Died c. 1951 (Buštěhrad or Kladno).\nBaptism register transcript (SOA Hradec Králové, call no. 5465, p. 299, fol. 297): born 21 Jan 1889 in Pomezí (Laubendorf) house no. 160, baptised 24 Jan 1889 by parish priest Fr. Josef Janisch. Midwife: Amalia Junela of Polička no. 111. Father: Josef Richter, Imperial & Royal (k.u.k.) farm steward/shepherd in Pomezí no. 160, son of Jan Richter of Chabeřice no. 11 and Marie née Suntychová of Horka no. 13. Mother: Anna, daughter of Jan Wagenknecht, landowner in Debř no. 1, and Marie née Turková of Budy no. 5.\nArchive link (Birth): https://aron.vychodoceskearchivy.cz/apu/0840df9e-9446-441d-b4f1-0a0ebc20d83b/dao/0840df9e-9446-441d-b4f1-0a0ebc20d83b/file/e8f14865-2398-40d4-98ea-e63e196e50b2\n\nResearch added 26 Dec 2026:\nBirth 1889: Pomezí, sign. 5465 (1868–September 1891), p. 299, fol. 297, entry 6: https://aron.vychodoceskearchivy.cz/apu/0840df9e-9446-441d-b4f1-0a0ebc20d83b . Milan gives inventory number 8679; ARON now gives 8886. The signature is the same."
   },
   {
     "id": "P140",
@@ -3350,10 +3447,11 @@
       "place": "Buštěhrad?"
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Hradec Králové parish registers (ARON)"
     ],
-    "notes": "Bydliště: Banín 13; v době sňatku (1919) služebná v Lavičném č. 2 (Neu Biela), okres Polička. Úmrtí: 28.11.1964 (Buštěhrad nebo Kladno, dle poznámky k vyžádání matriky). Ve svatebním zápisu uvedeno datum narození 21.8.1891, v rodokmenu 24.8.1891.",
-    "notesEn": "Residence: Banín 13; at the time of marriage (1919) domestic servant in Lavičné no. 2 (Neu Biela), Polička district. Died 28 Nov 1964 (Buštěhrad or Kladno, per registry request note). Marriage record gives birth date 21 Aug 1891; family tree gives 24 Aug 1891."
+    "notes": "Bydliště: Banín 13; v době sňatku (1919) služebná v Lavičném č. 2 (Neu Biela), okres Polička. Úmrtí: 28.11.1964 (Buštěhrad nebo Kladno, dle poznámky k vyžádání matriky). Ve svatebním zápisu uvedeno datum narození 21.8.1891, v rodokmenu 24.8.1891.\n\nVýzkum doplněný 26. 12. 2026:\nSňatek s Juliem Richterem 2. 6. 1919 v Baníně: Banín M-16 8435 (1903–1946), str. 25, fol. 22, zápis 2: https://aron.vychodoceskearchivy.cz/apu/46753b15-d86f-410d-8757-08efe4f32d54",
+    "notesEn": "Residence: Banín 13; at the time of marriage (1919) domestic servant in Lavičné no. 2 (Neu Biela), Polička district. Died 28 Nov 1964 (Buštěhrad or Kladno, per registry request note). Marriage record gives birth date 21 Aug 1891; family tree gives 24 Aug 1891.\n\nResearch added 26 Dec 2026:\nMarriage to Julius Richter on 2 Jun 1919 at Banín: Banín M-16 8435 (1903–1946), p. 25, fol. 22, entry 2: https://aron.vychodoceskearchivy.cz/apu/46753b15-d86f-410d-8757-08efe4f32d54"
   },
   {
     "id": "P146",
@@ -3371,10 +3469,11 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
     ],
-    "notes": "Povolání: poklasný ve dvoře ve Vestci a četař od 21. záložního pluku Barona Mendle (1879); později c. a k. šafář/ovčák v Laubendorfu (Pomezí) č. 160 a hospodář v Bělé nad Svitavou č. 2 (1919).\nMatriční záznam oddání (17.11.1879, matrika Zruč nad Sázavou 26, obec Pohled č. 1, str. 154): narozen 14.2.1855 ve Vonšovci (Onšovec) č. 1 (matrika Zruč nad Sázavou 09, str. 498), manželský syn Jana Richtera, šafáře v Chabeřicích č. 11, a Marie roz. Suntychové z Horky č. 13, hejtmanství Ledečské.",
-    "notesEn": "Occupation: estate bailiff (poklasný) at the Vestec manor farm and corporal in the 21st Reserve Regiment of Baron Mendel (1879); later Imperial & Royal farm steward/shepherd in Laubendorf (Pomezí) no. 160 and farm manager in Bělá nad Svitavou no. 2 (1919).\nMarriage register transcript (17 Nov 1879, Zruč nad Sázavou book 26, Pohled no. 1, p. 154): born 14 Feb 1855 in Onšovec no. 1 (Zruč nad Sázavou book 09, p. 498), legitimate son of Jan Richter, farm steward in Chabeřice no. 11, and Marie née Suntychová of Horka no. 13, Ledeč district."
+    "notes": "Povolání: poklasný ve dvoře ve Vestci a četař od 21. záložního pluku Barona Mendle (1879); později c. a k. šafář/ovčák v Laubendorfu (Pomezí) č. 160 a hospodář v Bělé nad Svitavou č. 2 (1919).\nMatriční záznam oddání (17.11.1879, matrika Zruč nad Sázavou 26, obec Pohled č. 1, str. 154): narozen 14.2.1855 ve Vonšovci (Onšovec) č. 1 (matrika Zruč nad Sázavou 09, str. 498), manželský syn Jana Richtera, šafáře v Chabeřicích č. 11, a Marie roz. Suntychové z Horky č. 13, hejtmanství Ledečské.\n\nVýzkum doplněný 26. 12. 2026:\nNarození: Zruč nad Sázavou 09 (1836–1857), str. 498 (462): https://ebadatelna.soapraha.cz/d/9521/1 . Sňatek 17. 11. 1879: Zruč nad Sázavou 26, Pohled, str. 154 (144). Pohled je ve zručských matrikách veden jako Dolní Pohleď.",
+    "notesEn": "Occupation: estate bailiff (poklasný) at the Vestec manor farm and corporal in the 21st Reserve Regiment of Baron Mendel (1879); later Imperial & Royal farm steward/shepherd in Laubendorf (Pomezí) no. 160 and farm manager in Bělá nad Svitavou no. 2 (1919).\nMarriage register transcript (17 Nov 1879, Zruč nad Sázavou book 26, Pohled no. 1, p. 154): born 14 Feb 1855 in Onšovec no. 1 (Zruč nad Sázavou book 09, p. 498), legitimate son of Jan Richter, farm steward in Chabeřice no. 11, and Marie née Suntychová of Horka no. 13, Ledeč district.\n\nResearch added 26 Dec 2026:\nBirth: Zruč nad Sázavou 09 (1836–1857), p. 498 (462): https://ebadatelna.soapraha.cz/d/9521/1 . Marriage 17 Nov 1879: Zruč nad Sázavou 26, Pohled, p. 154 (144). The Zruč registers list Pohled as Dolní Pohleď."
   },
   {
     "id": "P147",
@@ -3392,10 +3491,11 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
     ],
-    "notes": "Bydliště: Debř č. 1 (východně od Zruče nad Sázavou, dříve okres Ledeč).\nMatriční záznam oddání (17.11.1879, Pohled č. 1): manželská dcera Jana Wagenknechta, rolníka v Debři č. 1, a jeho zemřelé manželky Marie, rozené Turkové z Bud č. 5; narozena 8.11.1856 (matrika Zruč nad Sázavou 09, str. 508).",
-    "notesEn": "Residence: Debř no. 1 (east of Zruč nad Sázavou, formerly Ledeč district).\nMarriage register transcript (17 Nov 1879, Pohled no. 1): legitimate daughter of Jan Wagenknecht, farmer in Debř no. 1, and his deceased wife Marie, née Turková of Budy no. 5; born 8 Nov 1856 (Zruč nad Sázavou book 09, p. 508)."
+    "notes": "Bydliště: Debř č. 1 (východně od Zruče nad Sázavou, dříve okres Ledeč).\nMatriční záznam oddání (17.11.1879, Pohled č. 1): manželská dcera Jana Wagenknechta, rolníka v Debři č. 1, a jeho zemřelé manželky Marie, rozené Turkové z Bud č. 5; narozena 8.11.1856 (matrika Zruč nad Sázavou 09, str. 508).\n\nVýzkum doplněný 26. 12. 2026:\nDebř, kde se Anna narodila, leží východně od Zruče nad Sázavou (Horka II, poblíž Keblova, dříve okres Ledeč). Nejde o Debř u Kosmonos v okrese Mladá Boleslav. Narození: Zruč nad Sázavou 09, str. 508 (470): https://ebadatelna.soapraha.cz/d/9521/1",
+    "notesEn": "Residence: Debř no. 1 (east of Zruč nad Sázavou, formerly Ledeč district).\nMarriage register transcript (17 Nov 1879, Pohled no. 1): legitimate daughter of Jan Wagenknecht, farmer in Debř no. 1, and his deceased wife Marie, née Turková of Budy no. 5; born 8 Nov 1856 (Zruč nad Sázavou book 09, p. 508).\n\nResearch added 26 Dec 2026:\nThe Debř where Anna was born lies east of Zruč nad Sázavou (Horka II, near Keblov, formerly Ledeč district). It is not the Debř near Kosmonosy in Mladá Boleslav district. Birth: Zruč nad Sázavou 09, p. 508 (470): https://ebadatelna.soapraha.cz/d/9521/1"
   },
   {
     "id": "P148",
@@ -3413,10 +3513,11 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
     ],
-    "notes": "Povolání: statkář\n\nBydliště: Debř 1",
-    "notesEn": "Occupation: landowner / yeoman farmer (statkář)\n\nResidence: Debř 1"
+    "notes": "Povolání: statkář\n\nBydliště: Debř 1\n\nVýzkum doplněný 26. 12. 2026:\nJan Wagenknecht, rolník v Debři č. 1, otec Anny (nar. 8. 11. 1856). Debř leží východně od Zruče nad Sázavou, poblíž Horky II a Keblova; Kosmonosy (okres Mladá Boleslav) se týkají jiné Debře.\n??? Pravděpodobně se narodil v prvních desetiletích 19. století. Narození, sňatek ani úmrtí nebyly nalezeny. Sňatek lze hledat v indexu Zruč nad Sázavou 19 (1797–1873): https://ebadatelna.soapraha.cz/d/9589/1 . Pokud záznamy ve Zruči chybí, přichází v úvahu Keblov 01 (od 1788): https://ebadatelna.soapraha.cz/d/6131/1 ; zda Keblov pokrýval tuto Debř, nebylo ověřeno.",
+    "notesEn": "Occupation: landowner / yeoman farmer (statkář)\n\nResidence: Debř 1\n\nResearch added 26 Dec 2026:\nJan Wagenknecht, farmer at Debř 1, father of Anna (born 8 Nov 1856). This Debř lies east of Zruč nad Sázavou, near Horka II and Keblov; Kosmonosy (Mladá Boleslav district) concerns a different Debř.\n??? He was probably born in the first decades of the 1800s. His birth, marriage and death have not been found. The marriage could be sought in the Zruč nad Sázavou index, book 19 (1797–1873): https://ebadatelna.soapraha.cz/d/9589/1 . If Zruč lacks the entries, Keblov 01 (from 1788) is another possibility: https://ebadatelna.soapraha.cz/d/6131/1 ; its coverage of this Debř was not verified."
   },
   {
     "id": "P149",
@@ -3434,10 +3535,11 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
     ],
-    "notes": "Bydliště: Bud 5 - Ledeč, Amtsbezirk Ledeč",
-    "notesEn": "Residence: Bud 5 - Ledeč, Amtsbezirk Ledeč"
+    "notes": "Bydliště: Bud 5 - Ledeč, Amtsbezirk Ledeč\n\nVýzkum doplněný 26. 12. 2026:\nMarie roz. Turková z Bud č. 5, manželka Jana Wagenknechta, byla v době sňatku dcery Anny 17. 11. 1879 již zemřelá. Podle narození Julia Richtera roku 1889 byla dcerou Johanna Turka z Bud. Buda leží východně od Zruče nad Sázavou; nejstarší zručská kniha 01 (od 1654) uvádí Budu a Dolní Pohleď: https://ebadatelna.soapraha.cz/d/9394/1 . ??? Pravděpodobně se narodila v prvních desetiletích 19. století; přesné datum úmrtí před listopadem 1879 nebylo nalezeno.",
+    "notesEn": "Residence: Bud 5 - Ledeč, Amtsbezirk Ledeč\n\nResearch added 26 Dec 2026:\nMarie née Turková of Buda 5, wife of Jan Wagenknecht, had already died by her daughter Anna's marriage on 17 Nov 1879. According to Julius Richter's 1889 birth, she was the daughter of Johann Turek of Buda. Buda lies east of Zruč nad Sázavou; the earliest Zruč book 01 (from 1654) lists Buda and Dolní Pohleď: https://ebadatelna.soapraha.cz/d/9394/1 . ??? She was probably born in the first decades of the 1800s; her exact death before November 1879 has not been found."
   },
   {
     "id": "P150",
@@ -3455,10 +3557,11 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
     ],
-    "notes": "Povolání: c. a k. šafář nebo ovčák. Bydliště: Chabeřice č. 11 (severně od Zruče nad Sázavou).\nSňatek s Marií roz. Suntychovou (1848): https://ebadatelna.soapraha.cz/d/9531/65",
-    "notesEn": "Occupation: Imperial & Royal (k.u.k.) farm steward or shepherd. Residence: Chabeřice no. 11 (north of Zruč nad Sázavou).\nMarriage with Marie née Suntychová (1848): https://ebadatelna.soapraha.cz/d/9531/65"
+    "notes": "Povolání: c. a k. šafář nebo ovčák. Bydliště: Chabeřice č. 11 (severně od Zruče nad Sázavou).\nSňatek s Marií roz. Suntychovou (1848): https://ebadatelna.soapraha.cz/d/9531/65\n\nVýzkum doplněný 26. 12. 2026:\nPodle sňatku syna Josefa (17. 11. 1879) byl Jan Richter šafářem v Chabeřicích č. 11 a jeho manželkou Marie roz. Suntychová z Horky 13 (Zruč nad Sázavou 26, Pohled, str. 154). Stejné rodiče uvádí narození vnuka Julia roku 1889.\nSňatek 18. 9. 1848 v Horce II uvádí rodokmen (Zruč nad Sázavou 12, snímek 65); tento snímek nebyl při tomto výzkumu znovu čten.\nArchivní hranice: další postup je přečíst sňatek 1848 a narození dětí 1847–1855 a zjistit rodiště manželů; Janovo rodiště nelze předpokládat. Indexy Zruč nad Sázavou: kniha 19, oddavky 1797–1873: https://ebadatelna.soapraha.cz/d/9589/1 ; kniha 18, narození 1797–1830: https://ebadatelna.soapraha.cz/d/9588/1 ; kniha 21, zemřelí 1797–1873: https://ebadatelna.soapraha.cz/d/9591/1 . Nejstarší knihy: Zruč 02 (1675–1729): https://ebadatelna.soapraha.cz/d/9494/1 ; Zruč 01 (1654–1670, pouze částečný index): https://ebadatelna.soapraha.cz/d/9394/1 . Mezi lety 1670 a 1675 je mezera. Pro Onšovec také Dolní Kralovice 01 (1685–1719): https://ebadatelna.soapraha.cz/d/5163/1",
+    "notesEn": "Occupation: Imperial & Royal (k.u.k.) farm steward or shepherd. Residence: Chabeřice no. 11 (north of Zruč nad Sázavou).\nMarriage with Marie née Suntychová (1848): https://ebadatelna.soapraha.cz/d/9531/65\n\nResearch added 26 Dec 2026:\nAccording to the marriage of his son Josef (17 Nov 1879), Jan Richter was a farm steward at Chabeřice 11, married to Marie née Suntychová of Horka 13 (Zruč nad Sázavou 26, Pohled, p. 154). The 1889 birth of their grandson Julius names the same parents.\nThe tree gives the marriage as 18 Sep 1848 at Horka II (Zruč nad Sázavou 12, scan 65); this scan was not re-read in this research.\nArchival boundary: the next step is to read the 1848 marriage and the children's births in 1847–1855 to find the couple's birthplaces; Jan's birthplace should not be assumed. Zruč nad Sázavou indexes: book 19, marriages 1797–1873: https://ebadatelna.soapraha.cz/d/9589/1 ; book 18, births 1797–1830: https://ebadatelna.soapraha.cz/d/9588/1 ; book 21, deaths 1797–1873: https://ebadatelna.soapraha.cz/d/9591/1 . Earliest books: Zruč 02 (1675–1729): https://ebadatelna.soapraha.cz/d/9494/1 ; Zruč 01 (1654–1670, only a partial index): https://ebadatelna.soapraha.cz/d/9394/1 . There is a gap between 1670 and 1675. Onšovec is also covered by Dolní Kralovice 01 (1685–1719): https://ebadatelna.soapraha.cz/d/5163/1"
   },
   {
     "id": "P151",
@@ -3476,10 +3579,11 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
     ],
-    "notes": "Bydliště: Horka 13, Bud 5 - Ledeč",
-    "notesEn": "Residence: Horka 13, Bud 5 - Ledeč"
+    "notes": "Bydliště: Horka 13, Bud 5 - Ledeč\n\nVýzkum doplněný 26. 12. 2026:\nMarie roz. Suntychová z Horky 13 je uvedena jako matka Josefa Richtera v jeho oddacím zápisu z 17. 11. 1879 (Zruč nad Sázavou 26, Pohled, str. 154). Její rodiče nebyli zjištěni.",
+    "notesEn": "Residence: Horka 13, Bud 5 - Ledeč\n\nResearch added 26 Dec 2026:\nMarie née Suntychová of Horka 13 is named as Josef Richter's mother in his marriage record of 17 Nov 1879 (Zruč nad Sázavou 26, Pohled, p. 154). Her parents have not been identified."
   },
   {
     "id": "P152",
@@ -3539,10 +3643,11 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Hradec Králové parish registers (ARON)"
     ],
-    "notes": "Povolání: ševcovský mistr\n\nBydliště: Banín 13, Banín 26",
-    "notesEn": "Occupation: master shoemaker\n\nResidence: Banín 13, Banín 26"
+    "notes": "Povolání: ševcovský mistr\n\nBydliště: Banín 13, Banín 26\n\nVýzkum doplněný 26. 12. 2026:\nKřest syna Johanna 17. 2. 1853 uvádí otce Johanna Felkla, ševcovského mistra, syna zemřelého Jakuba Felkla z Banína č. 13 a Kathariny roz. Stand z Banína č. 37 (Banín M-16 2228, str. 161: https://aron.vychodoceskearchivy.cz/apu/d20c45d6-f0fe-4a9b-a1a9-e69b2600651f ).",
+    "notesEn": "Occupation: master shoemaker\n\nResidence: Banín 13, Banín 26\n\nResearch added 26 Dec 2026:\nThe baptism of his son Johann on 17 Feb 1853 names the father Johann Felkl, master shoemaker, son of the late Jakub Felkl of Banín 13 and Katharina née Stand of Banín 37 (Banín M-16 2228, p. 161: https://aron.vychodoceskearchivy.cz/apu/d20c45d6-f0fe-4a9b-a1a9-e69b2600651f )."
   },
   {
     "id": "P155",
@@ -3556,12 +3661,15 @@
       "place": "Banín 32"
     },
     "death": {
-      "date": null,
+      "date": "before 2.1853",
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
-    ]
+      "Milan Richter's family tree (2026)",
+      "SOA Hradec Králové parish registers (ARON)"
+    ],
+    "notes": "Výzkum doplněný 26. 12. 2026:\nFranz Stand, rolník v Baníně č. 32, manžel Johanny Felkl z Banína č. 26 a otec Veroniky, byl v únoru 1853 již zemřelý (Banín M-16 2228, str. 161: https://aron.vychodoceskearchivy.cz/apu/d20c45d6-f0fe-4a9b-a1a9-e69b2600651f ). Přesné datum úmrtí není známo.",
+    "notesEn": "Research added 26 Dec 2026:\nFranz Stand, farmer at Banín 32, husband of Johanna Felkl of Banín 26 and father of Veronika, had already died by February 1853 (Banín M-16 2228, p. 161: https://aron.vychodoceskearchivy.cz/apu/d20c45d6-f0fe-4a9b-a1a9-e69b2600651f ). His exact death date is unknown."
   },
   {
     "id": "P156",
@@ -3788,10 +3896,11 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
     ],
-    "notes": "Matriční odkazy (SOA Praha):\ndruhé O https://ebadatelna.soapraha.cz/d/11343/26",
-    "notesEn": "Parish register links (State Regional Archive Prague):\nSecond marriage register: https://ebadatelna.soapraha.cz/d/11343/26"
+    "notes": "Matriční odkazy (SOA Praha):\ndruhé O https://ebadatelna.soapraha.cz/d/11343/26\n\nVýzkum doplněný 26. 12. 2026:\nKateřina Kalinová ze Slatiny má stejné rodné příjmení jako Dorota Kalinová (vdaná 1706); příbuzenství není doloženo ???. Starší matriky pro Slatinu: Zvoleněves 01 (od 1665): https://ebadatelna.soapraha.cz/d/9598/1 ; Zvoleněves 02 (1691–1718): https://ebadatelna.soapraha.cz/d/9599/1 ; Zvoleněves 03 (1718–1743): https://ebadatelna.soapraha.cz/d/9600/1 ; Slaný 03 (1650–1665): https://ebadatelna.soapraha.cz/d/12033/1 ; Slaný 04 (1666–1693): https://ebadatelna.soapraha.cz/d/12032/1",
+    "notesEn": "Parish register links (State Regional Archive Prague):\nSecond marriage register: https://ebadatelna.soapraha.cz/d/11343/26\n\nResearch added 26 Dec 2026:\nKateřina Kalinová of Slatina shares a maiden surname with Dorota Kalinová (married 1706); no relationship is established ???. Older registers for Slatina: Zvoleněves 01 (from 1665): https://ebadatelna.soapraha.cz/d/9598/1 ; Zvoleněves 02 (1691–1718): https://ebadatelna.soapraha.cz/d/9599/1 ; Zvoleněves 03 (1718–1743): https://ebadatelna.soapraha.cz/d/9600/1 ; Slaný 03 (1650–1665): https://ebadatelna.soapraha.cz/d/12033/1 ; Slaný 04 (1666–1693): https://ebadatelna.soapraha.cz/d/12032/1"
   },
   {
     "id": "P168",
@@ -4045,8 +4154,11 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
-    ]
+      "Milan Richter's family tree (2026)",
+      "SOA Hradec Králové parish registers (ARON)"
+    ],
+    "notes": "Výzkum doplněný 26. 12. 2026:\nPodle křtu syna Johanna roku 1853 byla Veronika dcerou zemřelého Franze Standa, rolníka v Baníně č. 32, a Johanny Felkl z Banína č. 26 (Banín M-16 2228, str. 161: https://aron.vychodoceskearchivy.cz/apu/d20c45d6-f0fe-4a9b-a1a9-e69b2600651f ).",
+    "notesEn": "Research added 26 Dec 2026:\nAccording to her son Johann's 1853 baptism, Veronika was the daughter of the late Franz Stand, farmer at Banín 32, and Johanna Felkl of Banín 26 (Banín M-16 2228, p. 161: https://aron.vychodoceskearchivy.cz/apu/d20c45d6-f0fe-4a9b-a1a9-e69b2600651f )."
   },
   {
     "id": "P181",
@@ -4064,10 +4176,11 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Hradec Králové parish registers (ARON)"
     ],
-    "notes": "Bydliště: Bud 5 - Ledeč, Amtsbezirk Ledeč, Debř, Horka II",
-    "notesEn": "Residence: Bud 5 - Ledeč, Amtsbezirk Ledeč, Debř, Horka II"
+    "notes": "Bydliště: Bud 5 - Ledeč, Amtsbezirk Ledeč, Debř, Horka II\n\nVýzkum doplněný 26. 12. 2026:\nJohann Turek z Bud je jako otec Marie Turkové uveden v záznamu o narození Julia Richtera roku 1889 (Pomezí, sign. 5465, str. 299): https://aron.vychodoceskearchivy.cz/apu/0840df9e-9446-441d-b4f1-0a0ebc20d83b . Jde o nejstaršího jmenovaného člena rodu Turků. Buda a Debř leží východně od Zruče nad Sázavou, nikoli u Kosmonos.",
+    "notesEn": "Residence: Bud 5 - Ledeč, Amtsbezirk Ledeč, Debř, Horka II\n\nResearch added 26 Dec 2026:\nJohann Turek of Buda is named as Marie Turková's father in Julius Richter's 1889 birth record (Pomezí, sign. 5465, p. 299): https://aron.vychodoceskearchivy.cz/apu/0840df9e-9446-441d-b4f1-0a0ebc20d83b . He is the earliest named member of the Turek line. Buda and Debř lie east of Zruč nad Sázavou, not near Kosmonosy."
   },
   {
     "id": "P182",
@@ -4085,16 +4198,17 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Hradec Králové parish registers (ARON)"
     ],
-    "notes": "Bydliště: Banín 61",
-    "notesEn": "Residence: Banín 61"
+    "notes": "Bydliště: Banín 61\n\nVýzkum doplněný 26. 12. 2026:\n??? Podle sestaveného rodokmenu se Franz Killer a Anna Maria Felkl vzali 3. 6. 1856 a jejich dcera Anna Maria se narodila 31. 1. 1857 v Baníně č. 61. K ověření: Banín M-16 2237, oddavky 1854–1869: https://aron.vychodoceskearchivy.cz/apu/06f6a3f1-b122-4ec4-a255-b1db503a29c0 ; Banín M-16 5520, narození 1854–1874: https://aron.vychodoceskearchivy.cz/apu/be6d4f78-e9ba-493d-bf19-c573b2029ad2",
+    "notesEn": "Residence: Banín 61\n\nResearch added 26 Dec 2026:\n??? According to the compiled tree, Franz Killer and Anna Maria Felkl married on 3 Jun 1856, and their daughter Anna Maria was born on 31 Jan 1857 at Banín 61. To verify: Banín M-16 2237, marriages 1854–1869: https://aron.vychodoceskearchivy.cz/apu/06f6a3f1-b122-4ec4-a255-b1db503a29c0 ; Banín M-16 5520, births 1854–1874: https://aron.vychodoceskearchivy.cz/apu/be6d4f78-e9ba-493d-bf19-c573b2029ad2"
   },
   {
     "id": "P183",
     "given": "Jan",
     "middle": null,
-    "surname": "Richter",
+    "surname": "Richter (???)",
     "maidenName": null,
     "gender": "M",
     "birth": {
@@ -4106,14 +4220,17 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
-    ]
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
+    ],
+    "notes": "Výzkum doplněný 26. 12. 2026:\n??? Rodiče Jana Richtera uvádí pouze sestavený rodokmen, bez dat a samostatného odkazu. Je třeba ověřit ve sňatku Jana Richtera a Marie Suntychové z 18. 9. 1848: Zruč nad Sázavou 12, snímek 65: https://ebadatelna.soapraha.cz/d/9531/65",
+    "notesEn": "Research added 26 Dec 2026:\n??? Jan Richter's parents are named only in the compiled tree, without dates or a separate citation. This needs checking against the marriage of Jan Richter and Marie Suntychová on 18 Sep 1848: Zruč nad Sázavou 12, scan 65: https://ebadatelna.soapraha.cz/d/9531/65"
   },
   {
     "id": "P184",
     "given": "Rozalie",
     "middle": null,
-    "surname": "Richterová",
+    "surname": "Richterová (???)",
     "maidenName": null,
     "gender": "F",
     "birth": {
@@ -4125,8 +4242,11 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
-    ]
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
+    ],
+    "notes": "Výzkum doplněný 26. 12. 2026:\n??? Rodiče Jana Richtera uvádí pouze sestavený rodokmen, bez dat a samostatného odkazu. Je třeba ověřit ve sňatku Jana Richtera a Marie Suntychové z 18. 9. 1848: Zruč nad Sázavou 12, snímek 65: https://ebadatelna.soapraha.cz/d/9531/65",
+    "notesEn": "Research added 26 Dec 2026:\n??? Jan Richter's parents are named only in the compiled tree, without dates or a separate citation. This needs checking against the marriage of Jan Richter and Marie Suntychová on 18 Sep 1848: Zruč nad Sázavou 12, scan 65: https://ebadatelna.soapraha.cz/d/9531/65"
   },
   {
     "id": "P185",
@@ -4140,12 +4260,15 @@
       "place": null
     },
     "death": {
-      "date": null,
+      "date": "before 2.1853",
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
-    ]
+      "Milan Richter's family tree (2026)",
+      "SOA Hradec Králové parish registers (ARON)"
+    ],
+    "notes": "Výzkum doplněný 26. 12. 2026:\nJakub Felkl, domkář v Baníně č. 13, manžel Kathariny roz. Stand, byl v únoru 1853 již zemřelý. Uvádí ho křest vnuka Johanna Felkla: Banín M-16 2228, str. 161: https://aron.vychodoceskearchivy.cz/apu/d20c45d6-f0fe-4a9b-a1a9-e69b2600651f . Přesné datum úmrtí není známo.\nArchivní hranice: nejstarší samostatná matrika Banín M-16 2225 pokrývá roky 1727–1777 (Banín, Česká Dlouhá, Lavičné, Zářečí): https://aron.vychodoceskearchivy.cz/apu/0f975803-89b8-4ba7-8ace-420a54861fec . Před rokem 1727 patřil Banín pod Bystré (okres Svitavy): Bystré sign. 1597 (1686–1744): https://aron.vychodoceskearchivy.cz/apu/061999e0-3c5e-4060-879b-6f17ea9b8084",
+    "notesEn": "Research added 26 Dec 2026:\nJakub Felkl, cottager at Banín 13, husband of Katharina née Stand, had already died by February 1853. He is named at the baptism of his grandson Johann Felkl: Banín M-16 2228, p. 161: https://aron.vychodoceskearchivy.cz/apu/d20c45d6-f0fe-4a9b-a1a9-e69b2600651f . His exact death date is unknown.\nArchival boundary: the earliest separate Banín register, M-16 2225, covers 1727–1777 (Banín, Česká Dlouhá, Lavičné, Zářečí): https://aron.vychodoceskearchivy.cz/apu/0f975803-89b8-4ba7-8ace-420a54861fec . Before 1727, Banín belonged to Bystré (Svitavy district): Bystré sign. 1597 (1686–1744): https://aron.vychodoceskearchivy.cz/apu/061999e0-3c5e-4060-879b-6f17ea9b8084"
   },
   {
     "id": "P186",
@@ -4163,7 +4286,13 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Hradec Králové parish registers (ARON)"
+    ],
+    "notes": "Výzkum doplněný 26. 12. 2026:\n??? Křest vnuka Johanna Felkla roku 1853 uvádí Katharinu roz. Stand z Banína č. 37, manželku zemřelého Jakuba Felkla (Banín M-16 2228, str. 161: https://aron.vychodoceskearchivy.cz/apu/d20c45d6-f0fe-4a9b-a1a9-e69b2600651f ). Rodokmen u ní uvádí Banín 26; původní údaj zůstává zachován.",
+    "notesEn": "Research added 26 Dec 2026:\n??? The 1853 baptism of her grandson Johann Felkl names Katharina née Stand of Banín 37, wife of the late Jakub Felkl (Banín M-16 2228, p. 161: https://aron.vychodoceskearchivy.cz/apu/d20c45d6-f0fe-4a9b-a1a9-e69b2600651f ). The tree gives Banín 26 for her; the original information is preserved.",
+    "conflicts": [
+      "??? House number: 1853 baptism gives Banín 37; compiled tree gives Banín 26."
     ]
   },
   {
@@ -4220,8 +4349,11 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
-    ]
+      "Milan Richter's family tree (2026)",
+      "SOA Hradec Králové parish registers (ARON)"
+    ],
+    "notes": "Výzkum doplněný 26. 12. 2026:\n??? Podle sestaveného rodokmenu se Franz Killer a Anna Maria Felkl vzali 3. 6. 1856 a jejich dcera Anna Maria se narodila 31. 1. 1857 v Baníně č. 61. K ověření: Banín M-16 2237, oddavky 1854–1869: https://aron.vychodoceskearchivy.cz/apu/06f6a3f1-b122-4ec4-a255-b1db503a29c0 ; Banín M-16 5520, narození 1854–1874: https://aron.vychodoceskearchivy.cz/apu/be6d4f78-e9ba-493d-bf19-c573b2029ad2",
+    "notesEn": "Research added 26 Dec 2026:\n??? According to the compiled tree, Franz Killer and Anna Maria Felkl married on 3 Jun 1856, and their daughter Anna Maria was born on 31 Jan 1857 at Banín 61. To verify: Banín M-16 2237, marriages 1854–1869: https://aron.vychodoceskearchivy.cz/apu/06f6a3f1-b122-4ec4-a255-b1db503a29c0 ; Banín M-16 5520, births 1854–1874: https://aron.vychodoceskearchivy.cz/apu/be6d4f78-e9ba-493d-bf19-c573b2029ad2"
   },
   {
     "id": "P190",
@@ -4246,7 +4378,7 @@
     "id": "P191",
     "given": "Sarvarin?",
     "middle": null,
-    "surname": "Killer",
+    "surname": "Killer (???)",
     "maidenName": null,
     "gender": "M",
     "birth": {
@@ -4258,14 +4390,17 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
-    ]
+      "Milan Richter's family tree (2026)",
+      "SOA Hradec Králové parish registers (ARON)"
+    ],
+    "notes": "Výzkum doplněný 26. 12. 2026:\n??? Jméno pochází ze sestaveného rodokmenu a je třeba je ověřit podle sňatku Killerových roku 1856 (Banín M-16 2237: https://aron.vychodoceskearchivy.cz/apu/06f6a3f1-b122-4ec4-a255-b1db503a29c0 ) a narození Anny Marie Killerové roku 1857 (Banín M-16 5520: https://aron.vychodoceskearchivy.cz/apu/be6d4f78-e9ba-493d-bf19-c573b2029ad2 ).",
+    "notesEn": "Research added 26 Dec 2026:\n??? This name comes from the compiled tree and needs checking against the 1856 Killer marriage (Banín M-16 2237: https://aron.vychodoceskearchivy.cz/apu/06f6a3f1-b122-4ec4-a255-b1db503a29c0 ) and Anna Maria Killer's 1857 birth (Banín M-16 5520: https://aron.vychodoceskearchivy.cz/apu/be6d4f78-e9ba-493d-bf19-c573b2029ad2 )."
   },
   {
     "id": "P192",
     "given": "Kateřina",
     "middle": null,
-    "surname": "Killer",
+    "surname": "Killer (???)",
     "maidenName": "Heger",
     "gender": "F",
     "birth": {
@@ -4277,14 +4412,17 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
-    ]
+      "Milan Richter's family tree (2026)",
+      "SOA Hradec Králové parish registers (ARON)"
+    ],
+    "notes": "Výzkum doplněný 26. 12. 2026:\n??? Jméno pochází ze sestaveného rodokmenu a je třeba je ověřit podle sňatku Killerových roku 1856 (Banín M-16 2237: https://aron.vychodoceskearchivy.cz/apu/06f6a3f1-b122-4ec4-a255-b1db503a29c0 ) a narození Anny Marie Killerové roku 1857 (Banín M-16 5520: https://aron.vychodoceskearchivy.cz/apu/be6d4f78-e9ba-493d-bf19-c573b2029ad2 ).",
+    "notesEn": "Research added 26 Dec 2026:\n??? This name comes from the compiled tree and needs checking against the 1856 Killer marriage (Banín M-16 2237: https://aron.vychodoceskearchivy.cz/apu/06f6a3f1-b122-4ec4-a255-b1db503a29c0 ) and Anna Maria Killer's 1857 birth (Banín M-16 5520: https://aron.vychodoceskearchivy.cz/apu/be6d4f78-e9ba-493d-bf19-c573b2029ad2 )."
   },
   {
     "id": "P193",
     "given": "Cecilius?",
     "middle": null,
-    "surname": "Felkl",
+    "surname": "Felkl (???)",
     "maidenName": null,
     "gender": "M",
     "birth": {
@@ -4296,14 +4434,17 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
-    ]
+      "Milan Richter's family tree (2026)",
+      "SOA Hradec Králové parish registers (ARON)"
+    ],
+    "notes": "Výzkum doplněný 26. 12. 2026:\n??? Jméno pochází ze sestaveného rodokmenu a je třeba je ověřit podle sňatku Killerových roku 1856 (Banín M-16 2237: https://aron.vychodoceskearchivy.cz/apu/06f6a3f1-b122-4ec4-a255-b1db503a29c0 ) a narození Anny Marie Killerové roku 1857 (Banín M-16 5520: https://aron.vychodoceskearchivy.cz/apu/be6d4f78-e9ba-493d-bf19-c573b2029ad2 ).",
+    "notesEn": "Research added 26 Dec 2026:\n??? This name comes from the compiled tree and needs checking against the 1856 Killer marriage (Banín M-16 2237: https://aron.vychodoceskearchivy.cz/apu/06f6a3f1-b122-4ec4-a255-b1db503a29c0 ) and Anna Maria Killer's 1857 birth (Banín M-16 5520: https://aron.vychodoceskearchivy.cz/apu/be6d4f78-e9ba-493d-bf19-c573b2029ad2 )."
   },
   {
     "id": "P194",
     "given": "Kateřina",
     "middle": null,
-    "surname": "Felkel",
+    "surname": "Felkel (???)",
     "maidenName": "Bečk",
     "gender": "F",
     "birth": {
@@ -4315,8 +4456,11 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
-    ]
+      "Milan Richter's family tree (2026)",
+      "SOA Hradec Králové parish registers (ARON)"
+    ],
+    "notes": "Výzkum doplněný 26. 12. 2026:\n??? Jméno pochází ze sestaveného rodokmenu a je třeba je ověřit podle sňatku Killerových roku 1856 (Banín M-16 2237: https://aron.vychodoceskearchivy.cz/apu/06f6a3f1-b122-4ec4-a255-b1db503a29c0 ) a narození Anny Marie Killerové roku 1857 (Banín M-16 5520: https://aron.vychodoceskearchivy.cz/apu/be6d4f78-e9ba-493d-bf19-c573b2029ad2 ).",
+    "notesEn": "Research added 26 Dec 2026:\n??? This name comes from the compiled tree and needs checking against the 1856 Killer marriage (Banín M-16 2237: https://aron.vychodoceskearchivy.cz/apu/06f6a3f1-b122-4ec4-a255-b1db503a29c0 ) and Anna Maria Killer's 1857 birth (Banín M-16 5520: https://aron.vychodoceskearchivy.cz/apu/be6d4f78-e9ba-493d-bf19-c573b2029ad2 )."
   },
   {
     "id": "P195",
@@ -4412,10 +4556,14 @@
       "place": "Jemníky 7"
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
     ],
-    "notes": "Matriční odkazy (SOA Praha):\nN https://ebadatelna.soapraha.cz/d/11332/78\nO https://ebadatelna.soapraha.cz/d/11343/9\nZ https://ebadatelna.soapraha.cz/d/11349/48",
-    "notesEn": "Parish register links (State Regional Archive Prague):\nBirth register: https://ebadatelna.soapraha.cz/d/11332/78\nMarriage register: https://ebadatelna.soapraha.cz/d/11343/9\nDeath register: https://ebadatelna.soapraha.cz/d/11349/48"
+    "notes": "Matriční odkazy (SOA Praha):\nN https://ebadatelna.soapraha.cz/d/11332/78\nO https://ebadatelna.soapraha.cz/d/11343/9\nZ https://ebadatelna.soapraha.cz/d/11349/48\n\nVýzkum doplněný 26. 12. 2026:\nZáznam z roku 1746: Pchery 03, snímek 78: https://ebadatelna.soapraha.cz/d/11332/78\n??? Soupis poddaných z roku 1782, jak jej cituje Milan Richter, uvádí Václavovu manželku jako Kateřinu, zatímco rodokmen uvádí Magdalenu Brožovou. Původní údaj rodokmenu zůstává zachován.",
+    "notesEn": "Parish register links (State Regional Archive Prague):\nBirth register: https://ebadatelna.soapraha.cz/d/11332/78\nMarriage register: https://ebadatelna.soapraha.cz/d/11343/9\nDeath register: https://ebadatelna.soapraha.cz/d/11349/48\n\nResearch added 26 Dec 2026:\n1746 record: Pchery 03, scan 78: https://ebadatelna.soapraha.cz/d/11332/78\n??? The 1782 list of subjects, as quoted by Milan Richter, names Václav's wife as Kateřina, whereas the tree records Magdalena Brožová. The original tree information is preserved.",
+    "conflicts": [
+      "??? 1782 list of subjects names Václav's wife Kateřina; the tree records Magdalena Brožová."
+    ]
   },
   {
     "id": "P200",
@@ -4620,10 +4768,11 @@
       "place": "Jemníky 7"
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
     ],
-    "notes": "Poznámka z výzkumu (1778 Landa Jan): Narozen Landa, v matrice jméno Josef (nar. 7./8.12.1778). Podle narození ostatních sourozenců, zápisů v soupisu poddaných (k r. 1782 v Jemníkách č. 7 uveden Jan, 3 roky) i v kronice Jemník je to zřejmě Jan. Oddavky v r. 1804 s Kateřinou Kalinovou – zde je jméno Václav, ale zřejmě má být také Jan, protože pak jsou Jan i Kateřina všude jako otec a matka. A nebo je to úplně jinak…\nMatrika (O): https://ebadatelna.soapraha.cz/d/9608/6 (Václav? 20 let)",
-    "notesEn": "Research note (1778 Jan Landa): Registered as Josef at baptism (7/8 Dec 1778), but judging by his siblings' births, the 1782 serf register (listing Jan, age 3, at Jemníky no. 7), and the Jemníky village chronicle, he is almost certainly Jan. At his 1804 marriage to Kateřina Kalinová the entry reads Václav, which is also probably an error for Jan, since Jan and Kateřina appear together as father and mother on all their children's records — or perhaps the story is different altogether.\nMarriage register: https://ebadatelna.soapraha.cz/d/9608/6",
+    "notes": "Poznámka z výzkumu (1778 Landa Jan): Narozen Landa, v matrice jméno Josef (nar. 7./8.12.1778). Podle narození ostatních sourozenců, zápisů v soupisu poddaných (k r. 1782 v Jemníkách č. 7 uveden Jan, 3 roky) i v kronice Jemník je to zřejmě Jan. Oddavky v r. 1804 s Kateřinou Kalinovou – zde je jméno Václav, ale zřejmě má být také Jan, protože pak jsou Jan i Kateřina všude jako otec a matka. A nebo je to úplně jinak…\nMatrika (O): https://ebadatelna.soapraha.cz/d/9608/6 (Václav? 20 let)\n\nVýzkum doplněný 26. 12. 2026:\n??? Různá jména: při křtu Josef (Pchery 05, snímek 46: https://ebadatelna.soapraha.cz/d/11334/46 ), v soupisu poddaných 1782 Jan, při sňatku 1804 s Kateřinou Kalinovou ze Slatiny Václav (Zvoleněves 11, snímek 6: https://ebadatelna.soapraha.cz/d/9608/6 ). Zdroj: poznámky Milana Richtera.",
+    "notesEn": "Research note (1778 Jan Landa): Registered as Josef at baptism (7/8 Dec 1778), but judging by his siblings' births, the 1782 serf register (listing Jan, age 3, at Jemníky no. 7), and the Jemníky village chronicle, he is almost certainly Jan. At his 1804 marriage to Kateřina Kalinová the entry reads Václav, which is also probably an error for Jan, since Jan and Kateřina appear together as father and mother on all their children's records — or perhaps the story is different altogether.\nMarriage register: https://ebadatelna.soapraha.cz/d/9608/6\n\nResearch added 26 Dec 2026:\n??? Different names: Josef at baptism (Pchery 05, scan 46: https://ebadatelna.soapraha.cz/d/11334/46 ), Jan in the 1782 list of subjects, and Václav at the 1804 marriage to Kateřina Kalinová of Slatina (Zvoleněves 11, scan 6: https://ebadatelna.soapraha.cz/d/9608/6 ). Source: Milan Richter's notes.",
     "alternateNames": [
       "Josef Landa (baptism)",
       "Václav Landa (1804 marriage)"
@@ -4746,10 +4895,11 @@
       "place": "Jemníky"
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
     ],
-    "notes": "Matriční odkazy (SOA Praha):\nN https://ebadatelna.soapraha.cz/d/11329/52\nO https://ebadatelna.soapraha.cz/d/11330/175\nZ https://ebadatelna.soapraha.cz/d/11349/23",
-    "notesEn": "Parish register links (State Regional Archive Prague):\nBirth register: https://ebadatelna.soapraha.cz/d/11329/52\nMarriage register: https://ebadatelna.soapraha.cz/d/11330/175\nDeath register: https://ebadatelna.soapraha.cz/d/11349/23"
+    "notes": "Matriční odkazy (SOA Praha):\nN https://ebadatelna.soapraha.cz/d/11329/52\nO https://ebadatelna.soapraha.cz/d/11330/175\nZ https://ebadatelna.soapraha.cz/d/11349/23\n\nVýzkum doplněný 26. 12. 2026:\nKřest: 24. února 1715 v Jemníkách, Josef, syn Václava Landy a jeho manželky Doroty. Mezi kmotry byli Jan a Anna z Vinařic; jejich příjmení nejsou jistá ???. Pchery 01, snímek 52: https://ebadatelna.soapraha.cz/d/11329/52 . Číslo domu Jemníky 7 v tomto zápisu nelze přečíst ???.\nSňatek: 21. května 1736, Josef Landa a Anna Šímová z Jemník; ohlášky 29. dubna, 6. a 13. května. Pchery 02, snímek 175: https://ebadatelna.soapraha.cz/d/11330/175 . Tato část zápisu neuvádí rodiče manželů.",
+    "notesEn": "Parish register links (State Regional Archive Prague):\nBirth register: https://ebadatelna.soapraha.cz/d/11329/52\nMarriage register: https://ebadatelna.soapraha.cz/d/11330/175\nDeath register: https://ebadatelna.soapraha.cz/d/11349/23\n\nResearch added 26 Dec 2026:\nBaptism: 24 February 1715 at Jemníky, Josef, son of Václav Landa and his wife Dorota. The godparents included Jan and Anna from Vinařice; their surnames are uncertain ???. Pchery 01, scan 52: https://ebadatelna.soapraha.cz/d/11329/52 . The house number Jemníky 7 cannot be read in this entry ???.\nMarriage: 21 May 1736, Josef Landa and Anna Šímová of Jemníky; banns on 29 April, 6 May and 13 May. Pchery 02, scan 175: https://ebadatelna.soapraha.cz/d/11330/175 . This part of the entry does not name the spouses' parents."
   },
   {
     "id": "P216",
@@ -4759,7 +4909,7 @@
     "maidenName": null,
     "gender": "M",
     "birth": {
-      "date": null,
+      "date": "c. 1685–1686 ???",
       "place": null
     },
     "death": {
@@ -4767,10 +4917,11 @@
       "place": "Jemníky 7"
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
     ],
-    "notes": "Matriční odkazy (SOA Praha):\nZ https://ebadatelna.soapraha.cz/d/11333/209",
-    "notesEn": "Parish register links (State Regional Archive Prague):\nDeath register: https://ebadatelna.soapraha.cz/d/11333/209"
+    "notes": "Matriční odkazy (SOA Praha):\nZ https://ebadatelna.soapraha.cz/d/11333/209\n\nVýzkum doplněný 26. 12. 2026:\nPohřeb: 29. března 1756 v Jemníkách, pohřbíval P. Vincentius Egenholm. Václav je označen jako stařec. Ve sloupci věku je pravděpodobně 70 ???, čtení je nejisté. Pokud mu bylo 70 let, narodil se asi 1685–1686 ???. Pchery 04, snímek 209: https://ebadatelna.soapraha.cz/d/11333/209\nSňatek 1706 s Dorotou Kalinovou (Waczlaw Landa a Dorota Kalinowau): Pchery 01, snímek 134: https://ebadatelna.soapraha.cz/d/11329/134 . Po jménech následují svědci; rodiče ani jednoho z manželů nelze přečíst.\nKřest syna Josefa 24. února 1715 v Jemníkách uvádí rodiče Václava Landu a jeho manželku Dorotu: https://ebadatelna.soapraha.cz/d/11329/52\nČíslo domu Jemníky 7 ???: rané zápisy uvádějí pouze Jemníky bez čitelného čísla domu, jde tedy pravděpodobně o pozdější přiřazení.\nArchivní hranice: nejstarší matrika Pchery 01 pokrývá roky 1703–1723: https://ebadatelna.soapraha.cz/d/11329/1 . Index Pchery 26 (narození 1703–1831, oddavky 1703–1841, zemřelí 1703–1829): https://ebadatelna.soapraha.cz/d/11355/42 . Pro další děti Landových a starší Landy a Kaliny lze použít tento index. Před rokem 1703 jsou nejslibnější pozemkové knihy a soupisy poddaných; sousední matriky Smečno 01 (od 1663): https://ebadatelna.soapraha.cz/d/12269/1 a Kladno 01 (1663–1676): https://ebadatelna.soapraha.cz/d/6367/1 jsou pouze vedlejší stopy.",
+    "notesEn": "Parish register links (State Regional Archive Prague):\nDeath register: https://ebadatelna.soapraha.cz/d/11333/209\n\nResearch added 26 Dec 2026:\nBurial: 29 March 1756 at Jemníky, by P. Vincentius Egenholm. Václav is described as an old man. The age column appears to read 70 ???, but this reading is tentative. If he was 70, he was born about 1685–1686 ???. Pchery 04, scan 209: https://ebadatelna.soapraha.cz/d/11333/209\n1706 marriage to Dorota Kalinová (Waczlaw Landa and Dorota Kalinowau): Pchery 01, scan 134: https://ebadatelna.soapraha.cz/d/11329/134 . The names are followed by witnesses; no parents of either spouse can be read.\nThe baptism of their son Josef on 24 February 1715 at Jemníky names his parents as Václav Landa and his wife Dorota: https://ebadatelna.soapraha.cz/d/11329/52\nHouse number Jemníky 7 ???: the early entries name only Jemníky without a legible house number, so this is probably a later attribution.\nArchival boundary: the earliest register, Pchery 01, covers 1703–1723: https://ebadatelna.soapraha.cz/d/11329/1 . Index Pchery 26 (births 1703–1831, marriages 1703–1841, deaths 1703–1829): https://ebadatelna.soapraha.cz/d/11355/42 . It could be searched for other Landa children and older Landas and Kalinas. Before 1703, the most promising sources are land registers and lists of subjects; neighbouring registers Smečno 01 (from 1663): https://ebadatelna.soapraha.cz/d/12269/1 and Kladno 01 (1663–1676): https://ebadatelna.soapraha.cz/d/6367/1 are secondary leads only."
   },
   {
     "id": "P217",
@@ -4780,7 +4931,7 @@
     "maidenName": "Kalinová",
     "gender": "F",
     "birth": {
-      "date": null,
+      "date": "c. 1679–1680 ???",
       "place": null
     },
     "death": {
@@ -4788,10 +4939,11 @@
       "place": "Jemníky"
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
     ],
-    "notes": "Matriční odkazy (SOA Praha):\nO https://ebadatelna.soapraha.cz/d/11329/134\nZ https://ebadatelna.soapraha.cz/d/11332/251",
-    "notesEn": "Parish register links (State Regional Archive Prague):\nMarriage register: https://ebadatelna.soapraha.cz/d/11329/134\nDeath register: https://ebadatelna.soapraha.cz/d/11332/251"
+    "notes": "Matriční odkazy (SOA Praha):\nO https://ebadatelna.soapraha.cz/d/11329/134\nZ https://ebadatelna.soapraha.cz/d/11332/251\n\nVýzkum doplněný 26. 12. 2026:\nPohřeb: 25. dubna 1749 v Jemníkách, pohřbíval P. Vincentius Egenholm. Pchery 03, snímek 251, str. 140: https://ebadatelna.soapraha.cz/d/11332/251 . Věk je částečně zakrytý kaňkou; zdá se, že jí bylo přes šedesát, možná 69 ???. Z toho vychází odhad narození asi 1679–1680 ???. Zápis neuvádí rodné jméno ani rodiče.\nSňatek 1706 s Václavem Landou: Pchery 01, snímek 134: https://ebadatelna.soapraha.cz/d/11329/134 . Zapsána jako Dorota Kalinowau. Její rodiče nelze v zápisu přečíst.\nV roce 1715 je uvedena jako matka Josefa Landy a manželka Václava Landy: https://ebadatelna.soapraha.cz/d/11329/52\nPříbuzenství s Kateřinou Kalinovou ze Slatiny, která se vdala roku 1804, není doloženo ???; mají pouze stejné rodné příjmení.",
+    "notesEn": "Parish register links (State Regional Archive Prague):\nMarriage register: https://ebadatelna.soapraha.cz/d/11329/134\nDeath register: https://ebadatelna.soapraha.cz/d/11332/251\n\nResearch added 26 Dec 2026:\nBurial: 25 April 1749 at Jemníky, by P. Vincentius Egenholm. Pchery 03, scan 251, p. 140: https://ebadatelna.soapraha.cz/d/11332/251 . Her age is partly obscured by a blot; it appears to be in the sixties, possibly 69 ???. This gives an estimated birth about 1679–1680 ???. The entry gives neither her maiden name nor her parents.\n1706 marriage to Václav Landa: Pchery 01, scan 134: https://ebadatelna.soapraha.cz/d/11329/134 . Recorded as Dorota Kalinowau. Her parents cannot be read in the entry.\nIn 1715 she is named as the mother of Josef Landa and wife of Václav Landa: https://ebadatelna.soapraha.cz/d/11329/52\nNo relationship is established to Kateřina Kalinová of Slatina, who married in 1804 ???; they share only a maiden surname."
   },
   {
     "id": "P218",
@@ -4809,10 +4961,11 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
     ],
-    "notes": "Matriční odkazy (SOA Praha):\nN https://ebadatelna.soapraha.cz/d/11329/54\nZ https://ebadatelna.soapraha.cz/d/11349/37",
-    "notesEn": "Parish register links (State Regional Archive Prague):\nBirth register: https://ebadatelna.soapraha.cz/d/11329/54\nDeath register: https://ebadatelna.soapraha.cz/d/11349/37"
+    "notes": "Matriční odkazy (SOA Praha):\nN https://ebadatelna.soapraha.cz/d/11329/54\nZ https://ebadatelna.soapraha.cz/d/11349/37\n\nVýzkum doplněný 26. 12. 2026:\nKřest: 8. července 1715 v Jemníkách, Anna, dcera Jakuba Šímy a jeho manželky Doroty. Pchery 01, snímek 54, str. 96: https://ebadatelna.soapraha.cz/d/11329/54\nSňatek: 21. května 1736 s Josefem Landou; ohlášky 29. dubna, 6. a 13. května. Pchery 02, snímek 175: https://ebadatelna.soapraha.cz/d/11330/175",
+    "notesEn": "Parish register links (State Regional Archive Prague):\nBirth register: https://ebadatelna.soapraha.cz/d/11329/54\nDeath register: https://ebadatelna.soapraha.cz/d/11349/37\n\nResearch added 26 Dec 2026:\nBaptism: 8 July 1715 at Jemníky, Anna, daughter of Jakub Šíma and his wife Dorota. Pchery 01, scan 54, p. 96: https://ebadatelna.soapraha.cz/d/11329/54\nMarriage: 21 May 1736 to Josef Landa; banns on 29 April, 6 May and 13 May. Pchery 02, scan 175: https://ebadatelna.soapraha.cz/d/11330/175"
   },
   {
     "id": "P219",
@@ -4906,8 +5059,11 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
-    ]
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
+    ],
+    "notes": "Výzkum doplněný 26. 12. 2026:\nNejstarší matrika Smečno 01 začíná rokem 1663 (narození 1663–1722, oddavky 1664–1722): https://ebadatelna.soapraha.cz/d/12269/1 . Je to možný pramen pro rodinu Opltových a Vlčkových; konkrétní starší předek zatím nebyl nalezen.",
+    "notesEn": "Research added 26 Dec 2026:\nThe earliest Smečno register, book 01, begins in 1663 (births 1663–1722, marriages 1664–1722): https://ebadatelna.soapraha.cz/d/12269/1 . It is a possible source for the Oplt and Vlček families; no specific earlier ancestor has yet been found."
   },
   {
     "id": "P224",
@@ -4963,8 +5119,11 @@
       "place": "Hnidousy 20"
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
-    ]
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
+    ],
+    "notes": "Výzkum doplněný 26. 12. 2026:\nSňatek s Marií Oswaldovou 8. 8. 1837 v Hnidousích uvádí sestavený rodokmen. Lze jej ověřit v matrice Pchery 15 (oddavky 1826–1842): https://ebadatelna.soapraha.cz/d/11344/1 ; narození syna Františka 1838 v Pchery 07 (1832–1846): https://ebadatelna.soapraha.cz/d/11336/1 ; úmrtí 1886 pomocí indexu Pchery 29 (1829–1919): https://ebadatelna.soapraha.cz/d/11358/1",
+    "notesEn": "Research added 26 Dec 2026:\nThe compiled tree gives his marriage to Marie Oswaldová on 8 Aug 1837 at Hnidousy. It can be checked in Pchery 15 (marriages 1826–1842): https://ebadatelna.soapraha.cz/d/11344/1 ; the 1838 birth of their son František in Pchery 07 (1832–1846): https://ebadatelna.soapraha.cz/d/11336/1 ; and the 1886 death through the Pchery 29 index (1829–1919): https://ebadatelna.soapraha.cz/d/11358/1"
   },
   {
     "id": "P227",
@@ -5423,8 +5582,11 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
-    ]
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
+    ],
+    "notes": "Výzkum doplněný 26. 12. 2026:\n??? Josef Dajč–Teutsch a Rozalie Tauschová jsou jako rodiče Jana uvedeni pouze v sestaveném rodokmenu; chybí data a archivní odkazy. Hnidousy patřily pod Pchery. Další hledání: index Pchery 26 (varianty Teutsch, Deutsch, Tausch): https://ebadatelna.soapraha.cz/d/11355/1 ; nejstarší Pchery 01 od roku 1703: https://ebadatelna.soapraha.cz/d/11329/1 . Motyčín patřil pod Kladno; nejstarší Kladno 01 (1663–1676): https://ebadatelna.soapraha.cz/d/6367/1",
+    "notesEn": "Research added 26 Dec 2026:\n??? Josef Dajč–Teutsch and Rozalie Tauschová are named as Jan's parents only in the compiled tree; dates and archival citations are missing. Hnidousy belonged to Pchery. Further searching: Pchery 26 index (spellings Teutsch, Deutsch, Tausch): https://ebadatelna.soapraha.cz/d/11355/1 ; earliest Pchery 01 from 1703: https://ebadatelna.soapraha.cz/d/11329/1 . Motyčín belonged to Kladno; earliest Kladno 01 (1663–1676): https://ebadatelna.soapraha.cz/d/6367/1"
   },
   {
     "id": "P251",
@@ -5442,8 +5604,11 @@
       "place": null
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
-    ]
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
+    ],
+    "notes": "Výzkum doplněný 26. 12. 2026:\n??? Josef Dajč–Teutsch a Rozalie Tauschová jsou jako rodiče Jana uvedeni pouze v sestaveném rodokmenu; chybí data a archivní odkazy. Hnidousy patřily pod Pchery. Další hledání: index Pchery 26 (varianty Teutsch, Deutsch, Tausch): https://ebadatelna.soapraha.cz/d/11355/1 ; nejstarší Pchery 01 od roku 1703: https://ebadatelna.soapraha.cz/d/11329/1 . Motyčín patřil pod Kladno; nejstarší Kladno 01 (1663–1676): https://ebadatelna.soapraha.cz/d/6367/1",
+    "notesEn": "Research added 26 Dec 2026:\n??? Josef Dajč–Teutsch and Rozalie Tauschová are named as Jan's parents only in the compiled tree; dates and archival citations are missing. Hnidousy belonged to Pchery. Further searching: Pchery 26 index (spellings Teutsch, Deutsch, Tausch): https://ebadatelna.soapraha.cz/d/11355/1 ; earliest Pchery 01 from 1703: https://ebadatelna.soapraha.cz/d/11329/1 . Motyčín belonged to Kladno; earliest Kladno 01 (1663–1676): https://ebadatelna.soapraha.cz/d/6367/1"
   },
   {
     "id": "P252",
@@ -5672,5 +5837,1099 @@
     "sources": [
       "Milan Richter's family tree (2026)"
     ]
+  },
+  {
+    "id": "P264",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Jonathan",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
+    ],
+    "surname": "Dudman (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Named only in the Orys compiled tree, which cites the Hampshire baptisms index for Thomas Dudman, baptised 5 Feb 1792 at Lockerley, son of Jonathan and Mary. No free index checked confirmed that baptism. The Lockerley parish register or bishop's transcripts would be needed.\nDo not assume this is the Jonathan Dudman of Chute Forest who married Mary Munday by licence on 22 Feb 1756 at Newton Tony, Wiltshire (FreeREG, Phillimore transcript: https://www.freereg.org.uk/search_records/685b1fbd8655743a54f1c708 ). That place is roughly 25–30 miles from Lockerley and nothing links the couples.\nOther unlinked Jonathan entries (FreeREG): baptised 25 Jan 1722/3 Great Bedwyn, son of William & Sarah; 16 Dec 1747 Great Bedwyn, son of William & Mary; 19 Dec 1779 Burbage, abode Great Bedwin, son of William & Elisabeth. Dudman/Deadman records from Deane near Basingstoke concern a different place from Dean near Romsey."
+  },
+  {
+    "id": "P265",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Mary",
+    "gender": "F",
+    "middle": null,
+    "sources": [
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
+    ],
+    "surname": "Dudman (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Named with Jonathan as a parent of Thomas Dudman in the Orys compiled tree's citation of Thomas's baptism, 5 Feb 1792, Lockerley (Hampshire baptisms index). Her maiden name is unknown. The 1756 Newton Tony marriage of Jonathan Dudman of Chute Forest to Mary Munday is unlinked and should not be taken as hers."
+  },
+  {
+    "id": "P266",
+    "birth": {
+      "date": "c. 1791 ???",
+      "place": "Lockerley, Hampshire"
+    },
+    "death": {
+      "date": "Q3 1878 ???",
+      "place": "Stockbridge (registration district) ???"
+    },
+    "given": "William",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "FreeCEN",
+      "FreeBMD"
+    ],
+    "surname": "Dudman (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Possible brother of Thomas Dudman/Deadman (baptised 1792 according to the Orys tree). In the 1861 census at Houghton, Stockbridge district, William Dudman was head, married, 70, agricultural labourer, born Lockerley; his wife Mary was 63, born Houghton (FreeCEN RG9/688 p.8: https://www.freecen.org.uk/search_records/60e34701f4040bbe8d19e091 ). They share a parish and nearly the same birth year, but nothing names William's parents, so his link to Jonathan and Mary is only a possibility.\nDeath candidate ???: William Dudman, Sep quarter 1878, Stockbridge, aged 88 (FreeBMD D Sep 1878 2c 54).\nRomsey district Dudman births in 1837–1841 (Charlotte Dec 1837; a male Mar 1838; Emma Mar 1839; Anna Mar 1840; James Dec 1841) and later Mottisfont Dudmans could be descendants of William or Thomas, but no link was found."
+  },
+  {
+    "id": "P267",
+    "birth": {
+      "date": "c. 1798 ???",
+      "place": "Houghton, Hampshire"
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Mary",
+    "gender": "F",
+    "middle": null,
+    "sources": [
+      "FreeCEN"
+    ],
+    "surname": "Dudman (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Wife of William Dudman in the 1861 census at Houghton, Stockbridge district: Mary, 63, born Houghton; William, 70, agricultural labourer, born Lockerley (FreeCEN RG9/688 p.8). Maiden name unknown."
+  },
+  {
+    "id": "P268",
+    "birth": {
+      "date": "c. 1749 ???",
+      "place": null
+    },
+    "death": {
+      "date": "buried 20.8.1826 ???",
+      "place": "St Mary, Michelmersh, Hampshire"
+    },
+    "given": "James",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "WikiTree",
+      "St Mary, Michelmersh parish indexes"
+    ],
+    "surname": "Kemish (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Possible father of Charlotte Kemish, baptised 18 Feb 1798 at St Mary, Michelmersh. That baptism index gives no parents. WikiTree (secondary) says James Kemish of Michelmersh married Christian Pearce at Wellow on 5 Jan 1779 and lists children James (bapt. Sherfield English 1780), John (East Wellow 1781), Mary and Elizabeth (Michelmersh 1786), Benjamin (Michelmersh 1789) and David (Michelmersh 1793; WikiTree gives 6 Jul 1793, the parish index 15 Jul 1793). WikiTree does not list Charlotte among them, and other Kemish baptisms at Michelmersh (Alexander 1780, Hannah 1787, Fanny 1790, John 1790) show there was more than one Kemish family there.\nBurial: James Kemish, 20 Aug 1826, aged 77, St Mary, Michelmersh burials 1813–1989: https://www.michelmershandtimsbury.org/parish-records/st-mary-michelmersh-burials/\nWikiTree: https://www.wikitree.com/wiki/Kemish-11 and https://www.wikitree.com/wiki/Kemish-68\nNot linked: James Kemish of Hursley married Elizabeth Street, 10 Oct 1777, Whiteparish (FreeREG Phillimore)."
+  },
+  {
+    "id": "P269",
+    "birth": {
+      "date": "c. 1749 ???",
+      "place": null
+    },
+    "death": {
+      "date": "buried 4.6.1835 ???",
+      "place": "St Mary, Michelmersh, Hampshire"
+    },
+    "given": "Christian",
+    "gender": "F",
+    "middle": null,
+    "sources": [
+      "WikiTree",
+      "St Mary, Michelmersh parish indexes"
+    ],
+    "surname": "Kemish (???)",
+    "maidenName": "Pearce",
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Possible mother of Charlotte Kemish (baptised 1798). WikiTree says Christian Pearce married James Kemish of Michelmersh at Wellow on 5 Jan 1779. Christian Kemish was buried 4 Jun 1835 aged 86 at St Mary, Michelmersh: https://www.michelmershandtimsbury.org/parish-records/st-mary-michelmersh-burials/\nCharlotte's baptism index gives no parents, and WikiTree does not list Charlotte among this couple's children."
+  },
+  {
+    "id": "P270",
+    "birth": {
+      "date": "c. 1791–1792 ???",
+      "place": null
+    },
+    "death": {
+      "date": "Q1 1843 ???",
+      "place": "Stockbridge (registration district) ???"
+    },
+    "given": "Thomas",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)",
+      "FreeBMD"
+    ],
+    "surname": "Dudman (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable father of David Dudman (P001). Also recorded as Deadman. Carpenter in 1841 according to the Orys tree.\nBaptism ???: 5 Feb 1792, Lockerley, as 'THOS DUDMAN', son of Jonathan and Mary. This comes only from the Orys compiled tree citing the Hampshire baptisms index: https://www.genealogieonline.nl/en/the-orys-and-cook-family-tree/I3192.php . No free index confirmed it.\nMarriage ???: 3 Jun 1830, Broughton, to Charlotte Moody, widow (Orys tree, citing Hampshire Marriages index).\nDeath ???: FreeBMD D Mar 1843, Stockbridge 7 161 indexes both 'DUDMAN Thomas' and 'DEADMAN Thomas', probably the same death under two spellings.\n1841 ???: Finchmoor (Frenchmoor), Broughton / West Tytherley, HO107/401 f.4 p.2: Thos Dudman 50, Charlotte 40, Wm 10, Chas 9, Jane 6, David 4, with Robt Moody 20 and Martha Moody 13 (Orys tree).\nThe Orys tree also cites David's 1861 marriage index as naming his father Thomas Dudman.\nWilliam Dudman, born Lockerley about 1791, is a possible brother ???.",
+    "alternateNames": [
+      "Thomas Deadman"
+    ]
+  },
+  {
+    "id": "P271",
+    "birth": {
+      "date": "baptised 18.2.1798",
+      "place": "St Mary, Michelmersh, Hampshire"
+    },
+    "death": {
+      "date": "Q4 1891 ???",
+      "place": "Alderbury (registration district) ???"
+    },
+    "given": "Charlotte",
+    "gender": "F",
+    "middle": null,
+    "sources": [
+      "St Mary, Michelmersh parish indexes",
+      "FreeCEN",
+      "FreeBMD",
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
+    ],
+    "surname": "England (???)",
+    "maidenName": "Kemish",
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable mother of David Dudman (P001). Charlotte Kemish was baptised 18 Feb 1798 at St Mary, Michelmersh; the index gives no parents. St Mary, Michelmersh baptisms 1773–1889: https://www.michelmershandtimsbury.org/parish-records/st-mary-michelmersh-baptisms/\n1861 census, West Dean (Stockbridge district): Charlotte England, wife, 63, born Awbridge, Hampshire; husband Henry England, 69, agricultural labourer, born Pitton, Wiltshire (FreeCEN RG9/687A p.4: https://www.freecen.org.uk/search_records/66566b90f493fda684961e14/charlotte-england-1861-wiltshire-broughton-17 ). Awbridge is in Michelmersh parish.\nMarriages ???: first George Moody, 11 Feb 1821, Sherfield English; second Thomas Deadman, 3 Jun 1830, Broughton, as Charlotte Moody, widow (both from the Orys tree); third Henry England, Sep quarter 1846, Stockbridge 7 313, where 'Dedman Charlotte' and 'England Henry' are on the same FreeBMD page.\n1841 ???: Finchmoor, HO107/401 f.4 p.2, Charlotte 40 with Thos Dudman 50 and children (Orys tree).\n1851 ???: West Dean, HO107/1672 f.7 p.6: Henry England 59; Charlotte England 52, born Awbridge; William Deadman 21 and David Deadman 14, stepsons, born Frenchmoor (Orys tree).\nDeath ???: Charlotte England, Dec quarter 1891, Alderbury 5a 119, aged 94 (FreeBMD).\nPossible parents ???: James Kemish and Christian née Pearce of Michelmersh; unproven.\nA different Charlotte Kemish, widow, 64, farmer of 11 acres, born Sherfield English, lived at Sherfield English in 1861 with grandson George Collins (FreeCEN RG9/686 p.8). The Charlotte Kemish who died Mar quarter 1875, Romsey, aged 78 (FreeBMD 2c 67) was probably that other woman, Charlotte née Moody, baptised 25 Dec 1796, daughter of Stephen Moody & Hannah, who married Benjamin Kemish on 29 May 1819 (WikiTree Moody-5871).",
+    "alternateNames": [
+      "Charlotte Moody",
+      "Charlotte Dudman",
+      "Charlotte Deadman",
+      "Charlotte Dedman"
+    ]
+  },
+  {
+    "id": "P272",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "George",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
+    ],
+    "surname": "Moody (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? First husband of Charlotte Kemish, married 11 Feb 1821 at Sherfield English, according to the Orys compiled tree. Charlotte married Thomas Deadman in 1830 as 'Charlotte Moody, widow'. No relationship to Ellen Moody's father Charles Moody is established."
+  },
+  {
+    "id": "P273",
+    "birth": {
+      "date": "c. 1792 ???",
+      "place": "Pitton, Wiltshire"
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Henry",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "FreeBMD",
+      "FreeCEN",
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
+    ],
+    "surname": "England (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Third husband of Charlotte née Kemish. FreeBMD M Sep 1846, Stockbridge 7 313: 'Dedman Charlotte' and 'England Henry' on the same page.\n1851 ???: West Dean, HO107/1672 f.7 p.6, Henry England 59, head, with wife Charlotte and stepsons William and David Deadman (Orys tree).\n1861: West Dean, Henry England, 69, agricultural labourer, born Pitton, Wiltshire, with wife Charlotte, 63 (FreeCEN RG9/687A p.4)."
+  },
+  {
+    "id": "P274",
+    "birth": {
+      "date": "c. 1830 ???",
+      "place": "Frenchmoor, Hampshire ???"
+    },
+    "death": {
+      "date": "Q1 1855 ???",
+      "place": "South Stoneham (registration district) ???"
+    },
+    "given": "William",
+    "gender": "M",
+    "middle": "A.",
+    "sources": [
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)",
+      "FreeBMD"
+    ],
+    "surname": "Dudman (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable son of Thomas Dudman and Charlotte née Kemish, and brother of David (P001). Orys tree: William A., born about 1830, Frenchmoor. 1841: Wm 10 in Thomas Dudman's household (HO107/401 f.4 p.2). 1851: William Deadman 21, stepson of Henry England, born Frenchmoor, West Dean (HO107/1672 f.7 p.6).\nDeath candidate ???: FreeBMD D Mar 1855, South Stoneham 2c 32.",
+    "alternateNames": [
+      "William Deadman"
+    ]
+  },
+  {
+    "id": "P275",
+    "birth": {
+      "date": "c. 1832 ???",
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Charles",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
+    ],
+    "surname": "Dudman (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable son of Thomas Dudman and Charlotte née Kemish. Orys tree: Charles, born about 1832. 1841 census: Chas 9 in Thomas Dudman's household at Finchmoor (HO107/401 f.4 p.2), as cited by the Orys tree."
+  },
+  {
+    "id": "P276",
+    "birth": {
+      "date": "baptised 10.10.1834 ???",
+      "place": "West Tytherley, Hampshire ???"
+    },
+    "death": {
+      "date": "Q4 1891 ???",
+      "place": "Kensington (registration district) ???"
+    },
+    "given": "Jane",
+    "gender": "F",
+    "middle": null,
+    "sources": [
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)",
+      "FreeBMD"
+    ],
+    "surname": "Upson (???)",
+    "maidenName": "Dudman",
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable daughter of Thomas Dudman and Charlotte née Kemish. Orys tree: baptised 10 Oct 1834, West Tytherley, as Dedman; Jane 6 in the 1841 household (HO107/401 f.4 p.2).\nMarriage ???: FreeBMD M Mar 1863, Chelsea 1a 242, 'Dudman Jane' and 'Upson John Henry' on the same page.\nDeath ???: Jane Upson, Dec quarter 1891, Kensington 1a 68, aged 58 (FreeBMD).\nDavid Dudman's son John Henry U Dudman may have been named after her husband John Henry Upson ???.",
+    "alternateNames": [
+      "Jane Dedman"
+    ]
+  },
+  {
+    "id": "P277",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "John",
+    "gender": "M",
+    "middle": "Henry",
+    "sources": [
+      "FreeBMD"
+    ],
+    "surname": "Upson (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? FreeBMD M Mar 1863, Chelsea 1a 242: 'Upson John Henry' and 'Dudman Jane' on the same page. His name may explain the middle names of John Henry U Dudman and the family chart note 'Henry Upson'."
+  },
+  {
+    "id": "P278",
+    "birth": {
+      "date": "c. 1808–1809",
+      "place": "Lockerley, Hampshire (1851 transcription: East Dean ???)"
+    },
+    "death": {
+      "date": "Q1 1875 ???",
+      "place": "Romsey (registration district) ???"
+    },
+    "given": "Charles",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "FreeCEN",
+      "FreeBMD",
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
+    ],
+    "surname": "Moody",
+    "maidenName": null,
+    "confidence": "confirmed",
+    "notes": "Research added 26 Dec 2026:\nFather of Ellen Moody (P002). 1861 census, Dean Gate, East Dean, Romsey: Charles Moody, head, married, 52, dealer, born Lockerley; Sarah, wife, 52, born Bath, Somerset; Emily 14, George 10, and Ellen Dudman, married daughter, 22, all born Lockerley (FreeCEN RG9/686 p.9: https://www.freecen.org.uk/search_records/66551254f493fd7dde0c6cc4 ).\n1841 ???: East Dean, HO107/399 f.6 p.7: Charles 30, Sarah 30, Selina 9, Jesse 7, Mary 4, and an unnamed Moody girl 2 (Orys tree).\n1851 ???: Lockerley Green, HO107/1671 f.355 p.21: Charles 43, general dealer, born East Dean; Sarah 44; Selina 19 (born Chalk, Dorset), Jesse 17, Mary Ann 14, Ellen 12, Eliza 10, Dinah 6, Emily 4, George 0 (Orys tree). Lockerley and East Dean are adjoining parishes.\nDeath candidates ???: Charles Moody, Sep 1874, Romsey, aged 69 (FreeBMD 2c 43), or Mar 1875, Romsey, aged 66 (FreeBMD 2c 68). The 1875 entry fits his 1861 age better. The Orys tree gives Charles Moody 1809–1874.\nNo parents identified. Unlinked earlier Moodys: John Moody of Lockerley married Elizabeth Bell of Sherfield, 23 Feb 1747/48, Whiteparish (FreeREG: https://www.freereg.org.uk/search_records/685b28d78655743a54f4e533 ). Other Whiteparish marriages: William Moody of Sherfield & Ann Light, 10 Feb 1735/36; Thomas Guile & Elizabeth Moody of Sherfield, 16 Dec 1742; John Futcher of East Dean & Ann Moody, 23 Feb 1762; James Pointer of Sherfield English & Mary Moody, 12 Apr 1773.\nJames Moody, widower, 66, woodman, born Lockerley, was at Whippingham, Isle of Wight, in 1861 (FreeCEN); he could be a brother or cousin ??? but is not linked."
+  },
+  {
+    "id": "P279",
+    "birth": {
+      "date": "c. 1808–1809",
+      "place": "Bath, Somerset"
+    },
+    "death": {
+      "date": "Q2 1874 ??? (Orys tree: 1885 ???)",
+      "place": "Romsey (registration district) ???"
+    },
+    "given": "Sarah",
+    "gender": "F",
+    "middle": null,
+    "sources": [
+      "FreeCEN",
+      "FreeBMD",
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
+    ],
+    "surname": "Moody",
+    "maidenName": null,
+    "confidence": "confirmed",
+    "notes": "Research added 26 Dec 2026:\nMother of Ellen Moody (P002). 1861 census, Dean Gate, East Dean: Sarah Moody, wife of Charles, 52, born Bath, Somerset (FreeCEN RG9/686 p.9).\n1841 ???: Sarah 30, East Dean (HO107/399 f.6 p.7). 1851 ???: Sarah 44, Lockerley Green (HO107/1671 f.355 p.21). Both from the Orys tree.\nDeath ???: Sarah Moody died Jun quarter 1874, Romsey, aged 65 (FreeBMD D Jun 1874 2c 47). This fits her census ages better than the Orys tree's death year 1885, which is doubtful.\nMaiden name ???: the Orys tree calls her Sarah Reddick (1809–1885). No free record of her maiden name was found, and FreeREG has no Moody–Reddick marriage in Hampshire.",
+    "alternateNames": [
+      "Sarah Reddick ???"
+    ],
+    "conflicts": [
+      "??? Death: FreeBMD candidate Jun quarter 1874, Romsey, aged 65; Orys compiled tree gives 1885."
+    ]
+  },
+  {
+    "id": "P280",
+    "birth": {
+      "date": "c. 1832 ???",
+      "place": "Chalk, Dorset ???"
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Selina",
+    "gender": "F",
+    "middle": null,
+    "sources": [
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)",
+      "FreeBMD"
+    ],
+    "surname": "Moody (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n1841 East Dean, Selina 9; 1851 Lockerley Green, Selina 19, born Chalk, Dorset (Orys tree transcriptions).\n??? Identified as a child of Charles and Sarah Moody from the household transcriptions and matching district; the early birth indexes do not name parents."
+  },
+  {
+    "id": "P281",
+    "birth": {
+      "date": "c. 1834 ???",
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Jesse",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)",
+      "FreeBMD"
+    ],
+    "surname": "Moody (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n1841 East Dean, Jesse 7; 1851 Lockerley Green, Jesse 17 (Orys tree transcriptions).\n??? Identified as a child of Charles and Sarah Moody from the household transcriptions and matching district; the early birth indexes do not name parents."
+  },
+  {
+    "id": "P282",
+    "birth": {
+      "date": "c. 1837 ???",
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Mary",
+    "gender": "F",
+    "middle": "Ann",
+    "sources": [
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)",
+      "FreeBMD"
+    ],
+    "surname": "Moody (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n1841 East Dean, Mary 4; 1851 Lockerley Green, Mary Ann 14 (Orys tree transcriptions).\n??? Identified as a child of Charles and Sarah Moody from the household transcriptions and matching district; the early birth indexes do not name parents."
+  },
+  {
+    "id": "P283",
+    "birth": {
+      "date": "Q3 1841 ???",
+      "place": "Romsey (registration district) ???"
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Eliza",
+    "gender": "F",
+    "middle": null,
+    "sources": [
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)",
+      "FreeBMD"
+    ],
+    "surname": "Moody (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\nBirth registered Sep quarter 1841, Romsey (FreeBMD 7 147). 1851 Lockerley Green, Eliza 10 (Orys tree).\n??? Identified as a child of Charles and Sarah Moody from the household transcriptions and matching district; the early birth indexes do not name parents."
+  },
+  {
+    "id": "P284",
+    "birth": {
+      "date": "Q1 1844 ???",
+      "place": "Romsey (registration district) ???"
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Dinah",
+    "gender": "F",
+    "middle": null,
+    "sources": [
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)",
+      "FreeBMD"
+    ],
+    "surname": "Moody (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\nBirth registered Mar quarter 1844, Romsey (FreeBMD 7 184). 1851 Lockerley Green, Dinah 6 (Orys tree).\n??? Identified as a child of Charles and Sarah Moody from the household transcriptions and matching district; the early birth indexes do not name parents."
+  },
+  {
+    "id": "P285",
+    "birth": {
+      "date": "Q4 1846 ???",
+      "place": "Lockerley, Hampshire"
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Emily",
+    "gender": "F",
+    "middle": null,
+    "sources": [
+      "FreeCEN",
+      "FreeBMD",
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
+    ],
+    "surname": "Moody",
+    "maidenName": null,
+    "confidence": "confirmed",
+    "notes": "Research added 26 Dec 2026:\nBirth registered Dec quarter 1846, Romsey (FreeBMD 7 189). 1851 Lockerley Green, Emily 4 (Orys tree). 1861 Dean Gate, East Dean: Emily, daughter of Charles and Sarah Moody, 14, born Lockerley (FreeCEN RG9/686 p.9)."
+  },
+  {
+    "id": "P286",
+    "birth": {
+      "date": "c. 1851 ???",
+      "place": "Lockerley, Hampshire"
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "George",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "FreeCEN",
+      "FreeBMD",
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
+    ],
+    "surname": "Moody",
+    "maidenName": null,
+    "confidence": "confirmed",
+    "notes": "Research added 26 Dec 2026:\n1851 Lockerley Green, George 0 (Orys tree). 1861 Dean Gate, East Dean: George, son of Charles and Sarah Moody, 10, born Lockerley (FreeCEN RG9/686 p.9)."
+  },
+  {
+    "id": "P287",
+    "birth": {
+      "date": "Q2 1862 ???",
+      "place": null
+    },
+    "death": {
+      "date": "Q3 1913 ???",
+      "place": "Islington (registration district) ???"
+    },
+    "given": "William",
+    "gender": "M",
+    "middle": "Charles Thomas",
+    "sources": [
+      "FreeBMD",
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
+    ],
+    "surname": "Dudman (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? William Charles Thomas Dudman, birth registered Jun quarter 1862, Stockbridge (FreeBMD 2c 72). Listed as a child of David and Ellen in the Orys tree.\nDeath ???: William T Dudman, Sep quarter 1913, Islington, aged 51 (FreeBMD D Sep 1913 1b 275)."
+  },
+  {
+    "id": "P288",
+    "birth": {
+      "date": "c. 1865 ???",
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Thomas",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
+    ],
+    "surname": "Dudman (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Known only from the Orys compiled tree: Thomas, born 1865, son of David and Ellen. The 1871 census at 1 Millfield Place, Green Lanes, Stoke Newington (RG10/311 f.19 p.31) lists son Thomas, 6."
+  },
+  {
+    "id": "P289",
+    "birth": {
+      "date": "Q3 1869 ???",
+      "place": null
+    },
+    "death": {
+      "date": "Q2 1871 ???",
+      "place": "Hackney (registration district) ???"
+    },
+    "given": "George",
+    "gender": "M",
+    "middle": "Jesse",
+    "sources": [
+      "FreeBMD",
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
+    ],
+    "surname": "Dudman (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? George Jesse Dudman, birth registered Sep quarter 1869, Hackney (FreeBMD 1b 393); died Jun quarter 1871, Hackney, aged 1 (FreeBMD D Jun 1871 1b 250). The 1871 census lists George Jesse, 1, as son of David and Ellen at 1 Millfield Place, Green Lanes (RG10/311 f.19 p.31), per the Orys tree."
+  },
+  {
+    "id": "P290",
+    "birth": {
+      "date": "Q2 1921 ???",
+      "place": "Shoreditch (registration district) ???"
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Edwin",
+    "gender": "M",
+    "middle": "L",
+    "sources": [
+      "FreeBMD"
+    ],
+    "surname": "Watson (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Possible younger son of George Watson and Lilian Constance Barnes. Edwin L Watson, mother's maiden name Barnes, birth registered Jun quarter 1921, Shoreditch, vol 1c page 60 (FreeBMD). The district fits the family, but the index does not name the parents."
+  },
+  {
+    "id": "P291",
+    "birth": {
+      "date": "Q2 1922 ???",
+      "place": "Croydon (registration district) ???"
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Donald",
+    "gender": "M",
+    "middle": "T",
+    "sources": [
+      "FreeBMD"
+    ],
+    "surname": "Watson (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Possible younger son of George Watson and Lilian Constance Barnes. Donald T Watson, mother's maiden name Barnes, birth registered Jun quarter 1922, Croydon, vol 2a page 593 (FreeBMD). The district fits the family, but the index does not name the parents."
+  },
+  {
+    "id": "P292",
+    "birth": {
+      "date": "c. 1857 ???",
+      "place": "Oldland Common, Gloucestershire"
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Evan",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "FreeREG",
+      "FreeCEN"
+    ],
+    "surname": "Long (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable father of Alice Amelia Long. Alice was baptised 21 Nov 1880 at St Michael, Creech St Michael, Somerset, daughter of Evan Long and Anna Maria; father's occupation 'Artizan' (FreeREG, entry 1068).\n1881 census, Mill Cottage, Creech St Michael: Evan Long, head, married, 24, paper maker, born Oldland Common, Gloucestershire; Annie M. Long, wife, 24; Evan Long, son, 1; Alice A. Long, daughter, 6 months (FreeCEN 1881, piece 2365, ED 10, folio 112, page 26, schedule 149)."
+  },
+  {
+    "id": "P293",
+    "birth": {
+      "date": "c. 1857 ???",
+      "place": "Oldland Common, Gloucestershire"
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Anna",
+    "gender": "F",
+    "middle": "Maria",
+    "sources": [
+      "FreeREG",
+      "FreeCEN"
+    ],
+    "surname": "Long (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable mother of Alice Amelia Long. Named Anna Maria at Alice's baptism, 21 Nov 1880, St Michael, Creech St Michael (FreeREG, entry 1068). In 1881 recorded as Annie M. Long, wife of Evan Long, 24, born Oldland Common, Gloucestershire, at Mill Cottage, Creech St Michael (FreeCEN 1881, piece 2365, ED 10, folio 112, page 26, schedule 149). Maiden name unknown.",
+    "alternateNames": [
+      "Annie M. Long"
+    ]
+  },
+  {
+    "id": "P294",
+    "birth": {
+      "date": "c. 1880 ???",
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Evan",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "FreeCEN"
+    ],
+    "surname": "Long (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Son of Evan and Annie M. Long, aged 1, in the 1881 census at Mill Cottage, Creech St Michael (FreeCEN 1881, piece 2365, ED 10, folio 112, page 26, schedule 149); brother of Alice A. Long."
+  },
+  {
+    "id": "P295",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "George",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "FreeREG"
+    ],
+    "surname": "Baker (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Possible father of Henry William Baker. Henry William Baker, born 28 Apr 1881, was baptised 29 May 1881 at St John the Evangelist, Highbridge, son of George Baker, engine driver, and Sarah Baker (FreeREG, entry 89: https://www.freereg.org.uk/search_records/685117d0865574058a87f774/henry-william-baker-baptism-somerset-highbridge-1881-05-29 ). No record explicitly joins that baptism to Henry William Baker who married Alice Amelia Long in 1902."
+  },
+  {
+    "id": "P296",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Sarah",
+    "gender": "F",
+    "middle": null,
+    "sources": [
+      "FreeREG"
+    ],
+    "surname": "Baker (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Possible mother of Henry William Baker. Named with George Baker, engine driver, as a parent at the baptism of Henry William Baker, 29 May 1881, St John the Evangelist, Highbridge (FreeREG, entry 89). Maiden name unknown. The link between that baptism and the Henry who married in 1902 is unproven."
+  },
+  {
+    "id": "P297",
+    "birth": {
+      "date": "28.4.1881 ??? (candidate baptism)",
+      "place": null
+    },
+    "death": {
+      "date": "Q3 1938 ???",
+      "place": "Weston (registration district) ???"
+    },
+    "given": "Henry",
+    "gender": "M",
+    "middle": "William",
+    "sources": [
+      "FreeBMD",
+      "FreeREG"
+    ],
+    "surname": "Baker (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable father of Elizabeth Dudman née Baker (P021). Henry William Baker and Alice Amelia Long married Sep quarter 1902, Axbridge, vol 5c page 925 (FreeBMD); the same page lists Ellen Louisa Richards and Stephen Sidney Toomer.\nDeath ???: Henry W. Baker, Sep quarter 1938, Weston, aged 57, vol 5c page 409 (FreeBMD). Alice was a widow when she died in 1946.\nCandidate birth ???: Henry William Baker, registered Jun quarter 1881, Axbridge, vol 5c page 540; born 28 Apr 1881, baptised 29 May 1881 at St John the Evangelist, Highbridge, son of George Baker, engine driver, and Sarah Baker (FreeREG, entry 89). The Highbridge connection is shared, but no record explicitly joins the baptism to the 1902 marriage.\nNo probate grant identified in the 1938–1948 calendars checked. Harry Baker of Paddington House, Winscombe, who died 14 Dec 1938, is not linked to this family."
+  },
+  {
+    "id": "P298",
+    "birth": {
+      "date": "Q4 1880 ???",
+      "place": "Taunton (registration district) ???"
+    },
+    "death": {
+      "date": "5.3.1946 ???",
+      "place": null
+    },
+    "given": "Alice",
+    "gender": "F",
+    "middle": "Amelia",
+    "sources": [
+      "FreeBMD",
+      "FreeREG",
+      "FreeCEN",
+      "England and Wales National Probate Calendar"
+    ],
+    "surname": "Baker (???)",
+    "maidenName": "Long",
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable mother of Elizabeth Dudman née Baker (P021).\nBirth ???: Alice Amelia Long, Dec quarter 1880, Taunton, vol 5c page 309 (FreeBMD). Baptised 21 Nov 1880 at St Michael, Creech St Michael, Somerset, daughter of Evan Long and Anna Maria (FreeREG, entry 1068: https://www.freereg.org.uk/search_records/68507791865574058a52b011/alice-amelia-long-baptism-somerset-creech-st-michael-1880-11-21 ).\n1881 census: Alice A. Long, 6 months, born Creech St Michael, at Mill Cottage with parents Evan and Annie M. Long (FreeCEN 1881, piece 2365, ED 10, folio 112, page 26, schedule 149: https://www.freecen.org.uk/search_records/5d514e61f4040b1c2e227441/alice-a-long-1881-somerset-north-curry-1880- ).\nMarried Henry William Baker, Sep quarter 1902, Axbridge, vol 5c page 925 (FreeBMD).\nDeath: Alice A. Baker, Mar quarter 1946, Weston, aged 65, vol 5c page 559 (FreeBMD).\nProbate calendar 1946, printed page 248: Alice Amelia Baker of The Somerset Hotel, Newtown-road, Highbridge, Somersetshire, widow, died 5 March 1946. Administration Bristol 9 September [1946] to Albert Ernest Baker, licensed victualler, and Stanley Arthur Baker, railway fireman. Effects £459 1s. 6d. The entry does not state the administrators' relationship to Alice. https://probatesearch.service.gov.uk/api/csp/nxfile/default/a231720d-767f-4e1a-aa15-8b66cd48cf93/file:content/000249_baker_1946.pdf"
+  },
+  {
+    "id": "P299",
+    "birth": {
+      "date": "Q4 1906 ???",
+      "place": "Axbridge (registration district) ???"
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Albert",
+    "gender": "M",
+    "middle": "Ernest",
+    "sources": [
+      "FreeBMD",
+      "England and Wales National Probate Calendar"
+    ],
+    "surname": "Baker (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Possible older son of Henry William Baker and Alice Amelia Long. Albert Ernest Baker, birth registered Dec quarter 1906, Axbridge, vol 5c page 403 (FreeBMD); no mother's maiden name is given for 1906.\nAlbert Ernest Baker, licensed victualler, was one of the administrators of Alice Amelia Baker's estate in 1946 (probate calendar 1946, p. 248). The probate entry does not state his relationship to her."
+  },
+  {
+    "id": "P300",
+    "birth": {
+      "date": "Q1 1914",
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Sarah",
+    "gender": "F",
+    "middle": "A.",
+    "sources": [
+      "FreeBMD"
+    ],
+    "surname": "Baker (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable child of Henry William Baker and Alice Amelia Long, and sibling of Elizabeth Dudman née Baker. Birth registered Mar quarter 1914, Axbridge, vol 5c page 711, mother's maiden name Long (FreeBMD). The index does not name the father."
+  },
+  {
+    "id": "P301",
+    "birth": {
+      "date": "Q4 1915",
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Henry",
+    "gender": "M",
+    "middle": "J.",
+    "sources": [
+      "FreeBMD"
+    ],
+    "surname": "Baker (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable child of Henry William Baker and Alice Amelia Long, and sibling of Elizabeth Dudman née Baker. Birth registered Dec quarter 1915, Axbridge, vol 5c page 656, mother's maiden name Long (FreeBMD). The index does not name the father."
+  },
+  {
+    "id": "P302",
+    "birth": {
+      "date": "Q1 1917",
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Stanley",
+    "gender": "M",
+    "middle": "Arthur",
+    "sources": [
+      "FreeBMD"
+    ],
+    "surname": "Baker (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable child of Henry William Baker and Alice Amelia Long, and sibling of Elizabeth Dudman née Baker. Birth registered Mar quarter 1917, Axbridge, vol 5c page 614, mother's maiden name Long (FreeBMD). The index does not name the father.\nProbably the Stanley Arthur Baker ???, railway fireman, who with Albert Ernest Baker administered Alice Amelia Baker's estate in 1946 (probate calendar 1946, p. 248). The birth index gives only the middle initial A."
+  },
+  {
+    "id": "P303",
+    "birth": {
+      "date": "Q4 1918",
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Charles",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "FreeBMD"
+    ],
+    "surname": "Baker (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable child of Henry William Baker and Alice Amelia Long, and sibling of Elizabeth Dudman née Baker. Birth registered Dec quarter 1918, Axbridge, vol 5c page 584, mother's maiden name Long (FreeBMD). The index does not name the father."
+  },
+  {
+    "id": "P304",
+    "birth": {
+      "date": "Q1 1921",
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Cecil",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "FreeBMD"
+    ],
+    "surname": "Baker (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable child of Henry William Baker and Alice Amelia Long, and sibling of Elizabeth Dudman née Baker. Birth registered Mar quarter 1921, Axbridge, vol 5c page 711, mother's maiden name Long (FreeBMD). The index does not name the father.\nTwin of Cyril Baker; both births are on the same index page. Keith recalled that Elizabeth had twins among her siblings, Cyril and Cecil.\nMarriage ???: Cecil Baker to Payne, Dec quarter 1941, Weston, vol 5c page 1635 (FreeBMD).\nNo matching death identified in FreeBMD for 1975–1996. A Cecil Baker born 31 Dec 1920 died in Brentwood, registered Mar quarter 1990, vol 9 page 1882; nothing connects him to Somerset."
+  },
+  {
+    "id": "P305",
+    "birth": {
+      "date": "7.1.1921 ???",
+      "place": null
+    },
+    "death": {
+      "date": "Q4 1975 ???",
+      "place": "Weston (registration district) ???"
+    },
+    "given": "Cyril",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "FreeBMD"
+    ],
+    "surname": "Baker (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable child of Henry William Baker and Alice Amelia Long, and sibling of Elizabeth Dudman née Baker. Birth registered 7.1.1921 ???, Axbridge, vol 5c page 711, mother's maiden name Long (FreeBMD). The index does not name the father.\nTwin of Cecil Baker; both births are on the same index page.\nDeath ???: Cyril Baker, Dec quarter 1975, Weston, born 7 Jan 1921, vol 22 page 1378 (FreeBMD). No corresponding probate found in 1975–1977.\nMarriage ???: Cyril Baker to Paulton, Jun quarter 1943, Weston, vol 5c page 1036 (FreeBMD)."
+  },
+  {
+    "id": "P306",
+    "birth": {
+      "date": "16.4.1923 ???",
+      "place": null
+    },
+    "death": {
+      "date": "26.6.1991 ??? (FreeBMD: Q1 1991 ???)",
+      "place": null
+    },
+    "given": "Mervyn",
+    "gender": "M",
+    "middle": "Roy",
+    "sources": [
+      "FreeBMD",
+      "England and Wales National Probate Calendar"
+    ],
+    "surname": "Baker (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable child of Henry William Baker and Alice Amelia Long, and sibling of Elizabeth Dudman née Baker. Birth registered 16.4.1923 ???, Axbridge, vol 5c page 679, mother's maiden name Long (FreeBMD). The index does not name the father.\nDeath ???: Mervyn Roy Baker, registered Mar quarter 1991, Sedgemoor, born 16 Apr 1923, vol 23 page 1325 (FreeBMD). The birth index gives only Mervyn R.\nProbate calendar 1991: Mervyn Roy Baker of Hillview, 36 Berrow Rd, Burnham on Sea, Somerset, died 26 June 1991; probate Bristol 13 August [1991]; estate not exceeding £125000; reference 9151407543N. https://probatesearch.service.gov.uk/api/csp/nxfile/default/ca58e95b-a9c0-4e90-9abc-0d6854bbdba3/file:content/000345_baker_1991.pdf\n??? Conflict: FreeBMD indexes the death in Mar quarter 1991, before the death date in the probate calendar. Both readings were checked again; unresolved.",
+    "conflicts": [
+      "??? Death: probate calendar 26 Jun 1991; FreeBMD indexes the death registration as Mar quarter 1991."
+    ]
+  },
+  {
+    "id": "P307",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": "Q3 1936 ???",
+      "place": "Hammersmith (registration district) ???"
+    },
+    "given": "Harry",
+    "gender": "M",
+    "middle": "John",
+    "sources": [
+      "FreeBMD",
+      "WikiTree"
+    ],
+    "surname": "Nash (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable father of Ernest Thomas Nash. Harry John Nash and Sophia Ball married Sep quarter 1900, Kensington, vol 1a page 247 (FreeBMD); the same page lists John Livesley and Emily Woodman. WikiTree also names this couple as Ernest's parents: https://www.wikitree.com/wiki/Nash-10520\nDeath candidate ???: Harry J. Nash, Sep quarter 1936, Hammersmith, aged 58, vol 1a page 184 (FreeBMD).\nNo probate grant identified."
+  },
+  {
+    "id": "P308",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": "Q1 1961 ???",
+      "place": "Ealing (registration district) ???"
+    },
+    "given": "Sophia",
+    "gender": "F",
+    "middle": null,
+    "sources": [
+      "FreeBMD",
+      "WikiTree"
+    ],
+    "surname": "Nash (???)",
+    "maidenName": "Ball",
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable mother of Ernest Thomas Nash. Sophia Ball and Harry John Nash married Sep quarter 1900, Kensington, vol 1a page 247 (FreeBMD). Ernest's probable 1911 birth gives his mother's maiden name as Ball.\nDeath candidate ???: Sophia Nash, Mar quarter 1961, Ealing, aged 84, vol 5e page 73 (FreeBMD). WikiTree places Sophia's death in Hammersmith in Mar 1961 ???.\nNo probate grant identified."
+  },
+  {
+    "id": "P309",
+    "birth": {
+      "date": "Q3 1914 ???",
+      "place": "Kensington (registration district) ???"
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "William",
+    "gender": "M",
+    "middle": "G",
+    "sources": [
+      "FreeBMD"
+    ],
+    "surname": "Nash (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable brother of Ernest Thomas Nash. William G. Nash, mother's maiden name Ball, birth registered Sep quarter 1914, Kensington, vol 1a page 255 (FreeBMD)."
+  },
+  {
+    "id": "P310",
+    "birth": {
+      "date": "Q3 1917 ???",
+      "place": "Kensington (registration district) ???"
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Rosina",
+    "gender": "F",
+    "middle": "D",
+    "sources": [
+      "FreeBMD"
+    ],
+    "surname": "Nash (???)",
+    "maidenName": null,
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable sister of Ernest Thomas Nash. Rosina D. Nash, mother's maiden name Ball, birth registered Sep quarter 1917, Kensington, vol 1a page 175 (FreeBMD)."
+  },
+  {
+    "id": "P311",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Jakub",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "SOA Praha parish registers"
+    ],
+    "surname": "Šíma",
+    "maidenName": null,
+    "confidence": "probable",
+    "notes": "Výzkum doplněný 26. 12. 2026:\nDne 8. července 1715 byla v Jemníkách pokřtěna Anna, dcera Jakuba Šímy a jeho manželky Doroty. Pchery 01, snímek 54, str. 96: https://ebadatelna.soapraha.cz/d/11329/54 . Datum a obec odpovídají Anně Šímové, která se roku 1736 provdala za Josefa Landu. Dorotino rodné jméno není uvedeno. Starší záznamy rodu Šíma lze hledat v indexu Pchery 26: https://ebadatelna.soapraha.cz/d/11355/42",
+    "notesEn": "Research added 26 Dec 2026:\nOn 8 July 1715 at Jemníky, Anna was baptised as the daughter of Jakub Šíma and his wife Dorota. Pchery 01, scan 54, p. 96: https://ebadatelna.soapraha.cz/d/11329/54 . The date and village match Anna Šímová, who married Josef Landa in 1736. Dorota's maiden name is not given. Earlier Šíma records could be sought in the Pchery 26 index: https://ebadatelna.soapraha.cz/d/11355/42"
+  },
+  {
+    "id": "P312",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Dorota",
+    "gender": "F",
+    "middle": null,
+    "sources": [
+      "SOA Praha parish registers"
+    ],
+    "surname": "Šímová",
+    "maidenName": null,
+    "confidence": "probable",
+    "notes": "Výzkum doplněný 26. 12. 2026:\nDne 8. července 1715 byla v Jemníkách pokřtěna Anna, dcera Jakuba Šímy a jeho manželky Doroty. Pchery 01, snímek 54, str. 96: https://ebadatelna.soapraha.cz/d/11329/54 . Datum a obec odpovídají Anně Šímové, která se roku 1736 provdala za Josefa Landu. Dorotino rodné jméno není uvedeno. Starší záznamy rodu Šíma lze hledat v indexu Pchery 26: https://ebadatelna.soapraha.cz/d/11355/42",
+    "notesEn": "Research added 26 Dec 2026:\nOn 8 July 1715 at Jemníky, Anna was baptised as the daughter of Jakub Šíma and his wife Dorota. Pchery 01, scan 54, p. 96: https://ebadatelna.soapraha.cz/d/11329/54 . The date and village match Anna Šímová, who married Josef Landa in 1736. Dorota's maiden name is not given. Earlier Šíma records could be sought in the Pchery 26 index: https://ebadatelna.soapraha.cz/d/11355/42"
   }
 ]

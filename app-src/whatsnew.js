@@ -1,6 +1,8 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '26 Dec 2026', title: 'New research added across the English and Czech family',
+    text: 'Added 49 relatives and cited records from five research reports: the Hampshire Dudman, Moody and Kemish lines, the Gilbert, Watson, Barnes and Nash families, the Somerset Baker and Long families, Evelyn Walker, and the early Czech parish registers (with English translations). Probable, candidate and conflicting information is marked ??? and explained in the profiles; original family chart details are preserved.' },
   { date: '26 Dec 2026', title: 'Bilingual Czech family interesting facts (English & Czech)',
     text: 'Added 8 verified interesting-fact cards for Milan Richter’s Czech side inside the Fun facts tab — covering 320+ years in Jemníky (č.p. 7), Josef Richter’s 1879 Imperial-Royal estate bailiff & Baron Mendel regiment record, the Hřebečsko borderland, Teutsch → Dajč surname evolution, trades, the 1778 Jemníky naming puzzle, and the 1878 Jemníky twins — each toggleable between English and Czech.' },
   { date: '26 Dec 2026', title: 'Milan Richter’s 10-generation Czech family branch & click-to-translate',

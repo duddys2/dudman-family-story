@@ -23,7 +23,18 @@ const gilbertRoots = G5_ROOTS.every(([id]) => P.has(id)) ? G5_ROOTS.map(([id, ro
 const R_ROOTS = [['P216', 0], ['P168', 3], ['P250', 3], ['P183', 4], ['P181', 4], ['P185', 4], ['P155', 4], ['P191', 4], ['P193', 4], ['P162', 4], ['P195', 4], ['P197', 4], ['P223', 4], ['P225', 4]];
 const richterRoots = R_ROOTS.every(([id]) => P.has(id)) ? R_ROOTS.map(([id, row]) => ({ tree: 'richter', pid: id, row })) : [{ tree: 'richter', pid: findP('Milan', 'Richter').id, row: 9 }];
 const ROOTS = [
-  { tree: 'dudman', pid: findP('David', 'Dudman').id, row: 5 },
+  ...[
+    ['dudman', 'P264', 3], // Jonathan Dudman ??? -> Thomas -> David
+    ['dudman', 'P268', 3], // James Kemish ???
+    ['dudman', 'P272', 4], // George Moody ???
+    ['dudman', 'P273', 4], // Henry England ???
+    ['dudman', 'P278', 4], // Charles Moody
+    ['dudman', 'P295', 6], // George Baker ???
+    ['dudman', 'P292', 6], // Evan Long ???
+    ['gilbert', 'P307', 7], // Harry John Nash ???
+    ['richter', 'P311', 0] // Jakub Šíma
+  ].filter(([, pid]) => P.has(pid)).map(([tree, pid, row]) => ({ tree, pid, row })),
+  ...(P.has('P264') ? [] : [{ tree: 'dudman', pid: findP('David', 'Dudman').id, row: 5 }]),
   ...gilbertRoots,
   { tree: 'tims', pid: findP('Gladis').id, row: 8 },
   ...richterRoots,
@@ -212,7 +223,7 @@ function drawTree() {
       const fam = FM.get(e.fid), md = parseDate(fam.marriage && fam.marriage.date);
       if (md && md.y) {
         const t = H ? S('text', { x: jx + 11, y: jy - 6, class: 'mtext', 'text-anchor': 'start' }, gEdges) : S('text', { x: jx, y: jy - 10, class: 'mtext' }, gEdges);
-        t.textContent = 'm. ' + md.y;
+        t.textContent = 'm. ' + md.y + (String(md.raw).includes('???') ? '???' : '');
       }
     }
     if (e.kids.length) {

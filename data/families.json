@@ -1,31 +1,40 @@
 [
   {
     "id": "F001",
-    "notes": "Horizontal line under David & Ellen spans row 2, with a downward tick at its left end near Frank Leslie.",
+    "notes": "Horizontal line under David & Ellen spans row 2, with a downward tick at its left end near Frank Leslie.\n\nResearch added 26 Dec 2026:\nMarriage registered Mar quarter 1861, Southampton (FreeBMD M Mar 1861 2c 39). The Orys tree gives the exact day as 5 Mar 1861 ???.\nFrank Leslie Dudman ???: kept here as drawn on the family chart, but the Orys tree does not list him among David and Ellen's children, and earlier research concluded he was probably the son of Eliza Dudman of Brighton.\nChildren added from civil indexes and census transcriptions are marked ??? where the link is inferred.",
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD",
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
     ],
     "children": [
       "P003",
       "P005",
       "P006",
-      "P007"
+      "P007",
+      "P287",
+      "P288",
+      "P289"
     ],
     "marriage": {
-      "date": null,
-      "place": null
+      "date": "Q1 1861",
+      "place": "Southampton (registration district)"
     },
     "partners": [
       "P001",
       "P002"
     ],
-    "confidence": "Frank Leslie: probable. John, David (1872) and Sarah: uncertain (position only)"
+    "confidence": "Frank Leslie: probable. John, David (1872) and Sarah: uncertain (position only)",
+    "conflicts": [
+      "??? Frank Leslie Dudman is shown as a child of David and Ellen on the family chart, but earlier research points to Eliza Dudman of Brighton as his mother."
+    ]
   },
   {
     "id": "F002",
-    "notes": "Vertical line from row 2 down to the horizontal bar above row 3, which has downward ticks over Frank Harold, Norman and the right end.",
+    "notes": "Vertical line from row 2 down to the horizontal bar above row 3, which has downward ticks over Frank Harold, Norman and the right end.\n\nResearch added 26 Dec 2026:\nMarriage registered Mar quarter 1877, Kensington (FreeBMD 1a 79), consistent with the chart date 6.1.1877.",
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD"
     ],
     "children": [
       "P008",
@@ -36,7 +45,7 @@
     ],
     "marriage": {
       "date": "6.1.1877",
-      "place": null
+      "place": "Kensington (registration district)"
     },
     "partners": [
       "P003",
@@ -58,13 +67,15 @@
       "P010",
       "P011"
     ],
-    "confidence": "uncertain"
+    "confidence": "uncertain",
+    "notes": "Research added 26 Dec 2026:\n??? The marriage of Charles Dudman and Louise ('Louise Church ?') is recorded only on the family chart; no matching civil marriage was found."
   },
   {
     "id": "F004",
-    "notes": "Vertical line from Frank Harold & Emily drops to the bar above row 4. Children's middle names Fraser (mother) and Spencer (grandmother) support this.",
+    "notes": "Vertical line from Frank Harold & Emily drops to the bar above row 4. Children's middle names Fraser (mother) and Spencer (grandmother) support this.\n\nResearch added 26 Dec 2026:\nMarriage registered Dec quarter 1900, Croydon (FreeBMD 2a 540), consistent with 25.12.1900.",
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD"
     ],
     "children": [
       "P015",
@@ -75,7 +86,7 @@
     ],
     "marriage": {
       "date": "25.12.1900",
-      "place": null
+      "place": "Croydon (registration district)"
     },
     "partners": [
       "P008",
@@ -191,7 +202,7 @@
   },
   {
     "id": "F011",
-    "notes": "Paternal grandparents of Keith. Sibling bar under them has a solid bracket over Roy and Joan; horizontal dashes above Robert Charles; a dashed vertical continues down and steps left to Alan George at the bottom. MFT9 family F5: Robert + Elizabeth → Joan, Robert, Alan.",
+    "notes": "Paternal grandparents of Keith. Sibling bar under them has a solid bracket over Roy and Joan; horizontal dashes above Robert Charles; a dashed vertical continues down and steps left to Alan George at the bottom. MFT9 family F5: Robert + Elizabeth → Joan, Robert, Alan.\n\nResearch added 26 Dec 2026:\n??? Marriage conflict: FreeBMD Dec quarter 1936, Barnet, vol 3a page 1580, records Elizabeth Baker to Dudman and Robert A. Dudman to Baker. Alan's scans 1 and 4 give 4 Dec 1937. The free index does not resolve which is correct.",
     "sources": [
       "Dad's scan 1",
       "Dad's scan 3",
@@ -207,15 +218,15 @@
       "P062"
     ],
     "marriage": {
-      "date": "4.12.1937",
-      "place": null
+      "date": "4.12.1937 (chart) / Q4 1936 (FreeBMD) ???",
+      "place": "Barnet (registration district)"
     },
     "partners": [
       "P020",
       "P021"
     ],
     "conflicts": [
-      "Marriage date: scans 1 and 4 'm 4.12.1937' vs FreeBMD Q4 1936 Barnet."
+      "??? Marriage date: scans 1 and 4 'm 4.12.1937' vs FreeBMD Q4 1936 Barnet."
     ],
     "confidence": "confirmed",
     "publicRecords": [
@@ -229,16 +240,17 @@
   },
   {
     "id": "F012",
-    "notes": "Solid vertical from Frederick Alexander down to William m Kay Anne.",
+    "notes": "Solid vertical from Frederick Alexander down to William m Kay Anne.\n\nResearch added 26 Dec 2026:\nMarriage registered Dec quarter 1942, Bromley, vol 2a page 1771 (FreeBMD), agreeing with 7 Nov 1942.",
     "sources": [
-      "Dad's scan 1"
+      "Dad's scan 1",
+      "FreeBMD"
     ],
     "children": [
       "P058"
     ],
     "marriage": {
       "date": "7.11.1942",
-      "place": null
+      "place": "Bromley (registration district)"
     },
     "partners": [
       "P022",
@@ -698,7 +710,7 @@
   },
   {
     "id": "F035",
-    "notes": null,
+    "notes": "Research added 26 Dec 2026:\n??? Not supported by the free records checked on 26 Dec 2026. The only Augustus William Watson found was born in 1845 to William Watson and Mary Neilson Hyde and became Vicar of Churt. The family chart relationship is retained until it can be checked.",
     "sources": [
       "Mum’s scan 5"
     ],
@@ -713,11 +725,14 @@
       "P113",
       "P114"
     ],
-    "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)"
+    "confidence": "uncertain ??? — chart link not supported by free records",
+    "conflicts": [
+      "??? Chart relationship not supported by the free records found."
+    ]
   },
   {
     "id": "F036",
-    "notes": "Only Augustus is shown as parent; no wife is drawn.",
+    "notes": "Only Augustus is shown as parent; no wife is drawn.\n\nResearch added 26 Dec 2026:\n??? Not supported by the free records checked on 26 Dec 2026. The only Augustus William Watson found was born in 1845 to William Watson and Mary Neilson Hyde and became Vicar of Churt. The family chart relationship is retained until it can be checked.",
     "sources": [
       "Mum’s scan 5"
     ],
@@ -731,20 +746,24 @@
     "partners": [
       "P115"
     ],
-    "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)"
+    "confidence": "uncertain ??? — chart link not supported by free records",
+    "conflicts": [
+      "??? Chart relationship not supported by the free records found."
+    ]
   },
   {
     "id": "F037",
-    "notes": null,
+    "notes": "Research added 26 Dec 2026:\nMarriage registered Dec quarter 1877, Hackney, vol 1b page 866 (FreeBMD). The four names are BARNES Samuel, CARRINGTON William, EMSWORTH Rosetta and Slater Hannah Maria.",
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD"
     ],
     "children": [
       "P117"
     ],
     "marriage": {
-      "date": null,
-      "place": null
+      "date": "Q4 1877",
+      "place": "Hackney (registration district)"
     },
     "partners": [
       "P118",
@@ -754,18 +773,21 @@
   },
   {
     "id": "F038",
-    "notes": "Children in the order drawn on the chart: George (1907), Lillian May (1911), Mabel Constance (1913).",
+    "notes": "Children in the order drawn on the chart: George (1907), Lillian May (1911), Mabel Constance (1913).\n\nResearch added 26 Dec 2026:\nMarriage registered Dec quarter 1902, Shoreditch, vol 1c page 195 (FreeBMD). The four names are Barnes Lilian Constance, Batters Henry Edward, Parish Maude Hope and Watson George.",
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD"
     ],
     "children": [
       "P124",
       "P120",
-      "P091"
+      "P091",
+      "P290",
+      "P291"
     ],
     "marriage": {
-      "date": null,
-      "place": null
+      "date": "Q4 1902",
+      "place": "Shoreditch (registration district)"
     },
     "partners": [
       "P116",
@@ -775,22 +797,26 @@
   },
   {
     "id": "F039",
-    "notes": null,
+    "notes": "Research added 26 Dec 2026:\nMarriage registered Dec quarter 1878, Kensington, vol 1a page 18 (FreeBMD). The only four names on that page that quarter are DOLING Anne, GILBERT Henry, RYDER Fanny and Weller Walter.\n??? The chart's 22.12.1887 is preserved. The day and month may be right, so 22.12.1878 is possible ???, but the index does not give the day. The 1878 date resolves the earlier problem of Henry James being born in 1881, before the chart's marriage year.",
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD"
     ],
     "children": [
       "P109"
     ],
     "marriage": {
-      "date": "22.12.1887",
-      "place": null
+      "date": "Q4 1878 (chart: 22.12.1887 ???)",
+      "place": "Kensington (registration district)"
     },
     "partners": [
       "P107",
       "P108"
     ],
-    "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)"
+    "confidence": "uncertain (from Mum’s handwritten scan 5 chart only; not yet checked against records)",
+    "conflicts": [
+      "??? Marriage: chart 22.12.1887; civil index Dec quarter 1878, Kensington."
+    ]
   },
   {
     "id": "F040",
@@ -813,16 +839,17 @@
   },
   {
     "id": "F041",
-    "notes": null,
+    "notes": "Research added 26 Dec 2026:\nMarriage registered Jun quarter 1908, Fulham, vol 1a page 473 (FreeBMD), consistent with 4.4.1908. The four names on the page are BOND Ellen, FURR Ethel, GILBERT Henry James and West William John.",
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD"
     ],
     "children": [
       "P090"
     ],
     "marriage": {
       "date": "4.4.1908",
-      "place": null
+      "place": "Fulham (registration district)"
     },
     "partners": [
       "P109",
@@ -832,16 +859,17 @@
   },
   {
     "id": "F042",
-    "notes": null,
+    "notes": "Research added 26 Dec 2026:\nMarriage registered Dec quarter 1945, Barnet, vol 3a page 2832 (FreeBMD).",
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD"
     ],
     "children": [
       "P122"
     ],
     "marriage": {
-      "date": null,
-      "place": null
+      "date": "Q4 1945",
+      "place": "Barnet (registration district)"
     },
     "partners": [
       "P120",
@@ -869,17 +897,18 @@
   },
   {
     "id": "F044",
-    "notes": null,
+    "notes": "Research added 26 Dec 2026:\nMarriage registered Mar quarter 1936, Brentford, vol 3a page 246 (FreeBMD); each spouse is named in the index.",
     "sources": [
-      "Mum’s scan 5"
+      "Mum’s scan 5",
+      "FreeBMD"
     ],
     "children": [
       "P126",
       "P127"
     ],
     "marriage": {
-      "date": null,
-      "place": null
+      "date": "Q1 1936",
+      "place": "Brentford (registration district)"
     },
     "partners": [
       "P124",
@@ -1603,8 +1632,11 @@
       "place": "Vinařice"
     },
     "sources": [
-      "Milan Richter's family tree (2026)"
-    ]
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers"
+    ],
+    "notes": "Výzkum doplněný 26. 12. 2026:\nSňatek je zapsán pod rokem 1706 v matrice Pchery 01, str. 4–5, snímek 134: https://ebadatelna.soapraha.cz/d/11329/134 . Na okraji jsou zřejmě Jemníky, první řádek je však přeškrtnut. Přesné datum 12. 9. 1706 a místo Vinařice uvádí sestavený rodokmen; název kostela v rukopisu není dostatečně čitelný ???. Svědci: zřejmě Václav, Dorota, muž patrně jménem Berger, Matěj a Michal ???; žádný svědek není označen jako rodič.",
+    "notesEn": "Research added 26 Dec 2026:\nThe marriage is recorded under 1706 in Pchery 01, pp. 4–5, scan 134: https://ebadatelna.soapraha.cz/d/11329/134 . The margin appears to include Jemníky, but its first line is crossed out. The exact date 12 Sep 1706 and the place Vinařice come from the compiled tree; the church name in the manuscript is not clear enough to verify ???. Witnesses appear to include Václav, Dorota, a man apparently named Berger, Matěj and Michal ???; no witness is identified as a parent."
   },
   {
     "id": "F084",
@@ -1706,5 +1738,274 @@
     "sources": [
       "Milan Richter's family tree (2026)"
     ]
+  },
+  {
+    "id": "F090",
+    "sources": [
+      "FreeCEN"
+    ],
+    "children": [],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P266",
+      "P267"
+    ],
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Couple recorded together in the 1861 census at Houghton (FreeCEN RG9/688 p.8)."
+  },
+  {
+    "id": "F091",
+    "sources": [
+      "WikiTree"
+    ],
+    "children": [
+      "P271"
+    ],
+    "marriage": {
+      "date": "5.1.1779 ???",
+      "place": "Wellow ???"
+    },
+    "partners": [
+      "P268",
+      "P269"
+    ],
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Possible parents of Charlotte Kemish. Her 1798 baptism index names no parents; see the parents' notes."
+  },
+  {
+    "id": "F092",
+    "sources": [
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
+    ],
+    "children": [
+      "P270",
+      "P266"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P264",
+      "P265"
+    ],
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Thomas is linked to Jonathan and Mary only by the Orys tree's citation of his 1792 Lockerley baptism. William (born Lockerley about 1791) is an even weaker possibility: no record names his parents."
+  },
+  {
+    "id": "F093",
+    "sources": [
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
+    ],
+    "children": [],
+    "marriage": {
+      "date": "11.2.1821 ???",
+      "place": "Sherfield English ???"
+    },
+    "partners": [
+      "P272",
+      "P271"
+    ],
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Charlotte's first marriage, from the Orys compiled tree only."
+  },
+  {
+    "id": "F094",
+    "sources": [
+      "FreeBMD",
+      "FreeCEN",
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
+    ],
+    "children": [],
+    "marriage": {
+      "date": "Q3 1846 ???",
+      "place": "Stockbridge (registration district) ???"
+    },
+    "partners": [
+      "P273",
+      "P271"
+    ],
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? FreeBMD M Sep 1846, Stockbridge 7 313: 'Dedman Charlotte' and 'England Henry' on the same page. The Orys tree places the marriage at West Dean."
+  },
+  {
+    "id": "F095",
+    "sources": [
+      "FreeBMD"
+    ],
+    "children": [],
+    "marriage": {
+      "date": "Q1 1863 ???",
+      "place": "Chelsea (registration district) ???"
+    },
+    "partners": [
+      "P276",
+      "P277"
+    ],
+    "confidence": "uncertain ??? — see notes"
+  },
+  {
+    "id": "F096",
+    "sources": [
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)",
+      "FreeBMD",
+      "FreeCEN"
+    ],
+    "children": [
+      "P274",
+      "P275",
+      "P276",
+      "P001"
+    ],
+    "marriage": {
+      "date": "3.6.1830 ???",
+      "place": "Broughton, Hampshire ???"
+    },
+    "partners": [
+      "P270",
+      "P271"
+    ],
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable family. Thomas married Charlotte Moody, widow, according to the Orys tree. David's christening on 27 Feb 1842 at West Tytherley as son of Thomas and Charlotte, and the 1841 and 1851 census households, are cited by that compiled tree. The 1861 marriage index, as cited there, names David's father as Thomas Dudman."
+  },
+  {
+    "id": "F097",
+    "sources": [
+      "FreeCEN",
+      "Brian Peter Orys, The Orys and Cook Family Tree (Genealogy Online; secondary)"
+    ],
+    "children": [
+      "P280",
+      "P281",
+      "P282",
+      "P002",
+      "P283",
+      "P284",
+      "P285",
+      "P286"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P278",
+      "P279"
+    ],
+    "confidence": "confirmed",
+    "notes": "Research added 26 Dec 2026:\nCharles and Sarah Moody were Ellen Dudman's parents in the 1861 census (FreeCEN RG9/686 p.9), which also names Emily and George. Siblings marked ??? come from the Orys tree's 1841 and 1851 transcriptions and Romsey birth indexes."
+  },
+  {
+    "id": "F098",
+    "sources": [
+      "FreeREG",
+      "FreeCEN"
+    ],
+    "children": [
+      "P294",
+      "P298"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P292",
+      "P293"
+    ],
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Evan Long and Anna Maria are named as Alice Amelia Long's parents at her 1880 baptism. The identification of that Alice with Alice Amelia Baker is probable."
+  },
+  {
+    "id": "F099",
+    "sources": [
+      "FreeREG"
+    ],
+    "children": [
+      "P297"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P295",
+      "P296"
+    ],
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Candidate parents only: based on the 1881 Highbridge baptism, which is not explicitly linked to the Henry William Baker who married in 1902."
+  },
+  {
+    "id": "F100",
+    "sources": [
+      "FreeBMD",
+      "England and Wales National Probate Calendar"
+    ],
+    "children": [
+      "P299",
+      "P021",
+      "P300",
+      "P301",
+      "P302",
+      "P303",
+      "P304",
+      "P305",
+      "P306"
+    ],
+    "marriage": {
+      "date": "Q3 1902 ???",
+      "place": "Axbridge (registration district) ???"
+    },
+    "partners": [
+      "P297",
+      "P298"
+    ],
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable family of Elizabeth Dudman née Baker. Eight Baker births were registered at Axbridge in 1912–1923 with mother's maiden name Long. This fits the Somerset births of Elizabeth's children Joan and Robert C. in 1940–1941 and Keith's recollection that Elizabeth had many brothers and sisters, including twins Cyril and Cecil. Elizabeth's birth certificate would prove the link. Albert Ernest Baker (1906) is a weaker possibility ???."
+  },
+  {
+    "id": "F101",
+    "sources": [
+      "FreeBMD",
+      "WikiTree"
+    ],
+    "children": [
+      "P121",
+      "P309",
+      "P310"
+    ],
+    "marriage": {
+      "date": "Q3 1900 ???",
+      "place": "Kensington (registration district) ???"
+    },
+    "partners": [
+      "P307",
+      "P308"
+    ],
+    "confidence": "uncertain ??? — see notes",
+    "notes": "Research added 26 Dec 2026:\n??? Probable family. Ernest's probable birth index gives mother's maiden name Ball, and WikiTree names Harry John Nash and Sophia Ball as his parents. No free record viewed names both Ernest and his father."
+  },
+  {
+    "id": "F102",
+    "sources": [
+      "SOA Praha parish registers"
+    ],
+    "children": [
+      "P218"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P311",
+      "P312"
+    ],
+    "confidence": "probable",
+    "notes": "Výzkum doplněný 26. 12. 2026:\nRodiče Anny podle křtu 8. 7. 1715 v Jemníkách (Pchery 01, snímek 54). Totožnost pokřtěné Anny s manželkou Josefa Landy vychází ze shody data a obce.",
+    "notesEn": "Research added 26 Dec 2026:\nAnna's parents according to her baptism on 8 Jul 1715 at Jemníky (Pchery 01, scan 54). Identifying the baptised Anna with Josef Landa's wife rests on the matching date and village."
   }
 ]

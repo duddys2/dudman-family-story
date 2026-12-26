@@ -25,11 +25,14 @@ function parseDate(raw) {
   if ((m = t.match(/^(\d{1,2})[.\/ ]+(\d{4})$/))) return { m: +m[1], y: +m[2], approx, raw: s };
   if ((m = t.match(/^(\d{4})$/))) return { y: +m[1], approx, raw: s };
   if ((m = t.match(/^(\d{1,2})[.\/ ]+(\d{1,2})[.\/ ]*$/))) return { d: +m[1], m: +m[2], approx, raw: s };
+  const ym = s.match(/\b(1[5-9]\d{2}|20\d{2})\b/);
+  if (ym) return { y: +ym[1], approx: approx || /c\.|before/.test(s), raw: s, custom: true };
   return { raw: s, approx };
 }
 function fmtDate(dt) {
   if (!dt) return '';
-  const q = dt.approx ? ' (?)' : '';
+  if (dt.custom) return dt.raw;
+  const q = dt.approx ? (String(dt.raw).includes('???') ? ' (???)' : ' (?)') : '';
   if (dt.y && dt.m && dt.d) return `${dt.d} ${MONTHS[dt.m - 1]} ${dt.y}${q}`;
   if (dt.y && dt.m) return `${MONTHS_L[dt.m - 1]} ${dt.y}${q}`;
   if (dt.y) return `${dt.y}${q}`;
@@ -46,7 +49,8 @@ function ageAt(b, d) {
 }
 function lifeYears(p) {
   const b = dateOf(p, 'birth'), d = dateOf(p, 'death');
-  const by = b && b.y ? b.y + (b.approx ? '?' : '') : '', dy = d && d.y ? d.y + (d.approx ? '?' : '') : '';
+  const mark = x => String(x.raw).includes('???') ? '???' : (x.approx ? '?' : '');
+  const by = b && b.y ? b.y + mark(b) : '', dy = d && d.y ? d.y + mark(d) : '';
   if (by && dy) return `${by}\u2013${dy}`;
   if (by) return `b. ${by}`;
   if (dy) return `d. ${dy}`;
@@ -68,6 +72,11 @@ function cardName(p) {
   let l2 = p.surname || '';
   if (p.maidenName && p.maidenName !== p.surname) l2 = l2 ? `${l2} (n\u00e9e ${p.maidenName})` : `n\u00e9e ${p.maidenName}`;
   const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + '\u2026' : s;
+  const uncertain = (l1 + ' ' + l2).includes('???');
+  if (uncertain) {
+    const clean = x => x.replace(/\s*\(\?\?\?\)/g, '').trim();
+    return [cut(clean(l1) || '(unnamed)', 21), '??? ' + cut(clean(l2), 22)];
+  }
   return [cut(l1 || '(unnamed)', 21), cut(l2, 26)];
 }
 function firstName(p) { return p.given || fullName(p); }
