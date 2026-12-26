@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '26 Dec 2026', title: 'Explore surnames and family branches',
+    text: 'The new Surnames tab brings together family branch statistics and every surname, grouping Czech masculine and feminine forms. Search for a surname, see its people and show them on the family tree. / Nová záložka Příjmení nabízí statistiky rodových větví a všechna příjmení, přičemž spojuje české mužské a ženské tvary. Vyhledejte příjmení, zobrazte si jeho nositele a ukažte je v rodokmenu.',
+    titleCs: 'Prozkoumejte příjmení a rodové větve',
+    go: { tab: 'surnames', top: true } },
   { date: '26 Dec 2026', title: 'Jiří Družecký: the composer from Jemníky',
     text: 'A new bilingual story tells the life of Jiří Družecký (Georg Druschetzky, 1745–1819), born at the mill in Jemníky, with his portrait and a short piece of his music to play. / Nový dvojjazyčný příběh vypráví o životě Jiřího Družeckého (Georga Druschetzkyho, 1745–1819), který se narodil v jemnickém mlýně; najdete v něm jeho portrét a krátkou ukázku jeho hudby.',
     titleCs: 'Jiří Družecký: skladatel z Jemníků',
