@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '26 Dec 2026', title: 'See where each person’s information came from',
+    text: 'Every profile now shows which information came from the family, what was added through research, and any recorded changes or discrepancies. Coloured markers on the tree and in the Legend distinguish these sources. / Každý profil nyní ukazuje, které údaje pocházejí od rodiny, co bylo doplněno z výzkumu a jaké jsou zaznamenané změny či nesrovnalosti. Barevné značky v rodokmenu a v legendě tyto zdroje rozlišují.',
+    titleCs: 'Zjistěte, odkud pocházejí údaje o jednotlivých osobách',
+    go: { provenance: 'P146' } },
   { date: '26 Dec 2026', title: 'Explore surnames and family branches',
     text: 'The new Surnames tab brings together family branch statistics and every surname, grouping Czech masculine and feminine forms. Search for a surname, see its people and show them on the family tree. / Nová záložka Příjmení nabízí statistiky rodových větví a všechna příjmení, přičemž spojuje české mužské a ženské tvary. Vyhledejte příjmení, zobrazte si jeho nositele a ukažte je v rodokmenu.',
     titleCs: 'Prozkoumejte příjmení a rodové větve',
@@ -244,6 +248,20 @@ document.addEventListener('click', e => {
 /* Every site-update highlight jumps to the tab, story or person it describes. */
 function wnGoHighlight(go) {
   if (!go) return;
+  if (go.provenance) {
+    const pid = go.provenance;
+    closeProfile();
+    switchTab('tree', true);
+    if (SF_P.has(pid)) {
+      if (!sfAll()) sfSet(true, true, { pid: pid });
+      goPerson(pid);
+      setTimeout(() => { const el = document.getElementById('pv-panel'); if (el && el.dataset.pvPerson === pid) { el.open = true; el.scrollIntoView({ block: 'nearest' }); } }, 120);
+    } else {
+      $('#legend').classList.add('show');
+      $$('#jump .chip.tog').filter(b => /^(Legend|Legenda)$/.test(b.textContent.trim())).forEach(b => b.classList.add('on'));
+    }
+    return;
+  }
   if (go.story) { stGoStory(go.story); return; }
   if (go.report) { openProblemReport(); return; }
   if (go.alanq && typeof goAlanQuestions === 'function') { goAlanQuestions(); return; }

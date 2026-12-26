@@ -371,6 +371,7 @@ function drawTree() {
     if (c.pid === KEITH_ID) { const st = S('text', { x: CW - 22, y: 58, class: 'star', 'font-size': 13, 'text-anchor': 'end' }, g); st.textContent = 'start person'; st.setAttribute('style', 'font:700 10px var(--sans);fill:#b07d10'); }
     c.el = g; cardEls.push(g);
     const tt = S('title', {}, g); tt.textContent = fullName(p) + ' \u2013 ' + LEVELS[lv][0];
+    pvDrawBadge(g, c.pid);
     if (sfResearchOnly()) {
       if (SF.connectors.has(c.pid)) {
         g.classList.add('sf-connector');
@@ -412,6 +413,7 @@ function rebuildTree() {
     Object.entries(TREES).filter(([k]) => k !== 'other').map(([k, t]) => `<span><span class="sw" style="border-color:${t.color};background:${t.color}22"></span>${esc(t.label.split(' (')[0])}</span>`).join('') +
     '</div><div class="row"><span><span class="sw" style="border-color:#999;border-style:dashed"></span>dashed card = same person shown again (married in); the dashed teal line leads to their own family</span></div>' +
     '<div class="row"><span>Dot: <span style="color:#3b7a4b">&#9679;</span> confirmed &middot; <span style="color:#b9801f">&#9679;</span> probable/likely &middot; <span style="color:#a63d2f">&#9679;</span> uncertain (needs checking) &middot; <span style="color:#1f7a8c">&#9679;</span> corrected/added online &middot; <span style="color:#7b5a3c">&#9679;</span> Mum &amp; Dad\u2019s scans &middot; <span style="color:#2f6b66">&#9679;</span> Keith &middot; <span style="color:#5c6f8f">&#9679;</span> old file</span></div>';
+  lg.insertAdjacentHTML('afterbegin', '<div id="pv-legend" class="pr-manual">' + pvLegend() + '</div>');
 })();
 
 /* ================= Pan & zoom ================= */

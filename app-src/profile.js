@@ -157,7 +157,7 @@ function openProfile(pid, opts) {
   const age = ageAt(b, d);
   const subtitle = [p.maidenName && p.maidenName !== p.surname ? `born ${p.maidenName}` : null, lifeYears(p)].filter(Boolean).join(' \u00b7 ');
   $('#ph').innerHTML = `<button class="close" aria-label="Close" id="pclose">&times;</button><h3>${esc(fullName(p))}</h3><div class="sub">${esc(subtitle)}</div><div style="margin-top:6px">${sfResearchOnly() ? (p.confidence ? badge(confKey(p.confidence) || 'uncertain') : '<span class="src">Researched info</span>') : badge(lv)} ${p.id === KEITH_ID && !sfResearchOnly() ? '<span class="src">Start person of the old tree</span>' : ''}</div>${sfBadge()}${editedNote(p)}`;
-  let h = '';
+  let h = pvPanel(pid, false);
   if (p.alternateNames && p.alternateNames.length) h += `<div class="asw" style="margin-top:6px">Also written as: ${p.alternateNames.map(esc).join('; ')}</div>`;
   h += '<h4>Life</h4><dl class="kv">';
   if (sfResearchOnly() && !sfEventResearched(pid, 'birth')) h += '<dt>Born</dt><dd><span class="asw">No researched birth record</span></dd>';
