@@ -381,7 +381,7 @@ let fbScan = () => {};
     fbScan();
     load();
     started = true;
-    log('page_view', 'home', 'The Dudman Family Story');
+    log('page_view', 'home', 'Our Family Story');
     track();
   }, 100);
 })();

@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '27 Dec 2026', title: 'New: “Our Family Story” and a New Discoveries tab for relatives found in the archives',
+    text: 'The site now has a more inclusive name, “Our Family Story”, covering the Dudman, Baker, Gilbert, Watson, Richter and Fink families and the extended English and Czech branches. A new “New Discoveries” tab, “People you might not know”, lists the relatives uncovered through parish registers, censuses and archives. If you already knew about someone, tap “✓ I knew about them” on their card. / Stránky mají nový, širší název „Náš rodinný příběh“, který zahrnuje rodiny Dudmanových, Bakerových, Gilbertových, Watsonových, Richterových a Finkových i širší anglické a české větve. Nová záložka „Nové objevy“ („Lidé, které možná neznáte“) uvádí příbuzné nalezené v matrikách, sčítáních lidu a archivech. Pokud jste o někom už věděli, klepněte na jeho kartě na „✓ Věděl(a) jsem o nich“.',
+    titleCs: 'Novinka: „Náš rodinný příběh“ a záložka Nové objevy s příbuznými nalezenými v archivech',
+    go: { tab: 'discoveries' } },
   { date: '27 Dec 2026', title: 'New: listen to more music by Jiří Družecký',
     text: 'The story of Jiří Družecký, the composer born in Jemníky, now has a music player with six performances, including his concertos for oboe and timpani, a wind octet partita and the Kyrie from his Missa Solemnis, alongside the existing Partita No. 46 excerpt. Choose a piece to play it right on the page. / Příběh Jiřího Družeckého, skladatele narozeného v Jemníkách, má nyní hudební přehrávač se šesti provedeními, včetně koncertů pro hoboj a tympány, partity pro dechový oktet a Kyrie z jeho Missa Solemnis, a také s původní ukázkou z Partity č. 46. Vyberte skladbu a přehrajte si ji přímo na stránce.',
     titleCs: 'Novinka: poslechněte si další hudbu Jiřího Družeckého',

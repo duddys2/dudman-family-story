@@ -11,6 +11,8 @@ try { const v = localStorage.getItem(FT_LANG_KEY); if (v === 'cz' || v === 'cs')
 function ftIsCz() { return FT_LANG === 'cz'; }
 
 const FT_CS = {
+  /* new discoveries */
+  "New Discoveries": "Nové objevy",
   /* unknown photos */
   "Unknown Photos": "Neznámé fotky",
   "Here are family photos where nobody is sure yet who is in them. Do you recognise anyone? Open a photo, look at the names people have suggested, and tap": "Tady jsou rodinné fotografie, u kterých zatím nikdo s jistotou neví, kdo na nich je. Poznáváte někoho? Otevřete fotografii, podívejte se na jména, která lidé navrhli, a klepněte na",
@@ -127,7 +129,8 @@ const FT_CS = {
   'Lifespans of everyone with a recorded birth year. The': 'Délka života všech, u nichž je zaznamenán rok narození.',
   'items are': 'Položky jsou',
   /* header, navigation */
-  'The Dudman Family Story': 'Příběh rodiny Dudmanových',
+  'Our Family Story': 'Náš rodinný příběh',
+  'Dudman · Baker · Gilbert · Watson · Richter · Fink & extended English & Czech branches': 'Dudman · Baker · Gilbert · Watson · Richter · Fink a širší anglické a české větve',
   "Keith's family tree, from Dad's 2010 hand-drawn tree, the old MacFamilyTree file and public records": 'Keithův rodokmen podle tátova ručně kresleného stromu z roku 2010, starého souboru MacFamilyTree a veřejných záznamů',
   'Search a name…': 'Hledat jméno…',
   'Search people': 'Hledat osoby',

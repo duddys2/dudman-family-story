@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Family Story: private</title>
+<title>Our Family Story: private</title>
 <link rel="icon" href="data:,">
 <style>
 :root{--ink:#3a2a1f;--muted:#7b6a58;--accent:#b4532f;--paper:#f7f0e3}
@@ -12,7 +12,7 @@
   font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);
   background:radial-gradient(900px 500px at 15% -10%,#fff7e8 0,transparent 60%),radial-gradient(800px 500px at 100% 0,#f0dcbc 0,transparent 55%),#f7f0e3}
 #auth .box{width:min(420px,100%);background:#fffaf0;border:3px solid #c9a46b;border-radius:20px;padding:26px 24px 22px;box-shadow:0 18px 50px rgba(70,40,15,.25)}
-#auth h1{font-family:Georgia,'Iowan Old Style',Palatino,serif;font-size:26px;margin:6px 0 2px;color:#4a2f21}
+#auth .auth-sub{font-size:13px;color:#8a6a44;margin:0 0 8px;line-height:1.4}#auth h1{font-family:Georgia,'Iowan Old Style',Palatino,serif;font-size:26px;margin:6px 0 2px;color:#4a2f21}
 #auth p{margin:4px 0 14px;color:var(--muted);font-size:14px;line-height:1.45}
 #auth label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
 #auth input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border-radius:11px;border:1px solid #cdb690;background:#fffdf7;color:var(--ink)}
@@ -65,7 +65,7 @@ function busy(form, on) { form.querySelectorAll('button[type=submit],input').for
 
 function showLogin(msg) {
   document.getElementById('auth').style.display = 'flex';
-  box.innerHTML = `${crest}<h1>Family Story</h1><p>A private family archive. Please log in with the name and password you were given.</p>
+  box.innerHTML = `${crest}<h1>Our Family Story</h1><p class="auth-sub">Dudman · Baker · Gilbert · Watson · Richter · Fink &amp; extended English &amp; Czech branches</p><p>A private family archive. Please log in with the name and password you were given.</p>
   <form id="lf" autocomplete="on"><label for="u">Name</label><input id="u" name="username" autocomplete="username" required>
   <label for="p">Password</label><input id="p" name="password" type="password" autocomplete="current-password" required>
   <button type="submit">Log in</button><div class="err"></div></form>`;
@@ -162,7 +162,8 @@ async function loadApp() {
 let AUTH_LANG = 'en';
 try { const v = localStorage.getItem('ft_lang'); if (v === 'cz' || v === 'cs') AUTH_LANG = 'cz'; } catch (_) {}
 const AUTH_CS = {
-  'Family Story': 'Rodinný příběh',
+  'Our Family Story': 'Náš rodinný příběh',
+  'Dudman · Baker · Gilbert · Watson · Richter · Fink & extended English & Czech branches': 'Dudman · Baker · Gilbert · Watson · Richter · Fink a širší anglické a české větve',
   'A private family archive. Please log in with the name and password you were given.': 'Soukromý rodinný archiv. Přihlaste se prosím jménem a heslem, které jste dostali.',
   'Name': 'Jméno', 'Password': 'Heslo', 'Log in': 'Přihlásit se',
   'Login failed.': 'Přihlášení se nezdařilo.',

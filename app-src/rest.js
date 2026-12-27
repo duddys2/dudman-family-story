@@ -173,6 +173,7 @@ function goAlanQuestions() {
 /* ================= About ================= */
 function buildAbout() {
   $('#aboutbox').innerHTML = `<h2>About this archive &amp; the confidence badges</h2>
+  <p class="about-site"><b>Our Family Story</b>: Dudman · Baker · Gilbert · Watson · Richter · Fink &amp; extended English &amp; Czech branches.</p>
   <p>This app is built only from four kinds of source, and every person says which ones they come from:</p>
   <ul><li><b>Keith</b>: facts he told us directly.</li><li><b>Old MacFamilyTree file</b>: Keith\u2019s earlier tree (37 people).</li><li><b>Dad\u2019s scans 1\u20135</b>: Alan Dudman\u2019s hand-drawn trees (scans 1\u20134 from August 2010; scan 5 is the Gilbert\u2013Watson chart), read by eye. Handwriting can be misread; the transcription page shows each reading.</li><li><b>FreeBMD</b>: the public index of births, marriages and deaths registered in England and Wales. Index entries give a quarter and district, not a full date.</li></ul>
   <p>${badge('confirmed')} several independent sources agree. ${badge('probable')} one strong source or a reading of the connecting lines. ${badge('likely')} a plausible match that is not proven. ${badge('uncertain')} handwriting or placement is doubtful. ${badge('scans')} ${badge('mft')} ${badge('keith')} no confidence note beyond where it came from.</p>

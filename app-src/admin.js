@@ -33,15 +33,15 @@
   function inviteText(name, pw, reset) {
     return 'Hi ' + firstNameOf(name) + ',\n\n' +
       (reset
-        ? "I've reset your password for our family tree website, The Dudman Family Story.\n\n"
-        : "I've set up an account for you on our family tree website, The Dudman Family Story, so you can look at the tree and add what you know.\n\n") +
+        ? "I've reset your password for our family tree website, Our Family Story.\n\n"
+        : "I've set up an account for you on our family tree website, Our Family Story, so you can look at the tree and add what you know.\n\n") +
       'Please open: ' + SITE + '\n\n' +
       'Your login name: ' + name + '\n' +
       (reset ? 'Your new temporary password: ' : 'Your temporary password: ') + pw + '\n\n' +
       "The first time you sign in, you'll be asked to choose your own password.\n\n" +
       'With love,\nKeith';
   }
-  function subjectFor(reset) { return reset ? 'Your new password for The Dudman Family Story' : "You're invited to The Dudman Family Story"; }
+  function subjectFor(reset) { return reset ? 'Your new password for Our Family Story' : "You're invited to Our Family Story"; }
   function mailto(email, name, pw, reset) {
     return 'mailto:' + encodeURIComponent(email || '') + '?subject=' + encodeURIComponent(subjectFor(reset)) + '&body=' + encodeURIComponent(inviteText(name, pw, reset));
   }

@@ -10,7 +10,7 @@ function whenStr(iso, withTime) {
 }
 async function ftRpc(fn, args) {
   if (EDIT.on && EDIT.role === 'viewer' && !(fn.startsWith('get_') || fn.startsWith('list_') ||
-      ['submit_problem_report','submit_item_feedback','add_unknown_photo_note','toggle_unknown_photo_vote','delete_unknown_photo_note','change_password','logout','log_site_event','session_info'].includes(fn))) {
+      ['submit_problem_report','submit_item_feedback','add_unknown_photo_note','toggle_unknown_photo_vote','delete_unknown_photo_note','toggle_discovery_ack','change_password','logout','log_site_event','session_info'].includes(fn))) {
     const e = new Error(typeof window.ftGetLang === 'function' && window.ftGetLang() === 'cz'
       ? 'Tento účet je pouze pro prohlížení.' : 'This account is view-only.');
     e.status = 403; throw e;
