@@ -193,6 +193,7 @@ function openProfile(pid, opts) {
     (f.publicRecords || []).forEach(r => { h += `<div class="rec"><b>${esc(r.event)}</b> (${esc(r.source)}): ${esc(r.detail)} ${badge(confKey(r.confidence) || 'likely', r.confidence)}</div>`; });
   });
   if (EDIT.on && SF.family) h += '<div id="phsec"></div>';
+  if (EDIT.on) h += '<div id="memsec" class="memsec pr-manual" data-pid="' + pid + '"></div>';
   if (sfResearchOnly() && !p.notes && !(p.publicRecords || []).length && !(p.historicalPhotos || []).length && !p.occupation) h += '<p class="asw">No separate researched notes for this person.</p>';
   if (p.notes) h += `<h4>Notes</h4>${renderNote(p.notes, p.notesEn)}`;
   if (p.publicRecords && p.publicRecords.length) {

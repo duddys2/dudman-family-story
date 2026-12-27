@@ -1225,3 +1225,30 @@ button.plink:has(> .pav),button.jem-person:has(> .pav),button.sn-profile:has(> .
   .phlb-framer .phframe-pv-big{width:120px;height:120px;border-radius:14px}
   .phlb-framer .phframe-z{width:150px}
 }
+
+/* Memories & stories card on each profile */
+.memsec{margin:16px 0 6px;padding:12px 14px 10px;border:1px solid #e6d3b3;border-radius:12px;background:linear-gradient(180deg,#fffaf0,#fff6e6);box-shadow:0 1px 2px rgba(120,90,40,.06)}
+.memsec .memhead{margin-bottom:6px}
+.memsec .memtitle{margin:0 0 2px;font-size:16px;color:#6b4a1f}
+.memsec .memsub{font-size:12px;color:#8a7355}
+.memsec .memempty{font-style:italic;color:#6f5a3c;padding:6px 0}
+.memsec .memlist{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.memsec .memitem{background:#fff;border:1px solid #efe1c8;border-radius:9px;padding:8px 10px}
+.memsec .memmeta{font-size:12px;color:#8a7355;margin-bottom:3px}
+.memsec .memauthor{font-weight:600;color:#5d4322}
+.memsec .memdot{margin:0 5px}
+.memsec .memtext{white-space:normal;line-height:1.45;color:#2f2a24}
+.memsec .memtrans{font-size:12px;color:#8a7355;margin-top:4px}
+.memsec .memlink{background:none;border:0;padding:0;color:#7a4f12;text-decoration:underline;cursor:pointer;font:inherit;font-size:12px}
+.memsec .memlink:disabled{opacity:.6;cursor:default}
+.memsec .memctl{margin-top:5px;display:flex;gap:12px}
+.memsec .memdel{color:#9a3b2e}
+.memsec .memconfirm{margin-top:6px;padding:6px 8px;border-radius:7px;background:#fdf0ec;border:1px solid #efcfc6;font-size:13px}
+.memsec .memdelbtn{background:#9a3b2e;color:#fff;border-color:#9a3b2e}
+.memsec .memcomposer{margin-top:8px}
+.memsec .memprompt{font-style:italic;color:#6f5a3c;font-size:13px;margin-bottom:5px}
+.memsec .memta{width:100%;box-sizing:border-box;font:inherit;padding:7px 9px;border:1px solid #dcc7a4;border-radius:8px;background:#fff;resize:vertical;min-height:64px}
+.memsec .memta:focus{outline:2px solid #d9b77a;outline-offset:1px}
+.memsec .memmsg,.memsec .memhint{font-size:12px;color:#7a6647;margin-top:4px}
+.memsec .memviewer{margin-top:6px}
+.memsec .actions{margin-top:6px}
