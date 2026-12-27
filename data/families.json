@@ -2343,5 +2343,24 @@
       "P041",
       "P356"
     ]
+  },
+  {
+    "id": "F120",
+    "notes": "Susan 'Sue' Willsher's first marriage (before marrying Alan George Dudman in 1989).",
+    "sources": [
+      "Keith Dudman (27 Dec 2026)"
+    ],
+    "children": [
+      "P360",
+      "P361"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P359",
+      "P064"
+    ]
   }
 ]

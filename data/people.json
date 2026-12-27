@@ -8694,5 +8694,65 @@
     ],
     "surname": "Mewes",
     "maidenName": null
+  },
+  {
+    "id": "P359",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Graham",
+    "notes": "First husband of Susan 'Sue' Willsher (née Smith). Surname spelled Willsher on Alan's scan 2.",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "Keith Dudman (27 Dec 2026)"
+    ],
+    "surname": "Willsher",
+    "maidenName": null
+  },
+  {
+    "id": "P360",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Leanne",
+    "notes": "Daughter of Graham Willsher and Susan 'Sue' Willsher.",
+    "gender": "F",
+    "middle": null,
+    "sources": [
+      "Keith Dudman (27 Dec 2026)"
+    ],
+    "surname": "Willsher",
+    "maidenName": null
+  },
+  {
+    "id": "P361",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "David",
+    "notes": "Son of Graham Willsher and Susan 'Sue' Willsher.",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "Keith Dudman (27 Dec 2026)"
+    ],
+    "surname": "Willsher",
+    "maidenName": null
   }
 ]
