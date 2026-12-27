@@ -401,7 +401,7 @@ async function phShrink(file) {
   throw new Error('That photo is still too large after shrinking. Please try a smaller one.');
 }
 
-function phClose() { const lb = $('#phlb'); if (lb) lb.remove(); document.removeEventListener('keydown', phKey, true); }
+function phClose() { const lb = $('#phlb'); if (lb) lb.remove(); if (typeof ptReset === 'function') ptReset(); document.removeEventListener('keydown', phKey, true); }
 function phKey(e) { if (e.key === 'Escape') { e.stopImmediatePropagation(); phClose(); } }
 function phOpen(i) {
   const ph = PH.list[i]; if (!ph) return;
@@ -411,13 +411,15 @@ function phOpen(i) {
   const canEdit = phCanEdit();
   const lb = document.createElement('div'); lb.id = 'phlb'; lb.className = 'phlb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
   lb.innerHTML = '<button type="button" class="phlbx" aria-label="Close">&times;</button>' +
-    '<img class="phlb-img" src="' + esc(ph.data_url) + '" alt="' + esc(ph.caption || 'Family photo') + '">' +
+    '<div class="phlb-stage" id="phlb-stage"><img class="phlb-img" src="' + esc(ph.data_url) + '" alt="' + esc(ph.caption || 'Family photo') + '" draggable="false"><div class="phlb-tags" id="phlb-tags"></div><div class="phlb-draft" id="phlb-draft" hidden><i class="phlb-hd nw"></i><i class="phlb-hd ne"></i><i class="phlb-hd sw"></i><i class="phlb-hd se"></i></div></div>' +
     '<div id="phlb-framer" class="phlb-framer" hidden></div>' +
     '<div class="phcap">' +
       (ph.caption ? '<b>' + esc(ph.caption) + '</b>' : '') +
       (ph.photo_date ? '<div>' + esc(ph.photo_date) + '</div>' : '') +
       '<small>' + esc(phT('Added by ', 'Přidal(a) ')) + esc(ph.uploaded_by) + esc(phT(' on ', ' dne ')) + esc(phWhen(ph.uploaded_at)) + '</small>' +
       '<div class="phcap-actions">' +
+        '<button type="button" class="btn" id="phtagstoggle" hidden></button>' +
+        (canEdit ? '<button type="button" class="btn phtag-btn" id="phtagbtn">&#9635; ' + esc(phT('Tag a face', 'Označit obličej')) + '</button>' : '') +
         (canEdit ? '<button type="button" class="btn" id="phframebtn">🎯 ' + esc(phT('Frame face', 'Zaměřit obličej')) + '</button>' : '') +
         (canEdit && PH.list.length > 1 && !isMain ? '<button type="button" class="btn" id="phmainbtn">★ ' + esc(phT('Set as main portrait', 'Nastavit jako hlavní portrét')) + '</button>' : '') +
         (phCanDelete(ph) ? '<button type="button" class="btn" id="phdel">' + esc(phT('Delete this photo', 'Smazat tuto fotografii')) + '</button>' : '') +
@@ -426,12 +428,13 @@ function phOpen(i) {
   document.body.appendChild(lb);
   document.addEventListener('keydown', phKey, true);
   lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.phlbx')) phClose(); });
+  if (typeof ptAttach === 'function') ptAttach(lb, ph, i);
 
   const frameBtn = $('#phframebtn', lb);
   if (frameBtn) {
     frameBtn.addEventListener('click', () => {
       const box = $('#phlb-framer', lb);
-      const mainImg = $('.phlb-img', lb);
+      const mainImg = $('#phlb-stage', lb) || $('.phlb-img', lb);
       if (!box.hidden) { box.hidden = true; box.innerHTML = ''; mainImg.hidden = false; return; }
       mainImg.hidden = true;
       box.hidden = false;

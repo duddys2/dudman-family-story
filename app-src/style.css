@@ -1250,3 +1250,59 @@ button.plink:has(> .pav),button.jem-person:has(> .pav),button.sn-profile:has(> .
 .memsec .memmsg,.memsec .memhint{font-size:12px;color:#7a6647;margin-top:4px}
 .memsec .memviewer{margin-top:6px}
 .memsec .actions{margin-top:6px}
+
+/* ================= Face tags on photos (lightbox) ================= */
+.phlb{overflow:auto}
+.phlb-stage{position:relative;display:inline-block;line-height:0;max-width:100%;flex:0 0 auto}
+.phlb-stage .phlb-img{display:block;-webkit-user-select:none;user-select:none}
+.phlb-stage.tagging,.phlb-stage.tagging .phlb-img{cursor:crosshair;touch-action:none}
+.phlb-tags{position:absolute;inset:0;pointer-events:none;line-height:normal}
+.phlb-tags[hidden]{display:none}
+.phlb-tag{position:absolute;border:2px solid rgba(255,250,240,.85);border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.5),inset 0 0 0 1px rgba(0,0,0,.35);pointer-events:none}
+.phlb-pill{position:absolute;left:50%;top:100%;transform:translate(-50%,5px);display:inline-flex;align-items:center;gap:2px;max-width:180px;background:rgba(30,20,12,.78);color:#fffaf0;border-radius:999px;padding:1px 3px 1px 8px;font-size:12px;line-height:1.35;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.45);pointer-events:auto}
+.phlb-pill.above{top:auto;bottom:100%;transform:translate(-50%,-5px)}
+.phlb-pillname{border:0;background:transparent;color:#fffaf0;font:inherit;padding:1px 2px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+button.phlb-pillname:hover,button.phlb-pillname:focus-visible{text-decoration:underline}
+.phlb-pillname.text{cursor:default;font-style:italic;padding-right:6px}
+.phlb-tagdel{border:0;background:rgba(255,250,240,.18);color:#fffaf0;width:18px;height:18px;border-radius:50%;font-size:14px;line-height:1;cursor:pointer;padding:0;opacity:0;transition:opacity .15s}
+.phlb-tag:hover .phlb-tagdel,.phlb-tagdel:focus-visible,.phlb-pill:hover .phlb-tagdel{opacity:1}
+@media (hover:none){.phlb-tagdel{opacity:.9}}
+.phlb-stage.tagging .phlb-tags{pointer-events:none}
+.phlb-stage.tagging .phlb-pill{pointer-events:none}
+.phlb-stage.tagging .phlb-tagdel{pointer-events:auto}
+.phlb-draft{position:absolute;border:2px dashed #ffd166;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 0 9999px rgba(0,0,0,.18);cursor:move;touch-action:none}
+.phlb-draft[hidden]{display:none}
+.phlb-hd{position:absolute;width:14px;height:14px;background:#ffd166;border:2px solid #3a2a1a;border-radius:50%;box-sizing:border-box}
+.phlb-hd.nw{left:-8px;top:-8px;cursor:nwse-resize}.phlb-hd.se{right:-8px;bottom:-8px;cursor:nwse-resize}
+.phlb-hd.ne{right:-8px;top:-8px;cursor:nesw-resize}.phlb-hd.sw{left:-8px;bottom:-8px;cursor:nesw-resize}
+.phtag-btn.primary{background:#8a5a2b;color:#fffaf0;border-color:#8a5a2b}
+.phlb-tagpanel{width:min(460px,94vw);background:#fffaf0;color:var(--ink);border-radius:12px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.45);flex:0 0 auto;font-size:14px}
+.phlb-tagpanel .pt-hint{text-align:center;font-weight:600}
+.pt-form{display:flex;flex-direction:column;gap:8px}
+.pt-title{font-weight:700}
+.pt-form input[type=search]{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #c9b28a;border-radius:8px;font:inherit;background:#fff}
+.pt-results{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow:auto}
+.pt-results:empty{display:none}
+.pt-res{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid #e3d2b0;background:#fff;border-radius:8px;padding:4px 8px;cursor:pointer;font:inherit;color:var(--ink)}
+.pt-res:hover,.pt-res:focus-visible{background:#f6e7c9}
+.pt-res-name{flex:1 1 auto;min-width:0}
+.pt-res-name small{opacity:.7}
+.pt-res-years{opacity:.7;font-size:12.5px;white-space:nowrap}
+.pt-av{width:30px;height:30px;border-radius:50%;overflow:hidden;flex:0 0 auto;background:#ead9b8;display:inline-block}
+.pt-av img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0;max-height:none}
+.pt-picked{display:flex;align-items:center;gap:8px;background:#f6e7c9;border-radius:8px;padding:4px 8px}
+.pt-picked-name{flex:1 1 auto;font-weight:600}
+.pt-unpick{border:0;background:transparent;font-size:20px;cursor:pointer;color:var(--ink)}
+.pt-freetext{align-self:flex-start}
+.pt-linked-note{margin-top:6px;color:#2f6b2f;font-weight:600}
+.phlb.pt-tagging .phlb-img{max-height:58vh}
+@media (max-width:700px){
+  .phlb{justify-content:flex-start;padding:52px 8px 12px}
+  .phlb-img{max-height:56vh}
+  .phlb.pt-tagging .phlb-img{max-height:46vh}
+  .phlb-pill{font-size:11px;max-width:120px;padding-left:6px}
+  .phlb-pillname{max-width:100px}
+  .phlb-tagpanel{width:100%;box-sizing:border-box}
+  .pt-results{max-height:180px}
+}
+
