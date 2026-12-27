@@ -409,13 +409,65 @@ function sfRefreshQuestions() {
   }
 }
 
+// Three disjoint groups covering everyone in the complete tree.
+function sfRatioCounts() {
+  const counts = { family: 0, both: 0, research: 0 };
+  SF_ORIGINAL.people.forEach(p => {
+    if (sfOrigin(p, 'person') === 'research') counts.research++;
+    else if (sfPersonClass(p).hasResearch) counts.both++;
+    else counts.family++;
+  });
+  return counts;
+}
+
+function sfSyncRatio() {
+  const ratio = $('#sf-ratio');
+  if (!ratio) return;
+  const keys = ['family', 'both', 'research'];
+  const counts = sfRatioCounts();
+  const total = keys.reduce((n, k) => n + counts[k], 0);
+  const pct = { family: 0, both: 0, research: 0 };
+  if (total) {
+    keys.forEach(k => { pct[k] = Math.floor(counts[k] * 100 / total); });
+    let remaining = 100 - keys.reduce((n, k) => n + pct[k], 0);
+    keys.slice().sort((a, b) =>
+      (counts[b] * 100 / total - pct[b]) - (counts[a] * 100 / total - pct[a])
+    ).forEach(k => { if (remaining > 0) { pct[k]++; remaining--; } });
+  }
+  keys.forEach(k => {
+    const seg = ratio.querySelector('[data-sf-ratio="' + k + '"]');
+    seg.style.width = (total ? counts[k] * 100 / total : 0) + '%';
+    const visible = k === 'family' ? SF.family : k === 'research' ? SF.research : !sfNone();
+    seg.classList.toggle('sf-ratio-off', !visible);
+  });
+  const label = pct.family + '% family · ' + pct.both + '% both · ' + pct.research + '% researched';
+  const tip = 'Whole tree: ' + total + ' people. Family info only: ' + counts.family +
+    '. Both family and researched info: ' + counts.both +
+    '. Discovered through research: ' + counts.research + '.';
+  const text = ratio.querySelector('.sf-ratio-label');
+  if (text.textContent !== label) text.textContent = label;
+  if (ratio.dataset.tip !== tip) {
+    ratio.dataset.tip = tip;
+    ratio.title = tip;
+    ratio.setAttribute('aria-label', tip);
+  }
+  if (typeof ftWalk === 'function' && typeof ftIsCz === 'function' && ftIsCz()) ftWalk(ratio);
+}
+
 function sfSyncControls() {
   $$('[data-sf-toggle]').forEach(b => {
     const on = SF[b.dataset.sfToggle];
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', String(on));
-    b.querySelector('.sf-check').textContent = on ? '✓' : '';
+    const check = b.querySelector('.sf-check');
+    const mark = on ? '✓' : '';
+    if (check.textContent !== mark) check.textContent = mark;
+    const state = b.querySelector('.sf-state');
+    let stateText = on ? 'On' : 'Off';
+    if (typeof ftIsCz === 'function' && ftIsCz()) stateText = on ? 'Zap.' : 'Vyp.';
+    if (state && state.textContent !== stateText) state.textContent = stateText;
   });
+  sfSyncRatio();
   document.body.classList.toggle('sf-filtered', !sfAll());
   document.body.classList.toggle('sf-family-only', sfFamilyOnly());
   document.body.classList.toggle('sf-research-only', sfResearchOnly());
@@ -462,6 +514,7 @@ function sfSet(family, research, opts) {
   const viewer = $('#hist-viewer'); if (viewer) viewer.remove();
 
   sfApplyData();
+  sfSyncControls();
   sfSetTreeRoots();
   clearHighlight();
   rebuildTree();
@@ -511,8 +564,9 @@ function sfInit() {
   box.setAttribute('role', 'group');
   box.setAttribute('aria-label', 'Choose which information to show');
   box.innerHTML =
-    '<button type="button" class="sf-toggle sf-family" data-sf-toggle="family" aria-pressed="true" title="Info given by the family (Keith, Alan, Hilary, Milan)"><span class="sf-check" aria-hidden="true">✓</span>Family info</button>' +
-    '<button type="button" class="sf-toggle sf-research" data-sf-toggle="research" aria-pressed="true" title="Info found in public records, parish registers &amp; archives"><span class="sf-check" aria-hidden="true">✓</span>Researched info</button>';
+    '<button type="button" class="sf-toggle sf-family" data-sf-toggle="family" aria-pressed="true" title="Info given by the family (Keith, Alan, Hilary, Milan)"><span class="sf-check" aria-hidden="true">✓</span>Family info<span class="sf-state" aria-hidden="true">On</span></button>' +
+    '<button type="button" class="sf-toggle sf-research" data-sf-toggle="research" aria-pressed="true" title="Info found in public records, parish registers &amp; archives"><span class="sf-check" aria-hidden="true">✓</span>Researched info<span class="sf-state" aria-hidden="true">On</span></button>' +
+    '<div id="sf-ratio" role="img"><div class="sf-ratio-bar" aria-hidden="true"><span data-sf-ratio="family"></span><span data-sf-ratio="both"></span><span data-sf-ratio="research"></span></div><span class="sf-ratio-label"></span></div>';
   header.insertBefore(box, header.querySelector('.search'));
 
   const status = document.createElement('div');
@@ -545,6 +599,14 @@ function sfInit() {
   openAdd = wrapEdit('openAdd');
   arOpen = wrapEdit('arOpen');
   rvVerify = wrapEdit('rvVerify');
+
+  window.addEventListener('ft-lang', () => {
+    sfSyncRatio();
+    if (typeof ftWalk === 'function') {
+      ftWalk($('#sf-controls'));
+      ftWalk($('#sf-status'));
+    }
+  });
 
   SF.ready = true;
   if (!sfAll()) sfSet(SF.family, SF.research);

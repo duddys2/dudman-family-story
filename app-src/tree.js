@@ -25,13 +25,24 @@ const BRANCH_STATE = {};
 // Gilbert & Watson branch: once Dad's scan 5 (the Gilbert-Watson chart) is merged, the branch is drawn from its four oldest couples
 // (ids are fixed, so renaming anyone never breaks the layout); before that, from Cyril as before.
 const G5_ROOTS = [['P107', 6], ['P111', 6], ['P113', 5], ['P118', 6]];
-// Default branch roots, computed from the CURRENT person map. People added online (e.g. the Fink / Karfik family,
-// P339, P348) only exist once the live Supabase data is loaded, so this is recomputed whenever the tree is rebuilt
-// or the information filter changes, instead of being frozen once at boot.
+// Default branch roots, computed from the complete dataset, including people loaded from live Supabase data.
+// Filtered views derive their own roots from these defaults, so a hidden root must remain here to find its visible descendants.
 function computeDefaultRoots() {
-  const gilbertRoots = G5_ROOTS.every(([id]) => P.has(id)) ? G5_ROOTS.map(([id, row]) => ({ tree: 'gilbert', pid: id, row })) : [{ tree: 'gilbert', pid: findP('Cyril', 'Gilbert').id, row: 8 }];
-  const R_ROOTS = [['P216', 0], ['P168', 3], ['P250', 3], ['P183', 4], ['P181', 4], ['P185', 4], ['P155', 4], ['P191', 4], ['P193', 4], ['P162', 4], ['P195', 4], ['P197', 4], [P.has('P342') ? 'P342' : 'P223', P.has('P342') ? 3 : 4], ['P225', 4]];
-  const richterRoots = R_ROOTS.every(([id]) => P.has(id)) ? R_ROOTS.map(([id, row]) => ({ tree: 'richter', pid: id, row })) : [{ tree: 'richter', pid: findP('Milan', 'Richter').id, row: 9 }];
+  const filtered = typeof SF !== 'undefined' && !sfAll() && !sfNone();
+  const rootPeople = filtered ? SF_P : P;
+  const rootParents = filtered ? {} : parentFam;
+  if (filtered) {
+    SF_ORIGINAL.families.forEach(f => f.children.forEach(c => { if (!rootParents[c]) rootParents[c] = f.id; }));
+  }
+  const rootFind = (given, surname, midStart) => {
+    if (!filtered) return findP(given, surname, midStart);
+    const key = [given, surname == null ? '' : surname, midStart || ''].join('|');
+    if (typeof ANCHORS !== 'undefined' && ANCHORS[key] && rootPeople.get(ANCHORS[key])) return rootPeople.get(ANCHORS[key]);
+    return SF_ORIGINAL.people.find(p => p.given === given && (!surname || p.surname === surname || p.maidenName === surname) && (!midStart || (p.middle || '').startsWith(midStart)));
+  };
+  const gilbertRoots = G5_ROOTS.every(([id]) => rootPeople.has(id)) ? G5_ROOTS.map(([id, row]) => ({ tree: 'gilbert', pid: id, row })) : [{ tree: 'gilbert', pid: rootFind('Cyril', 'Gilbert').id, row: 8 }];
+  const R_ROOTS = [['P216', 0], ['P168', 3], ['P250', 3], ['P183', 4], ['P181', 4], ['P185', 4], ['P155', 4], ['P191', 4], ['P193', 4], ['P162', 4], ['P195', 4], ['P197', 4], [rootPeople.has('P342') ? 'P342' : 'P223', rootPeople.has('P342') ? 3 : 4], ['P225', 4]];
+  const richterRoots = R_ROOTS.every(([id]) => rootPeople.has(id)) ? R_ROOTS.map(([id, row]) => ({ tree: 'richter', pid: id, row })) : [{ tree: 'richter', pid: rootFind('Milan', 'Richter').id, row: 9 }];
   return [
     ...[
       ['dudman', 'P264', 3], // Jonathan Dudman ??? -> Thomas -> David
@@ -52,16 +63,16 @@ function computeDefaultRoots() {
       ['richter', 'P213', 6], // Antonín Důras -> m. Kateřina Landová
       ['richter', 'P332', 8], // Josef "Pepa" Landa (Jemníky)
       // Tentative SOA Praha Fink lead (P349 Jaroslav Fink, 1875-1938): drawn from him when he is an ancestor of Miroslav Fink.
-      ...(P.has('P349') ? [['fink', 'P349', 7]] : []),
-      ...(!parentFam['P339'] || !P.has('P349') ? [['fink', 'P339', 9]] : []),    // Miroslav Fink -> Lenka & Alena Finková (root only while he has no parents drawn above him)
+      ...(rootPeople.has('P349') ? [['fink', 'P349', 7]] : []),
+      ...(!rootParents['P339'] || !rootPeople.has('P349') ? [['fink', 'P339', 9]] : []),    // Miroslav Fink -> Lenka & Alena Finková (root only while he has no parents drawn above him)
       ['fink', 'P348', 9],    // Petr Karfík -> m. Alena Karfíková
       ['moriarty', 'P130', 10] // Lisa Moriarty -> Ryan Cox
-    ].filter(([, pid]) => P.has(pid)).map(([tree, pid, row]) => ({ tree, pid, row })),
-    ...(P.has('P264') ? [] : [{ tree: 'dudman', pid: findP('David', 'Dudman').id, row: 5 }]),
+    ].filter(([, pid]) => rootPeople.has(pid)).map(([tree, pid, row]) => ({ tree, pid, row })),
+    ...(rootPeople.has('P264') ? [] : [{ tree: 'dudman', pid: rootFind('David', 'Dudman').id, row: 5 }]),
     ...gilbertRoots,
-    { tree: 'tims', pid: findP('Gladis').id, row: 8 },
+    { tree: 'tims', pid: rootFind('Gladis').id, row: 8 },
     ...richterRoots,
-    { tree: 'moriarty', pid: findP('Christine', 'Moriarty').id, row: 9 }
+    { tree: 'moriarty', pid: rootFind('Christine', 'Moriarty').id, row: 9 }
   ];
 }
 const ROOTS = computeDefaultRoots();
@@ -905,6 +916,7 @@ function rebuildTree() {
   if (typeof sfSetTreeRoots === 'function') sfSetTreeRoots();
   resetLayout(); applyMetrics();
   buildAll().forEach(b => treeBoxes.push(b)); drawTree();
+  if (typeof sfSyncRatio === 'function') sfSyncRatio();
 }
 
 /* legend + jump chips */

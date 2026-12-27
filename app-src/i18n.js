@@ -137,6 +137,13 @@ const FT_CS = {
   'Info given by the family (Keith, Alan, Hilary, Milan)': 'Informace od rodiny (Keith, Alan, Hilary, Milan)',
   'Info found in public records, parish registers & archives': 'Informace z veřejných záznamů, matrik a archivů',
   'Show all': 'Zobrazit vše',
+  'Showing Family info only': 'Zobrazeny pouze informace od rodiny',
+  'Showing Researched info only': 'Zobrazeny pouze informace z výzkumu',
+  'Both sources are switched off': 'Oba zdroje jsou vypnuté',
+  'No information selected': 'Nejsou vybrány žádné informace',
+  'Turn on Family info or Researched info above to view the tree.': 'Chcete-li zobrazit rodokmen, zapněte výše Informace od rodiny nebo Informace z výzkumu.',
+  'These original scans and transcriptions are Family info. Turn on Family info to see them.': 'Tyto původní skeny a přepisy jsou informace od rodiny. Chcete-li je zobrazit, zapněte Informace od rodiny.',
+  'These new relatives and records are Researched info. Turn on Researched info to see them.': 'Tito noví příbuzní a záznamy jsou informace z výzkumu. Chcete-li je zobrazit, zapněte Informace z výzkumu.',
   'Hide all': 'Skrýt vše',
   'Family tree': 'Rodokmen',
   'Timeline': 'Časová osa',
@@ -540,6 +547,12 @@ const FT_MON = { Jan: 'ledna', Feb: 'února', Mar: 'března', Apr: 'dubna', May:
 const FT_MON_NOM = { January: 'leden', February: 'únor', March: 'březen', April: 'duben', May: 'květen', June: 'červen', July: 'červenec', August: 'srpen', September: 'září', October: 'říjen', November: 'listopad', December: 'prosinec' };
 function ftYears(n) { n = Math.abs(+n); return n === 1 ? 'rok' : (n >= 2 && n <= 4 ? 'roky' : 'let'); }
 const FT_PATTERNS = [
+  [/^Showing (Family|Researched) info only · ([0-9]+) people( · faded cards connect researched generations)?$/, m =>
+    (m[1] === 'Family' ? 'Zobrazeny pouze informace od rodiny' : 'Zobrazeny pouze informace z výzkumu') + ' · počet osob: ' + m[2] +
+    (m[3] ? ' · vybledlé karty propojují prozkoumané generace' : '')],
+  [/^([0-9]+)% family · ([0-9]+)% both · ([0-9]+)% researched$/, m => m[1] + ' % rodina · ' + m[2] + ' % obojí · ' + m[3] + ' % výzkum'],
+  [/^Whole tree: ([0-9]+) people. Family info only: ([0-9]+). Both family and researched info: ([0-9]+). Discovered through research: ([0-9]+).$/, m =>
+    'Celý rodokmen, počet osob: ' + m[1] + '. Pouze informace od rodiny: ' + m[2] + '. Informace od rodiny i z výzkumu: ' + m[3] + '. Objeveno výzkumem: ' + m[4] + '.'],
   [/^(\d+) (face named|faces named)$/, m => m[1] + ' ' + (m[1] === '1' ? 'pojmenovaný obličej' : (+m[1] >= 2 && +m[1] <= 4 ? 'pojmenované obličeje' : 'pojmenovaných obličejů'))],
   [/^(\d+) (note|notes)$/, m => m[1] + ' ' + (m[1] === '1' ? 'poznámka' : (+m[1] >= 2 && +m[1] <= 4 ? 'poznámky' : 'poznámek'))],
   [/^instead of “(.+)”$/, m => 'místo „' + m[1] + '“'],
@@ -750,6 +763,13 @@ function ftPlaceIn(node, s) {
   return s;
 }
 function ftApplyText(node) {
+  const stateParent = node.parentElement;
+  if (stateParent && stateParent.matches('#sf-controls .sf-state')) {
+    const on = stateParent.closest('[data-sf-toggle]').getAttribute('aria-pressed') === 'true';
+    const want = ftIsCz() ? (on ? 'Zap.' : 'Vyp.') : (on ? 'On' : 'Off');
+    if (node.nodeValue !== want) node.nodeValue = want;
+    return;
+  }
   const p = node.parentElement;
   if (!p || ftSkip(p)) {
     if (!p || !p.closest('.note:not(.cz-note)') || p.closest('.ft-lang, script, style, textarea')) return;
