@@ -584,6 +584,86 @@ function stDruzeckyMore(cs) {
     (cs ? 'Životopis Jiřího Družeckého a jeho hudba →' : 'Jiří Družecký: biography and music →') + '</button>';
 }
 
+const ST_DRUZECKY_TRACKS = [
+  {
+    "type": "youtube",
+    "id": "DSS-cd080wc",
+    "en": "Concerto for Oboe, 8 Timpani and Orchestra",
+    "cs": "Koncert pro hoboj, 8 tympánů a orchestr",
+    "perfEn": "Nikola Stolz (oboe), Martin Ruda (timpani); Stuttgart Philharmonic Orchestra, conducted by Mirga Gražinytė-Tyla",
+    "perfCs": "Nikola Stolz (hoboj), Martin Ruda (tympány); Stuttgart Philharmonic Orchestra, dirigentka Mirga Gražinytė-Tyla",
+    "duration": "21:43",
+    "channel": "Kolberg Percussion",
+    "rights": ""
+  },
+  {
+    "type": "youtube",
+    "id": "YG583WHSkSw",
+    "en": "Concerto for Six Timpani and Orchestra — First Movement",
+    "cs": "Koncert pro šest tympánů a orchestr — první věta",
+    "perfEn": "Naomi Endres (timpani); Anchorage Civic Orchestra, conducted by Philip Munger",
+    "perfCs": "Naomi Endres (tympány); Anchorage Civic Orchestra, dirigent Philip Munger",
+    "duration": "8:37",
+    "channel": "Philip Munger",
+    "rights": ""
+  },
+  {
+    "type": "youtube",
+    "id": "PCo9-d64AR0",
+    "en": "Partita No. 4 in E major",
+    "cs": "Partita č. 4 E dur",
+    "perfEn": "Bratislava Wind Octet",
+    "perfCs": "Bratislavský dechový oktet",
+    "duration": "12:22",
+    "channel": "trabantmini",
+    "rights": ""
+  },
+  {
+    "type": "youtube",
+    "id": "OCkjGg93r4g",
+    "en": "String Quintet in E-flat major",
+    "cs": "Smyčcový kvintet Es dur",
+    "perfEn": "Festetics Quartet",
+    "perfCs": "Festetics Quartet",
+    "duration": "15:25",
+    "channel": "mirinae0904",
+    "rights": ""
+  },
+  {
+    "type": "youtube",
+    "id": "kpkS2BaZd0s",
+    "en": "Missa Solemnis in C major — 1. Kyrie",
+    "cs": "Missa Solemnis C dur — 1. Kyrie",
+    "perfEn": "Conducted by János Dobra; Hungaroton recording",
+    "perfCs": "Dirigent János Dobra; nahrávka Hungaroton",
+    "duration": "4:56",
+    "channel": "Georg Druschetzky - Topic",
+    "rights": "℗ 1995 Hungaroton Records Ltd."
+  },
+  {
+    "type": "youtube",
+    "id": "DxyTi85iGqE",
+    "en": "Partita Berdlersgarn — Allegro",
+    "cs": "Partita Berdlersgarn — Allegro",
+    "perfEn": "Collegium musicum Pragense, directed by František Vajnar",
+    "perfCs": "Collegium musicum Pragense, dirigent František Vajnar",
+    "duration": "5:14",
+    "channel": "Bohemian Baroque",
+    "rights": "℗ 1973 Supraphon a.s."
+  },
+  {
+    "type": "audio",
+    "id": "partita46",
+    "en": "Partita No. 46 in E-flat major — I. Allegro (19-second excerpt)",
+    "cs": "Partita č. 46 Es dur — I. Allegro (19sekundová ukázka)",
+    "perfEn": "",
+    "perfCs": "",
+    "duration": "0:19",
+    "channel": "",
+    "rights": ""
+  }
+];
+
 function stDruzeckyHtml() {
   const ext = (url, label) => '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
   const bi = (en, cs) => '<span class="st-en" lang="en">' + en + '</span><span class="st-cs" lang="cs" hidden>' + cs + '</span>';
@@ -601,17 +681,28 @@ function stDruzeckyHtml() {
     '<span class="st-credit st-cs" lang="cs" hidden>Zdroj: ' + ext(portraitSrc, 'Biografický slovník českých zemí, Historický ústav AV ČR') + ' — děkujeme! Historický portrét; zdroj u tohoto obrázku neuvádí samostatnou licenci.</span></figcaption></figure>' +
     '<div class="st-druzecky-player" id="druzecky-player">' +
     '<div class="st-druzecky-kicker">' + bi('Music from a son of Jemníky', 'Hudba jemnického rodáka') + '</div>' +
-    '<h4>' + bi('Partita No. 46 in E-flat major', 'Partita č. 46 Es dur') + '</h4>' +
-    '<p>' + bi('I. Allegro — opening eight bars (about 19 seconds)', 'I. Allegro — prvních osm taktů (asi 19 sekund)') + '</p>' +
-    '<button type="button" class="st-druzecky-play" data-druzecky-play aria-pressed="false">' +
-      '<span class="dr-stopped">' + bi('▶ Listen to his music', '▶ Poslechnout si jeho hudbu') + '</span>' +
-      '<span class="dr-playing" hidden>' + bi('❚❚ Pause', '❚❚ Pozastavit') + '</span></button>' +
-    '<audio controls preload="metadata" src="' + esc(histAsset('media/history/jiri-druzecky-partita-46.mp3')) + '" aria-label="Jiří Družecký — Partita No. 46 in E-flat major"></audio>' +
-    '<p class="st-credit st-en" lang="en">Performed by: a computer-synthesized wind ensemble (clarinets, bassoons and horns), created for this family site from the score; not a live recording. Score edition by Notenschreiber on ' + ext(scoreSrc, 'IMSLP') + ' — thank you! Licence: ' + license + '. This audio excerpt is shared under the same licence.</p>' +
-    '<p class="st-credit st-cs" lang="cs" hidden>Provedení: počítačově syntetizovaný dechový soubor (klarinety, fagoty a lesní rohy), vytvořený pro tyto rodinné stránky podle not; nejde o živou nahrávku. Vydání not připravil Notenschreiber na ' + ext(scoreSrc, 'IMSLP') + ' — děkujeme! Licence: ' + license + '. Tato zvuková ukázka je sdílena pod stejnou licencí.</p>' +
-    '<p class="st-druzecky-external">' + bi(
-      ext('https://www.youtube.com/watch?v=DSS-cd080wc', 'Hear a full live performance: Concerto for Oboe and Timpani (Kolberg Percussion, YouTube) →'),
-      ext('https://www.youtube.com/watch?v=DSS-cd080wc', 'Poslechnout si celé živé provedení: Koncert pro hoboj a tympány (Kolberg Percussion, YouTube) →')) + '</p>' +
+    '<h4>' + bi('Listen to his music', 'Poslechněte si jeho hudbu') + '</h4>' +
+    '<p class="dr-hint" data-dr-hint>' + bi('Choose a piece to play it here.', 'Vyberte skladbu a přehrajte si ji zde.') + '</p>' +
+    '<ol class="dr-tracks">' + ST_DRUZECKY_TRACKS.map((t, i) =>
+      '<li><button type="button" class="dr-track" data-dr-track="' + i + '" aria-pressed="false" aria-controls="druzecky-stage">' +
+      '<span class="dr-track-icon" aria-hidden="true">▶</span>' +
+      '<span class="dr-track-name">' + bi(esc(t.en), esc(t.cs)) + '</span>' +
+      '<span class="dr-time">' + esc(t.duration) + '</span></button></li>').join('') + '</ol>' +
+    '<div class="dr-stage" id="druzecky-stage" hidden>' +
+      ST_DRUZECKY_TRACKS.map((t, i) =>
+        '<div class="dr-info" data-dr-info="' + i + '" hidden>' +
+        '<h5>' + bi(esc(t.en), esc(t.cs)) + '</h5>' +
+        '<div class="dr-meta">' + bi('Duration: ', 'Délka: ') + esc(t.duration) + ' · ' + (t.type === 'audio' ? bi('Audio excerpt', 'Zvuková ukázka') : 'YouTube') + '</div>' +
+        (t.type === 'audio' ?
+          '<p class="st-credit st-en" lang="en">Performed by: a computer-synthesized wind ensemble (clarinets, bassoons and horns), created for this family site from the score; not a live recording. Score edition by Notenschreiber on ' + ext(scoreSrc, 'IMSLP') + ' — thank you! Licence: ' + license + '. This audio excerpt is shared under the same licence.</p>' +
+          '<p class="st-credit st-cs" lang="cs" hidden>Provedení: počítačově syntetizovaný dechový soubor (klarinety, fagoty a lesní rohy), vytvořený pro tyto rodinné stránky podle not; nejde o živou nahrávku. Vydání not připravil Notenschreiber na ' + ext(scoreSrc, 'IMSLP') + ' — děkujeme! Licence: ' + license + '. Tato zvuková ukázka je sdílena pod stejnou licencí.</p>' :
+          '<p class="dr-performer">' + bi(esc(t.perfEn), esc(t.perfCs)) + '</p>' +
+          '<p class="st-credit">' + bi('YouTube channel: ', 'Kanál na YouTube: ') + esc(t.channel) + (t.rights ? ' · ' + esc(t.rights) : '') + '</p>') +
+        '</div>').join('') +
+      '<div class="dr-media" data-dr-media></div>' +
+      '<div class="dr-actions"><button type="button" class="dr-stop" data-dr-stop>' + bi('■ Stop', '■ Zastavit') + '</button>' +
+      '<a class="dr-fallback" data-dr-fallback href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" hidden>' + bi('Open on YouTube ↗', 'Otevřít na YouTube ↗') + '</a></div>' +
+    '</div>' +
     '</div></div>';
 
   const en =
@@ -667,30 +758,83 @@ function stDruzeckyHtml() {
     en, cs }).replace('<div class="st-body st-en"', media + '<div class="st-body st-en"');
 }
 
+function stDruzeckyStop(player) {
+  player.querySelectorAll('audio').forEach(a => { a.pause(); a.removeAttribute('src'); a.load(); });
+  player.querySelector('[data-dr-media]').replaceChildren();
+  player.querySelectorAll('[data-dr-info]').forEach(x => { x.hidden = true; });
+  player.querySelectorAll('[data-dr-track]').forEach(x => { x.classList.remove('is-active'); x.setAttribute('aria-pressed', 'false'); });
+  player.querySelector('#druzecky-stage').hidden = true;
+  player.querySelector('[data-dr-hint]').hidden = false;
+  player.querySelector('[data-dr-fallback]').hidden = true;
+  delete player.dataset.active;
+}
+
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-druzecky-play]');
+  if (!(e.target instanceof Element)) return;
+  const stop = e.target.closest('[data-dr-stop]');
+  if (stop) {
+    const player = stop.closest('.st-druzecky-player');
+    const active = player.querySelector('[data-dr-track].is-active');
+    stDruzeckyStop(player);
+    if (active) active.focus({ preventScroll: true });
+    return;
+  }
+  const b = e.target.closest('[data-dr-track]');
   if (!b) return;
-  const a = b.closest('.st-druzecky-player').querySelector('audio');
-  if (!a) return;
-  if (a.paused) {
+  const player = b.closest('.st-druzecky-player');
+  const i = Number(b.dataset.drTrack);
+  const t = ST_DRUZECKY_TRACKS[i];
+  if (!player || !t) return;
+  const cs = player.closest('.st-card')?.dataset.lang === 'cs';
+  const playAudio = a => {
     if (a.ended) a.currentTime = 0;
     const p = a.play();
     if (p && p.catch) p.catch(() => { a.controls = true; });
-  } else a.pause();
+  };
+  if (player.dataset.active === String(i)) {
+    const a = player.querySelector('audio');
+    if (a && a.paused) playAudio(a);
+    return;
+  }
+  document.querySelectorAll('.st-druzecky-player').forEach(stDruzeckyStop);
+  player.dataset.active = String(i);
+  b.classList.add('is-active');
+  b.setAttribute('aria-pressed', 'true');
+  player.querySelector('[data-dr-hint]').hidden = true;
+  const stage = player.querySelector('#druzecky-stage');
+  stage.hidden = false;
+  player.querySelector('[data-dr-info="' + i + '"]').hidden = false;
+  const host = player.querySelector('[data-dr-media]');
+  if (t.type === 'audio') {
+    const a = document.createElement('audio');
+    a.controls = true;
+    a.preload = 'metadata';
+    a.src = histAsset('media/history/jiri-druzecky-partita-46.mp3');
+    a.setAttribute('aria-label', 'Jiří Družecký — ' + (cs ? t.cs : t.en));
+    host.appendChild(a);
+    playAudio(a);
+  } else {
+    const frame = document.createElement('div');
+    frame.className = 'dr-video';
+    const iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(t.id) + '?autoplay=1&rel=0';
+    iframe.title = 'Jiří Družecký — ' + (cs ? t.cs : t.en);
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.appendChild(iframe);
+    host.appendChild(frame);
+    const link = player.querySelector('[data-dr-fallback]');
+    link.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(t.id);
+    link.hidden = false;
+  }
+  const rect = stage.getBoundingClientRect();
+  if (rect.top > window.innerHeight - 120 || rect.bottom < 0) stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 });
-['play', 'pause', 'ended'].forEach(type => document.addEventListener(type, e => {
-  const a = e.target;
-  if (!(a instanceof HTMLAudioElement) || !a.closest('.st-druzecky-player')) return;
-  const b = a.closest('.st-druzecky-player').querySelector('[data-druzecky-play]');
-  const playing = type === 'play';
-  b.setAttribute('aria-pressed', playing ? 'true' : 'false');
-  b.querySelector('.dr-stopped').hidden = playing;
-  b.querySelector('.dr-playing').hidden = !playing;
-}, true));
 (function stHookDruzeckyAudio() {
   const orig = switchTab;
   switchTab = function (name) {
-    if (name !== 'facts') document.querySelectorAll('.st-druzecky-player audio').forEach(a => a.pause());
+    if (name !== 'facts') document.querySelectorAll('.st-druzecky-player').forEach(p => { if (p.dataset.active !== undefined) stDruzeckyStop(p); });
     return orig.apply(this, arguments);
   };
 })();
@@ -771,7 +915,7 @@ function stGoVillageOnMap() { /* reserved */ }
     const el = document.getElementById('facts');
     if (!el) return;
     document.querySelectorAll('#cz-facts-sec .cz-fact').forEach((c, i) => { c.id = 'cz-fact-' + i; });
-    const old = document.getElementById('village-stories'); if (old) old.remove();
+    const old = document.getElementById('village-stories'); if (old) { old.querySelectorAll('.st-druzecky-player').forEach(stDruzeckyStop); old.remove(); }
     el.insertAdjacentHTML('beforeend', stFactsHtml());
     if (typeof jemPopInitAll === 'function') jemPopInitAll();
   };

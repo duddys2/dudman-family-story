@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '27 Dec 2026', title: 'New: listen to more music by Jiří Družecký',
+    text: 'The story of Jiří Družecký, the composer born in Jemníky, now has a music player with six performances, including his concertos for oboe and timpani, a wind octet partita and the Kyrie from his Missa Solemnis, alongside the existing Partita No. 46 excerpt. Choose a piece to play it right on the page. / Příběh Jiřího Družeckého, skladatele narozeného v Jemníkách, má nyní hudební přehrávač se šesti provedeními, včetně koncertů pro hoboj a tympány, partity pro dechový oktet a Kyrie z jeho Missa Solemnis, a také s původní ukázkou z Partity č. 46. Vyberte skladbu a přehrajte si ji přímo na stránce.',
+    titleCs: 'Novinka: poslechněte si další hudbu Jiřího Družeckého',
+    go: { story: 'story-jiri-druzecky' } },
   { date: '27 Dec 2026', title: 'New: Jemníky population timeline in Fun facts',
     text: 'The Jemníky village history, from 1228, now has an interactive population timeline. A chart and year slider show the census counts from 1869 to 2021, plus the latest official figure of 298 inhabitants at 1 January 2026. Tap a point or a milestone to see the inhabitants, the number of houses where the census recorded it, and a short note for that year. / Historie obce Jemníky od roku 1228 má nově interaktivní časovou osu počtu obyvatel. Graf a posuvník let ukazují výsledky sčítání od roku 1869 do roku 2021 a nejnovější oficiální údaj 298 obyvatel k 1. lednu 2026. Klepnutím na bod nebo milník zobrazíte počet obyvatel, počet domů, pokud ho sčítání uvádí, a krátkou poznámku k danému roku.',
     titleCs: 'Novinka: časová osa počtu obyvatel Jemníků v sekci Fun facts',
