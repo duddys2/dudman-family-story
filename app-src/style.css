@@ -43,17 +43,17 @@ main{flex:1;min-height:0;position:relative}
 /* tree */
 #tab-tree{overflow:hidden}
 #treebox{position:absolute;inset:0;touch-action:none;cursor:grab;
-  background-image:radial-gradient(#d8c4a2 1px,transparent 1.2px);background-size:26px 26px}
+  background:#ffffff}
 #treebox.drag{cursor:grabbing}
-#treesvg{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
-.card rect.bg{fill:var(--card);stroke-width:1.6}
+#treesvg{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none;shape-rendering:geometricPrecision;text-rendering:geometricPrecision}
+.card rect.bg{fill:#fbf0dc;stroke-width:1.8}
 .card.spouse rect.bg{fill:#f4e8d2}
 .card.ghost rect.bg{fill:#fffaf0;stroke-dasharray:5 4;opacity:.85}
 .card .strip{opacity:1}
 .card text{pointer-events:none}
-.card .n1{font:700 13px var(--serif);fill:#3a2a1f}
-.card .n2{font:12px var(--sans);fill:#5b4a3b}
-.card .n3{font:11px var(--sans);fill:#80705f}
+.card .n1{font:700 13px var(--serif);fill:#1f160f}
+.card .n2{font:12px var(--sans);fill:#433528}
+.card .n3{font:11px var(--sans);fill:#66584b}
 .card{cursor:pointer}
 .card:hover rect.bg{filter:drop-shadow(0 3px 5px rgba(80,50,20,.35))}
 .card.sel rect.bg{stroke:#e0a21a!important;stroke-width:3.4;filter:drop-shadow(0 0 7px rgba(224,162,26,.8))}
@@ -1073,28 +1073,26 @@ html[lang="cs"] .ft-cz-only{display:revert}
 
 
 /* ================= Color-coded family branches + 3-state filter ================= */
-.card[data-tree="dudman"] rect.bg{fill:#fdf3ee}
-.card.spouse[data-tree="dudman"] rect.bg{fill:#f7e4d9}
-.card[data-tree="baker"] rect.bg{fill:#eff6f1}
-.card.spouse[data-tree="baker"] rect.bg{fill:#e1eee5}
-.card[data-tree="gilbert"] rect.bg{fill:#eef6f5}
-.card.spouse[data-tree="gilbert"] rect.bg{fill:#dfeeec}
-.card[data-tree="richter"] rect.bg{fill:#f7f0f6}
-.card.spouse[data-tree="richter"] rect.bg{fill:#ede0ec}
-.card[data-tree="fink"] rect.bg{fill:#faf0f2}
-.card.spouse[data-tree="fink"] rect.bg{fill:#f2e1e5}
-.card[data-tree="tims"] rect.bg{fill:#fbf5e7}
-.card.spouse[data-tree="tims"] rect.bg{fill:#f4e7cb}
-.card[data-tree="moriarty"] rect.bg{fill:#f0f3f8}
-.card.spouse[data-tree="moriarty"] rect.bg{fill:#e2e8f2}
-.card[data-tree="other"] rect.bg{fill:#f4f3ef}
-.card.spouse[data-tree="other"] rect.bg{fill:#eae8e0}
+.card[data-tree="dudman"] rect.bg{fill:#f9ebe5}
+.card.spouse[data-tree="dudman"] rect.bg{fill:#f1d7c8}
+.card[data-tree="baker"] rect.bg{fill:#e6f0e9}
+.card.spouse[data-tree="baker"] rect.bg{fill:#d3e5d8}
+.card[data-tree="gilbert"] rect.bg{fill:#e5f0ee}
+.card.spouse[data-tree="gilbert"] rect.bg{fill:#d0e5e2}
+.card[data-tree="richter"] rect.bg{fill:#f1e7f0}
+.card.spouse[data-tree="richter"] rect.bg{fill:#e3d1e2}
+.card[data-tree="fink"] rect.bg{fill:#f5e7ea}
+.card.spouse[data-tree="fink"] rect.bg{fill:#ead3d8}
+.card[data-tree="tims"] rect.bg{fill:#f6eedb}
+.card.spouse[data-tree="tims"] rect.bg{fill:#eddbb4}
+.card[data-tree="moriarty"] rect.bg{fill:#e7ebf2}
+.card.spouse[data-tree="moriarty"] rect.bg{fill:#d4dcea}
+.card[data-tree="other"] rect.bg{fill:#edebe6}
+.card.spouse[data-tree="other"] rect.bg{fill:#dfdcd1}
 /* Preserve selection / kin / highlight precedence over branch tint */
 .card.kin rect.bg{fill:#fff0cf}
 .card.hl rect.bg{stroke:#c2331f!important;stroke-width:3;fill:#ffe9de}
 
-/* Smooth 3-state visibility on tree elements */
-.card,.edge,.mjoin,.mtext,.treelabel,.pill,.xlink{transition:opacity .22s ease}
 .card.br-faded,.edge.br-faded,.mjoin.br-faded,.mtext.br-faded,.treelabel.br-faded,.pill.br-faded{opacity:.22}
 .xlink.br-faded{opacity:.14}
 .br-hidden{display:none!important}
@@ -1124,7 +1122,7 @@ html[lang="cs"] .ft-cz-only{display:revert}
 .br-hideall{background:#fffaf0;color:#5a3b22;border-color:#cdb690}
 .br-hideall:hover{background:#fbf1dc}
 .br-hideall[hidden]{display:none}
-.br-hint{flex-basis:100%;font-size:11.5px;color:#6e5b47;pointer-events:none;line-height:1.2;text-shadow:0 1px 2px rgba(255,250,240,.9)}
+.br-hint{flex-basis:100%;font-size:11.5px;color:#6e5b47;pointer-events:none;line-height:1.2;text-shadow:0 1px 2px rgba(255,255,255,.95)}
 @media(max-width:700px){
   .br-hint{display:none}
 }
