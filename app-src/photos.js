@@ -335,7 +335,7 @@ document.addEventListener('paste', e => {
   const items = e.clipboardData && e.clipboardData.items;
   if (!items) return;
   for (let i = 0; i < items.length; i++) {
-    if (items[i].type && /^image//i.test(items[i].type)) {
+    if (items[i].type && /^image\//i.test(items[i].type)) {
       const file = items[i].getAsFile();
       if (file) {
         e.preventDefault();
@@ -345,6 +345,29 @@ document.addEventListener('paste', e => {
     }
   }
 });
+
+// Drop a photo anywhere on the open profile panel (editors only): treat it like a drop on #phdrop.
+(function phProfileWideDrop() {
+  const prof = document.getElementById('profile');
+  if (!prof) return;
+  const active = () => phCanEdit() && prof.classList.contains('open') && !!PH.pid && !!document.getElementById('phsec');
+  const hasFiles = e => { const dt = e.dataTransfer; if (!dt) return false; const t = dt.types ? Array.from(dt.types) : []; return !t.length || t.includes('Files'); };
+  const mark = on => { const d = document.getElementById('phdrop'); if (d) d.classList.toggle('dragover', on); };
+  const inInnerZone = e => !!(e.target && e.target.closest && e.target.closest('#phdrop, #phformdrop'));
+  prof.addEventListener('dragenter', e => { if (!active() || !hasFiles(e)) return; e.preventDefault(); mark(true); });
+  prof.addEventListener('dragover', e => { if (!active() || !hasFiles(e)) return; e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy'; mark(true); });
+  prof.addEventListener('dragleave', e => { if (!prof.contains(e.relatedTarget)) mark(false); });
+  prof.addEventListener('drop', e => {
+    if (!active()) return;
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    mark(false);
+    if (inInnerZone(e)) return; // the drop box itself already handles this drop
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    const host = document.getElementById('phsec');
+    if (f && host) phStartUploadWithFile(host, PH.pid, f);
+  });
+})();
 
 const PH_BADFORMAT = 'This browser cannot open that kind of photo. It may be a HEIC or TIFF picture. Open it in Preview or Photos, use File > Export to save a JPEG, or try Safari, then choose the exported file.';
 function phDecode(file) {
@@ -360,7 +383,7 @@ function phDecode(file) {
 }
 async function phShrink(file) {
   if (file.size > PH_MAX_FILE) throw new Error('That file is very large (' + Math.round(file.size / 1048576) + ' MB). Please choose an ordinary photo under about 60 MB.');
-  if (file.type && !/^image//i.test(file.type)) throw new Error('That is not a photo file. Please choose a JPEG or PNG picture.');
+  if (file.type && !/^image\//i.test(file.type)) throw new Error('That is not a photo file. Please choose a JPEG or PNG picture.');
   const src = await phDecode(file);
   const w = src.naturalWidth || src.width, h = src.naturalHeight || src.height;
   if (!w || !h) throw new Error('That does not look like a photo.');

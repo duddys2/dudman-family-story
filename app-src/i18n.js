@@ -72,6 +72,7 @@ const FT_CS = {
   'Info given by the family (Keith, Alan, Hilary, Milan)': 'Informace od rodiny (Keith, Alan, Hilary, Milan)',
   'Info found in public records, parish registers & archives': 'Informace z veřejných záznamů, matrik a archivů',
   'Show all': 'Zobrazit vše',
+  'Hide all': 'Skrýt vše',
   'Family tree': 'Rodokmen',
   'Timeline': 'Časová osa',
   'Jemníky Map': 'Mapa Jemníků',

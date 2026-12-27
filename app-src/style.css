@@ -1121,6 +1121,9 @@ html[lang="cs"] .ft-cz-only{display:revert}
 .br-reset{background:#5a3b22;color:#fffaf0;border-color:#5a3b22}
 .br-reset:hover{background:#734d2e}
 .br-reset[hidden]{display:none}
+.br-hideall{background:#fffaf0;color:#5a3b22;border-color:#cdb690}
+.br-hideall:hover{background:#fbf1dc}
+.br-hideall[hidden]{display:none}
 .br-hint{flex-basis:100%;font-size:11.5px;color:#6e5b47;pointer-events:none;line-height:1.2;text-shadow:0 1px 2px rgba(255,250,240,.9)}
 @media(max-width:700px){
   .br-hint{display:none}

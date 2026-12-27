@@ -71,6 +71,12 @@ function syncBranchChips() {
   });
   const rst = $('#br-reset');
   if (rst) rst.hidden = !(typeof anyBranchFiltered === 'function' && anyBranchFiltered());
+  const hid = $('#br-hideall');
+  if (hid) {
+    hid.textContent = cz ? 'Skrýt vše' : 'Hide all';
+    hid.title = cz ? 'Skrýt všechny větve; potom kliknutím na jednu větev zobrazíte jen ji' : 'Hide every branch, then click one branch to show just that family';
+    hid.hidden = typeof allBranchesHidden === 'function' && allBranchesHidden();
+  }
 }
 (function jumpChips() {
   const j = $('#jump');
@@ -103,6 +109,12 @@ function syncBranchChips() {
   rst.textContent = 'Show all';
   rst.addEventListener('click', resetAllBranches);
   j.appendChild(rst);
+
+  const hid = document.createElement('button');
+  hid.type = 'button'; hid.id = 'br-hideall'; hid.className = 'chip br-hideall';
+  hid.textContent = 'Hide all';
+  hid.addEventListener('click', hideAllBranches);
+  j.appendChild(hid);
 
   const lgLinksGroup = document.createElement('div');
   lgLinksGroup.className = 'jump-legend-links';

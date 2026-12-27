@@ -51,7 +51,9 @@ function computeDefaultRoots() {
       ['richter', 'P347', 4], // František Opplt -> Karel Oplt
       ['richter', 'P213', 6], // Antonín Důras -> m. Kateřina Landová
       ['richter', 'P332', 8], // Josef "Pepa" Landa (Jemníky)
-      ['fink', 'P339', 9],    // Miroslav Fink -> Lenka & Alena Finková
+      // Tentative SOA Praha Fink lead (P349 Jaroslav Fink, 1875-1938): drawn from him when he is an ancestor of Miroslav Fink.
+      ...(P.has('P349') ? [['fink', 'P349', 7]] : []),
+      ...(!parentFam['P339'] || !P.has('P349') ? [['fink', 'P339', 9]] : []),    // Miroslav Fink -> Lenka & Alena Finková (root only while he has no parents drawn above him)
       ['fink', 'P348', 9],    // Petr Karfík -> m. Alena Karfíková
       ['moriarty', 'P130', 10] // Lisa Moriarty -> Ryan Cox
     ].filter(([, pid]) => P.has(pid)).map(([tree, pid, row]) => ({ tree, pid, row })),
@@ -757,6 +759,16 @@ function resetAllBranches() {
   Object.keys(BRANCH_STATE).forEach(k => { BRANCH_STATE[k] = 0; });
   applyBranchFilter();
   if (typeof syncBranchChips === 'function') syncBranchChips();
+}
+function hideAllBranches() {
+  Object.keys(TREES).forEach(k => { BRANCH_STATE[k] = 2; });
+  applyBranchFilter();
+  if (typeof syncBranchChips === 'function') syncBranchChips();
+}
+function allBranchesHidden() {
+  const present = new Set(cardsAll.map(c => c.tree));
+  const keys = Object.keys(TREES).filter(k => present.has(k));
+  return keys.length > 0 && keys.every(k => getBranchState(k) === 2);
 }
 function anyBranchFiltered() {
   return Object.values(BRANCH_STATE).some(v => v === 1 || v === 2);
