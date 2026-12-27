@@ -879,6 +879,40 @@ document.addEventListener('click', e => {
   };
 })();
 
+/* ---------- Watson family history: Keith Dudman & Rita Nash family memories (27 Dec 2026) ---------- */
+function stWatsonHtml() {
+  const L = (id, fb) => stPerson(id, fb);
+  const M = L('P091', 'Mabel Constance Watson'), G = L('P124', 'George Watson'), R = L('P122', 'Rita Nash'), LI = L('P120', 'Lillian Nash');
+  const GS = L('P116', 'George Watson'), LM = L('P117', 'Lillian Watson');
+  const en = '<p class="st-lead">Family memories of the Watson side, as told by ' + R + ' and Keith Dudman, set beside what the civil registration records confirm.</p>' +
+    '<h4 class="st-wh">Orphaned young — George as man of the house</h4>' +
+    '<p>' + M + ' and her brother ' + G + ' lost their parents very young. Their mother, ' + LM + ' née Barnes, died in Shoreditch on 1 February 1923, aged 42, and their father, ' + GS + ', died in Brentford on 21 June 1928, aged 45. As the family remembers it, young George stepped up as the man of the house at around 14 years old and looked after Mabel and the family, and Mabel helped look after the family too.</p>' +
+    '<h4 class="st-wh">Nan Mabel’s “top secret” silence</h4>' +
+    '<p>Keith remembers that his Nan Mabel never spoke about her family background — everything was “top secret”. That is why so little of the Watson side was passed down, and why Keith had never heard of any other siblings.</p>' +
+    '<h4 class="st-wh">Rita and Lily’s small photograph</h4>' +
+    '<p>Keith’s cousin ' + R + ' and her mother, ' + LI + ' (“Lily”), remembered a small old photograph in the family showing a Black person — perhaps a child — and wondered whether there might have been an earlier Black ancestor somewhere along the Watson or Barnes line. With a smile, family members sometimes wondered whether that could be where their full lips and very curly hair came from, and whether the habit of keeping quiet about such things in Victorian and early twentieth-century families might be part of why Nan Mabel kept the family history so tightly under wraps.</p>' +
+    '<p class="st-note">This photograph has not been found, and no record has yet shown a Black ancestor. It is kept here as a family memory and an open question, told with warmth and respect.</p>' +
+    '<div class="st-watson-src"><b>Where this story comes from</b><ul>' +
+    '<li><b>Family oral history:</b> the memories of Rita Nash and Keith Dudman (27 December 2026), including Keith’s memory on Nan Mabel’s profile.</li>' +
+    '<li><b>Confirmed records:</b> the death of Lilian Constance Watson in 1923 (registered March quarter 1923, Shoreditch, aged 42, FreeBMD) and of George Watson Snr in 1928 (registered June quarter 1928, Brentford, aged 45, FreeBMD), matching the dates on the family chart, 1 February 1923 and 21 June 1928.</li></ul></div>' +
+    '<p class="st-links">In the tree: ' + M + ' (Nan Mabel) · ' + G + ' (George Jnr, her brother) · ' + R + ' · ' + LI + ' (Lily, Mabel’s sister) · ' + GS + ' (George Snr, their father) · ' + LM + ' (their mother)</p>';
+  const cs = '<p class="st-lead">Rodinné vzpomínky na watsonovskou větev, jak je vyprávěli ' + R + ' a Keith Dudman, vedle toho, co potvrzují matriční záznamy.</p>' +
+    '<h4 class="st-wh">Osiřeli mladí — George jako hlava rodiny</h4>' +
+    '<p>' + M + ' a její bratr ' + G + ' přišli velmi mladí o rodiče. Jejich matka ' + LM + ', rozená Barnesová, zemřela v Shoreditchi 1. února 1923 ve věku 42 let a jejich otec ' + GS + ' zemřel v Brentfordu 21. června 1928 ve věku 45 let. Podle rodinných vzpomínek se mladý George asi ve čtrnácti letech ujal role hlavy rodiny a staral se o Mabel i o celou rodinu a Mabel mu pomáhala starat se o rodinu.</p>' +
+    '<h4 class="st-wh">„Přísně tajné“ mlčení babičky Mabel</h4>' +
+    '<p>Keith vzpomíná, že jeho babička Mabel o svém rodinném původu nikdy nemluvila — všechno bylo „přísně tajné“. Proto se z watsonovské strany předalo tak málo a Keith nikdy neslyšel o žádných dalších sourozencích.</p>' +
+    '<h4 class="st-wh">Malá fotografie Rity a Lily</h4>' +
+    '<p>Keithova sestřenice ' + R + ' a její maminka ' + LI + ' („Lily“) vzpomínaly na malou starou rodinnou fotografii, na níž byl černošský člověk — možná dítě — a napadlo je, zda někde v linii Watsonových nebo Barnesových nemohl být dřívější černošský předek. S úsměvem se v rodině někdy říkalo, jestli odtud nemohou pocházet plné rty a velmi kudrnaté vlasy, a zda zvyk o takových věcech mlčet, běžný ve viktoriánských rodinách a na počátku 20. století, nemohl být jedním z důvodů, proč babička Mabel držela rodinnou historii tak pevně pod pokličkou.</p>' +
+    '<p class="st-note">Tato fotografie se nenašla a žádný záznam zatím černošského předka neprokázal. Uchováváme ji zde jako rodinnou vzpomínku a otevřenou otázku, vyprávěnou s vřelostí a úctou.</p>' +
+    '<div class="st-watson-src"><b>Odkud tento příběh pochází</b><ul>' +
+    '<li><b>Rodinné ústní podání:</b> vzpomínky Rity Nashové a Keitha Dudmana (27. prosince 2026), včetně Keithovy vzpomínky na profilu babičky Mabel.</li>' +
+    '<li><b>Potvrzené záznamy:</b> úmrtí Lilian Constance Watsonové v roce 1923 (zapsáno v 1. čtvrtletí 1923, Shoreditch, ve věku 42 let, FreeBMD) a George Watsona staršího v roce 1928 (zapsáno ve 2. čtvrtletí 1928, Brentford, ve věku 45 let, FreeBMD), což odpovídá datům na rodinném schématu, 1. února 1923 a 21. června 1928.</li></ul></div>' +
+    '<p class="st-links">V rodokmenu: ' + M + ' (babička Mabel) · ' + G + ' (George mladší, její bratr) · ' + R + ' · ' + LI + ' (Lily, Mabelina sestra) · ' + GS + ' (George starší, jejich otec) · ' + LM + ' (jejich matka)</p>';
+  return stCard({ id: 'story-watson-family', big: '1923', tagEn: 'Family history · Watson family · family memories', tagCs: 'Rodinná historie · rodina Watsonových · rodinné vzpomínky',
+    titleEn: 'The Watson family story: orphaned young, and Nan Mabel’s “top secret”',
+    titleCs: 'Příběh rodiny Watsonových: osiřeli mladí a babiččino „přísně tajné“', en, cs });
+}
+
 function stFactsHtml() {
   if (!stShowResearch()) return '';
   return '<div class="st-stories" id="village-stories">' +
@@ -887,11 +921,12 @@ function stFactsHtml() {
     '<button type="button" class="chip" data-st-jump="ancestral-villages">Ancestral Czech villages</button>' +
     '<button type="button" class="chip" data-st-jump="story-hana-benesova">A first lady from Smečno?</button>' +
     '<button type="button" class="chip" data-st-jump="story-frank-artists">Frank Dudman, Artists at Home</button>' +
+    '<button type="button" class="chip" data-st-jump="story-watson-family">The Watson family story</button>' +
     '<button type="button" class="chip" data-st-jump="story-jiri-druzecky">Jiří Družecký</button></nav>' +
     '<section class="st-section" id="jemniky-history-sec">' + stJemHistoryHtml('jemniky-history') + '</section>' +
     stVillagesHtml() +
     '<section class="st-section" id="things-of-interest"><div class="st-head"><h2>Things of Interest <span class="st-sub">/ Zajímavosti</span></h2></div>' +
-    '<div class="cards st-interest">' + stDruzeckyHtml() + stHanaHtml() + stFrankHtml() + '</div></section></div>';
+    '<div class="cards st-interest">' + stDruzeckyHtml() + stHanaHtml() + stFrankHtml() + stWatsonHtml() + '</div></section></div>';
 }
 
 /* ---------- Stories on profile pages ---------- */
@@ -912,6 +947,7 @@ function stProfileStories(pid) {
   if (['P223', 'P222', 'P137'].includes(pid)) add('A first lady from Smečno? / První dáma ze Smečna?', 'story-hana-benesova', 'Confirmed: the Smečno mason Václav Vlček was Hana Benešová’s grandfather.');
   if (pid === 'P003') add('Frank Dudman and Artists at Home (1884)', 'story-frank-artists', 'Four photogravures from Artists at Home, photographed by Frank Dudman for J. P. Mayall.');
   if (pid === 'P004') add('Frank Dudman and Artists at Home (1884)', 'story-frank-artists', 'Photographs taken by Emily’s husband Frank for Artists at Home.');
+  if (['P091', 'P124', 'P122', 'P120', 'P116', 'P117'].includes(pid)) add('The Watson family story: orphaned young, and Nan Mabel’s “top secret”', 'story-watson-family', 'Family memories from Rita Nash and Keith Dudman, beside the confirmed deaths of Lilian (1923) and George Watson Snr (1928).');
   const jemIds = ['P216', 'P217', 'P215', 'P218', 'P159', 'P199', 'P209', 'P332', 'P333', 'P334', 'P335', 'P075', 'P077', 'P084'];
   if (jemIds.includes(pid)) add('Jemníky: village history and old photographs / historie obce', 'jemniky-history', 'From 1228 and the Martinic estate to the Landa bell tower, the Landa inn and the village photographs.');
   ST_VILLAGES.forEach(v => { if (v.people.includes(pid)) add(v.name + ' — ancestral village / rodová obec', 'village-' + v.id, 'First written mention: ' + v.first + '. ' + v.factEn); });

@@ -1610,3 +1610,10 @@ button.up-name-label.link{border:0;background:transparent;color:#7a3e12;text-dec
 .st-hana-scans .st-scan-wide{grid-column:1/-1}
 .st-hana-scans .st-photo img,.st-hana-scans .st-scan-wide img{height:auto;object-fit:contain;background:#fff}
 @media (max-width:700px){.st-hana-scans{grid-template-columns:1fr}.st-updated-pill{font-size:12px}}
+
+/* Watson family history story card */
+#story-watson-family{grid-column:1/-1;min-width:0}
+.st-wh{margin:14px 0 4px;font-size:16px}
+.st-watson-src{margin:12px 0 6px;padding:10px 12px;border:1px solid #e1d0b7;border-radius:10px;background:#fffdf7;font-size:14px}
+.st-watson-src ul{margin:6px 0 0;padding-left:20px}
+.st-lead{font-style:italic}

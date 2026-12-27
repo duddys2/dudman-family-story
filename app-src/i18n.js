@@ -337,6 +337,7 @@ const FT_CS = {
   'Ancestral Czech villages': 'Rodové české obce',
   'A first lady from Smečno?': 'První dáma ze Smečna?',
   'Frank Dudman, Artists at Home': 'Frank Dudman, Artists at Home',
+  'The Watson family story': 'Příběh rodiny Watsonových',
   'More ancestral Czech villages →': 'Další rodové české obce →',
   'In the tree:': 'V rodokmenu:',
   'Czech family side — Interesting facts': 'Česká větev — Zajímavosti',
@@ -879,6 +880,7 @@ function ftProfileStoryRows() {
         const ti = card && card.querySelector('.cz-ftitle');
         if (ti && ti.dataset.cz) want = ti.dataset.cz;
         else if (target === 'story-frank-artists') want = 'Frank Dudman a Artists at Home (1884)';
+        else if (target === 'story-watson-family') want = 'Příběh rodiny Watsonových: osiřeli mladí a babiččino „přísně tajné“';
         else if (b.__ftEn === 'A first lady from Smečno? / První dáma ze Smečna?') want = 'První dáma ze Smečna?';
       }
       if (b.textContent !== want) b.textContent = want;
