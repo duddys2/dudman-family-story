@@ -512,7 +512,7 @@ const FT_CS = {
   '(general history)': '(obecné dějiny)',
   'The most-used first and middle names:': 'Nejčastější křestní a druhá jména:',
   'From the Czech family interesting facts.': 'Ze zajímavostí o české větvi rodiny.',
-  'Open family mystery: the Smečno mason Václav Vlček and Hana Benešová’s grandfather.': 'Otevřená rodinná záhada: smečenský zedník Václav Vlček a dědeček Hany Benešové.',
+  'Confirmed: the Smečno mason Václav Vlček was Hana Benešová’s grandfather.': 'Potvrzeno: smečenský zedník Václav Vlček byl dědečkem Hany Benešové.',
   'Four photogravures from Artists at Home, photographed by Frank Dudman for J. P. Mayall.': 'Čtyři světlotisky z knihy Artists at Home, které Frank Dudman pořídil pro J. P. Mayalla.',
   'Photographs taken by Emily’s husband Frank for Artists at Home.': 'Fotografie, které Emiliin manžel Frank pořídil pro knihu Artists at Home.',
   'From 1228 and the Martinic estate to the Landa bell tower, the Landa inn and the village photographs.': 'Od roku 1228 a martinického panství až po Landovu zvoničku, Landovu hospodu a fotografie obce.',

@@ -1594,3 +1594,19 @@ button.up-name-label.link{border:0;background:transparent;color:#7a3e12;text-dec
 @media (max-width:340px){
   .brand h1{font-size:16px}
 }
+
+/* Hana Benešová story: updated / confirmed badge, confirmed proof and original note */
+.st-updated-badge{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 10px}
+.st-updated-pill{display:inline-block;background:#1f7a3a;color:#fff;font-weight:800;letter-spacing:.03em;font-size:13px;padding:5px 12px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.st-updated-sub{font-weight:700;font-style:italic;color:#1f7a3a}
+.st-confirmed{background:#eef6ee;border:2px solid #7fb685;border-radius:10px;padding:8px 12px;margin:10px 0}
+.st-confirmed>b{color:#1f7a3a;font-size:1.05em}
+.st-confirmed p,.st-confirmed ul{margin:6px 0}
+.st-confirmed .st-note{font-size:13.5px;color:var(--muted)}
+.st-original{border-style:dashed;opacity:.92}
+.st-original>b{color:#7a5a1a}
+#story-hana-benesova{grid-column:1/-1}
+.st-hana-scans{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.st-hana-scans .st-scan-wide{grid-column:1/-1}
+.st-hana-scans .st-photo img,.st-hana-scans .st-scan-wide img{height:auto;object-fit:contain;background:#fff}
+@media (max-width:700px){.st-hana-scans{grid-template-columns:1fr}.st-updated-pill{font-size:12px}}
