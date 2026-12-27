@@ -11,6 +11,7 @@ function applyMetrics() { if (isH()) { SW = 112; SPG = 10; SIBG = 6; FAMG = 26; 
 applyMetrics();
 const TREES = {
   dudman:   { label: 'Dudman family (Keith’s father’s side)', short: 'Dudman', color: '#b4532f' },
+  franklin: { label: 'Franklin (Joan Dudman’s family, Keith’s cousins)', short: 'Franklin', color: '#3f6f9f' },
   baker:    { label: 'Baker & Long (Elizabeth Baker’s Somerset family)', short: 'Baker & Long', color: '#4d7c59' },
   gilbert:  { label: 'Gilbert & Watson (Keith’s mother’s side)', short: 'Gilbert & Watson', color: '#2f6b66' },
   tims:     { label: 'Tims (Hilary’s second husband’s family)', short: 'Tims', color: '#b8862b' },
@@ -19,7 +20,7 @@ const TREES = {
   moriarty: { label: 'Moriarty & Gladwin (from Dad’s extras sheet)', short: 'Moriarty & Gladwin', color: '#5c6f8f' },
   other:    { label: 'Names with no clear link yet', short: 'Unlinked', color: '#7a786e' }
 };
-const BRANCH_ORDER = ['dudman', 'baker', 'gilbert', 'richter', 'fink', 'tims', 'moriarty', 'other'];
+const BRANCH_ORDER = ['dudman', 'franklin', 'baker', 'gilbert', 'richter', 'fink', 'tims', 'moriarty', 'other'];
 // Branch visibility filter: 0 = visible (default), 1 = faded, 2 = hidden
 const BRANCH_STATE = {};
 // Gilbert & Watson branch: once Dad's scan 5 (the Gilbert-Watson chart) is merged, the branch is drawn from its four oldest couples
@@ -51,6 +52,7 @@ function computeDefaultRoots() {
       ['dudman', 'P273', 4], // Henry England ???
       ['dudman', 'P278', 4], // Charles Moody
       ['dudman', 'P318', 5], // Eliza Dudman of Brighton ???
+      ['franklin', 'P040', 9], // Michael Franklin -> m. Joan Dudman (F014): Joan's family drawn as its own branch, Joan shown again as a married-out ghost
       ['baker', 'P295', 6],  // George Baker ???
       ['baker', 'P292', 6],  // Evan Long ???
       ['baker', 'P326', 5],  // Alfred Long ???
@@ -98,6 +100,11 @@ function computeOwners() {
     if (owner[f.id] !== null) return;
     const root = ROOTS.find(r => f.partners.includes(r.pid));
     owner[f.id] = root ? root.pid : (f.partners.find(id => P.get(id).gender === 'M') || f.partners[0]);
+  });
+  // Franklin branch: Michael Franklin (P040) owns his marriage to Joan Dudman (P039), so Sue, Philip and Chris and their families
+  // are drawn from Michael as the Franklin branch; Joan stays on the Dudman tree and appears beside Michael as a ghost.
+  D.families.forEach(f => {
+    if (f.partners.includes('P040') && f.partners.includes('P039') && !lpf['P040'] && P.has('P040')) owner[f.id] = 'P040';
   });
 }
 function reachablePrimaries() {

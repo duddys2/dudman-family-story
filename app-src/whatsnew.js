@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '27 Dec 2026', title: 'New: a Franklin branch button above the tree',
+    text: 'The branch buttons above the tree now include Franklin, right beside Dudman. Joan Dudman, Alan’s sister, married Michael Franklin, and their children Sue, Philip and Chris are Keith’s first cousins on the Dudman side. Like Baker & Long beside Dudman, the Franklin family is now drawn as its own colour-coded branch: Michael with Joan (shown again as a dashed card, with a line back to her place among the Dudman children), Sue and Leslie with Stephen and Andrew, Philip and Jane with Daniel and James, and Chris. Click Franklin to cycle visible → faded → hidden, or click ↗ to jump straight to Michael and Joan. / Tlačítka větví nad rodokmenem nyní obsahují i Franklinovi, hned vedle Dudmanových. Joan Dudmanová, Alanova sestra, se provdala za Michaela Franklina a jejich děti Sue, Philip a Chris jsou Keithovi bratranci a sestřenice z Dudmanovy strany. Stejně jako Bakerovi a Longovi vedle Dudmanových je rodina Franklinových nyní zakreslena jako vlastní barevně odlišená větev: Michael s Joan (znovu zobrazenou jako čárkovaná karta s čárou zpět na její místo mezi dětmi Dudmanových), Sue a Leslie se Stephenem a Andrewem, Philip a Jane s Danielem a Jamesem a Chris. Kliknutím na Franklin přepínáte zobrazení viditelná → zeslabená → skrytá, šipkou ↗ skočíte přímo na Michaela a Joan.',
+    titleCs: 'Novinka: tlačítko větve Franklinových nad rodokmenem',
+    go: { branch: 'franklin' } },
   { date: '27 Dec 2026', title: 'New: the Watson family story — orphaned young, and Nan Mabel’s “top secret”',
     text: 'A new bilingual story in Fun Facts, Family history, tells the Watson family memories shared by Rita Nash and Keith Dudman. Mabel Constance Watson and her brother George Watson lost their parents very young — their mother Lilian died in Shoreditch in February 1923, aged 42, and their father George Snr in Brentford in June 1928, aged 45 — and, as the family remembers it, young George stepped up as the man of the house at around 14. Keith remembers that Nan Mabel never spoke about her family background; everything was “top secret”. Rita and her mother Lily also remembered a small old photograph of a Black person and wondered about an earlier ancestor. The family memories are credited to Rita Nash and Keith Dudman, separately from the confirmed death records. / Nový dvojjazyčný příběh v sekci Zajímavosti, Rodinná historie, vypráví rodinné vzpomínky Watsonových, které sdíleli Rita Nashová a Keith Dudman. Mabel Constance Watsonová a její bratr George Watson přišli velmi mladí o rodiče — jejich matka Lilian zemřela v Shoreditchi v únoru 1923 ve věku 42 let a jejich otec George starší v Brentfordu v červnu 1928 ve věku 45 let — a podle rodinných vzpomínek se mladý George asi ve čtrnácti letech ujal role hlavy rodiny. Keith vzpomíná, že babička Mabel o svém rodinném původu nikdy nemluvila; všechno bylo „přísně tajné“. Rita a její maminka Lily také vzpomínaly na malou starou fotografii černošského člověka a uvažovaly o dřívějším předkovi. Rodinné vzpomínky jsou připsány Ritě Nashové a Keithu Dudmanovi, odděleně od potvrzených úmrtních záznamů.',
     titleCs: 'Novinka: příběh rodiny Watsonových — osiřeli mladí a babiččino „přísně tajné“',
@@ -328,6 +332,12 @@ function wnGoHighlight(go) {
   if (go.report) { openProblemReport(); return; }
   if (go.alanq && typeof goAlanQuestions === 'function') { goAlanQuestions(); return; }
   if (go.person && P.has(go.person)) { goPerson(go.person); return; }
+  if (go.branch && typeof BRANCH_JUMPS !== 'undefined' && BRANCH_JUMPS[go.branch]) {
+    closeProfile();
+    switchTab('tree', true);
+    setTimeout(() => BRANCH_JUMPS[go.branch](), 80);
+    return;
+  }
   if (go.house && typeof jemSelect === 'function') { switchTab('jemniky'); setTimeout(() => jemSelect(go.house, true), 60); return; }
   if (go.tab) {
     switchTab(go.tab);

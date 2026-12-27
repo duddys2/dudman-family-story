@@ -1120,6 +1120,8 @@ html[lang="cs"] .ft-cz-only{display:revert}
 /* ================= Color-coded family branches + 3-state filter ================= */
 .card[data-tree="dudman"] rect.bg{fill:#f9ebe5}
 .card.spouse[data-tree="dudman"] rect.bg{fill:#f1d7c8}
+.card[data-tree="franklin"] rect.bg{fill:#e6eef6}
+.card.spouse[data-tree="franklin"] rect.bg{fill:#d2e0ee}
 .card[data-tree="baker"] rect.bg{fill:#e6f0e9}
 .card.spouse[data-tree="baker"] rect.bg{fill:#d3e5d8}
 .card[data-tree="gilbert"] rect.bg{fill:#e5f0ee}
@@ -1149,6 +1151,7 @@ html[lang="cs"] .ft-cz-only{display:revert}
 .br-chip .br-go{background:none;border:0;border-left:1px solid rgba(60,40,20,.14);padding:5px 7px;font-size:12px;line-height:1;color:var(--muted);cursor:pointer}
 .br-chip .br-go:hover{background:rgba(0,0,0,.06);color:var(--ink)}
 .br-chip.br-dudman{background:#fbeee7;border-color:#d99d85}
+.br-chip.br-franklin{background:#e8f0f8;border-color:#93b1cf}
 .br-chip.br-baker{background:#e9f3ec;border-color:#94b89d}
 .br-chip.br-gilbert{background:#e7f3f1;border-color:#8cb5b1}
 .br-chip.br-richter{background:#f3e9f2;border-color:#b997b6}

@@ -19,7 +19,7 @@ const ND_GROUPS = [
 function ndGroupOf(pid) {
   let k = 'other';
   try { k = typeof snBranch === 'function' ? snBranch(pid) : 'other'; } catch (_) {}
-  if (k === 'dudman' || k === 'baker' || k === 'moriarty') return 'dudman';
+  if (k === 'dudman' || k === 'baker' || k === 'moriarty' || k === 'franklin') return 'dudman';
   if (k === 'gilbert' || k === 'tims') return 'gilbert';
   if (k === 'richter' || k === 'fink') return 'richter';
   return 'other';
