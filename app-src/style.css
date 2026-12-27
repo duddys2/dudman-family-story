@@ -1405,3 +1405,52 @@ button.up-name-label.link{border:0;background:transparent;color:#7a3e12;text-dec
   .up-lb .phlb-img{max-height:44vh}
   .up-panel{padding:12px}
 }
+
+/* Jemníky population timeline */
+.jp-wrap{margin:14px 0 8px;padding:12px 12px 10px;border:1px solid #e3d0aa;border-radius:14px;background:#fffdf8;scroll-margin-top:90px}
+.jp-title{margin:0 0 4px;color:#6b3a22;font-size:16px}
+.jp-lead{margin:0 0 8px;color:var(--muted);font-size:13.5px}
+.jp-chart{width:100%}
+.jp-svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.jp-grid{stroke:#eadcc2;stroke-width:1}
+.jp-ylab,.jp-xlab{fill:#7b6a58;font-size:11px;font-family:inherit}
+.jp-line{fill:none;stroke:#b4532f;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.jp-guide{stroke:#7b4b78;stroke-width:1.4;stroke-dasharray:4 4;opacity:.85}
+.jp-hit{fill:transparent;cursor:pointer}
+.jp-dot{fill:#fffaf0;stroke:#b4532f;stroke-width:2.2;pointer-events:none}
+.jp-pt.on .jp-dot{fill:#b4532f}
+.jp-pt:focus{outline:none}
+.jp-pt:focus .jp-dot{stroke:#54265e;stroke-width:3}
+.jp-active{fill:#7b4b78;stroke:#fff;stroke-width:2.4;pointer-events:none}
+.jp-active-label{fill:#5a2e58;font-size:13px;font-weight:700;font-family:inherit;pointer-events:none}
+.jp-slider-label{display:flex;align-items:center;gap:10px;margin:6px 2px 4px;font-weight:600;color:var(--ink);font-size:14px}
+.jp-slider-label input[type=range]{flex:1;height:28px;accent-color:#7b4b78;cursor:pointer}
+.jp-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.jp-chip{cursor:pointer}
+.jp-chip.on{background:#7b4b78;color:#fff;border-color:#7b4b78}
+.jp-read{background:#fff8ea;border:1px solid #e6d3ae;border-radius:12px;padding:10px 12px;margin-top:4px}
+.jp-read-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-end}
+.jp-year{font-size:22px;font-weight:700;color:#5a2e58;line-height:1.1}
+.jp-kind{font-size:12px;color:var(--muted);margin-top:2px}
+.jp-pop{text-align:right}
+.jp-pop b{display:block;font-size:28px;line-height:1;color:#b4532f}
+.jp-pop span{font-size:12px;color:var(--muted)}
+.jp-meta{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px;font-size:14px}
+.jp-stat b{color:var(--ink)}
+.jp-change{color:#6b3a22}
+.jp-peak{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.jp-note{margin:6px 0 0;font-size:14px}
+.jp-src{margin:8px 0 0}
+.st-card[data-lang="cs"] .jp-wrap{background:#f4faf8;border-color:#c9dfda}
+.st-card[data-lang="cs"] .jp-read{background:#f7fbf9;border-color:#c9dfda}
+.st-card[data-lang="cs"] .jp-year{color:#1f524e}
+.st-card[data-lang="cs"] .jp-line{stroke:#2f6b66}
+.st-card[data-lang="cs"] .jp-dot{stroke:#2f6b66}
+.st-card[data-lang="cs"] .jp-pop b{color:#2f6b66}
+.st-card[data-lang="cs"] .jp-chip.on{background:#2f6b66;border-color:#2f6b66}
+@media (max-width:560px){
+  .jp-wrap{padding:10px 8px 8px}
+  .jp-year{font-size:20px}
+  .jp-pop b{font-size:24px}
+  .jp-slider-label input[type=range]{height:36px}
+}

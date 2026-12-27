@@ -81,6 +81,278 @@ function stSetLang(card, lang) {
   card.querySelectorAll('[data-st-all]').forEach(x => x.classList.toggle('on', x.dataset.stAll === (cs ? 'cs' : 'en')));
 }
 
+/* ---------- Jemníky population timeline (Fun Facts village history) ----------
+   Census figures verified against ČSÚ:
+   1869–2011 inhabitants and houses: ČSÚ open data “Obyvatelstvo a domy v obcích podle výsledků sčítání 1869–2011”
+     (obec 532428). 2011 in that series is permanent or long-term residence (262); the chart uses the 2011 census
+     usual-residence count of 278 from SLDB 2011 basic results, matching the published census table.
+   2021: ČSÚ SLDB 2021, usual residence, 281.
+   1 Jan 2026: ČSÚ, population balance of Central Bohemian municipalities for 2025, 298 at 31 Dec 2025.
+   House counts are shown only where the census house count is verified (1869–2011). */
+const JEM_POP = [
+  { y: 1869, p: 312, h: 33 },
+  { y: 1880, p: 434, h: 39 },
+  { y: 1890, p: 458, h: 39 },
+  { y: 1900, p: 414, h: 44 },
+  { y: 1910, p: 456, h: 45 },
+  { y: 1921, p: 429, h: 59 },
+  { y: 1930, p: 422, h: 82 },
+  { y: 1950, p: 368, h: 94 },
+  { y: 1961, p: 375, h: 92 },
+  { y: 1970, p: 321, h: 88 },
+  { y: 1980, p: 283, h: 85 },
+  { y: 1991, p: 217, h: 91 },
+  { y: 2001, p: 194, h: 95 },
+  { y: 2011, p: 278, h: 104, usual: true },
+  { y: 2021, p: 281, usual: true },
+  { y: 2026, p: 298, balance: true }
+];
+const JEM_POP_PEAK = 458;
+const JEM_POP_MARKS = [
+  { y: 1869, en: '1869 · first census', cs: '1869 · první sčítání' },
+  { y: 1890, en: '1890 · peak', cs: '1890 · vrchol' },
+  { y: 1950, en: '1950 · after the war', cs: '1950 · po válce' },
+  { y: 2001, en: '2001 · lowest census', cs: '2001 · nejnižší sčítání' },
+  { y: 2026, en: '2026 · latest', cs: '2026 · nejnovější' }
+];
+
+function jemPopNote(d, i) {
+  const notes = {
+    1869: {
+      en: 'The first modern census counted 312 people in 33 houses. Earlier, in 1785, the village had just 18 houses.',
+      cs: 'První moderní sčítání napočítalo 312 obyvatel ve 33 domech. Ještě roku 1785 měly Jemníky jen 18 obytných domů.'
+    },
+    1880: {
+      en: 'The village had grown quickly since 1869, in the years when coal mining and the railway were changing Jemníky from a farming village into a miners’ village.',
+      cs: 'Od roku 1869 obec rychle rostla, v době, kdy dolování uhlí a železnice měnily zemědělské Jemníky v hornickou ves.'
+    },
+    1890: {
+      en: 'Peak census population: 458 inhabitants. The village chronicle separately records 39 houses and 437 people in 1887.',
+      cs: 'Nejvyšší počet obyvatel při sčítání: 458. Obecní kronika zvlášť uvádí, že roku 1887 měla obec 39 domů a 437 obyvatel.'
+    },
+    1900: {
+      en: 'The count fell to 414. The deep Humboldt shaft, sunk after 1872, had closed in 1898.',
+      cs: 'Počet klesl na 414. Hlubinný důl Humboldt, hloubený po roce 1872, byl uzavřen roku 1898.'
+    },
+    1910: {
+      en: '458 was the peak in 1890; in 1910 the census still counted 456 people, close to that high point.',
+      cs: 'Vrcholem bylo 458 obyvatel v roce 1890; roku 1910 sčítání stále napočítalo 456 lidí, tedy blízko tohoto maxima.'
+    },
+    1921: {
+      en: 'The first Czechoslovak census counted 429 inhabitants and 59 houses.',
+      cs: 'První československé sčítání napočítalo 429 obyvatel a 59 domů.'
+    },
+    1930: {
+      en: '422 inhabitants and 82 houses. By 1939 the village history records 90 houses.',
+      cs: '422 obyvatel a 82 domů. Roku 1939 už historie obce uvádí 90 domů.'
+    },
+    1950: {
+      en: 'The first post-war census counted 368 people, down from 422 in 1930.',
+      cs: 'První poválečné sčítání napočítalo 368 obyvatel, méně než 422 v roce 1930.'
+    },
+    1961: {
+      en: 'A small rise to 375 people, with 92 houses.',
+      cs: 'Mírný nárůst na 375 obyvatel a 92 domů.'
+    },
+    1970: {
+      en: 'The population fell to 321. The last train through the Jemníky halt ran around 1981.',
+      cs: 'Počet obyvatel klesl na 321. Poslední vlak zastávkou Jemníky projel kolem roku 1981.'
+    },
+    1980: {
+      en: '283 inhabitants and 85 houses, continuing the decline from the post-war decades.',
+      cs: '283 obyvatel a 85 domů; pokles z poválečných desetiletí pokračoval.'
+    },
+    1991: {
+      en: '217 inhabitants. Since 1990 the village has stayed independent.',
+      cs: '217 obyvatel. Od roku 1990 zůstala obec samostatná.'
+    },
+    2001: {
+      en: 'Lowest census count: 194 inhabitants. The year before, in 2000, house no. 101 was built (reported by Keith).',
+      cs: 'Nejnižší počet při sčítání: 194 obyvatel. Rok předtím, v roce 2000, byl postaven dům č. p. 101 (podle Keitha).'
+    },
+    2011: {
+      en: 'The population had recovered to 278 usual residents, with 104 houses. Meetings of natives have been held since 2002.',
+      cs: 'Počet obyvatel se zotavil na 278 obvykle bydlících, ve 104 domech. Od roku 2002 se konají setkání rodáků.'
+    },
+    2021: {
+      en: 'The 2021 census counted 281 usual residents.',
+      cs: 'Sčítání roku 2021 napočítalo 281 obvykle bydlících obyvatel.'
+    },
+    2026: {
+      en: 'Latest official figure: 298 inhabitants at 1 January 2026 (ČSÚ balance at 31 December 2025). This is not a census.',
+      cs: 'Nejnovější oficiální údaj: 298 obyvatel k 1. lednu 2026 (bilance ČSÚ k 31. prosinci 2025). Nejde o sčítání lidu.'
+    }
+  };
+  return notes[d.y] || { en: '', cs: '' };
+}
+
+function jemPopFmt(n, cs) {
+  return cs ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') : String(n);
+}
+function jemPopSigned(n) {
+  if (n > 0) return '+' + n;
+  if (n < 0) return '−' + Math.abs(n);
+  return '0';
+}
+
+function jemPopChartSvg(uid) {
+  const W = 640, H = 292;
+  const L = 46, R = 18, T = 28, B = 42;
+  const y0 = 1869, y1 = 2026, pMax = 500;
+  const X = y => L + (y - y0) / (y1 - y0) * (W - L - R);
+  const Y = p => T + (1 - p / pMax) * (H - T - B);
+  const pts = JEM_POP.map(d => [X(d.y), Y(d.p)]);
+  const line = pts.map((pt, i) => (i ? 'L' : 'M') + pt[0].toFixed(1) + ' ' + pt[1].toFixed(1)).join(' ');
+  const area = line + ' L' + pts[pts.length - 1][0].toFixed(1) + ' ' + Y(0).toFixed(1) + ' L' + pts[0][0].toFixed(1) + ' ' + Y(0).toFixed(1) + ' Z';
+  let grid = '';
+  for (const v of [0, 100, 200, 300, 400, 500]) {
+    const yy = Y(v).toFixed(1);
+    grid += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" class="jp-grid"/>' +
+      '<text x="' + (L - 6) + '" y="' + yy + '" class="jp-ylab" text-anchor="end" dominant-baseline="middle">' + v + '</text>';
+  }
+  let xlab = '';
+  for (const y of [1869, 1910, 1950, 1991, 2026]) {
+    xlab += '<text x="' + X(y).toFixed(1) + '" y="' + (H - 16) + '" class="jp-xlab" text-anchor="middle">' + y + '</text>';
+  }
+  const dots = JEM_POP.map((d, i) => {
+    const cx = X(d.y).toFixed(1), cy = Y(d.p).toFixed(1);
+    return '<g class="jp-pt" data-jem-pop-i="' + i + '" tabindex="0" role="button" aria-label="' + d.y + ': ' + d.p + '">' +
+      '<circle class="jp-hit" cx="' + cx + '" cy="' + cy + '" r="14"/>' +
+      '<circle class="jp-dot" cx="' + cx + '" cy="' + cy + '" r="4.5"/>' +
+      '</g>';
+  }).join('');
+  const last = JEM_POP.length - 1;
+  return '<svg class="jp-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Jemníky population, 1869 to 2026">' +
+    '<defs><linearGradient id="' + uid + '-fill" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" stop-color="#b4532f" stop-opacity=".38"/><stop offset="1" stop-color="#b4532f" stop-opacity=".04"/></linearGradient></defs>' +
+    grid + xlab +
+    '<path class="jp-area" d="' + area + '" fill="url(#' + uid + '-fill)"/>' +
+    '<path class="jp-line" d="' + line + '"/>' +
+    '<line class="jp-guide" data-jp-guide x1="0" x2="0" y1="' + T + '" y2="' + Y(0).toFixed(1) + '"/>' +
+    dots +
+    '<circle class="jp-active" data-jp-active cx="' + X(JEM_POP[last].y).toFixed(1) + '" cy="' + Y(JEM_POP[last].p).toFixed(1) + '" r="7.5"/>' +
+    '<text class="jp-active-label" data-jp-active-label text-anchor="middle"></text>' +
+    '</svg>';
+}
+
+function jemPopSide(i, cs) {
+  const d = JEM_POP[i];
+  const prev = i > 0 ? JEM_POP[i - 1] : null;
+  const note = jemPopNote(d, i);
+  const year = d.balance ? (cs ? '1. ledna 2026' : '1 January 2026') : String(d.y);
+  const kind = d.balance ? (cs ? 'Bilance obyvatelstva' : 'Population balance') : (d.usual ? (cs ? 'Sčítání · obvyklý pobyt' : 'Census · usual residence') : (cs ? 'Sčítání lidu' : 'Census'));
+  const houses = d.h != null ? '<span class="jp-stat"><b>' + d.h + '</b> ' + (cs ? 'domů' : 'houses') + '</span>' : '';
+  let change;
+  if (prev) {
+    const diff = d.p - prev.p;
+    const pct = Math.round(diff / prev.p * 1000) / 10;
+    const pctTxt = (pct > 0 ? '+' : pct < 0 ? '−' : '') + Math.abs(pct).toFixed(1).replace('.', cs ? ',' : '.');
+    const pctFull = pctTxt + '%';
+    change = '<span class="jp-change">' + jemPopSigned(diff) + ' (' + pctFull + ') ' + (cs ? 'oproti roku ' + prev.y : 'since ' + prev.y) + '</span>';
+  } else {
+    change = '<span class="jp-change">' + (cs ? 'První sčítání v této řadě' : 'First census in this series') + '</span>';
+  }
+  const peakDiff = d.p - JEM_POP_PEAK;
+  const peak = d.p === JEM_POP_PEAK
+    ? (cs ? 'Vrchol této řady' : 'Peak of the series')
+    : jemPopSigned(peakDiff) + (cs ? ' oproti vrcholu 458 v roce 1890' : ' compared with the 1890 peak of 458');
+  return '<div class="jp-read-top"><div><div class="jp-year">' + year + '</div><div class="jp-kind">' + kind + '</div></div>' +
+    '<div class="jp-pop"><b>' + jemPopFmt(d.p, cs) + '</b><span>' + (cs ? 'obyvatel' : 'inhabitants') + '</span></div></div>' +
+    '<div class="jp-meta">' + houses + change + '</div><p class="jp-peak">' + peak + '</p><p class="jp-note">' + (cs ? note.cs : note.en) + '</p>';
+}
+
+function jemPopWidgetHtml(id) {
+  const uid = id + '-pop';
+  const last = JEM_POP.length - 1;
+  const chips = JEM_POP_MARKS.map(m => {
+    const i = JEM_POP.findIndex(d => d.y === m.y);
+    return '<button type="button" class="chip jp-chip" data-jem-pop-i="' + i + '">' +
+      '<span class="st-en">' + m.en + '</span><span class="st-cs" hidden>' + m.cs + '</span></button>';
+  }).join('');
+  return '<div class="jp-wrap" id="' + uid + '" data-jem-pop data-jp-i="' + last + '">' +
+    '<h4 class="jp-title"><span class="st-en">Population of Jemníky, 1869–2026</span><span class="st-cs" hidden>Počet obyvatel Jemníků, 1869–2026</span></h4>' +
+    '<p class="jp-lead"><span class="st-en">Drag the slider, or tap a point or a milestone, to see how many people lived in the village.</span>' +
+    '<span class="st-cs" hidden>Posuňte jezdec nebo klepněte na bod či milník a uvidíte, kolik lidí v obci žilo.</span></p>' +
+    '<div class="jp-chart">' + jemPopChartSvg(uid) + '</div>' +
+    '<label class="jp-slider-label"><span class="st-en">Year</span><span class="st-cs" hidden>Rok</span>' +
+    '<input type="range" min="0" max="' + last + '" step="1" value="' + last + '" data-jem-pop-range aria-label="Year / Rok"></label>' +
+    '<div class="jp-chips">' + chips + '</div>' +
+    '<div class="jp-read" data-jp-read aria-live="polite"></div>' +
+    '<p class="st-credit jp-src"><span class="st-en">Sources: Czech Statistical Office, <i>Population and houses in municipalities by census results, 1869–2011</i> (Jemníky, code 532428), for the censuses of 1869–2001 and the house counts through 2011; Czech Statistical Office, 2011 census basic results, usual residence, 278 inhabitants; Czech Statistical Office, 2021 census open data, usual residence, 281 inhabitants; Czech Statistical Office, population of municipalities in the Central Bohemian Region, 298 inhabitants at 31 December 2025 (1 January 2026). The 1785, 1887 and 1939 house and population notes are from the village chronicles, already cited in this history. House counts are census counts of houses.</span>' +
+    '<span class="st-cs" hidden>Zdroje: Český statistický úřad, <i>Obyvatelstvo a domy v obcích podle výsledků sčítání 1869–2011</i> (Jemníky, kód 532428), pro sčítání 1869–2001 a počty domů do roku 2011; Český statistický úřad, základní výsledky SLDB 2011, obvyklý pobyt, 278 obyvatel; Český statistický úřad, otevřená data SLDB 2021, obvyklý pobyt, 281 obyvatel; Český statistický úřad, počet obyvatel v obcích Středočeského kraje, 298 obyvatel k 31. 12. 2025 (1. 1. 2026). Údaje o domech a obyvatelích z let 1785, 1887 a 1939 pocházejí z obecních kronik a jsou v této historii už uvedeny. Počty domů jsou počty domů ze sčítání.</span></p>' +
+    '</div>';
+}
+
+function jemPopPaintReadout(box) {
+  const read = box.querySelector('[data-jp-read]');
+  if (!read) return;
+  const i = +box.dataset.jpI || 0;
+  const card = box.closest('.st-card');
+  const cs = !!(card && card.dataset.lang === 'cs');
+  read.innerHTML = '<div class="st-en" lang="en"' + (cs ? ' hidden' : '') + '>' + jemPopSide(i, false) + '</div>' +
+    '<div class="st-cs" lang="cs"' + (cs ? '' : ' hidden') + '>' + jemPopSide(i, true) + '</div>';
+}
+
+function jemPopSelect(box, i) {
+  if (!box) return;
+  i = Math.max(0, Math.min(JEM_POP.length - 1, i | 0));
+  box.dataset.jpI = String(i);
+  const d = JEM_POP[i];
+  const range = box.querySelector('[data-jem-pop-range]');
+  if (range && +range.value !== i) range.value = String(i);
+  const svg = box.querySelector('.jp-svg');
+  if (svg) {
+    const W = 640, H = 292, L = 46, R = 18, T = 28, B = 42;
+    const X = y => L + (y - 1869) / (2026 - 1869) * (W - L - R);
+    const Y = p => T + (1 - p / 500) * (H - T - B);
+    const cx = X(d.y), cy = Y(d.p);
+    const guide = svg.querySelector('[data-jp-guide]');
+    const active = svg.querySelector('[data-jp-active]');
+    const lab = svg.querySelector('[data-jp-active-label]');
+    if (guide) { guide.setAttribute('x1', cx.toFixed(1)); guide.setAttribute('x2', cx.toFixed(1)); }
+    if (active) { active.setAttribute('cx', cx.toFixed(1)); active.setAttribute('cy', cy.toFixed(1)); }
+    if (lab) {
+      lab.setAttribute('x', cx.toFixed(1));
+      lab.setAttribute('y', Math.max(16, cy - 12).toFixed(1));
+      lab.textContent = String(d.p);
+    }
+    svg.querySelectorAll('.jp-pt').forEach(g => g.classList.toggle('on', +g.dataset.jemPopI === i));
+  }
+  box.querySelectorAll('.jp-chip').forEach(ch => ch.classList.toggle('on', +ch.dataset.jemPopI === i));
+  jemPopPaintReadout(box);
+}
+
+function jemPopInitAll() {
+  document.querySelectorAll('[data-jem-pop]').forEach(box => jemPopSelect(box, +(box.dataset.jpI || (JEM_POP.length - 1))));
+}
+
+document.addEventListener('input', e => {
+  const range = e.target.closest && e.target.closest('[data-jem-pop-range]');
+  if (!range) return;
+  jemPopSelect(range.closest('[data-jem-pop]'), +range.value);
+});
+document.addEventListener('click', e => {
+  const pt = e.target.closest && e.target.closest('[data-jem-pop-i]');
+  if (!pt) return;
+  jemPopSelect(pt.closest('[data-jem-pop]'), +pt.dataset.jemPopI);
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const pt = e.target.closest && e.target.closest('.jp-pt');
+  if (!pt) return;
+  e.preventDefault();
+  jemPopSelect(pt.closest('[data-jem-pop]'), +pt.dataset.jemPopI);
+});
+
+(function jemPopHookLang() {
+  if (typeof stSetLang !== 'function') return;
+  const orig = stSetLang;
+  stSetLang = function (card, lang) {
+    orig.apply(this, arguments);
+    if (card) card.querySelectorAll('[data-jem-pop]').forEach(box => jemPopPaintReadout(box));
+  };
+})();
+
 function stJemHistoryHtml(id) {
   const body = lang => ST_JEM_SECTIONS.map(s => {
     let text = lang === 'cs' ? s.cs : s.en;
@@ -94,12 +366,16 @@ function stJemHistoryHtml(id) {
     [stPerson('P216', 'Václav Landa'), stPerson('P217', 'Dorota Kalinová'), stPerson('P332', 'Josef Landa'), stPerson('P334', 'Jiří Landa'), stPerson('P146', 'Josef Richter'), stPerson('P075', 'Keith Dudman')].filter(Boolean).join(' · ') +
     ' · <button type="button" class="plink" data-jem-house="39">č.p. 39</button> · <button type="button" class="plink" data-jem-house="7">č.p. 7</button></p>';
   const gallery = '<div class="st-gallery">' + ST_JEM_PHOTOS.map((ph, i) => stPhotoFigure(ph, 'media/villages/jemniky/', ST_CREDIT_JEM, 'jem', i)).join('') + '</div>';
-  return stCard({
+  const card = stCard({
     id, big: '1228', tagEn: 'Village history · Jemníky', tagCs: 'Historie obce · Jemníky',
     titleEn: 'Jemníky: village history and old photographs', titleCs: 'Jemníky: historie obce a staré fotografie',
     en: body('en') + links + '<h4>Old photographs of Jemníky</h4>' + gallery + '<p class="st-credit">' + ST_CREDIT_JEM.en + ' History from the village chronicles and almanacs.</p>',
     cs: body('cs') + links + '<h4>Staré fotografie Jemníků</h4>' + gallery + '<p class="st-credit">' + ST_CREDIT_JEM.cs + ' Historie podle obecních kronik a almanachů.</p>'
   });
+  const marker = '<div class="st-body st-en"';
+  const at = card.indexOf(marker);
+  if (at < 0) return card;
+  return card.slice(0, at) + jemPopWidgetHtml(id) + card.slice(at);
 }
 
 /* ---------- Ancestral villages ---------- */
@@ -497,6 +773,7 @@ function stGoVillageOnMap() { /* reserved */ }
     document.querySelectorAll('#cz-facts-sec .cz-fact').forEach((c, i) => { c.id = 'cz-fact-' + i; });
     const old = document.getElementById('village-stories'); if (old) old.remove();
     el.insertAdjacentHTML('beforeend', stFactsHtml());
+    if (typeof jemPopInitAll === 'function') jemPopInitAll();
   };
 })();
 (function stHookJem() {
@@ -512,6 +789,7 @@ function stGoVillageOnMap() { /* reserved */ }
       '<p class="st-more"><button type="button" class="chip" data-st-jump="ancestral-villages">' + (lang === 'cs' ? 'Další rodové české obce →' : 'More ancestral Czech villages →') + '</button></p></section>');
     const card = document.getElementById('jemniky-history-map');
     if (card && lang === 'cs') stSetLang(card, 'cs');
+    if (typeof jemPopInitAll === 'function') jemPopInitAll();
   };
 })();
 (function stHookProfile() {
