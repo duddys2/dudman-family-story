@@ -42,7 +42,8 @@ $('#zpct').onclick = () => tpz.zoomBy(1 / tpz.s.k);
 $('#treebox').addEventListener('dblclick', e => { const c = e.target.closest('.card'); if (c) { e.preventDefault(); zoomHere(c.dataset.pid, { closeDrawer: true }); } });
 const BRANCH_JUMPS = {
   dudman:   () => jumpToBranch('dudman', () => findP('Keith', 'Dudman'), { keithView: true }),
-  franklin: () => jumpToBranch('franklin', () => P.get('P040') || P.get('P039')),
+  // Fit the whole (small) Franklin branch so Michael & Joan and Sue, Philip and Chris are all on screen, also on phones.
+  franklin: () => jumpToBranch('franklin'),
   baker:    () => jumpToBranch('baker', () => P.get('P297') || P.get('P295') || P.get('P304')),
   gilbert:  () => jumpToBranch('gilbert', () => findP('Cyril', 'Gilbert')),
   richter:  () => jumpToBranch('richter', () => findP('Milan', 'Richter')),
