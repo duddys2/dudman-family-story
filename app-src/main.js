@@ -40,28 +40,86 @@ $('#zout').onclick = () => tpz.zoomBy(1 / 1.35);
 $('#zfit').onclick = () => { clearHighlight(); showAll(500); };
 $('#zpct').onclick = () => tpz.zoomBy(1 / tpz.s.k);
 $('#treebox').addEventListener('dblclick', e => { const c = e.target.closest('.card'); if (c) { e.preventDefault(); zoomHere(c.dataset.pid, { closeDrawer: true }); } });
+const BRANCH_JUMPS = {
+  dudman:   () => jumpToBranch('dudman', () => findP('Keith', 'Dudman'), { keithView: true }),
+  baker:    () => jumpToBranch('baker', () => P.get('P297') || P.get('P295') || P.get('P304')),
+  gilbert:  () => jumpToBranch('gilbert', () => findP('Cyril', 'Gilbert')),
+  richter:  () => jumpToBranch('richter', () => findP('Milan', 'Richter')),
+  fink:     () => jumpToBranch('fink', () => P.get('P339') || P.get('P087')),
+  tims:     () => jumpToBranch('tims', () => findP('Terry', 'Tims')),
+  moriarty: () => jumpToBranch('moriarty', () => findP('Christine', 'Moriarty')),
+  other:    () => jumpToBranch('other')
+};
+function syncBranchChips() {
+  const cz = typeof ftIsCz === 'function' && ftIsCz();
+  const statesEn = ['Visible — click to fade', 'Faded — click to hide', 'Hidden — click to show'];
+  const statesCz = ['Viditelná — kliknutím zeslabíte', 'Zeslabená — kliknutím skryjete', 'Skrytá — kliknutím zobrazíte'];
+  const present = new Set(cardsAll.map(c => c.tree));
+  $$('#jump .br-chip').forEach(el => {
+    const k = el.dataset.branch;
+    const st = typeof getBranchState === 'function' ? getBranchState(k) : 0;
+    el.hidden = !present.has(k);
+    el.dataset.state = String(st);
+    el.classList.toggle('is-faded', st === 1);
+    el.classList.toggle('is-hidden', st === 2);
+    const tip = (cz ? statesCz : statesEn)[st] || '';
+    const mainBtn = el.querySelector('.br-tog');
+    if (mainBtn) {
+      mainBtn.title = tip;
+      mainBtn.setAttribute('aria-label', (TREES[k] ? TREES[k].short : k) + ': ' + tip);
+    }
+  });
+  const rst = $('#br-reset');
+  if (rst) rst.hidden = !(typeof anyBranchFiltered === 'function' && anyBranchFiltered());
+}
 (function jumpChips() {
-  const chips = [
-    ['Keith\u2019s family', () => jumpToBranch('dudman', () => findP('Keith', 'Dudman'), { keithView: true }), '#b4532f'],
-    ['David & Ellen (oldest)', () => jumpToBranch('dudman', () => findP('David', 'Dudman')), '#b4532f'],
-    ['Gilbert & Watson', () => jumpToBranch('gilbert', () => findP('Cyril', 'Gilbert')), '#2f6b66'],
-    ['Richter family', () => jumpToBranch('richter', () => findP('Milan', 'Richter')), '#7b4b78'],
-    ['Tims family', () => jumpToBranch('tims', () => findP('Terry', 'Tims')), '#b8862b'],
-    ['Moriarty & Gladwin', () => jumpToBranch('moriarty', () => findP('Christine', 'Moriarty')), '#5c6f8f']
-  ];
   const j = $('#jump');
   const seg = document.createElement('div'); seg.className = 'seg'; seg.id = 'orient'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Tree direction');
   seg.innerHTML = '<button data-o="v" title="Generations run top to bottom">Vertical</button><button data-o="h" title="Generations run left to right">Horizontal</button>';
   seg.addEventListener('click', e => { const b = e.target.closest('button[data-o]'); if (b) setOrient(b.dataset.o); });
   j.appendChild(seg); setOrient(ORIENT, { force: true });
-  chips.forEach(([t, fn, c]) => { const b = document.createElement('button'); b.className = 'chip'; b.innerHTML = `<i style="background:${c}"></i>${esc(t)}`; b.onclick = fn; j.appendChild(b); });
+
+  BRANCH_ORDER.forEach(k => {
+    const t = TREES[k];
+    if (!t) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'chip br-chip br-' + k;
+    wrap.dataset.branch = k;
+    wrap.dataset.state = '0';
+    wrap.style.setProperty('--br-c', t.color);
+    wrap.innerHTML =
+      '<button type="button" class="br-tog"><i style="background:' + t.color + '"></i><span>' + esc(t.short) + '</span></button>' +
+      '<button type="button" class="br-go" title="Jump to branch" aria-label="Jump to branch">↗</button>';
+    wrap.querySelector('.br-tog').addEventListener('click', () => cycleBranchState(k));
+    wrap.querySelector('.br-go').addEventListener('click', e => {
+      e.stopPropagation();
+      if (BRANCH_JUMPS[k]) BRANCH_JUMPS[k]();
+    });
+    j.appendChild(wrap);
+  });
+
+  const rst = document.createElement('button');
+  rst.type = 'button'; rst.id = 'br-reset'; rst.className = 'chip br-reset'; rst.hidden = true;
+  rst.textContent = 'Show all';
+  rst.addEventListener('click', resetAllBranches);
+  j.appendChild(rst);
+
   const lg = document.createElement('button'); lg.className = 'chip tog'; lg.textContent = 'Legend'; lg.onclick = () => { lg.classList.toggle('on'); $('#legend').classList.toggle('show', lg.classList.contains('on')); }; j.appendChild(lg);
   const l = document.createElement('button'); l.className = 'chip tog on'; l.textContent = 'Links between branches'; l.onclick = () => { l.classList.toggle('on'); $('#treebox').classList.toggle('hide-links', !l.classList.contains('on')); }; j.appendChild(l);
+
+  const hint = document.createElement('div');
+  hint.id = 'br-hint'; hint.className = 'br-hint';
+  hint.textContent = 'Click a branch: visible → faded → hidden';
+  j.appendChild(hint);
+
+  syncBranchChips();
 })();
 $('#treebox').addEventListener('click', e => { if (!e.target.closest('.card,.pill') && !tpz.wasDrag() && window.innerWidth <= 700) closeProfile(); });
 
 initLightbox(); buildRelate(); buildTimeline(); buildFacts(); buildScans(); buildQuestions(); buildAlanQuestions(); buildRecords(); buildAbout();
 sfInit();
+if (typeof refreshTreePortraits === 'function') refreshTreePortraits();
+if (EDIT.on && typeof phLoadTreePortraits === 'function') phLoadTreePortraits();
 const doFit = () => { if (window.innerWidth <= 700) focusPerson(KEITH_ID, 0); else showKeithFamily(0); };
 requestAnimationFrame(() => { doFit(); });
 setTimeout(() => { const h = $('#hint'); if (h) h.remove(); }, 9000);
@@ -73,4 +131,4 @@ window.addEventListener('resize', () => { if (!selPid) doFit(); });
   if (tab) switchTab(tab);
   else if (pid && P.get(pid)) setTimeout(() => goPerson(pid), 350);
 })();
-window.__app = { sfSet, SF, SF_ORIGINAL, edgesAll, pillsAll, tpz, cardsAll, instances, relate, P, FM, openProfile, switchTab, D, showAll, focusPerson, zoomHere, setOrient, get orient() { return ORIENT; } };
+window.__app = { sfSet, SF, SF_ORIGINAL, edgesAll, pillsAll, tpz, cardsAll, instances, relate, P, FM, openProfile, switchTab, D, showAll, focusPerson, zoomHere, setOrient, BRANCH_STATE, setBranchState, cycleBranchState, resetAllBranches, TREE_PORTRAITS, get orient() { return ORIENT; } };

@@ -10,18 +10,23 @@ let SW = CW, SPG = 46, SIBG = 24, FAMG = 54, TREEGAP = 170; // SW = how much roo
 function applyMetrics() { if (isH()) { SW = 112; SPG = 10; SIBG = 6; FAMG = 26; TREEGAP = 90; } else { SW = CW; SPG = 46; SIBG = 24; FAMG = 54; TREEGAP = 170; } }
 applyMetrics();
 const TREES = {
-  dudman:   { label: 'Dudman family (Keith\u2019s father\u2019s side)', color: '#b4532f' },
-  gilbert:  { label: 'Gilbert & Watson (Keith\u2019s mother\u2019s side)', color: '#2f6b66' },
-  tims:     { label: 'Tims (Hilary\u2019s second husband\u2019s family)', color: '#b8862b' },
-  richter:  { label: 'Richter (Simona\u2019s side)', color: '#7b4b78' },
-  moriarty: { label: 'Moriarty & Gladwin (from Dad\u2019s extras sheet)', color: '#5c6f8f' },
-  other:    { label: 'Names with no clear link yet', color: '#8a8a80' }
+  dudman:   { label: 'Dudman family (Keith’s father’s side)', short: 'Dudman', color: '#b4532f' },
+  baker:    { label: 'Baker & Long (Elizabeth Baker’s Somerset family)', short: 'Baker & Long', color: '#4d7c59' },
+  gilbert:  { label: 'Gilbert & Watson (Keith’s mother’s side)', short: 'Gilbert & Watson', color: '#2f6b66' },
+  tims:     { label: 'Tims (Hilary’s second husband’s family)', short: 'Tims', color: '#b8862b' },
+  richter:  { label: 'Richter (Simona’s side)', short: 'Richter', color: '#7b4b78' },
+  fink:     { label: 'Fink (Lenka Richterová’s family)', short: 'Fink', color: '#9e5063' },
+  moriarty: { label: 'Moriarty & Gladwin (from Dad’s extras sheet)', short: 'Moriarty & Gladwin', color: '#5c6f8f' },
+  other:    { label: 'Names with no clear link yet', short: 'Unlinked', color: '#7a786e' }
 };
+const BRANCH_ORDER = ['dudman', 'baker', 'gilbert', 'richter', 'fink', 'tims', 'moriarty', 'other'];
+// Branch visibility filter: 0 = visible (default), 1 = faded, 2 = hidden
+const BRANCH_STATE = {};
 // Gilbert & Watson branch: once Dad's scan 5 (the Gilbert-Watson chart) is merged, the branch is drawn from its four oldest couples
 // (ids are fixed, so renaming anyone never breaks the layout); before that, from Cyril as before.
 const G5_ROOTS = [['P107', 6], ['P111', 6], ['P113', 5], ['P118', 6]];
 const gilbertRoots = G5_ROOTS.every(([id]) => P.has(id)) ? G5_ROOTS.map(([id, row]) => ({ tree: 'gilbert', pid: id, row })) : [{ tree: 'gilbert', pid: findP('Cyril', 'Gilbert').id, row: 8 }];
-const R_ROOTS = [['P216', 0], ['P168', 3], ['P250', 3], ['P183', 4], ['P181', 4], ['P185', 4], ['P155', 4], ['P191', 4], ['P193', 4], ['P162', 4], ['P195', 4], ['P197', 4], ['P223', 4], ['P225', 4]];
+const R_ROOTS = [['P216', 0], ['P168', 3], ['P250', 3], ['P183', 4], ['P181', 4], ['P185', 4], ['P155', 4], ['P191', 4], ['P193', 4], ['P162', 4], ['P195', 4], ['P197', 4], [P.has('P342') ? 'P342' : 'P223', P.has('P342') ? 3 : 4], ['P225', 4]];
 const richterRoots = R_ROOTS.every(([id]) => P.has(id)) ? R_ROOTS.map(([id, row]) => ({ tree: 'richter', pid: id, row })) : [{ tree: 'richter', pid: findP('Milan', 'Richter').id, row: 9 }];
 const ROOTS = [
   ...[
@@ -30,14 +35,21 @@ const ROOTS = [
     ['dudman', 'P272', 4], // George Moody ???
     ['dudman', 'P273', 4], // Henry England ???
     ['dudman', 'P278', 4], // Charles Moody
-    ['dudman', 'P295', 6], // George Baker ???
-    ['dudman', 'P292', 6], // Evan Long ???
+    ['dudman', 'P318', 5], // Eliza Dudman of Brighton ???
+    ['baker', 'P295', 6],  // George Baker ???
+    ['baker', 'P292', 6],  // Evan Long ???
+    ['baker', 'P326', 5],  // Alfred Long ???
     ['gilbert', 'P307', 7], // Harry John Nash ???
     ['richter', 'P311', 0], // Jakub Šíma
     ['richter', 'P313', 4], // Josef Suntych
     ['richter', 'P315', 3], // František Wagenknecht
-    ['dudman', 'P318', 5], // Eliza Dudman of Brighton ???
-    ['dudman', 'P326', 5] // Alfred Long ???
+    ['richter', 'P345', 3], // Jan Podzimek -> Anna Podzimková
+    ['richter', 'P347', 4], // František Opplt -> Karel Oplt
+    ['richter', 'P213', 6], // Antonín Důras -> m. Kateřina Landová
+    ['richter', 'P332', 8], // Josef "Pepa" Landa (Jemníky)
+    ['fink', 'P339', 9],    // Miroslav Fink -> Lenka & Alena Finková
+    ['fink', 'P348', 9],    // Petr Karfík -> m. Alena Karfíková
+    ['moriarty', 'P130', 10] // Lisa Moriarty -> Ryan Cox
   ].filter(([, pid]) => P.has(pid)).map(([tree, pid, row]) => ({ tree, pid, row })),
   ...(P.has('P264') ? [] : [{ tree: 'dudman', pid: findP('David', 'Dudman').id, row: 5 }]),
   ...gilbertRoots,
@@ -294,9 +306,236 @@ function S(tag, attrs, parent) {
   return e;
 }
 const world = $('#world'), svg = $('#treesvg');
+const svgDefs = S('defs', {}, svg);
+const cardPhotoClip = S('clipPath', { id: 'card-photo-clip' }, svgDefs);
+S('rect', { x: 13, y: 12, width: 42, height: 42, rx: 8 }, cardPhotoClip);
+const cardTextClip = S('clipPath', { id: 'card-text-clip-ph' }, svgDefs);
+S('rect', { x: 60, y: 2, width: CW - 76, height: CH - 4 }, cardTextClip);
 const gEdges = S('g', { id: 'edges' }, world), gLinks = S('g', { id: 'links' }, world), gBoxes = S('g', {}, world), gCards = S('g', { id: 'cards' }, world), gPills = S('g', {}, world);
 world.insertBefore(gBoxes, gEdges);
 const cardEls = [];
+
+/* ================= Portrait thumbnails & focus crop ================= */
+const TREE_PORTRAITS = {}; // pid -> { src, focus: { x, y, zoom }, caption, source }
+const PORTRAIT_DIMS = new Map(); // src -> { w, h }
+
+function normalizeFocus(f) {
+  if (!f || typeof f !== 'object') return { x: 50, y: 50, zoom: 1 };
+  const x = Math.max(0, Math.min(100, Number.isFinite(+f.x) ? +f.x : 50));
+  const y = Math.max(0, Math.min(100, Number.isFinite(+f.y) ? +f.y : 50));
+  const zoom = Math.max(1, Math.min(4, Number.isFinite(+f.zoom) ? +f.zoom : 1));
+  return { x, y, zoom };
+}
+
+function computeFocusRect(natW, natH, boxSize, focus) {
+  const f = normalizeFocus(focus);
+  const w0 = natW > 0 ? natW : 1, h0 = natH > 0 ? natH : 1;
+  let baseW, baseH;
+  if (w0 >= h0) { baseH = boxSize; baseW = boxSize * (w0 / h0); }
+  else { baseW = boxSize; baseH = boxSize * (h0 / w0); }
+  const iw = baseW * f.zoom, ih = baseH * f.zoom;
+  let left = boxSize / 2 - (f.x / 100) * iw;
+  let top = boxSize / 2 - (f.y / 100) * ih;
+  left = Math.max(boxSize - iw, Math.min(0, left));
+  top = Math.max(boxSize - ih, Math.min(0, top));
+  return { left, top, width: iw, height: ih };
+}
+
+function loadPortraitDims(src, cb) {
+  if (!src) return;
+  const cached = PORTRAIT_DIMS.get(src);
+  if (cached) { cb(cached.w, cached.h); return; }
+  const im = new Image();
+  im.onload = () => {
+    const dims = { w: im.naturalWidth || 1, h: im.naturalHeight || 1 };
+    PORTRAIT_DIMS.set(src, dims);
+    cb(dims.w, dims.h);
+  };
+  im.src = src;
+}
+
+function getPersonPortrait(pid) {
+  if (TREE_PORTRAITS[pid] && TREE_PORTRAITS[pid].src) return TREE_PORTRAITS[pid];
+  // Bundled family portraits (never parish register scans or church/place photos)
+  if ((pid === 'P304' || pid === 'P305') && typeof TWIN_PHOTO_SRC !== 'undefined' && typeof histAsset === 'function') {
+    return {
+      src: histAsset(TWIN_PHOTO_SRC),
+      focus: { x: 50, y: 36, zoom: 1.15 },
+      caption: (typeof ftIsCz === 'function' && ftIsCz() && typeof TWIN_PHOTO_CAP_CZ !== 'undefined') ? TWIN_PHOTO_CAP_CZ : (typeof TWIN_PHOTO_CAP_EN !== 'undefined' ? TWIN_PHOTO_CAP_EN : ''),
+      source: 'bundled'
+    };
+  }
+  const p = P.get(pid);
+  if (p && Array.isArray(p.historicalPhotos)) {
+    const port = p.historicalPhotos.find(ph => ph && ph.portrait && ph.src);
+    if (port) {
+      const src = typeof histAsset === 'function' ? histAsset(port.src) : port.src;
+      return { src, focus: normalizeFocus(port.focus), caption: port.caption || '', source: 'bundled' };
+    }
+  }
+  return null;
+}
+
+function applySvgPortraitCrop(imgEl, bx, by, size, src, focus) {
+  const dims = PORTRAIT_DIMS.get(src);
+  if (dims) {
+    const r = computeFocusRect(dims.w, dims.h, size, focus);
+    imgEl.setAttribute('x', (bx + r.left).toFixed(2));
+    imgEl.setAttribute('y', (by + r.top).toFixed(2));
+    imgEl.setAttribute('width', r.width.toFixed(2));
+    imgEl.setAttribute('height', r.height.toFixed(2));
+    imgEl.setAttribute('preserveAspectRatio', 'none');
+  } else {
+    imgEl.setAttribute('x', bx);
+    imgEl.setAttribute('y', by);
+    imgEl.setAttribute('width', size);
+    imgEl.setAttribute('height', size);
+    imgEl.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    loadPortraitDims(src, (w, h) => {
+      if (!imgEl.isConnected) return;
+      const r = computeFocusRect(w, h, size, focus);
+      imgEl.setAttribute('x', (bx + r.left).toFixed(2));
+      imgEl.setAttribute('y', (by + r.top).toFixed(2));
+      imgEl.setAttribute('width', r.width.toFixed(2));
+      imgEl.setAttribute('height', r.height.toFixed(2));
+      imgEl.setAttribute('preserveAspectRatio', 'none');
+    });
+  }
+}
+
+function applyCardPortrait(g, pid, treeColor) {
+  if (!g) return;
+  const old = g.querySelector('.card-photo-wrap');
+  if (old) old.remove();
+  const port = getPersonPortrait(pid);
+  const n1 = g.querySelector('.n1'), n2 = g.querySelector('.n2'), n3 = g.querySelector('.n3');
+  if (!port) {
+    g.classList.remove('has-photo');
+    if (n1) { n1.setAttribute('x', 17); n1.removeAttribute('clip-path'); }
+    if (n2) { n2.setAttribute('x', 17); n2.removeAttribute('clip-path'); }
+    if (n3) { n3.setAttribute('x', 17); n3.removeAttribute('clip-path'); }
+    return;
+  }
+  g.classList.add('has-photo');
+  if (n1) { n1.setAttribute('x', 61); n1.setAttribute('clip-path', 'url(#card-text-clip-ph)'); }
+  if (n2) { n2.setAttribute('x', 61); n2.setAttribute('clip-path', 'url(#card-text-clip-ph)'); }
+  if (n3) { n3.setAttribute('x', 61); n3.setAttribute('clip-path', 'url(#card-text-clip-ph)'); }
+  const pw = S('g', { class: 'card-photo-wrap' });
+  const clipG = S('g', { 'clip-path': 'url(#card-photo-clip)' }, pw);
+  S('rect', { x: 13, y: 12, width: 42, height: 42, rx: 8, fill: '#efe5d2' }, clipG);
+  const im = S('image', { class: 'card-photo-img', href: port.src }, clipG);
+  applySvgPortraitCrop(im, 13, 12, 42, port.src, port.focus);
+  S('rect', { class: 'card-photo-ring', x: 13, y: 12, width: 42, height: 42, rx: 8, fill: 'none', stroke: treeColor || '#cdb690', 'stroke-width': 1.4 }, pw);
+  const dot = g.querySelector('.cdot');
+  if (dot) g.insertBefore(pw, dot); else g.appendChild(pw);
+}
+
+function updateTreeCardPortrait(pid) {
+  (instances[pid] || []).forEach(c => {
+    if (c.el) applyCardPortrait(c.el, pid, (TREES[c.tree] || {}).color);
+  });
+}
+
+function refreshTreePortraits() {
+  cardsAll.forEach(c => {
+    if (c.el) applyCardPortrait(c.el, c.pid, (TREES[c.tree] || {}).color);
+  });
+}
+
+/* ================= Smooth hover-zoom portrait pop-out ================= */
+let hoverPopEl = null, hoverPopPid = null;
+function hidePortraitPop() {
+  hoverPopPid = null;
+  if (hoverPopEl) hoverPopEl.classList.remove('show');
+}
+function showPortraitPop(cardEl, pid) {
+  const port = getPersonPortrait(pid);
+  if (!port || !cardEl) { hidePortraitPop(); return; }
+  const treeKey = cardEl.getAttribute('data-tree') || 'other';
+  if ((BRANCH_STATE[treeKey] || 0) === 2) { hidePortraitPop(); return; }
+  const thumb = cardEl.querySelector('.card-photo-ring');
+  if (!thumb) { hidePortraitPop(); return; }
+  const box = $('#treebox');
+  if (!box) return;
+  if (!hoverPopEl) {
+    hoverPopEl = document.createElement('div');
+    hoverPopEl.id = 'card-photo-pop';
+    hoverPopEl.className = 'card-photo-pop';
+    hoverPopEl.innerHTML = '<div class="cpp-frame"><img alt=""></div><div class="cpp-name"></div>';
+    box.appendChild(hoverPopEl);
+  }
+  const br = box.getBoundingClientRect();
+  const tr = thumb.getBoundingClientRect();
+  const popSize = Math.round(Math.max(96, Math.min(144, Math.max(tr.width, tr.height) * 2.15)));
+  const cx = tr.left - br.left + tr.width / 2;
+  const cy = tr.top - br.top + tr.height / 2;
+  const left = Math.max(10, Math.min(br.width - popSize - 10, cx - popSize / 2));
+  const top = Math.max(10, Math.min(br.height - popSize - 34, cy - popSize / 2));
+  const t = TREES[treeKey] || { color: '#cdb690' };
+  hoverPopEl.style.left = left + 'px';
+  hoverPopEl.style.top = top + 'px';
+  hoverPopEl.style.setProperty('--cpp-size', popSize + 'px');
+  hoverPopEl.style.setProperty('--cpp-color', t.color);
+  const frame = hoverPopEl.querySelector('.cpp-frame');
+  const img = hoverPopEl.querySelector('img');
+  const nm = hoverPopEl.querySelector('.cpp-name');
+  const p = P.get(pid);
+  nm.textContent = p ? fullName(p) : '';
+  frame.style.width = popSize + 'px';
+  frame.style.height = popSize + 'px';
+  if (img.getAttribute('src') !== port.src) img.src = port.src;
+  const applyHtmlCrop = (w, h) => {
+    const r = computeFocusRect(w, h, popSize, port.focus);
+    img.style.left = r.left.toFixed(1) + 'px';
+    img.style.top = r.top.toFixed(1) + 'px';
+    img.style.width = r.width.toFixed(1) + 'px';
+    img.style.height = r.height.toFixed(1) + 'px';
+  };
+  const dims = PORTRAIT_DIMS.get(port.src);
+  if (dims) applyHtmlCrop(dims.w, dims.h);
+  else {
+    img.style.left = '0px'; img.style.top = '0px'; img.style.width = popSize + 'px'; img.style.height = popSize + 'px';
+    loadPortraitDims(port.src, (w, h) => { if (hoverPopPid === pid) applyHtmlCrop(w, h); });
+  }
+  hoverPopPid = pid;
+  hoverPopEl.classList.add('show');
+}
+
+/* ================= 3-State Branch Filter ================= */
+function getBranchState(k) { return BRANCH_STATE[k] || 0; }
+function setBranchState(k, st) {
+  BRANCH_STATE[k] = ((st % 3) + 3) % 3;
+  applyBranchFilter();
+  if (typeof syncBranchChips === 'function') syncBranchChips();
+}
+function cycleBranchState(k) { setBranchState(k, getBranchState(k) + 1); }
+function resetAllBranches() {
+  Object.keys(BRANCH_STATE).forEach(k => { BRANCH_STATE[k] = 0; });
+  applyBranchFilter();
+  if (typeof syncBranchChips === 'function') syncBranchChips();
+}
+function anyBranchFiltered() {
+  return Object.values(BRANCH_STATE).some(v => v === 1 || v === 2);
+}
+function applyBranchFilter() {
+  const applyEl = (el, k) => {
+    const st = getBranchState(k);
+    el.classList.toggle('br-faded', st === 1);
+    el.classList.toggle('br-hidden', st === 2);
+  };
+  gCards.querySelectorAll('[data-tree]').forEach(el => applyEl(el, el.getAttribute('data-tree')));
+  gEdges.querySelectorAll('[data-tree]').forEach(el => applyEl(el, el.getAttribute('data-tree')));
+  gBoxes.querySelectorAll('[data-tree]').forEach(el => applyEl(el, el.getAttribute('data-tree')));
+  gPills.querySelectorAll('[data-tree]').forEach(el => applyEl(el, el.getAttribute('data-tree')));
+  gLinks.querySelectorAll('.xlink').forEach(el => {
+    const sa = getBranchState(el.getAttribute('data-tree-a'));
+    const sb = getBranchState(el.getAttribute('data-tree-b'));
+    el.classList.toggle('br-hidden', sa === 2 || sb === 2);
+    el.classList.toggle('br-faded', sa !== 2 && sb !== 2 && (sa === 1 || sb === 1));
+  });
+  hidePortraitPop();
+}
+
 function drawTree() {
   [gEdges, gLinks, gBoxes, gCards, gPills].forEach(g => { while (g.firstChild) g.removeChild(g.firstChild); });
   cardEls.length = 0;
@@ -309,26 +548,27 @@ function drawTree() {
     if (!isH()) { lx = rootCard ? rootCard.x - CW / 2 : tb.x0; ly = TOPY + tb.row * ROWH - 30; }
     else if (rootCard) { lx = rootCard.x - CW / 2 - 14; ly = rootCard.y + CH / 2 + 5; anchor = 'end'; }
     else { lx = LEFTX + tb.row * COLW - CW / 2; ly = tb.x0 + 4; }
-    const lbl = S('text', { x: lx, y: ly, class: 'treelabel', 'text-anchor': anchor }, gBoxes); lbl.textContent = t.label; lbl.setAttribute('fill', t.color);
+    const lbl = S('text', { x: lx, y: ly, class: 'treelabel', 'text-anchor': anchor, 'data-tree': tb.tree }, gBoxes); lbl.textContent = t.label; lbl.setAttribute('fill', t.color);
     lbl.style.fill = t.color;
   });
   // edges (vertical: couple line is horizontal, children hang below; horizontal: couple line is vertical, children go out to the right with elbow connectors)
   edgesAll.forEach(e => {
     const cls = 'edge' + (e.div ? ' div' : '');
+    const treeKey = e.a.tree;
     const H = isH();
     const jx = H ? e.a.x : e.js, jy = H ? e.js : e.a.y + CH / 2;
     if (e.b) {
       if (!H) {
         const x1 = Math.min(e.a.x, e.b.x) + CW / 2, x2 = Math.max(e.a.x, e.b.x) - CW / 2;
-        S('line', { x1, x2, y1: jy, y2: jy, class: cls }, gEdges);
+        S('line', { x1, x2, y1: jy, y2: jy, class: cls, 'data-tree': treeKey }, gEdges);
       } else {
         const y1 = Math.min(e.a.y, e.b.y) + CH, y2 = Math.max(e.a.y, e.b.y);
-        S('line', { x1: jx, x2: jx, y1, y2, class: cls }, gEdges);
+        S('line', { x1: jx, x2: jx, y1, y2, class: cls, 'data-tree': treeKey }, gEdges);
       }
-      S('circle', { cx: jx, cy: jy, r: 5, class: 'mjoin' }, gEdges);
+      S('circle', { cx: jx, cy: jy, r: 5, class: 'mjoin', 'data-tree': treeKey }, gEdges);
       const fam = FM.get(e.fid), md = parseDate(fam.marriage && fam.marriage.date);
       if (md && md.y) {
-        const t = H ? S('text', { x: jx + 11, y: jy - 6, class: 'mtext', 'text-anchor': 'start' }, gEdges) : S('text', { x: jx, y: jy - 10, class: 'mtext' }, gEdges);
+        const t = H ? S('text', { x: jx + 11, y: jy - 6, class: 'mtext', 'text-anchor': 'start', 'data-tree': treeKey }, gEdges) : S('text', { x: jx, y: jy - 10, class: 'mtext', 'data-tree': treeKey }, gEdges);
         t.textContent = 'm. ' + md.y + (String(md.raw).includes('???') ? '???' : '');
       }
     }
@@ -351,13 +591,13 @@ function drawTree() {
         if (maxY > minY) d += `M${busX},${minY}V${maxY}`;
         e.kids.forEach(k => { d += `M${busX},${k.y + CH / 2}H${k.x - CW / 2}`; });
       }
-      S('path', { d, class: 'edge' }, gEdges);
+      S('path', { d, class: 'edge', 'data-tree': treeKey }, gEdges);
     }
   });
   // cards
   cardsAll.forEach(c => {
-    const p = P.get(c.pid), t = TREES[c.tree];
-    const g = S('g', { class: `card ${c.role}`, 'data-pid': c.pid, transform: `translate(${c.x - CW / 2},${c.y})`, tabindex: 0, role: 'button', 'aria-label': fullName(p) }, gCards);
+    const p = P.get(c.pid), t = TREES[c.tree] || TREES.other;
+    const g = S('g', { class: `card ${c.role}`, 'data-pid': c.pid, 'data-tree': c.tree, transform: `translate(${c.x - CW / 2},${c.y})`, tabindex: 0, role: 'button', 'aria-label': fullName(p) }, gCards);
     S('rect', { class: 'bg', width: CW, height: CH, rx: 11, stroke: t.color }, g);
     S('rect', { class: 'strip', width: 9, height: CH, rx: 5, fill: t.color }, g);
     S('rect', { width: 5, height: CH, x: 4, fill: t.color }, g);
@@ -370,13 +610,14 @@ function drawTree() {
     S('circle', { class: 'cdot', cx: CW - 12, cy: 13, r: 5.5, fill: col }, g);
     if (c.pid === KEITH_ID) { const st = S('text', { x: CW - 22, y: 58, class: 'star', 'font-size': 13, 'text-anchor': 'end' }, g); st.textContent = 'start person'; st.setAttribute('style', 'font:700 10px var(--sans);fill:#b07d10'); }
     c.el = g; cardEls.push(g);
-    const tt = S('title', {}, g); tt.textContent = fullName(p) + ' \u2013 ' + LEVELS[lv][0];
+    const tt = S('title', {}, g); tt.textContent = fullName(p) + ' – ' + LEVELS[lv][0];
     pvDrawBadge(g, c.pid);
+    applyCardPortrait(g, c.pid, t.color);
     if (sfResearchOnly()) {
       if (SF.connectors.has(c.pid)) {
         g.classList.add('sf-connector');
         cc.textContent = 'Connecting relative';
-        tt.textContent = fullName(p) + ' \u2013 connecting relative; no researched details';
+        tt.textContent = fullName(p) + ' – connecting relative; no researched details';
       } else g.classList.add('sf-researched');
     }
   });
@@ -384,10 +625,10 @@ function drawTree() {
   pillsAll.forEach(pl => {
     const w = 128, h = 19;
     const x = pl.card.x - w / 2, y = pl.card.y + CH + 5 + (pl.idx || 0) * 24;
-    const g = S('g', { class: 'pill', 'data-go': pl.to, transform: `translate(${x},${y})`, role: 'button' }, gPills);
+    const g = S('g', { class: 'pill', 'data-go': pl.to, 'data-tree': pl.card.tree, transform: `translate(${x},${y})`, role: 'button' }, gPills);
     S('rect', { width: w, height: h }, g);
     const t = S('text', { x: w / 2, y: 13.5 }, g);
-    t.textContent = pl.text.length > 22 ? pl.text.slice(0, 21) + '\u2026' : pl.text;
+    t.textContent = pl.text.length > 22 ? pl.text.slice(0, 21) + '…' : pl.text;
     pl.el = g;
   });
   // cross-tree links: from every ghost to the person's own card
@@ -396,8 +637,10 @@ function drawTree() {
     if (!prim) return;
     const x1 = gh.x, y1 = gh.y + CH + 28, x2 = prim.x, y2 = prim.y + CH + 28;
     const dx = Math.abs(x2 - x1);
-    S('path', { class: 'xlink', d: `M${x1},${y1} C${x1},${y1 + 70 + dx * 0.04} ${x2},${y2 + 70 + dx * 0.04} ${x2},${y2}` }, gLinks);
+    S('path', { class: 'xlink', 'data-tree-a': gh.tree, 'data-tree-b': prim.tree, d: `M${x1},${y1} C${x1},${y1 + 70 + dx * 0.04} ${x2},${y2 + 70 + dx * 0.04} ${x2},${y2}` }, gLinks);
   });
+  applyBranchFilter();
+  if (typeof syncBranchChips === 'function') syncBranchChips();
 }
 const KEITH_ID = findP('Keith', 'Dudman').id;
 drawTree();
@@ -526,7 +769,7 @@ function descendantCards(pid) {
   walk(pid);
   return cardsAll.filter(c => set.has(c.pid));
 }
-const allBox = () => { const b = bboxOf(cardsAll); if (isH() && b.x > 20) { b.w += b.x - 20; b.x = 20; } return b; }; // horizontal: keep the branch names (left of the first generation) in view
+const allBox = () => { const vis = cardsAll.filter(c => getBranchState(c.tree) !== 2); const b = bboxOf(vis.length ? vis : cardsAll); if (isH() && b.x > 20) { b.w += b.x - 20; b.x = 20; } return b; }; // horizontal: keep the branch names (left of the first generation) in view
 function showAll(ms) { treeBox.getBoundingClientRect(); const b = allBox(); tpz.fitBox({ x: b.x - 40, y: isH() ? b.y - 40 : 0, w: b.w + 80, h: isH() ? b.h + 80 : b.h + TOPY }, 20, ms, 1); }
 function showKeithFamily(ms) { if (!findP('Alan', 'Dudman')) { showAll(ms); return; } tpz.fitBox(bboxOf(descendantCards(findP('Alan', 'Dudman').id).filter(c => c.tree === 'dudman')), 40, ms, 1); }
 // where the visible middle of the canvas is (the profile panel covers part of it on desktop; the bottom sheet covers the lower part on a phone)
@@ -538,6 +781,7 @@ function primaryInst(pid) { return (instances[pid] || []).find(i => i.role === '
 function focusPerson(pid, ms) {
   const inst = primaryInst(pid);
   if (!inst) return;
+  if (getBranchState(inst.tree) === 2) setBranchState(inst.tree, 0);
   const { r, cx, cy } = viewCentre();
   const H = isH();
   const near = personUnitCards(pid).filter(c => Math.abs(c.x - inst.x) < (H ? 450 : 700) && Math.abs(c.y - inst.y) < (H ? 700 : 400));
@@ -559,6 +803,7 @@ function jumpBranchNote(en, cs) {
 }
 function jumpToBranch(treeKey, preferredPersonFinder, opts) {
   opts = opts || {};
+  if (getBranchState(treeKey) === 2) setBranchState(treeKey, 0);
   const land = () => {
     const p = typeof preferredPersonFinder === 'function' ? preferredPersonFinder() : null;
     // focusPerson centres on the person's primary card, so only use it when that card is in this branch
@@ -647,3 +892,17 @@ function setOrient(o, opts) {
   if (zoomedOut) showAll(0);
   else { const inst = anchor && primaryInst(anchor); if (inst) tpz.set(cx - inst.x * k0, cy - (inst.y + CH / 2) * k0, k0); }
 }
+
+
+// Smooth portrait hover-zoom on tree cards (desktop pointer hover only)
+treeBox.addEventListener('pointerover', e => {
+  if (e.pointerType === 'touch' || treeBox.classList.contains('drag')) return;
+  const c = e.target.closest('.card.has-photo');
+  if (c) showPortraitPop(c, c.dataset.pid);
+});
+treeBox.addEventListener('pointerout', e => {
+  const c = e.target.closest('.card.has-photo');
+  if (c && (!e.relatedTarget || !c.contains(e.relatedTarget))) hidePortraitPop();
+});
+treeBox.addEventListener('pointerdown', hidePortraitPop);
+treeBox.addEventListener('wheel', hidePortraitPop, { passive: true });

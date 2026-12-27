@@ -442,7 +442,30 @@ const FT_CS = {
   'From 1228 and the Martinic estate to the Landa bell tower, the Landa inn and the village photographs.': 'Od roku 1228 a martinického panství až po Landovu zvoničku, Landovu hospodu a fotografie obce.',
   'Czech family interesting fact': 'Zajímavost o české větvi rodiny',
   'Only you can see this tab. Add a family member here and they get a one-time starter password. The first time they sign in with their name, they are asked to choose their own password.': 'Tuto záložku vidíte jen vy. Zde přidáte člena rodiny a ten dostane jednorázové počáteční heslo. Při prvním přihlášení svým jménem bude požádán, aby si zvolil vlastní heslo.',
-  'No changes have been made yet.': 'Zatím nebyly provedeny žádné změny.'
+  'No changes have been made yet.': 'Zatím nebyly provedeny žádné změny.',
+  /* Color-coded branches, 3-state filter, portraits & face-framing */
+  'Dudman': 'Dudmanovi',
+  'Baker & Long': 'Bakerovi a Longovi',
+  'Gilbert & Watson': 'Gilbertovi a Watsonovi',
+  'Richter': 'Richterovi',
+  'Fink': 'Finkovi',
+  'Tims': 'Timsovi',
+  'Moriarty & Gladwin': 'Moriartyovi a Gladwinovi',
+  'Unlinked': 'Nepropojení',
+  'Baker & Long (Elizabeth Baker’s Somerset family)': 'Bakerovi a Longovi (somersetští příbuzní Elizabeth Bakerové)',
+  'Fink (Lenka Richterová’s family)': 'Finkovi (rodina Lenky Richterové)',
+  'Show all': 'Zobrazit vše',
+  'Jump to branch': 'Přejít na větev',
+  'Click a branch: visible → faded → hidden': 'Kliknutí na větev: viditelná → zeslabená → skrytá',
+  'Drop photo here or paste (⌘V)': 'Sem přetáhněte fotku nebo vložte (⌘V)',
+  'Drop a photo here, paste (⌘V), or choose a file': 'Přetáhněte fotku sem, vložte (⌘V), nebo vyberte soubor',
+  'Frame face': 'Zaměřit obličej',
+  'Set as main portrait': 'Nastavit jako hlavní portrét',
+  'Use as main tree portrait': 'Použít jako hlavní portrét v rodokmenu',
+  'Tree preview': 'Náhled v rodokmenu',
+  'Save framing': 'Uložit zaměření',
+  'Main tree portrait': 'Hlavní portrét v rodokmenu',
+  'Click on the person’s face, then adjust zoom for the tree thumbnail': 'Klikněte na obličej osoby a upravte přiblížení pro miniaturu v rodokmenu'
 };
 
 /* ---------- patterns for text built from names, numbers and dates ---------- */
@@ -798,6 +821,7 @@ function ftSetLang(lang) {
   try { localStorage.setItem(FT_LANG_KEY, FT_LANG); } catch (_) {}
   ftApplyAll(true);
   try { window.dispatchEvent(new CustomEvent('ft-lang', { detail: FT_LANG })); } catch (_) {}
+  if (typeof syncBranchChips === 'function') syncBranchChips();
 }
 window.ftSetLang = ftSetLang;
 window.ftGetLang = () => FT_LANG;
