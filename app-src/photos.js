@@ -31,7 +31,8 @@ function phSyncPersonPortrait(pid, list) {
       source: 'uploaded'
     };
   }
-  if (typeof updateTreeCardPortrait === 'function') updateTreeCardPortrait(pid);
+  if (typeof refreshPortraitsEverywhere === 'function') refreshPortraitsEverywhere();
+  else if (typeof updateTreeCardPortrait === 'function') updateTreeCardPortrait(pid);
 }
 
 function phLoadTreePortraits() {
@@ -64,6 +65,10 @@ function phBuildFramer(container, dataUrl, initialFocus, onChange) {
           '<div class="phframe-dot" aria-hidden="true"></div>' +
         '</div>' +
         '<div class="phframe-side">' +
+          '<div class="phframe-pv-wrap phframe-pv-bigwrap">' +
+            '<div class="phframe-pv phframe-pv-big"><img src="' + esc(dataUrl) + '" alt=""></div>' +
+            '<div class="phframe-pv-lbl">' + esc(phT('Face preview', 'Náhled obličeje')) + '</div>' +
+          '</div>' +
           '<div class="phframe-pv-wrap">' +
             '<div class="phframe-pv"><img src="' + esc(dataUrl) + '" alt=""></div>' +
             '<div class="phframe-pv-lbl">' + esc(phT('Tree preview', 'Náhled v rodokmenu')) + '</div>' +
@@ -80,7 +85,9 @@ function phBuildFramer(container, dataUrl, initialFocus, onChange) {
   const stage = $('.phframe-stage', container);
   const srcImg = $('.phframe-src', container);
   const dot = $('.phframe-dot', container);
-  const pvImg = $('.phframe-pv img', container);
+  const pvImg = $('.phframe-pv:not(.phframe-pv-big) img', container);
+  const pvBig = $('.phframe-pv-big', container);
+  const pvBigImg = pvBig && pvBig.querySelector('img');
   const zInput = $('.phframe-z input', container);
   const zVal = $('.phframe-zv', container);
   const resetBtn = $('.phframe-reset', container);
@@ -97,6 +104,13 @@ function phBuildFramer(container, dataUrl, initialFocus, onChange) {
       pvImg.style.top = r.top.toFixed(1) + 'px';
       pvImg.style.width = r.width.toFixed(1) + 'px';
       pvImg.style.height = r.height.toFixed(1) + 'px';
+      if (pvBigImg && pvBig.offsetWidth) {
+        const rb = computeFocusRect(natW, natH, pvBig.clientWidth, state);
+        pvBigImg.style.left = rb.left.toFixed(1) + 'px';
+        pvBigImg.style.top = rb.top.toFixed(1) + 'px';
+        pvBigImg.style.width = rb.width.toFixed(1) + 'px';
+        pvBigImg.style.height = rb.height.toFixed(1) + 'px';
+      }
     }
     if (onChange) onChange({ x: Math.round(state.x * 10) / 10, y: Math.round(state.y * 10) / 10, zoom: Math.round(state.zoom * 100) / 100 });
   }

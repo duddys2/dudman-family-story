@@ -104,8 +104,12 @@ function syncBranchChips() {
   rst.addEventListener('click', resetAllBranches);
   j.appendChild(rst);
 
-  const lg = document.createElement('button'); lg.className = 'chip tog'; lg.textContent = 'Legend'; lg.onclick = () => { lg.classList.toggle('on'); $('#legend').classList.toggle('show', lg.classList.contains('on')); }; j.appendChild(lg);
-  const l = document.createElement('button'); l.className = 'chip tog on'; l.textContent = 'Links between branches'; l.onclick = () => { l.classList.toggle('on'); $('#treebox').classList.toggle('hide-links', !l.classList.contains('on')); }; j.appendChild(l);
+  const lgLinksGroup = document.createElement('div');
+  lgLinksGroup.className = 'jump-legend-links';
+  const lg = document.createElement('button'); lg.className = 'chip tog'; lg.dataset.legendToggle = '1'; lg.textContent = 'Legend'; lg.onclick = () => { lg.classList.toggle('on'); $('#legend').classList.toggle('show', lg.classList.contains('on')); };
+  const l = document.createElement('button'); l.className = 'chip tog on'; l.textContent = 'Links between branches'; l.onclick = () => { l.classList.toggle('on'); $('#treebox').classList.toggle('hide-links', !l.classList.contains('on')); };
+  lgLinksGroup.appendChild(lg); lgLinksGroup.appendChild(l);
+  j.appendChild(lgLinksGroup);
 
   const hint = document.createElement('div');
   hint.id = 'br-hint'; hint.className = 'br-hint';
@@ -119,6 +123,7 @@ $('#treebox').addEventListener('click', e => { if (!e.target.closest('.card,.pil
 initLightbox(); buildRelate(); buildTimeline(); buildFacts(); buildScans(); buildQuestions(); buildAlanQuestions(); buildRecords(); buildAbout();
 sfInit();
 if (typeof refreshTreePortraits === 'function') refreshTreePortraits();
+if (typeof startPortraitAvatars === 'function') startPortraitAvatars();
 if (EDIT.on && typeof phLoadTreePortraits === 'function') phLoadTreePortraits();
 const doFit = () => { if (window.innerWidth <= 700) focusPerson(KEITH_ID, 0); else showKeithFamily(0); };
 requestAnimationFrame(() => { doFit(); });

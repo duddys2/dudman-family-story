@@ -25,44 +25,54 @@ const BRANCH_STATE = {};
 // Gilbert & Watson branch: once Dad's scan 5 (the Gilbert-Watson chart) is merged, the branch is drawn from its four oldest couples
 // (ids are fixed, so renaming anyone never breaks the layout); before that, from Cyril as before.
 const G5_ROOTS = [['P107', 6], ['P111', 6], ['P113', 5], ['P118', 6]];
-const gilbertRoots = G5_ROOTS.every(([id]) => P.has(id)) ? G5_ROOTS.map(([id, row]) => ({ tree: 'gilbert', pid: id, row })) : [{ tree: 'gilbert', pid: findP('Cyril', 'Gilbert').id, row: 8 }];
-const R_ROOTS = [['P216', 0], ['P168', 3], ['P250', 3], ['P183', 4], ['P181', 4], ['P185', 4], ['P155', 4], ['P191', 4], ['P193', 4], ['P162', 4], ['P195', 4], ['P197', 4], [P.has('P342') ? 'P342' : 'P223', P.has('P342') ? 3 : 4], ['P225', 4]];
-const richterRoots = R_ROOTS.every(([id]) => P.has(id)) ? R_ROOTS.map(([id, row]) => ({ tree: 'richter', pid: id, row })) : [{ tree: 'richter', pid: findP('Milan', 'Richter').id, row: 9 }];
-const ROOTS = [
-  ...[
-    ['dudman', 'P264', 3], // Jonathan Dudman ??? -> Thomas -> David
-    ['dudman', 'P268', 3], // James Kemish ???
-    ['dudman', 'P272', 4], // George Moody ???
-    ['dudman', 'P273', 4], // Henry England ???
-    ['dudman', 'P278', 4], // Charles Moody
-    ['dudman', 'P318', 5], // Eliza Dudman of Brighton ???
-    ['baker', 'P295', 6],  // George Baker ???
-    ['baker', 'P292', 6],  // Evan Long ???
-    ['baker', 'P326', 5],  // Alfred Long ???
-    ['gilbert', 'P307', 7], // Harry John Nash ???
-    ['richter', 'P311', 0], // Jakub Šíma
-    ['richter', 'P313', 4], // Josef Suntych
-    ['richter', 'P315', 3], // František Wagenknecht
-    ['richter', 'P345', 3], // Jan Podzimek -> Anna Podzimková
-    ['richter', 'P347', 4], // František Opplt -> Karel Oplt
-    ['richter', 'P213', 6], // Antonín Důras -> m. Kateřina Landová
-    ['richter', 'P332', 8], // Josef "Pepa" Landa (Jemníky)
-    ['fink', 'P339', 9],    // Miroslav Fink -> Lenka & Alena Finková
-    ['fink', 'P348', 9],    // Petr Karfík -> m. Alena Karfíková
-    ['moriarty', 'P130', 10] // Lisa Moriarty -> Ryan Cox
-  ].filter(([, pid]) => P.has(pid)).map(([tree, pid, row]) => ({ tree, pid, row })),
-  ...(P.has('P264') ? [] : [{ tree: 'dudman', pid: findP('David', 'Dudman').id, row: 5 }]),
-  ...gilbertRoots,
-  { tree: 'tims', pid: findP('Gladis').id, row: 8 },
-  ...richterRoots,
-  { tree: 'moriarty', pid: findP('Christine', 'Moriarty').id, row: 9 }
-];
+// Default branch roots, computed from the CURRENT person map. People added online (e.g. the Fink / Karfik family,
+// P339, P348) only exist once the live Supabase data is loaded, so this is recomputed whenever the tree is rebuilt
+// or the information filter changes, instead of being frozen once at boot.
+function computeDefaultRoots() {
+  const gilbertRoots = G5_ROOTS.every(([id]) => P.has(id)) ? G5_ROOTS.map(([id, row]) => ({ tree: 'gilbert', pid: id, row })) : [{ tree: 'gilbert', pid: findP('Cyril', 'Gilbert').id, row: 8 }];
+  const R_ROOTS = [['P216', 0], ['P168', 3], ['P250', 3], ['P183', 4], ['P181', 4], ['P185', 4], ['P155', 4], ['P191', 4], ['P193', 4], ['P162', 4], ['P195', 4], ['P197', 4], [P.has('P342') ? 'P342' : 'P223', P.has('P342') ? 3 : 4], ['P225', 4]];
+  const richterRoots = R_ROOTS.every(([id]) => P.has(id)) ? R_ROOTS.map(([id, row]) => ({ tree: 'richter', pid: id, row })) : [{ tree: 'richter', pid: findP('Milan', 'Richter').id, row: 9 }];
+  return [
+    ...[
+      ['dudman', 'P264', 3], // Jonathan Dudman ??? -> Thomas -> David
+      ['dudman', 'P268', 3], // James Kemish ???
+      ['dudman', 'P272', 4], // George Moody ???
+      ['dudman', 'P273', 4], // Henry England ???
+      ['dudman', 'P278', 4], // Charles Moody
+      ['dudman', 'P318', 5], // Eliza Dudman of Brighton ???
+      ['baker', 'P295', 6],  // George Baker ???
+      ['baker', 'P292', 6],  // Evan Long ???
+      ['baker', 'P326', 5],  // Alfred Long ???
+      ['gilbert', 'P307', 7], // Harry John Nash ???
+      ['richter', 'P311', 0], // Jakub Šíma
+      ['richter', 'P313', 4], // Josef Suntych
+      ['richter', 'P315', 3], // František Wagenknecht
+      ['richter', 'P345', 3], // Jan Podzimek -> Anna Podzimková
+      ['richter', 'P347', 4], // František Opplt -> Karel Oplt
+      ['richter', 'P213', 6], // Antonín Důras -> m. Kateřina Landová
+      ['richter', 'P332', 8], // Josef "Pepa" Landa (Jemníky)
+      ['fink', 'P339', 9],    // Miroslav Fink -> Lenka & Alena Finková
+      ['fink', 'P348', 9],    // Petr Karfík -> m. Alena Karfíková
+      ['moriarty', 'P130', 10] // Lisa Moriarty -> Ryan Cox
+    ].filter(([, pid]) => P.has(pid)).map(([tree, pid, row]) => ({ tree, pid, row })),
+    ...(P.has('P264') ? [] : [{ tree: 'dudman', pid: findP('David', 'Dudman').id, row: 5 }]),
+    ...gilbertRoots,
+    { tree: 'tims', pid: findP('Gladis').id, row: 8 },
+    ...richterRoots,
+    { tree: 'moriarty', pid: findP('Christine', 'Moriarty').id, row: 9 }
+  ];
+}
+const ROOTS = computeDefaultRoots();
+const SF_DEFAULT_ROOTS = ROOTS.map(r => Object.assign({}, r));
+function refreshDefaultRoots() {
+  const next = computeDefaultRoots();
+  SF_DEFAULT_ROOTS.splice(0, SF_DEFAULT_ROOTS.length, ...next.map(r => Object.assign({}, r)));
+}
 // Layout-only view of parentFam (lpf): a parent family that no branch root can reach (e.g. a newly added parent, or a sibling group
 // that has no parents yet) must not hide its children from the layout, so those people are drawn as ordinary unlinked cards instead.
 // The relationship data itself (parentFam) is untouched, so profiles and "How are we related?" still see the real links.
 const lpf = Object.assign({}, parentFam);
 const owner = {};
-const SF_DEFAULT_ROOTS = ROOTS.map(r => Object.assign({}, r));
 function computeOwners() {
   D.families.forEach(f => {
     const wp = f.partners.filter(id => lpf[id]);
@@ -435,11 +445,16 @@ function updateTreeCardPortrait(pid) {
     if (c.el) applyCardPortrait(c.el, pid, (TREES[c.tree] || {}).color);
   });
 }
-
-function refreshTreePortraits() {
+function refreshPortraitsEverywhere() {
+  // Tree cards plus every portrait avatar beside a name anywhere on the site.
   cardsAll.forEach(c => {
     if (c.el) applyCardPortrait(c.el, c.pid, (TREES[c.tree] || {}).color);
   });
+  if (typeof hydratePortraitAvatars === 'function') hydratePortraitAvatars();
+}
+
+function refreshTreePortraits() {
+  refreshPortraitsEverywhere();
 }
 
 /* ================= Smooth hover-zoom portrait pop-out ================= */
@@ -499,6 +514,235 @@ function showPortraitPop(cardEl, pid) {
   }
   hoverPopPid = pid;
   hoverPopEl.classList.add('show');
+}
+
+
+/* ================= Portrait avatars beside names across the site =================
+   Every place that shows a person's name as a link/chip gets a small round portrait (when the person has one),
+   using getPersonPortrait(pid) and the saved face-focus crop. Slots are marked data-portrait-pid so they can be
+   refreshed whenever portraits load or change (refreshAllPortraits). */
+var PAV_FAILED = new Set(); // portrait sources that failed to load: never show a broken image
+var PAV_SIZES = { sm: 22, md: 34, lg: 60 };
+var PAV_TARGETS = [
+  ['.plink[data-pid]', 'pid', 'sm'],
+  ['#results button[data-id]', 'id', 'md'],
+  ['[data-va-person]', 'vaPerson', 'md'],
+  ['[data-sn-person]', 'snPerson', 'md'],
+  ['[data-jem-person]', 'jemPerson', 'sm']
+];
+function pavBranchColor(pid) {
+  try {
+    const list = (typeof instances !== 'undefined' && instances[pid]) || [];
+    const prim = list.find(i => i.role === 'primary') || list[0];
+    const t = prim && TREES[prim.tree];
+    return (t && t.color) || '#cdb690';
+  } catch (_) { return '#cdb690'; }
+}
+function pavCropImg(img, sizePx, src, focus) {
+  const f = normalizeFocus(focus);
+  const apply = (w, h) => {
+    if (!img.isConnected && img.dataset.pavDone !== '1') { /* still fine to set styles */ }
+    const r = computeFocusRect(w, h, sizePx, f);
+    img.style.objectFit = 'fill';
+    img.style.left = r.left.toFixed(2) + 'px';
+    img.style.top = r.top.toFixed(2) + 'px';
+    img.style.width = r.width.toFixed(2) + 'px';
+    img.style.height = r.height.toFixed(2) + 'px';
+    img.dataset.pavDone = '1';
+  };
+  const dims = PORTRAIT_DIMS.get(src);
+  if (dims) { apply(dims.w, dims.h); return; }
+  // Before the natural size is known: cover, centred on the saved focus point.
+  img.style.left = '0px'; img.style.top = '0px'; img.style.width = '100%'; img.style.height = '100%';
+  img.style.objectFit = 'cover';
+  img.style.objectPosition = f.x + '% ' + f.y + '%';
+  loadPortraitDims(src, (w, h) => { if (img.getAttribute('src') === src) apply(w, h); });
+}
+function pavMake(pid, size, port) {
+  const el = document.createElement('span');
+  el.className = 'pav pav-' + size;
+  el.setAttribute('data-portrait-pid', pid);
+  el.setAttribute('data-portrait-size', size);
+  el.setAttribute('aria-hidden', 'true');
+  const img = document.createElement('img');
+  img.alt = '';
+  img.draggable = false;
+  img.decoding = 'async';
+  el.appendChild(img);
+  pavFill(el, pid, size, port);
+  return el;
+}
+function pavFill(el, pid, size, port) {
+  port = port || getPersonPortrait(pid);
+  if (!port) return;
+  const sizePx = PAV_SIZES[size] || PAV_SIZES.sm;
+  el.style.setProperty('--pav-c', pavBranchColor(pid));
+  const img = el.querySelector('img');
+  const f = normalizeFocus(port.focus);
+  const key = port.src + '|' + f.x + ',' + f.y + ',' + f.zoom;
+  if (el.dataset.pavKey === key) return;
+  el.dataset.pavKey = key;
+  if (img.getAttribute('src') !== port.src) img.src = port.src;
+  img.onerror = () => { PAV_FAILED.add(port.src); el.remove(); };
+  pavCropImg(img, sizePx, port.src, f);
+}
+function pavSyncSlot(host, pid, size, before) {
+  if (!host || !pid) return;
+  let port = getPersonPortrait(pid);
+  if (port && PAV_FAILED.has(port.src)) port = null;
+  let slot = null;
+  for (const ch of host.children) { if (ch.classList && ch.classList.contains('pav') && ch.parentNode === host) { slot = ch; break; } }
+  if (!port) { if (slot) slot.remove(); return; }
+  if (slot && slot.getAttribute('data-portrait-pid') !== pid) { slot.remove(); slot = null; }
+  if (!slot) {
+    slot = pavMake(pid, size, port);
+    if (before) host.insertBefore(slot, before); else host.insertBefore(slot, host.firstChild);
+  } else {
+    if (slot.getAttribute('data-portrait-size') !== size) { slot.setAttribute('data-portrait-size', size); slot.className = 'pav pav-' + size; slot.dataset.pavKey = ''; }
+    pavFill(slot, pid, size, port);
+  }
+}
+function pavSyncProfileHeader() {
+  const prof = document.getElementById('profile');
+  const ph = document.getElementById('ph');
+  if (!prof || !ph) return;
+  const pid = prof.dataset.pid;
+  const h3 = ph.querySelector('h3');
+  if (!h3) return;
+  let wrap = ph.querySelector('.ph-id');
+  let port = pid ? getPersonPortrait(pid) : null;
+  if (port && PAV_FAILED.has(port.src)) port = null;
+  if (!port) {
+    if (wrap) {
+      const txt = wrap.querySelector('.ph-id-text');
+      if (txt) while (txt.firstChild) wrap.parentNode.insertBefore(txt.firstChild, wrap);
+      wrap.remove();
+    }
+    return;
+  }
+  if (!wrap) {
+    wrap = document.createElement('div');
+    wrap.className = 'ph-id';
+    const txt = document.createElement('div');
+    txt.className = 'ph-id-text';
+    ph.insertBefore(wrap, h3);
+    let n = wrap.nextSibling;
+    while (n) { const nx = n.nextSibling; if (n.nodeType === 1 && n.classList.contains('close')) { n = nx; continue; } txt.appendChild(n); n = nx; }
+    wrap.appendChild(txt);
+  }
+  pavSyncSlot(wrap, pid, 'lg', wrap.firstChild);
+}
+function pavSyncViewingAs() {
+  document.querySelectorAll('.va-context').forEach(ctx => {
+    let a = null;
+    try { a = (VA && VA.selected) || null; } catch (_) { a = null; }
+    if (!a) return;
+    // put the avatar right before the name: after the "Viewing as:" label text
+    let port = getPersonPortrait(a);
+    if (port && PAV_FAILED.has(port.src)) port = null;
+    let slot = ctx.querySelector('.pav');
+    if (!port) { if (slot) slot.remove(); return; }
+    if (!slot) {
+      slot = pavMake(a, 'sm', port);
+      // insert after leading label text if present
+      const first = ctx.firstChild;
+      if (first && first.nodeType === 3) {
+        const idx = first.nodeValue.indexOf(':');
+        if (idx >= 0 && idx < first.nodeValue.length - 1) {
+          const rest = first.splitText(idx + 1);
+          ctx.insertBefore(slot, rest);
+          if (rest.nodeValue.charAt(0) !== ' ') rest.nodeValue = ' ' + rest.nodeValue;
+        } else ctx.insertBefore(slot, first);
+      } else ctx.insertBefore(slot, first);
+    } else {
+      if (slot.getAttribute('data-portrait-pid') !== a) { slot.remove(); return pavSyncViewingAs(); }
+      pavFill(slot, a, 'sm', port);
+    }
+  });
+}
+const SVGNS_PAV = 'http://www.w3.org/2000/svg';
+function pavSyncTimeline() {
+  document.querySelectorAll('g.tlp[data-pid]').forEach(g => {
+    const pid = g.getAttribute('data-pid');
+    const text = g.querySelector('text');
+    if (!text) return;
+    let port = getPersonPortrait(pid);
+    if (port && PAV_FAILED.has(port.src)) port = null;
+    let fo = g.querySelector('foreignObject.pav-fo');
+    if (!port) {
+      if (fo) { fo.remove(); if (text.dataset.pavX0 != null) text.setAttribute('x', text.dataset.pavX0); }
+      return;
+    }
+    if (text.dataset.pavX0 == null) text.dataset.pavX0 = text.getAttribute('x');
+    const x0 = parseFloat(text.dataset.pavX0) || 0;
+    const y = (parseFloat(text.getAttribute('y')) || 11) - 11;
+    const size = 16;
+    if (!fo || fo.getAttribute('data-portrait-pid') !== pid) {
+      if (fo) fo.remove();
+      fo = document.createElementNS(SVGNS_PAV, 'foreignObject');
+      fo.setAttribute('class', 'pav-fo');
+      fo.setAttribute('data-portrait-pid', pid);
+      fo.setAttribute('width', size);
+      fo.setAttribute('height', size);
+      fo.style.overflow = 'visible';
+      fo.appendChild(pavMake(pid, 'xs', port));
+      g.insertBefore(fo, text);
+    } else {
+      const slot = fo.querySelector('.pav');
+      if (slot) pavFill(slot, pid, 'xs', port);
+    }
+    fo.setAttribute('x', x0);
+    fo.setAttribute('y', y - 1);
+    text.setAttribute('x', (x0 + size + 4).toFixed(1));
+  });
+}
+var pavBusy = false;
+function hydratePortraitAvatars() {
+  if (pavBusy) return;
+  pavBusy = true;
+  try {
+    PAV_TARGETS.forEach(([sel, key, size]) => {
+      document.querySelectorAll(sel).forEach(el => {
+        const pid = el.dataset[key];
+        if (!pid || !/^P\d+$/.test(pid)) return;
+        pavSyncSlot(el, pid, size);
+      });
+    });
+    pavSyncProfileHeader();
+    pavSyncViewingAs();
+    pavSyncTimeline();
+  } catch (err) {
+    if (window.console && console.warn) console.warn('portrait avatars', err);
+  } finally {
+    pavBusy = false;
+  }
+}
+function refreshAllPortraits() {
+  if (typeof refreshTreePortraits === 'function') refreshTreePortraits();
+  hydratePortraitAvatars();
+}
+var pavObserverStarted = false, pavScheduled = false;
+function pavSchedule() {
+  if (pavScheduled) return;
+  pavScheduled = true;
+  requestAnimationFrame(() => { pavScheduled = false; hydratePortraitAvatars(); });
+}
+function startPortraitAvatars() {
+  if (pavObserverStarted || typeof MutationObserver !== 'function') { hydratePortraitAvatars(); return; }
+  pavObserverStarted = true;
+  const mo = new MutationObserver(muts => {
+    // Ignore mutations that only touch avatar nodes themselves.
+    const relevant = muts.some(m => {
+      const t = m.target;
+      if (t && t.nodeType === 1 && t.closest && t.closest('.pav, .pav-fo')) return false;
+      if (m.type === 'attributes') return true;
+      const nodes = [...m.addedNodes, ...m.removedNodes];
+      return nodes.some(n => !(n.nodeType === 1 && n.classList && (n.classList.contains('pav') || n.classList.contains('pav-fo'))));
+    });
+    if (relevant) pavSchedule();
+  });
+  mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-pid'] });
+  hydratePortraitAvatars();
 }
 
 /* ================= 3-State Branch Filter ================= */
@@ -645,6 +889,8 @@ function drawTree() {
 const KEITH_ID = findP('Keith', 'Dudman').id;
 drawTree();
 function rebuildTree() {
+  refreshDefaultRoots();
+  if (typeof sfSetTreeRoots === 'function') sfSetTreeRoots();
   resetLayout(); applyMetrics();
   buildAll().forEach(b => treeBoxes.push(b)); drawTree();
 }
@@ -657,7 +903,51 @@ function rebuildTree() {
     '</div><div class="row"><span><span class="sw" style="border-color:#999;border-style:dashed"></span>dashed card = same person shown again (married in); the dashed teal line leads to their own family</span></div>' +
     '<div class="row"><span>Dot: <span style="color:#3b7a4b">&#9679;</span> confirmed &middot; <span style="color:#b9801f">&#9679;</span> probable/likely &middot; <span style="color:#a63d2f">&#9679;</span> uncertain (needs checking) &middot; <span style="color:#1f7a8c">&#9679;</span> corrected/added online &middot; <span style="color:#7b5a3c">&#9679;</span> Mum &amp; Dad\u2019s scans &middot; <span style="color:#2f6b66">&#9679;</span> Keith &middot; <span style="color:#5c6f8f">&#9679;</span> old file</span></div>';
   lg.insertAdjacentHTML('afterbegin', '<div id="pv-legend" class="pr-manual">' + pvLegend() + '</div>');
+  lg.insertAdjacentHTML('afterbegin', '<button type="button" class="legend-close" aria-label="Close legend" title="Close legend">&times;</button>');
 })();
+function legendToggleButtons() {
+  return $$('#jump .chip.tog').filter(b => b.dataset.legendToggle === '1' || /^(Legend|Legenda)$/.test(b.textContent.trim()));
+}
+function closeLegend() {
+  const lg = $('#legend');
+  if (lg) lg.classList.remove('show');
+  legendToggleButtons().forEach(b => b.classList.remove('on'));
+}
+// Keep the legend just below the branch toolbar, which can wrap onto several rows.
+function placeLegend() {
+  const lg = $('#legend'), j = $('#jump'), box = $('#treebox');
+  if (!lg || !j || !box) return;
+  const jr = j.getBoundingClientRect(), br = box.getBoundingClientRect();
+  if (!jr.height || !br.height) return;
+  lg.style.top = Math.max(8, Math.round(jr.bottom - br.top + 8)) + 'px';
+}
+window.addEventListener('resize', () => { if ($('#legend') && $('#legend').classList.contains('show')) placeLegend(); });
+function syncLegendCloseLabel() {
+  const b = $('#legend .legend-close');
+  if (!b) return;
+  const cz = typeof ftIsCz === 'function' && ftIsCz();
+  const t = cz ? 'Zavřít legendu' : 'Close legend';
+  b.setAttribute('aria-label', t); b.title = t;
+}
+(function legendDismiss() {
+  const lg = $('#legend');
+  if (!lg) return;
+  lg.addEventListener('click', e => { if (e.target.closest('.legend-close')) { e.stopPropagation(); closeLegend(); } });
+  new MutationObserver(() => { if (lg.classList.contains('show')) placeLegend(); }).observe(lg, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('click', e => {
+    if (!lg.classList.contains('show')) return;
+    const t = e.target;
+    if (!(t instanceof Element)) return;
+    if (lg.contains(t)) return;
+    if (legendToggleButtons().some(b => b.contains(t))) return;
+    closeLegend();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && lg.classList.contains('show')) closeLegend();
+  });
+})();
+window.addEventListener('ft-lang', () => { syncLegendCloseLabel(); hydratePortraitAvatars(); });
+syncLegendCloseLabel();
 
 /* ================= Pan & zoom ================= */
 function PanZoom(el, apply, opt) {

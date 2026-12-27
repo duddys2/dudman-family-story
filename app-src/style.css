@@ -1170,3 +1170,55 @@ html[lang="cs"] .ft-cz-only{display:revert}
 @media(prefers-reduced-motion:reduce){
   .card,.edge,.mjoin,.mtext,.treelabel,.pill,.xlink,.card-photo-pop{transition:none}
 }
+
+
+/* ===== Portrait avatars beside names across the site ===== */
+.pav{position:relative;display:inline-block;flex:none;overflow:hidden;border-radius:50%;border:1.5px solid var(--pav-c,#cdb690);background:#efe5d2;vertical-align:-0.3em;margin:0 5px 0 0;box-shadow:0 0 0 1px rgba(255,250,240,.85);pointer-events:none}
+.pav img{position:absolute;left:0;top:0;display:block;max-width:none;pointer-events:none}
+.pav-xs{width:16px;height:16px;border-width:1.2px;margin:0}
+.pav-sm{width:22px;height:22px}
+.pav-md{width:32px;height:32px}
+.pav-lg{width:62px;height:62px;border-width:2.5px;border-radius:14px;margin:2px 0 0;box-shadow:0 0 0 2px rgba(255,250,240,.95),0 3px 10px rgba(60,35,15,.2)}
+.plink > .pav-sm{margin-right:4px;vertical-align:-0.35em}
+button.plink:has(> .pav),button.jem-person:has(> .pav),button.sn-profile:has(> .pav){vertical-align:baseline}
+#results button > .pav-md{margin-right:0}
+#va-list button > .pav-md{margin-right:2px}
+#va-list button > .pav-md + span{margin-right:auto}
+.sn-person .pav-md{vertical-align:middle}
+.va-context .pav-sm{width:18px;height:18px;vertical-align:-0.25em;margin:0 3px 0 2px}
+.ph-id{display:flex;align-items:flex-start;gap:12px}
+.ph-id .ph-id-text{min-width:0;flex:1}
+.pav-fo{pointer-events:none;overflow:visible}
+@media (hover:hover) and (pointer:fine){.pav{transition:transform .16s ease,box-shadow .16s ease}.pav-lg:hover{transform:scale(1.04)}}
+
+/* ===== Legend close button, and Legend kept beside Links between branches ===== */
+.jump-legend-links{display:inline-flex;gap:6px;flex-wrap:nowrap;align-items:center;pointer-events:none;flex:none}
+.jump-legend-links .chip{pointer-events:auto;white-space:nowrap}
+#legend{padding-right:34px}
+#legend .legend-close{position:absolute;top:5px;right:6px;width:26px;height:26px;border-radius:50%;border:1px solid #cdb690;background:#fffaf0;color:#5a4332;font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 1px 3px rgba(60,35,15,.15)}
+#legend .legend-close:hover,#legend .legend-close:focus-visible{background:#f1dca9;color:#2f2016;outline:none}
+
+
+/* ===== Larger Frame face modal on desktop, with a big live face preview ===== */
+.phframe-pv-bigwrap{display:none}
+.phlb-framer{width:min(960px,92vw);max-height:90vh}
+.phlb-framer .phframe-row{flex-wrap:nowrap;gap:18px}
+.phlb-framer .phframe-stage{flex:1 1 auto;min-width:0}
+.phlb-framer .phframe-stage img.phframe-src{max-height:min(68vh,640px)}
+.phlb-framer .phframe-side{width:220px;gap:12px}
+.phlb-framer .phframe-pv-bigwrap{display:flex}
+.phlb-framer .phframe-pv{width:64px;height:64px}
+.phlb-framer .phframe-pv-big{width:190px;height:190px;border-radius:18px;border-width:3px}
+.phlb-framer .phframe-pv-lbl{font-size:12.5px}
+.phlb-framer .phframe-hint{font-size:14px}
+.phlb-framer .phframe-dot{width:34px;height:34px;margin:-17px 0 0 -17px}
+.phlb-framer .phframe-z{font-size:13.5px}
+@media (max-width:760px){
+  .phlb-framer{width:min(96vw,560px);max-height:92vh;padding:10px}
+  .phlb-framer .phframe-row{flex-wrap:wrap;gap:10px}
+  .phlb-framer .phframe-stage{flex:1 1 100%}
+  .phlb-framer .phframe-stage img.phframe-src{max-height:46vh}
+  .phlb-framer .phframe-side{width:100%;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+  .phlb-framer .phframe-pv-big{width:120px;height:120px;border-radius:14px}
+  .phlb-framer .phframe-z{width:150px}
+}
