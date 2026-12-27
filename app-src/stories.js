@@ -974,11 +974,37 @@ function stScrollTo(id) {
   setTimeout(() => el.classList.remove('st-flash'), 2200);
   return true;
 }
+/* Pictures further up Fun facts (for example the Hana Benešová parish scans) can finish loading
+   while the smooth jump is still moving, which pushes the target card down. For a few seconds after a
+   jump, put the card back at the top if it has drifted — unless the reader has scrolled or tapped meanwhile. */
+function stKeepStoryInView(id) {
+  const token = (stKeepStoryInView.n = (stKeepStoryInView.n || 0) + 1);
+  let cancelled = false;
+  const cancel = () => { cancelled = true; };
+  const evs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+  evs.forEach(ev => window.addEventListener(ev, cancel, { passive: true, capture: true }));
+  const start = performance.now();
+  const tick = () => {
+    if (cancelled || token !== stKeepStoryInView.n) { done(); return; }
+    const el = document.getElementById(id);
+    if (el) {
+      const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      let box = el.parentElement, boxTop = 0;
+      while (box && box !== document.body) { const oy = getComputedStyle(box).overflowY; if ((oy === 'auto' || oy === 'scroll') && box.scrollHeight > box.clientHeight) { boxTop = box.getBoundingClientRect().top; break; } box = box.parentElement; }
+      const want = boxTop + margin;
+      if (Math.abs(el.getBoundingClientRect().top - want) > 4) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
+    if (performance.now() - start < 4500) setTimeout(tick, 250); else done();
+  };
+  function done() { evs.forEach(ev => window.removeEventListener(ev, cancel, { capture: true })); }
+  setTimeout(tick, 700);
+}
 function stGoStory(id) {
   if (typeof closeProfile === 'function') closeProfile();
   if (id === 'story-jiri-druzecky' && !stShowResearch() && typeof sfSet === 'function') sfSet(SF.family, true);
   switchTab('facts');
   setTimeout(() => { if (!stScrollTo(id)) { const f = document.getElementById('facts'); if (f) f.scrollIntoView(); } }, 80);
+  stKeepStoryInView(id);
 }
 function stGoVillageOnMap() { /* reserved */ }
 
