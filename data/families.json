@@ -363,7 +363,9 @@
       "Dad's scan 3"
     ],
     "children": [
-      "P054"
+      "P357",
+      "P054",
+      "P358"
     ],
     "marriage": {
       "date": "20.6.1987",
@@ -380,7 +382,8 @@
       "Dad's scan 3"
     ],
     "children": [
-      "P057"
+      "P057",
+      "P355"
     ],
     "marriage": {
       "date": null,
@@ -571,6 +574,8 @@
   },
   {
     "id": "F028",
+    "notes": "Rodina doplnila 26. 12. 2026:\nTomáš Richter a Lenka Richterová (roz. Finková) se vzali přibližně před 10–15 lety (asi 2011–2016 ???). Mají dcery-dvojčata Annu a Emmu Richterovy (nar. ~2012 ???).",
+    "notesEn": "Family information from Keith Dudman, 26 Dec 2026:\nTomáš Richter and Lenka Richterová (née Finková) married roughly 10–15 years ago (about 2011–2016 ???). They have twin daughters, Anna and Emma Richterová (born ~2012 ???).",
     "sources": [
       "MFT9 file",
       "Keith",
@@ -587,9 +592,7 @@
     "partners": [
       "P086",
       "P087"
-    ],
-    "notes": "Rodina doplnila 26. 12. 2026:\nTomáš Richter a Lenka Richterová (roz. Finková) se vzali přibližně před 10–15 lety (asi 2011–2016 ???). Mají dcery-dvojčata Annu a Emmu Richterovy (nar. ~2012 ???).",
-    "notesEn": "Family information from Keith Dudman, 26 Dec 2026:\nTomáš Richter and Lenka Richterová (née Finková) married roughly 10–15 years ago (about 2011–2016 ???). They have twin daughters, Anna and Emma Richterová (born ~2012 ???)."
+    ]
   },
   {
     "id": "F029",
@@ -1671,14 +1674,16 @@
   {
     "id": "F085",
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "SOA Praha parish registers",
+      "Verified from Lenka Richterová research (2026)"
     ],
     "children": [
       "P222"
     ],
     "marriage": {
-      "date": null,
-      "place": null
+      "date": "26.11.1844",
+      "place": "Smečno"
     },
     "partners": [
       "P223",
@@ -2186,5 +2191,157 @@
       "P340"
     ],
     "confidence": "parents' names unknown ??? — placeholders"
+  },
+  {
+    "id": "F111",
+    "notes": null,
+    "sources": [
+      "Added by Lenka Richter"
+    ],
+    "children": [
+      "P223"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P341",
+      "P342"
+    ],
+    "confidence": null
+  },
+  {
+    "id": "F113",
+    "notes": null,
+    "sources": [
+      "Added by Lenka Richter"
+    ],
+    "children": [
+      "P224"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P344",
+      "P345"
+    ],
+    "confidence": null
+  },
+  {
+    "id": "F114",
+    "notes": null,
+    "sources": [
+      "Added by Lenka Richter"
+    ],
+    "children": [
+      "P171"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P346",
+      "P347"
+    ],
+    "confidence": null
+  },
+  {
+    "id": "F115",
+    "notes": null,
+    "sources": [
+      "Added by Lenka Richter"
+    ],
+    "children": [],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P348",
+      "P340"
+    ],
+    "confidence": null
+  },
+  {
+    "id": "F116",
+    "notes": "Jaroslav Fink a Marie roz. Janečková byli oddáni 26. října 1898 v Liboci (zapsáno v Jaroslavově úmrtním zápisu, SOA Praha Kladno 92, folio 64). Zde uvedené děti jsou předběžné ???: „? (probable parent)“ představuje neznámou generaci vedoucí k Miroslavu Finkovi a Anna Nedvědová roz. Finková je pravděpodobná dcera. Lenka může tyto vazby potvrdit, upravit nebo smazat.",
+    "notesEn": "Jaroslav Fink and Marie née Janečková married on 26 October 1898 in Liboc (recorded in Jaroslav's death entry, SOA Praha Kladno 92, folio 64). The children shown here are tentative ???: \"? (probable parent)\" stands for the unknown generation leading to Miroslav Fink, and Anna Nedvědová née Finková is a probable daughter. Lenka can confirm, edit or delete these links.",
+    "sources": [
+      "SOA Praha parish registers (research 27 Dec 2026)",
+      "Added as a tentative lead at Keith Dudman's request (27 Dec 2026)"
+    ],
+    "children": [
+      "P351",
+      "P352"
+    ],
+    "marriage": {
+      "date": "26.10.1898",
+      "place": "Liboc"
+    },
+    "partners": [
+      "P349",
+      "P350"
+    ],
+    "confidence": "marriage confirmed in Jaroslav's death record; children ??? — connecting generation and Anna as daughter not yet proven"
+  },
+  {
+    "id": "F117",
+    "notes": "Předběžná vazba ??? přes neveřejné ročníky narození 1925–1956, která uvádí Miroslava Finka jako pravděpodobného potomka Jaroslava Finka (1875–1938) a Marie roz. Janečkové z Újezda pod Kladnem. Neprokázáno. Lenka může tuto vazbu potvrdit, upravit nebo smazat.",
+    "notesEn": "Tentative link ??? across the private birth years 1925–1956, placing Miroslav Fink as a probable descendant of Jaroslav Fink (1875–1938) and Marie née Janečková of Újezd pod Kladnem. Not proven. Lenka can confirm, edit or delete this link.",
+    "sources": [
+      "SOA Praha parish registers (research 27 Dec 2026)",
+      "Added as a tentative lead at Keith Dudman's request (27 Dec 2026)"
+    ],
+    "children": [
+      "P339"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P351"
+    ],
+    "confidence": "uncertain ??? — connecting generation not yet confirmed"
+  },
+  {
+    "id": "F118",
+    "notes": "Anna, ovdovělá Nedvědová, roz. Finková, a její dva synové-kojenci jménem Jaroslav Fink (1928 a 1929–1930), Újezd pod Kladnem čp. 21. SOA Praha, Kladno 91, folia 78 a 96.",
+    "notesEn": "Anna, widowed Nedvědová, née Finková, and her two infant sons named Jaroslav Fink (1928 and 1929–1930), Újezd pod Kladnem no. 21. SOA Praha, Kladno 91, folios 78 and 96.",
+    "sources": [
+      "SOA Praha parish registers (research 27 Dec 2026)",
+      "Added as a tentative lead at Keith Dudman's request (27 Dec 2026)"
+    ],
+    "children": [
+      "P353",
+      "P354"
+    ],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P352"
+    ],
+    "confidence": "probable (both death entries name Anna, widowed Nedvědová)"
+  },
+  {
+    "id": "F119",
+    "sources": [
+      "Keith Dudman (27 Dec 2026)"
+    ],
+    "children": [],
+    "marriage": {
+      "date": null,
+      "place": null
+    },
+    "partners": [
+      "P041",
+      "P356"
+    ]
   }
 ]

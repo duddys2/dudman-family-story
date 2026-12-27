@@ -1302,13 +1302,14 @@
       "place": null
     },
     "given": "Benjamin",
-    "notes": "Written 'Benjam William Thomas'. Surname not written (Mewes or Dudman).",
-    "gender": null,
+    "notes": "Written 'Benjam William Thomas'. Surname not written (Mewes or Dudman).\n\nKeith confirmed (27 Dec 2026) that all three brothers, Tom, Ben and Edward, are Mewes.",
+    "gender": "M",
     "middle": "William Thomas",
     "sources": [
-      "Dad's scan 3"
+      "Dad's scan 3",
+      "Keith Dudman (27 Dec 2026)"
     ],
-    "surname": null,
+    "surname": "Mewes",
     "maidenName": null
   },
   {
@@ -1342,12 +1343,13 @@
       "date": null,
       "place": null
     },
-    "given": "P.",
-    "notes": "Written 'P. Heather Dearnley' with a circled D; first name initial only.",
+    "given": "Heather",
+    "notes": "Written 'P. Heather Dearnley' with a circled D; first name initial only.\n\nKeith confirmed (27 Dec 2026) that she is Andrew Dudman's wife and the mother of Ziggy and Sophie.",
     "gender": "F",
-    "middle": "Heather",
+    "middle": null,
     "sources": [
-      "Dad's scan 3"
+      "Dad's scan 3",
+      "Keith Dudman (27 Dec 2026)"
     ],
     "surname": null,
     "maidenName": "Dearnley"
@@ -1363,13 +1365,14 @@
       "place": null
     },
     "given": "Ziggy",
-    "notes": "Scan 3: 'Ziggy Levi Robert' / 'Dudman m 23.2.' — the word Dudman and 'm 23.2.' are ambiguous (child's surname, or a marriage).",
-    "gender": null,
+    "notes": "Scan 3: 'Ziggy Levi Robert' / 'Dudman m 23.2.' — the word Dudman and 'm 23.2.' are ambiguous (child's surname, or a marriage).\n\nKeith confirmed (27 Dec 2026) that Ziggy is the son of Andrew Dudman and Heather Dearnley.",
+    "gender": "M",
     "middle": "Levi Robert",
     "sources": [
-      "Dad's scan 3"
+      "Dad's scan 3",
+      "Keith Dudman (27 Dec 2026)"
     ],
-    "surname": null,
+    "surname": "Dudman",
     "confidence": "uncertain",
     "maidenName": null
   },
@@ -2061,84 +2064,133 @@
   {
     "id": "P086",
     "birth": {
-      "date": null,
-      "place": null
+      "date": "25.1.1982",
+      "place": "Most"
     },
     "death": {
       "date": null,
       "place": null
     },
     "given": "Tomáš",
-    "notes": "Bratr Simony.\n\nRodina doplnila 26. 12. 2026:\nTomáš Richter je synem Milana Richtera a bratrem Simony Dudmanové (roz. Richterové). Je ženatý s Lenkou Richterovou (roz. Finkovou); vzali se přibližně před 10–15 lety (asi 2011–2016 ???). Mají dcery-dvojčata Annu a Emmu Richterovy (asi 14 let, nar. ~2012 ???).",
+    "notes": "Bratr Simony.\n\nRodina doplnila 26. 12. 2026:\nTomáš Richter je synem Milana Richtera a bratrem Simony Dudmanové (roz. Richterové). Je ženatý s Lenkou Richterovou (roz. Finkovou); vzali se přibližně před 10–15 lety (asi 2011–2016 ???). Mají dcery-dvojčata Annu a Emmu Richterovy (asi 14 let, nar. ~2012 ???). Svatba s Lenkou Finkovou: 5.9.2009. Dcery nar.16.1.2013",
     "gender": "M",
     "middle": null,
+    "notesEn": "Tomáš Richter is Simona's brother.\n\nFamily information from Keith Dudman, 26 Dec 2026:\nTomáš Richter is the son of Milan Richter and the brother of Simona Dudman (née Richterová). He is married to Lenka Richterová (née Finková); they married roughly 10–15 years ago (about 2011–2016 ???). They have twin daughters, Anna and Emma Richterová (about 14, born ~2012 ???).",
     "sources": [
       "MFT9 file",
       "Keith",
-      "Keith Dudman (family information, 26 Dec 2026)"
+      "Keith Dudman (family information, 26 Dec 2026)",
+      "Corrected by Lenka Richter"
     ],
     "surname": "Richter",
     "maidenName": null,
+    "corrections": {
+      "notes": {
+        "at": "2026-12-27T15:19:59Z",
+        "by": "Lenka Richter"
+      },
+      "birth.date": {
+        "at": "2026-12-27T15:19:59Z",
+        "by": "Lenka Richter"
+      },
+      "birth.place": {
+        "at": "2026-12-27T15:19:59Z",
+        "by": "Lenka Richter"
+      }
+    },
     "alternateNames": [
       "Tomas Richter"
-    ],
-    "notesEn": "Tomáš Richter is Simona's brother.\n\nFamily information from Keith Dudman, 26 Dec 2026:\nTomáš Richter is the son of Milan Richter and the brother of Simona Dudman (née Richterová). He is married to Lenka Richterová (née Finková); they married roughly 10–15 years ago (about 2011–2016 ???). They have twin daughters, Anna and Emma Richterová (about 14, born ~2012 ???)."
+    ]
   },
   {
     "id": "P087",
     "birth": {
-      "date": null,
-      "place": null
+      "date": "15.6.1984",
+      "place": "Kladno"
     },
     "death": {
       "date": null,
       "place": null
     },
     "given": "Lenka",
-    "notes": "V souboru MFT9 uvedena jako „finkova“, další příjmení „richter“.\n\nRodina doplnila 26. 12. 2026:\nLenka Richterová, rozená Finková, je manželkou Tomáše Richtera; vzali se přibližně před 10–15 lety (asi 2011–2016 ???). Mají dcery-dvojčata Annu a Emmu Richterovy (asi 14 let, nar. ~2012 ???). Lenka má dvojče, sestru Alenu Finkovou. Lenka, Alena a jejich rodiče žili v Kladně (původní rodiště není známo ???). Jména rodičů zatím nejsou známa ???.",
+    "notes": "V souboru MFT9 uvedena jako „finkova“, další příjmení „richter“.\n\nRodina doplnila 26. 12. 2026:\nLenka Richterová, rozená Finková, je manželkou Tomáše Richtera; vzali se přibližně před 10–15 lety (asi 2011–2016 ???). Mají dcery-dvojčata Annu a Emmu Richterovy (asi 14 let, nar. ~2012 ???). Lenka má dvojče, sestru Alenu Finkovou. Lenka, Alena a jejich rodiče žili v Kladně (původní rodiště není známo ???). Jména rodičů zatím nejsou známa ???. Svatba s Tomášem Richterem 5.9. 2009 Kladno.",
     "gender": "F",
     "middle": null,
+    "notesEn": "Lenka Richterová, née Finková (MFT9 'finkova', additional surname 'richter').\n\nFamily information from Keith Dudman, 26 Dec 2026:\nLenka Richterová, née Finková, is the wife of Tomáš Richter; they married roughly 10–15 years ago (about 2011–2016 ???). They have twin daughters, Anna and Emma Richterová (about 14, born ~2012 ???). Lenka has a twin sister, Alena Finková. Lenka, Alena and their parents lived in Kladno (original birthplace unknown ???). Her parents' first names are not yet known ???.",
     "sources": [
       "MFT9 file",
       "Keith",
-      "Keith Dudman (family information, 26 Dec 2026)"
+      "Keith Dudman (family information, 26 Dec 2026)",
+      "Corrected by Lenka Richter"
     ],
-    "surname": "Richter",
+    "surname": "Richterová",
     "maidenName": "Finková",
-    "notesEn": "Lenka Richterová, née Finková (MFT9 'finkova', additional surname 'richter').\n\nFamily information from Keith Dudman, 26 Dec 2026:\nLenka Richterová, née Finková, is the wife of Tomáš Richter; they married roughly 10–15 years ago (about 2011–2016 ???). They have twin daughters, Anna and Emma Richterová (about 14, born ~2012 ???). Lenka has a twin sister, Alena Finková. Lenka, Alena and their parents lived in Kladno (original birthplace unknown ???). Her parents' first names are not yet known ???."
+    "corrections": {
+      "notes": {
+        "at": "2026-12-27T15:18:28Z",
+        "by": "Lenka Richter"
+      },
+      "surname": {
+        "at": "2026-12-27T13:01:46Z",
+        "by": "Lenka Richter"
+      },
+      "birth.date": {
+        "at": "2026-12-27T13:01:46Z",
+        "by": "Lenka Richter"
+      },
+      "birth.place": {
+        "at": "2026-12-27T13:01:46Z",
+        "by": "Lenka Richter"
+      }
+    }
   },
   {
     "id": "P088",
     "birth": {
-      "date": "~2012 ???",
-      "place": null
+      "date": "16.1.2013",
+      "place": "Kladno"
     },
     "death": {
       "date": null,
       "place": null
     },
-    "given": "Emma",
+    "given": "Ema",
     "notes": "Asi 14 let (Keith).\n\nRodina doplnila 26. 12. 2026:\nEmma Richterová je dcerou Tomáše Richtera a Lenky Richterové (roz. Finkové) a dvojčetem Anny Richterové. V prosinci 2026 jí bylo asi 14 let, takže se narodila asi v roce 2012 (~2012 ???).",
     "gender": "F",
     "middle": null,
+    "notesEn": "Emma Richterová is about 14 (Keith).\n\nFamily information from Keith Dudman, 26 Dec 2026:\nEmma Richterová is a daughter of Tomáš Richter and Lenka Richterová (née Finková) and the twin of Anna Richterová. She was about 14 in December 2026, so she was born about 2012 (~2012 ???).",
     "sources": [
       "MFT9 file",
       "Keith",
-      "Keith Dudman (family information, 26 Dec 2026)"
+      "Keith Dudman (family information, 26 Dec 2026)",
+      "Corrected by Lenka Richter"
     ],
     "surname": "Richterová",
+    "confidence": "birth year approximate ???",
     "maidenName": null,
+    "corrections": {
+      "given": {
+        "at": "2026-12-27T13:05:16Z",
+        "by": "Lenka Richter"
+      },
+      "birth.date": {
+        "at": "2026-12-27T13:05:16Z",
+        "by": "Lenka Richter"
+      },
+      "birth.place": {
+        "at": "2026-12-27T13:05:16Z",
+        "by": "Lenka Richter"
+      }
+    },
     "alternateNames": [
       "Emma Richter"
-    ],
-    "notesEn": "Emma Richterová is about 14 (Keith).\n\nFamily information from Keith Dudman, 26 Dec 2026:\nEmma Richterová is a daughter of Tomáš Richter and Lenka Richterová (née Finková) and the twin of Anna Richterová. She was about 14 in December 2026, so she was born about 2012 (~2012 ???).",
-    "confidence": "birth year approximate ???"
+    ]
   },
   {
     "id": "P089",
     "birth": {
-      "date": "~2012 ???",
-      "place": null
+      "date": "16.1.2013",
+      "place": "Kladno"
     },
     "death": {
       "date": null,
@@ -2148,18 +2200,29 @@
     "notes": "Asi 14 let (Keith).\n\nRodina doplnila 26. 12. 2026:\nAnna Richterová je dcerou Tomáše Richtera a Lenky Richterové (roz. Finkové) a dvojčetem Emmy Richterové. V prosinci 2026 jí bylo asi 14 let, takže se narodila asi v roce 2012 (~2012 ???).",
     "gender": "F",
     "middle": null,
+    "notesEn": "Anna Richterová is about 14 (Keith).\n\nFamily information from Keith Dudman, 26 Dec 2026:\nAnna Richterová is a daughter of Tomáš Richter and Lenka Richterová (née Finková) and the twin of Emma Richterová. She was about 14 in December 2026, so she was born about 2012 (~2012 ???).",
     "sources": [
       "MFT9 file",
       "Keith",
-      "Keith Dudman (family information, 26 Dec 2026)"
+      "Keith Dudman (family information, 26 Dec 2026)",
+      "Corrected by Lenka Richter"
     ],
     "surname": "Richterová",
+    "confidence": "birth year approximate ???",
     "maidenName": null,
+    "corrections": {
+      "birth.date": {
+        "at": "2026-12-27T13:04:32Z",
+        "by": "Lenka Richter"
+      },
+      "birth.place": {
+        "at": "2026-12-27T13:05:40Z",
+        "by": "Lenka Richter"
+      }
+    },
     "alternateNames": [
       "Anna Richter"
-    ],
-    "notesEn": "Anna Richterová is about 14 (Keith).\n\nFamily information from Keith Dudman, 26 Dec 2026:\nAnna Richterová is a daughter of Tomáš Richter and Lenka Richterová (née Finková) and the twin of Emma Richterová. She was about 14 in December 2026, so she was born about 2012 (~2012 ???).",
-    "confidence": "birth year approximate ???"
+    ]
   },
   {
     "id": "P090",
@@ -2915,7 +2978,7 @@
       "place": "Barnet (registration district)"
     },
     "given": "Lillian",
-    "notes": "Mabel’s sister. On the chart as “LILLIAN MAY WATSON”, married to Ernest Nash.\n\nResearch added 26 Dec 2026:\nBirth registered as Lilian M Watson, Mar quarter 1912, Croydon, vol 2a page 539, mother's maiden name Barnes (FreeBMD), fitting 17.12.1911.\nMarried Ernest T. Nash, Dec quarter 1945, Barnet, vol 3a page 2832 (FreeBMD).\nDeath registered as Lilian May Nash, Jun quarter 1983, Barnet, vol 11 page 262, born 17 Dec 1911 (FreeBMD).\nProbate calendar 1984, printed page 6727: Lilian May Nash of 60 Jackson Rd, East Barnet, Herts, died 26 April 1983. Probate Oxford 31 July [1984]. Estate £32473. Reference 8452207107Q. Executor not named. https://probatesearch.service.gov.uk/api/csp/nxfile/default/83490b8d-36e6-403a-96d0-2ea72bda9018/file:content/006728_nash_1984.pdf\n\nOccupations and life stories added 26 Dec 2026:\nErnest Thomas Nash and Lilian May Nash both lived at 60 Jackson Road, East Barnet, Hertfordshire. Ernest died 4 November 1981 (estate £29,511); Lilian died 26 April 1983 (estate £32,473). No occupations are given. https://probatesearch.service.gov.uk/api/csp/nxfile/default/882b86cb-a5d5-4e7d-aab8-17f9676a4e69/file:content/006726_nash_1984.pdf https://probatesearch.service.gov.uk/api/csp/nxfile/default/83490b8d-36e6-403a-96d0-2ea72bda9018/file:content/006728_nash_1984.pdf",
+    "notes": "Mabel’s sister. On the chart as “LILLIAN MAY WATSON”, married to Ernest Nash.\n\nResearch added 26 Dec 2026:\nBirth registered as Lilian M Watson, Mar quarter 1912, Croydon, vol 2a page 539, mother's maiden name Barnes (FreeBMD), fitting 17.12.1911.\nMarried Ernest T. Nash, Dec quarter 1945, Barnet, vol 3a page 2832 (FreeBMD).\nDeath registered as Lilian May Nash, Jun quarter 1983, Barnet, vol 11 page 262, born 17 Dec 1911 (FreeBMD).\nProbate calendar 1984, printed page 6727: Lilian May Nash of 60 Jackson Rd, East Barnet, Herts, died 26 April 1983. Probate Oxford 31 July [1984]. Estate £32473. Reference 8452207107Q. Executor not named. https://probatesearch.service.gov.uk/api/csp/nxfile/default/83490b8d-36e6-403a-96d0-2ea72bda9018/file:content/006728_nash_1984.pdf\n\nOccupations and life stories added 26 Dec 2026:\nErnest Thomas Nash and Lilian May Nash both lived at 60 Jackson Road, East Barnet, Hertfordshire. Ernest died 4 November 1981 (estate £29,511); Lilian died 26 April 1983 (estate £32,473). No occupations are given. https://probatesearch.service.gov.uk/api/csp/nxfile/default/882b86cb-a5d5-4e7d-aab8-17f9676a4e69/file:content/006726_nash_1984.pdf https://probatesearch.service.gov.uk/api/csp/nxfile/default/83490b8d-36e6-403a-96d0-2ea72bda9018/file:content/006728_nash_1984.pdf\n\nFamily memory (Keith Dudman, Dec 2026): Keith remembers visiting Auntie Lily and Ernie as a child at their very small house in East Barnet / Friern Barnet (60 Jackson Road). They were both heavy smokers and used to collect the picture cigarette cards and give them to the children. After they both passed, their daughter Rita lived on in the little house for quite a few years.",
     "gender": "F",
     "middle": "May",
     "sources": [
@@ -2938,7 +3001,7 @@
       "place": "Barnet (registration district)"
     },
     "given": "Ernest",
-    "notes": "Husband of Lillian May Watson.\n\nResearch added 26 Dec 2026:\nBirth ???: Ernest T. Nash, mother's maiden name Ball, Dec quarter 1911, Kensington, vol 1a page 269 (FreeBMD).\nMarried Lilian M. Watson, Dec quarter 1945, Barnet, vol 3a page 2832 (FreeBMD).\nDeath registered Dec quarter 1981, Barnet, vol 11 page 249, born 7 Nov 1911 (FreeBMD).\nProbate calendar 1984, printed page 6725: Ernest Thomas Nash of 60 Jackson Rd, East Barnet, Herts, died 4 November 1981. Administration with Will, Oxford, 1 August [1984]. Estate £29511. Reference 8452207108K. Administrator not named. https://probatesearch.service.gov.uk/api/csp/nxfile/default/882b86cb-a5d5-4e7d-aab8-17f9676a4e69/file:content/006726_nash_1984.pdf\nProbable parents ???: Harry John Nash and Sophia Ball. WikiTree (secondary) identifies Ernest Thomas Nash, born 7 Nov 1911 in Kensington, as their son, citing the 1939 Register, RG 101/324C, and describes him as single in 1939; the register itself was not viewed. https://www.wikitree.com/wiki/Nash-10520\n\nOccupations and life stories added 26 Dec 2026:\nErnest Thomas Nash and Lilian May Nash both lived at 60 Jackson Road, East Barnet, Hertfordshire. Ernest died 4 November 1981 (estate £29,511); Lilian died 26 April 1983 (estate £32,473). No occupations are given. https://probatesearch.service.gov.uk/api/csp/nxfile/default/882b86cb-a5d5-4e7d-aab8-17f9676a4e69/file:content/006726_nash_1984.pdf https://probatesearch.service.gov.uk/api/csp/nxfile/default/83490b8d-36e6-403a-96d0-2ea72bda9018/file:content/006728_nash_1984.pdf\n??? WikiTree, a secondary source, records Ernest as single in London in the 1939 Register. https://www.wikitree.com/wiki/Nash-10520",
+    "notes": "Husband of Lillian May Watson.\n\nResearch added 26 Dec 2026:\nBirth ???: Ernest T. Nash, mother's maiden name Ball, Dec quarter 1911, Kensington, vol 1a page 269 (FreeBMD).\nMarried Lilian M. Watson, Dec quarter 1945, Barnet, vol 3a page 2832 (FreeBMD).\nDeath registered Dec quarter 1981, Barnet, vol 11 page 249, born 7 Nov 1911 (FreeBMD).\nProbate calendar 1984, printed page 6725: Ernest Thomas Nash of 60 Jackson Rd, East Barnet, Herts, died 4 November 1981. Administration with Will, Oxford, 1 August [1984]. Estate £29511. Reference 8452207108K. Administrator not named. https://probatesearch.service.gov.uk/api/csp/nxfile/default/882b86cb-a5d5-4e7d-aab8-17f9676a4e69/file:content/006726_nash_1984.pdf\nProbable parents ???: Harry John Nash and Sophia Ball. WikiTree (secondary) identifies Ernest Thomas Nash, born 7 Nov 1911 in Kensington, as their son, citing the 1939 Register, RG 101/324C, and describes him as single in 1939; the register itself was not viewed. https://www.wikitree.com/wiki/Nash-10520\n\nOccupations and life stories added 26 Dec 2026:\nErnest Thomas Nash and Lilian May Nash both lived at 60 Jackson Road, East Barnet, Hertfordshire. Ernest died 4 November 1981 (estate £29,511); Lilian died 26 April 1983 (estate £32,473). No occupations are given. https://probatesearch.service.gov.uk/api/csp/nxfile/default/882b86cb-a5d5-4e7d-aab8-17f9676a4e69/file:content/006726_nash_1984.pdf https://probatesearch.service.gov.uk/api/csp/nxfile/default/83490b8d-36e6-403a-96d0-2ea72bda9018/file:content/006728_nash_1984.pdf\n??? WikiTree, a secondary source, records Ernest as single in London in the 1939 Register. https://www.wikitree.com/wiki/Nash-10520\n\nFamily memory (Keith Dudman, Dec 2026): Keith remembers visiting Auntie Lily and Ernie as a child at their very small house in East Barnet / Friern Barnet (60 Jackson Road). They were both heavy smokers and used to collect the picture cigarette cards and give them to the children. After they both passed, their daughter Rita lived on in the little house for quite a few years.",
     "gender": "M",
     "middle": "Thomas",
     "sources": [
@@ -2961,7 +3024,7 @@
       "place": null
     },
     "given": "Rita",
-    "notes": "Daughter of Lillian May and Ernest. Her married name, if any, is not on the chart.\n\nResearch added 26 Dec 2026:\nBirth registered as Rita J. Nash, mother's maiden name Watson, Sep quarter 1951, Barnet, vol 11 page 888 (FreeBMD), fitting 1.7.1951.",
+    "notes": "Daughter of Lillian May and Ernest. Her married name, if any, is not on the chart.\n\nResearch added 26 Dec 2026:\nBirth registered as Rita J. Nash, mother's maiden name Watson, Sep quarter 1951, Barnet, vol 11 page 888 (FreeBMD), fitting 1.7.1951.\n\nFamily memory (Keith Dudman, Dec 2026): Keith remembers visiting his Auntie Lily and Ernie as a child at their very small house at 60 Jackson Road, East Barnet / Friern Barnet. After they both passed, Rita lived on in the little house for quite a few years.",
     "gender": "F",
     "middle": "Joy",
     "sources": [
@@ -3559,21 +3622,40 @@
   {
     "id": "P144",
     "birth": {
-      "date": null,
-      "place": null
+      "date": "13.7.1950",
+      "place": "Slaný"
     },
     "death": {
-      "date": null,
-      "place": null
+      "date": "10.4.2026",
+      "place": "Tanvald"
     },
     "given": "Marie",
     "gender": "F",
     "middle": null,
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "Corrected by Lenka Richter"
     ],
     "surname": "Vršníková",
-    "maidenName": "Richterová"
+    "maidenName": "Richterová",
+    "corrections": {
+      "birth.date": {
+        "at": "2026-12-27T15:22:06Z",
+        "by": "Lenka Richter"
+      },
+      "death.date": {
+        "at": "2026-12-27T15:22:06Z",
+        "by": "Lenka Richter"
+      },
+      "birth.place": {
+        "at": "2026-12-27T15:22:06Z",
+        "by": "Lenka Richter"
+      },
+      "death.place": {
+        "at": "2026-12-27T15:22:06Z",
+        "by": "Lenka Richter"
+      }
+    }
   },
   {
     "id": "P145",
@@ -4123,22 +4205,33 @@
     "id": "P171",
     "birth": {
       "date": null,
-      "place": null
+      "place": "Motyčín 89"
     },
     "death": {
       "date": null,
       "place": null
     },
     "given": "Karel",
-    "notes": "Bydliště: Motyčín 89",
+    "notes": "Bydliště: Motyčín 89, havíř, nar. 1845 nebo 1844, 1.2.1869 si vzal Annu Vlčkovou ze Smečna.",
     "gender": "M",
     "middle": null,
     "notesEn": "Residence: Motyčín 89",
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "Corrected by Lenka Richter"
     ],
     "surname": "Oplt",
-    "maidenName": null
+    "maidenName": null,
+    "corrections": {
+      "notes": {
+        "at": "2026-12-27T15:05:45Z",
+        "by": "Lenka Richter"
+      },
+      "birth.place": {
+        "at": "2026-12-27T15:04:04Z",
+        "by": "Lenka Richter"
+      }
+    }
   },
   {
     "id": "P172",
@@ -4287,7 +4380,7 @@
       "place": null
     },
     "death": {
-      "date": null,
+      "date": "1949",
       "place": null
     },
     "given": "Jiří",
@@ -4296,10 +4389,17 @@
     "middle": null,
     "notesEn": "Jiří Richter — older brother of Milan Richter (born 27 Apr 1949; according to the Hanzlíková family tree note, died in April 1949 shortly after birth).",
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "Corrected by Lenka Richter"
     ],
     "surname": "Richter",
-    "maidenName": null
+    "maidenName": null,
+    "corrections": {
+      "death.date": {
+        "at": "2026-12-27T15:22:38Z",
+        "by": "Lenka Richter"
+      }
+    }
   },
   {
     "id": "P180",
@@ -5206,48 +5306,90 @@
   {
     "id": "P222",
     "birth": {
-      "date": null,
-      "place": "Smečno"
+      "date": "28.5.1846",
+      "place": "Smečno 83"
     },
     "death": {
       "date": null,
       "place": null
     },
     "given": "Anna",
+    "notes": "Ověřeno v matrice narozených Smečno (SOA Praha, https://ebadatelna.soapraha.cz/d/12242/75 ): plné křestní jméno Anna Dorota, narozena 28. 5. 1846, pokřtěna 29. 5. 1846, Muncifaj (Smečno) č. 83, manželská dcera Václava Vlčka a Anny roz. Podzimkové (narozena po jejich svatbě 26. 11. 1844).",
     "gender": "F",
     "middle": null,
+    "notesEn": "Verified in the Smečno birth register (SOA Praha, https://ebadatelna.soapraha.cz/d/12242/75 ): full baptismal name Anna Dorota, born 28 May 1846, baptized 29 May 1846 at Muncifaj (Smečno) no. 83, legitimate daughter of Václav Vlček and Anna née Podzimková (born after their 26 Nov 1844 wedding).",
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "Corrected by Lenka Richter",
+      "SOA Praha parish registers"
     ],
     "surname": "Opltová",
-    "maidenName": "Vlčková"
+    "maidenName": "Vlčková",
+    "corrections": {
+      "birth.date": {
+        "at": "2026-12-27T13:13:25Z",
+        "by": "Lenka Richter"
+      },
+      "birth.place": {
+        "at": "2026-12-27T13:13:25Z",
+        "by": "Lenka Richter"
+      }
+    },
+    "historicalPhotos": [
+      {
+        "src": "media/history/smecno-1846-anna-vlckova-birth.jpg",
+        "credit": "With thanks to the State Regional Archives in Prague (SOA Praha — eBadatelna), Smečno birth register (d/12242/75, p. 72)",
+        "source": "https://ebadatelna.soapraha.cz/d/12242/75",
+        "caption": "Birth register entry (born 28 May 1846, baptized 29 May 1846, Smečno / Muncifaj no. 83): Anna Dorota, legitimate daughter of Václav Vlček (mason’s journeyman, Muncifaj no. 83) and Anna née Podzimek (of Sobotka no. 250).",
+        "license": "Archival public record",
+        "creditCz": "S poděkováním Státnímu oblastnímu archivu v Praze (SOA Praha — eBadatelna), matrika narozených Smečno (d/12242/75, str. 72)",
+        "captionCz": "Zápis v matrice narozených (narozena 28. května 1846, pokřtěna 29. května 1846, Smečno / Muncifaj č. 83): Anna Dorota, manželská dcera Václava Vlčka (tovaryše zednického z Muncifaje č. 83) a Anny roz. Podzimkové (ze Sobotky č. 250).",
+        "licenseCz": "Veřejný archivní pramen",
+        "licenseUrl": ""
+      }
+    ]
   },
   {
     "id": "P223",
     "birth": {
-      "date": null,
-      "place": "Smečno"
+      "date": "c. 1807",
+      "place": "Lužná"
     },
     "death": {
       "date": null,
       "place": null
     },
     "given": "Václav",
-    "notes": "Výzkum doplněný 26. 12. 2026:\nNejstarší matrika Smečno 01 začíná rokem 1663 (narození 1663–1722, oddavky 1664–1722): https://ebadatelna.soapraha.cz/d/12269/1 . Je to možný pramen pro rodinu Opltových a Vlčkových; konkrétní starší předek zatím nebyl nalezen.",
+    "notes": "Ověřeno v matrikách SOA Praha (27. 12. 2026, podle výzkumu Lenky Richterové): Václav Vlček, tovaryš zednický z Lužné, syn Františka Vlčka (výměnkáře/domkáře z Lužné č. 54 / č. 29) a Anny roz. Elznic, se jako 37letý svobodný oženil 26. 11. 1844 ve Smečně (Muncifaj č. 83) s vdovou Annou Pospíšilovou roz. Podzimkovou: https://ebadatelna.soapraha.cz/d/12235/77 . V zápisu o narození dcery Anny Doroty (28. 5. 1846, Muncifaj č. 83) je uveden jako tovaryš zednický z Muncifaje č. 83: https://ebadatelna.soapraha.cz/d/12242/75 .\n\nVýzkum doplněný 26. 12. 2026:\nNejstarší matrika Smečno 01 začíná rokem 1663 (narození 1663–1722, oddavky 1664–1722): https://ebadatelna.soapraha.cz/d/12269/1 . Je to možný pramen pro rodinu Opltových a Vlčkových; konkrétní starší předek zatím nebyl nalezen.",
     "gender": "M",
     "middle": null,
-    "notesEn": "Research added 26 Dec 2026:\nThe earliest Smečno register, book 01, begins in 1663 (births 1663–1722, marriages 1664–1722): https://ebadatelna.soapraha.cz/d/12269/1 . It is a possible source for the Oplt and Vlček families; no specific earlier ancestor has yet been found.",
+    "notesEn": "Verified in SOA Praha parish registers (27 Dec 2026, following Lenka Richterová's research): Václav Vlček, mason's journeyman from Lužná, son of František Vlček (retired farmer/cottager of Lužná no. 54 / no. 29) and Anna née Elznic, married as a single man aged 37 on 26 Nov 1844 in Smečno (Muncifaj no. 83) to widow Anna Pospíšilová née Podzimková: https://ebadatelna.soapraha.cz/d/12235/77 . In his daughter Anna Dorota's birth entry (28 May 1846, Muncifaj no. 83) he is recorded as mason's journeyman of Muncifaj no. 83: https://ebadatelna.soapraha.cz/d/12242/75 .\n\nResearch added 26 Dec 2026:\nThe earliest Smečno register, book 01, begins in 1663 (births 1663–1722, marriages 1664–1722): https://ebadatelna.soapraha.cz/d/12269/1 . It is a possible source for the Oplt and Vlček families; no specific earlier ancestor has yet been found.",
     "sources": [
       "Milan Richter's family tree (2026)",
       "SOA Praha parish registers"
     ],
     "surname": "Vlček",
-    "maidenName": null
+    "maidenName": null,
+    "occupation": "tovaryš zednický (zedník), Muncifaj č. 83",
+    "occupationEn": "Mason's journeyman (mason), Muncifaj (Smečno) no. 83",
+    "historicalPhotos": [
+      {
+        "src": "media/history/smecno-1844-vlcek-podzimkova-marriage.jpg",
+        "credit": "With thanks to the State Regional Archives in Prague (SOA Praha — eBadatelna), Smečno marriage register (d/12235/77, p. 75)",
+        "source": "https://ebadatelna.soapraha.cz/d/12235/77",
+        "caption": "Marriage register entry (26 November 1844, Smečno / Muncifaj no. 83): Václav Vlček, mason’s journeyman from Lužná (single, age 37), and Anna Pospíšilová, widow of Matěj Pospíšil of Muncifaj, daughter of Jan Podzimek of Sobotka no. 250 (age 38).",
+        "license": "Archival public record",
+        "creditCz": "S poděkováním Státnímu oblastnímu archivu v Praze (SOA Praha — eBadatelna), matrika oddaných Smečno (d/12235/77, str. 75)",
+        "captionCz": "Zápis v matrice oddaných (26. listopadu 1844, Smečno / Muncifaj č. 83): Václav Vlček, tovaryš zednický z Lužné (svobodný, 37 let), a Anna Pospíšilová, vdova po Matěji Pospíšilovi z Muncifaje, dcera Jana Podzimka ze Sobotky č. 250 (38 let).",
+        "licenseCz": "Veřejný archivní pramen",
+        "licenseUrl": ""
+      }
+    ]
   },
   {
     "id": "P224",
     "birth": {
-      "date": null,
+      "date": "c. 1806",
       "place": "Sobotka 250 okr. Jičín"
     },
     "death": {
@@ -5255,13 +5397,36 @@
       "place": null
     },
     "given": "Anna",
+    "notes": "Záznam o svatbě s Václavem Vlčkem : https://ebadatelna.soapraha.cz/d/12235/77\n26.11.1844. Byla již vdovou po panu Pospíšilovi. Bylo jí 38 let.\n\nOvěřeno v matrikách SOA Praha (27. 12. 2026): vdova po zemřelém Matěji Pospíšilovi, měšťanu z Muncifaje (Smečna), dcera zemřelého Jana Podzimka, punčocháře ze Sobotky č. 250, a zemřelé Anny roz. Kratochvílové. Matrika oddaných 26. 11. 1844: https://ebadatelna.soapraha.cz/d/12235/77 ; matrika narozených dcery Anny Doroty 28. 5. 1846: https://ebadatelna.soapraha.cz/d/12242/75 .",
     "gender": "F",
     "middle": null,
+    "notesEn": "Verified in SOA Praha parish registers (27 Dec 2026, following Lenka Richterová's note): Married Václav Vlček on 26 Nov 1844 in Smečno (Muncifaj no. 83) aged 38 (born c. 1806). She was the widow of the late Matěj Pospíšil, burgher of Muncifaj (Smečno), and daughter of the late Jan Podzimek, stocking-maker of Sobotka no. 250, and the late Anna née Kratochvíl. Marriage register: https://ebadatelna.soapraha.cz/d/12235/77 ; daughter Anna Dorota's birth register (28 May 1846): https://ebadatelna.soapraha.cz/d/12242/75 .",
     "sources": [
-      "Milan Richter's family tree (2026)"
+      "Milan Richter's family tree (2026)",
+      "Corrected by Lenka Richter",
+      "SOA Praha parish registers"
     ],
     "surname": "Vlčková",
-    "maidenName": "Podzimková"
+    "maidenName": "Podzimková",
+    "corrections": {
+      "notes": {
+        "at": "2026-12-27T14:50:21Z",
+        "by": "Lenka Richter"
+      }
+    },
+    "historicalPhotos": [
+      {
+        "src": "media/history/smecno-1844-vlcek-podzimkova-marriage.jpg",
+        "credit": "With thanks to the State Regional Archives in Prague (SOA Praha — eBadatelna), Smečno marriage register (d/12235/77, p. 75)",
+        "source": "https://ebadatelna.soapraha.cz/d/12235/77",
+        "caption": "Marriage register entry (26 November 1844, Smečno / Muncifaj no. 83): Václav Vlček, mason’s journeyman from Lužná (single, age 37), and Anna Pospíšilová, widow of Matěj Pospíšil of Muncifaj, daughter of Jan Podzimek of Sobotka no. 250 (age 38).",
+        "license": "Archival public record",
+        "creditCz": "S poděkováním Státnímu oblastnímu archivu v Praze (SOA Praha — eBadatelna), matrika oddaných Smečno (d/12235/77, str. 75)",
+        "captionCz": "Zápis v matrice oddaných (26. listopadu 1844, Smečno / Muncifaj č. 83): Václav Vlček, tovaryš zednický z Lužné (svobodný, 37 let), a Anna Pospíšilová, vdova po Matěji Pospíšilovi z Muncifaje, dcera Jana Podzimka ze Sobotky č. 250 (38 let).",
+        "licenseCz": "Veřejný archivní pramen",
+        "licenseUrl": ""
+      }
+    ]
   },
   {
     "id": "P225",
@@ -7943,69 +8108,591 @@
   {
     "id": "P338",
     "birth": {
-      "date": null,
-      "place": null
+      "date": "15.6.1984",
+      "place": "Kladno"
     },
     "death": {
       "date": null,
       "place": null
     },
     "given": "Alena",
-    "notes": "Rodina doplnila 26. 12. 2026:\nAlena Finková je dvojče Lenky Richterové (roz. Finkové), manželky Tomáše Richtera. Alena, Lenka a jejich rodiče žili v Kladně (původní rodiště není známo ???). Jména rodičů zatím nejsou známa ???.",
+    "notes": "Rodina doplnila 26. 12. 2026:\nAlena Finková je dvojče Lenky Richterové (roz. Finkové), manželky Tomáše Richtera. Alena, Lenka a jejich rodiče žili v Kladně (původní rodiště není známo ???). Jména rodičů zatím nejsou známa ???. Alena si vzala Pavla Brejníka 23.8.2014",
     "gender": "F",
     "middle": null,
     "notesEn": "Family information from Keith Dudman, 26 Dec 2026:\nAlena Finková is the twin sister of Lenka Richterová (née Finková), the wife of Tomáš Richter. Alena, Lenka and their parents lived in Kladno (original birthplace unknown ???). Her parents' first names are not yet known ???.",
     "sources": [
-      "Keith Dudman (family information, 26 Dec 2026)"
+      "Keith Dudman (family information, 26 Dec 2026)",
+      "Corrected by Lenka Richter"
     ],
-    "surname": "Finková",
-    "maidenName": null,
-    "confidence": "twin of Lenka (P087), confirmed by Keith (26 Dec 2026)"
+    "surname": "Brejníková",
+    "confidence": "twin of Lenka (P087), confirmed by Keith (26 Dec 2026)",
+    "maidenName": "Finková",
+    "corrections": {
+      "notes": {
+        "at": "2026-12-27T15:16:41Z",
+        "by": "Lenka Richter"
+      },
+      "surname": {
+        "at": "2026-12-27T15:16:41Z",
+        "by": "Lenka Richter"
+      },
+      "birth.date": {
+        "at": "2026-12-27T15:16:41Z",
+        "by": "Lenka Richter"
+      },
+      "maidenName": {
+        "at": "2026-12-27T15:16:41Z",
+        "by": "Lenka Richter"
+      },
+      "birth.place": {
+        "at": "2026-12-27T15:16:41Z",
+        "by": "Lenka Richter"
+      }
+    }
   },
   {
     "id": "P339",
     "birth": {
-      "date": null,
-      "place": null
+      "date": "9.3.1956",
+      "place": "Kladno"
     },
     "death": {
       "date": null,
       "place": null
     },
-    "given": "???",
-    "notes": "Rodina doplnila 26. 12. 2026:\nOtec Lenky Richterové (roz. Finkové) a jejího dvojčete Aleny Finkové. Křestní jméno zatím není známo ???. Podle Keitha byl masérem v Kladně a pravděpodobně je už v důchodu ???. Rodina žila v Kladně; původní rodiště není známo ???.",
+    "given": "Miroslav",
+    "notes": "Rodina doplnila 26. 12. 2026:\nOtec Lenky Richterové (roz. Finkové) a jejího dvojčete Aleny Finkové. Křestní jméno zatím není známo ???. Podle Keitha byl masérem v Kladně a pravděpodobně je už v důchodu ???. Rodina žila v Kladně; původní rodiště není známo ???.\nPrvní manžel Aleny roz.Novotné: svatba 14.9. 1978\n\nPředběžná archivní stopa doplněná 27. 12. 2026, čeká na Lenčino potvrzení ???: jedinou usedlou rodinou Finků nalezenou v kladenských matrikách z let 1913–1946 byl Jaroslav Fink (1875–1938), trhovec z Újezda pod Kladnem, narozený v Minkovicích, okr. Slaný, a jeho manželka Marie roz. Janečková. Jsou zakresleni nad Miroslavem přes neznámou spojující generaci označenou ???. Vazba není prokázána; Lenka ji může potvrdit, upravit nebo smazat.",
     "gender": "M",
     "middle": null,
-    "notesEn": "Family information from Keith Dudman, 26 Dec 2026:\nFather of Lenka Richterová (née Finková) and her twin sister Alena Finková. His first name is not yet known ???. According to Keith he was a massage therapist (masér) in Kladno and is probably retired now ???. The family lived in Kladno; the original birthplace is unknown ???.",
+    "notesEn": "Family information from Keith Dudman, 26 Dec 2026:\nFather of Lenka Richterová (née Finková) and her twin sister Alena Finková. His first name is not yet known ???. According to Keith he was a massage therapist (masér) in Kladno and is probably retired now ???. The family lived in Kladno; the original birthplace is unknown ???.\n\nTentative archive lead added 27 Dec 2026, awaiting Lenka's confirmation ???: the only resident Fink family found in the Kladno registers for 1913–1946 was Jaroslav Fink (1875–1938), a market trader of Újezd pod Kladnem, born in Minkovice, district Slaný, and his wife Marie née Janečková. They are shown above Miroslav through an unknown connecting generation marked ???. The link is not proven; Lenka can confirm, edit or delete it.",
     "sources": [
-      "Keith Dudman (family information, 26 Dec 2026)"
+      "Keith Dudman (family information, 26 Dec 2026)",
+      "Corrected by Lenka Richter"
     ],
     "surname": "Fink",
+    "confidence": "placeholder ??? — first name unknown",
     "maidenName": null,
     "occupation": "masér, Kladno (podle Keitha) ???",
-    "occupationEn": "massage therapist (masér), Kladno (according to Keith) ???",
-    "confidence": "placeholder ??? — first name unknown"
+    "corrections": {
+      "given": {
+        "at": "2026-12-27T15:09:18Z",
+        "by": "Lenka Richter"
+      },
+      "notes": {
+        "at": "2026-12-27T15:15:03Z",
+        "by": "Lenka Richter"
+      },
+      "birth.date": {
+        "at": "2026-12-27T15:09:18Z",
+        "by": "Lenka Richter"
+      },
+      "birth.place": {
+        "at": "2026-12-27T15:09:18Z",
+        "by": "Lenka Richter"
+      }
+    },
+    "occupationEn": "massage therapist (masér), Kladno (according to Keith) ???"
   },
   {
     "id": "P340",
     "birth": {
-      "date": null,
-      "place": null
+      "date": "20.11.1955",
+      "place": "Kladno"
     },
     "death": {
       "date": null,
       "place": null
     },
-    "given": "???",
+    "given": "Alena",
     "notes": "Rodina doplnila 26. 12. 2026:\nMatka Lenky Richterové (roz. Finkové) a jejího dvojčete Aleny Finkové. Křestní jméno ani rodné příjmení zatím nejsou známy ???. Rodina žila v Kladně; původní rodiště není známo ???.",
     "gender": "F",
     "middle": null,
     "notesEn": "Family information from Keith Dudman, 26 Dec 2026:\nMother of Lenka Richterová (née Finková) and her twin sister Alena Finková. Her first name and maiden name are not yet known ???. The family lived in Kladno; the original birthplace is unknown ???.",
     "sources": [
-      "Keith Dudman (family information, 26 Dec 2026)"
+      "Keith Dudman (family information, 26 Dec 2026)",
+      "Corrected by Lenka Richter"
     ],
-    "surname": "Finková",
+    "surname": "Karfíková",
+    "confidence": "placeholder ??? — first name and maiden name unknown",
+    "maidenName": "Novotná",
+    "corrections": {
+      "given": {
+        "at": "2026-12-27T15:10:34Z",
+        "by": "Lenka Richter"
+      },
+      "surname": {
+        "at": "2026-12-27T15:10:34Z",
+        "by": "Lenka Richter"
+      },
+      "birth.date": {
+        "at": "2026-12-27T15:10:34Z",
+        "by": "Lenka Richter"
+      },
+      "maidenName": {
+        "at": "2026-12-27T15:10:34Z",
+        "by": "Lenka Richter"
+      },
+      "birth.place": {
+        "at": "2026-12-27T15:10:34Z",
+        "by": "Lenka Richter"
+      }
+    }
+  },
+  {
+    "id": "P341",
+    "birth": {
+      "date": null,
+      "place": "Lužná 54 u Rakovníka"
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Anna",
+    "notes": "Rodné příjmení Elznic potvrzeno v obou smečenských matrikách SOA Praha (27. 12. 2026, původně doplnila Lenka Richterová): manželka Františka Vlčka z Lužné (panství Křivoklátské, Lužná č. 54). Uvedena v zápisu o sňatku syna Václava s Annou Pospíšilovou roz. Podzimkovou dne 26. 11. 1844 (https://ebadatelna.soapraha.cz/d/12235/77) i v zápisu o narození vnučky Anny Doroty Vlčkové dne 28. 5. 1846 (https://ebadatelna.soapraha.cz/d/12242/75), kdy již byla po smrti.",
+    "gender": "F",
+    "middle": null,
+    "addedBy": {
+      "at": "2026-12-27T13:17:40Z",
+      "by": "Lenka Richter"
+    },
+    "notesEn": "Maiden name Elznic confirmed in both Smečno parish registers at SOA Praha (27 Dec 2026, originally added by Lenka Richterová): wife of František Vlček of Lužná (Křivoklát estate, Lužná no. 54). Recorded in the 26 Nov 1844 marriage entry of her son Václav to Anna Pospíšilová née Podzimková (https://ebadatelna.soapraha.cz/d/12235/77) and as deceased in the 28 May 1846 birth entry of her granddaughter Anna Dorota Vlčková (https://ebadatelna.soapraha.cz/d/12242/75).",
+    "sources": [
+      "Added by Lenka Richter",
+      "Corrected by Lenka Richter",
+      "SOA Praha parish registers"
+    ],
+    "surname": "Vlčková",
+    "maidenName": "Elznic",
+    "corrections": {
+      "notes": {
+        "at": "2026-12-27T14:43:22Z",
+        "by": "Lenka Richter"
+      },
+      "birth.place": {
+        "at": "2026-12-27T14:43:22Z",
+        "by": "Lenka Richter"
+      }
+    }
+  },
+  {
+    "id": "P342",
+    "birth": {
+      "date": null,
+      "place": "Lužná 29"
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "František",
+    "notes": "Anna Vlčková z Lužné 54 je jeho manželka. Nevím, jak to opravit a dát je do rodokmenu. V matrice Smečna je uvedeno, že byl domkař.",
+    "gender": "M",
+    "middle": null,
+    "addedBy": {
+      "at": "2026-12-27T13:19:27Z",
+      "by": "Lenka Richter"
+    },
+    "sources": [
+      "Added by Lenka Richter",
+      "Corrected by Lenka Richter"
+    ],
+    "surname": "Vlček",
     "maidenName": null,
-    "confidence": "placeholder ??? — first name and maiden name unknown"
+    "corrections": {
+      "notes": {
+        "at": "2026-12-27T14:45:12Z",
+        "by": "Lenka Richter"
+      }
+    }
+  },
+  {
+    "id": "P344",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Anna",
+    "notes": "https://ebadatelna.soapraha.cz/d/12242/75",
+    "gender": "F",
+    "middle": null,
+    "addedBy": {
+      "at": "2026-12-27T14:51:06Z",
+      "by": "Lenka Richter"
+    },
+    "sources": [
+      "Added by Lenka Richter",
+      "Corrected by Lenka Richter"
+    ],
+    "surname": "Podzimková",
+    "maidenName": "Kratochvílová",
+    "corrections": {
+      "notes": {
+        "at": "2026-12-27T14:53:31Z",
+        "by": "Lenka Richter"
+      }
+    }
+  },
+  {
+    "id": "P345",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Jan",
+    "notes": "otec Anny Vlčkové roz. Podzimkové\nDeceased (date not known).",
+    "gender": "M",
+    "middle": null,
+    "addedBy": {
+      "at": "2026-12-27T14:52:32Z",
+      "by": "Lenka Richter"
+    },
+    "sources": [
+      "Added by Lenka Richter"
+    ],
+    "surname": "Podzimek",
+    "maidenName": null
+  },
+  {
+    "id": "P346",
+    "birth": {
+      "date": null,
+      "place": "Třebichovice"
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Anna",
+    "notes": "Deceased (date not known).",
+    "gender": "F",
+    "middle": null,
+    "addedBy": {
+      "at": "2026-12-27T14:59:17Z",
+      "by": "Lenka Richter"
+    },
+    "sources": [
+      "Added by Lenka Richter"
+    ],
+    "surname": "Opplt",
+    "maidenName": "Hermanová"
+  },
+  {
+    "id": "P347",
+    "birth": {
+      "date": null,
+      "place": "Třebichovice 13"
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "František",
+    "notes": "kovář, otec Karla Oplta z Motyčína 89\nDeceased (date not known).",
+    "gender": "M",
+    "middle": null,
+    "addedBy": {
+      "at": "2026-12-27T15:01:57Z",
+      "by": "Lenka Richter"
+    },
+    "sources": [
+      "Added by Lenka Richter"
+    ],
+    "surname": "Opplt",
+    "maidenName": null
+  },
+  {
+    "id": "P348",
+    "birth": {
+      "date": "1953",
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Petr",
+    "notes": "Druhý muž Aleny. Svatba 4.6.2005 Kladno.",
+    "gender": "M",
+    "middle": null,
+    "addedBy": {
+      "at": "2026-12-27T15:13:25Z",
+      "by": "Lenka Richter"
+    },
+    "sources": [
+      "Added by Lenka Richter"
+    ],
+    "surname": "Karfík",
+    "maidenName": null
+  },
+  {
+    "id": "P349",
+    "birth": {
+      "date": "4.4.1875",
+      "place": "Minkovice č. 108, okr. Slaný"
+    },
+    "death": {
+      "date": "20.6.1938",
+      "place": "Újezd pod Kladnem č. 65, okr. Kladno"
+    },
+    "given": "Jaroslav",
+    "notes": "PŘEDBĚŽNÁ STOPA ??? — příbuzenství s Miroslavem Finkem (P339) zatím není prokázáno.\n\nJaroslav Fink byl trhovec a bydlel v Újezdě pod Kladnem č. 56. Narodil se 4. dubna 1875 v Minkovicích č. 108, okr. Slaný (v matrice bylo původně napsáno Český Brod, později inkoustem opraveno na Minkovice č. 108, o. Slaný). Dne 26. října 1898 se v Liboci oženil s Marií roz. Janečkovou z Podlusk, okr. Roudnice. Zemřel 20. června 1938 v okresní nemocnici, Újezd pod Kladnem č. 65, ve věku 63 let a 22. června 1938 byl pohřben v Kladně.\n\nProč je zde uveden: příjmení Fink je na Kladně velmi vzácné a kontrola kladenského rejstříku oddaných 1912–1945 a rejstříku zemřelých 1913–1946 našla jen jednu usedlou rodinu Finků, právě tuto v Újezdě pod Kladnem. České matriky narozených od roku 1925 jsou dosud neveřejné, takže generace mezi Jaroslavem a Miroslavem Finkem (nar. 1956) zatím nelze online ověřit.\n\nZdroje: SOA Praha, Kladno 92, folio 64: https://ebadatelna.soapraha.cz/d/13908/66 ; rejstřík zemřelých Kladno 103: https://ebadatelna.soapraha.cz/d/14686/73\n\nLenko, pokud to není tvoje rodina, tuto vazbu prosím uprav nebo smaž.",
+    "gender": "M",
+    "middle": null,
+    "notesEn": "TENTATIVE LEAD ??? — not yet proven to be related to Miroslav Fink (P339).\n\nJaroslav Fink was a market trader (trhovec) living at Újezd pod Kladnem no. 56. He was born on 4 April 1875 in Minkovice no. 108, district Slaný (the register first wrote Český Brod, later corrected in ink to Minkovice no. 108, district Slaný). He married Marie née Janečková of Podlusky, district Roudnice, on 26 October 1898 in Liboc. He died on 20 June 1938 at the district hospital, Újezd pod Kladnem no. 65, aged 63, and was buried on 22 June 1938 in Kladno.\n\nWhy he is shown here: the surname Fink is very rare in Kladno, and a check of the Kladno marriage index 1912–1945 and death index 1913–1946 found only one resident Fink family, this one in Újezd pod Kladnem. Czech birth records from 1925 onwards are still private, so the generations between Jaroslav and Miroslav Fink (born 1956) cannot yet be checked online.\n\nSources: SOA Praha, Kladno 92, folio 64: https://ebadatelna.soapraha.cz/d/13908/66 ; Kladno 103 death index: https://ebadatelna.soapraha.cz/d/14686/73\n\nLenka, if this is not your family, please edit or delete this link.",
+    "sources": [
+      "SOA Praha parish registers (research 27 Dec 2026)",
+      "Added as a tentative lead at Keith Dudman's request (27 Dec 2026)"
+    ],
+    "surname": "Fink (???)",
+    "confidence": "uncertain ??? — link to Miroslav Fink not yet proven",
+    "maidenName": null,
+    "occupation": "trhovec, Újezd pod Kladnem č. 56",
+    "occupationEn": "market trader (trhovec), Újezd pod Kladnem no. 56",
+    "historicalPhotos": [
+      {
+        "src": "media/history/kladno-1938-jaroslav-fink-death.jpg",
+        "credit": "With thanks to the State Regional Archives in Prague (SOA Praha — eBadatelna), Kladno 92 death register (Újezd pod Kladnem deaths 1931–1940), folio 64, entry no. 71",
+        "source": "https://ebadatelna.soapraha.cz/d/13908/66",
+        "caption": "Death register entry: Jaroslav Fink, market trader (trhovec) of Újezd pod Kladnem no. 56, died 20 June 1938 at the district hospital, Újezd pod Kladnem no. 65, aged 63. Born 4 April 1875 in Minkovice no. 108, district Slaný; married 26 October 1898 in Liboc to Marie née Janečková of Podlusky, district Roudnice.",
+        "license": "Archival public record",
+        "creditCz": "S poděkováním Státnímu oblastnímu archivu v Praze (SOA Praha — eBadatelna), matrika zemřelých Kladno 92 (úmrtí Újezd pod Kladnem 1931–1940), folio 64, zápis č. 71",
+        "portrait": false,
+        "captionCz": "Zápis v matrice zemřelých: Jaroslav Fink, trhovec z Újezda pod Kladnem č. 56, zemřel 20. června 1938 v okresní nemocnici, Újezd pod Kladnem č. 65, ve věku 63 let. Narozen 4. dubna 1875 v Minkovicích č. 108, okr. Slaný; oddán 26. října 1898 v Liboci s Marií roz. Janečkovou z Podlusk, okr. Roudnice.",
+        "licenseCz": "Veřejný archivní pramen",
+        "licenseUrl": ""
+      }
+    ]
+  },
+  {
+    "id": "P350",
+    "birth": {
+      "date": null,
+      "place": "Podlusky, okr. Roudnice"
+    },
+    "death": {
+      "date": "14.6.1943 ???",
+      "place": "Újezd pod Kladnem"
+    },
+    "given": "Marie",
+    "notes": "PŘEDBĚŽNÁ STOPA ??? — příbuzenství s Miroslavem Finkem (P339) zatím není prokázáno.\n\nMarie roz. Janečková z Podlusk, okr. Roudnice, se 26. října 1898 v Liboci provdala za Jaroslava Finka. Tento sňatek je zapsán v úmrtním zápisu Jaroslava Finka (SOA Praha, Kladno 92, folio 64: https://ebadatelna.soapraha.cz/d/13908/66).\n\nKladenský rejstřík zemřelých uvádí „Finková Marie, vdova, Újezd“, zemřelou 14. června 1943 v Újezdě pod Kladnem. Téměř jistě jde o Jaroslavovu vdovu, ale zatím to není prokázáno ???. Rejstřík: SOA Praha, Kladno 103: https://ebadatelna.soapraha.cz/d/14686/75",
+    "gender": "F",
+    "middle": null,
+    "notesEn": "TENTATIVE LEAD ??? — not yet proven to be related to Miroslav Fink (P339).\n\nMarie née Janečková of Podlusky, district Roudnice, married Jaroslav Fink on 26 October 1898 in Liboc. This marriage is recorded in Jaroslav's death entry (SOA Praha, Kladno 92, folio 64: https://ebadatelna.soapraha.cz/d/13908/66).\n\nThe Kladno death index records \"Finková Marie, vdova, Újezd\" (Marie Finková, widow, Újezd) dying on 14 June 1943 in Újezd pod Kladnem. She is almost certainly Jaroslav's widow, but this is not yet proven ???. Index: SOA Praha, Kladno 103: https://ebadatelna.soapraha.cz/d/14686/75",
+    "sources": [
+      "SOA Praha parish registers (research 27 Dec 2026)",
+      "Added as a tentative lead at Keith Dudman's request (27 Dec 2026)"
+    ],
+    "surname": "Finková (???)",
+    "confidence": "uncertain ??? — link to Miroslav Fink not yet proven",
+    "maidenName": "Janečková"
+  },
+  {
+    "id": "P351",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "? (probable parent)",
+    "notes": "NEZNÁMÁ SPOJUJÍCÍ GENERACE ???\n\nTato zástupná osoba představuje generaci mezi Jaroslavem Finkem (1875–1938) a Marií roz. Janečkovou a jejich pravděpodobným potomkem Miroslavem Finkem (nar. 1956, Kladno), Lenčiným otcem. Může jít o Miroslavova otce nebo dědečka.\n\nPodle českého archivního zákona jsou matriky narozených nepřístupné po dobu 100 let, takže narození z let 1925–1956 nelze online prohlížet. Jaroslav Fink a jeho rodina v Újezdě pod Kladnem byli jedinou usedlou rodinou Finků nalezenou v kladenských matrikách z let 1913–1946, proto je tato vazba navržena, ale není prokázána.\n\nLenko, tuto vazbu prosím potvrď, uprav nebo smaž. Pokud znáš jména Miroslavových rodičů, mohou tuto zástupnou osobu nahradit.",
+    "gender": "M",
+    "middle": null,
+    "notesEn": "UNKNOWN CONNECTING GENERATION ???\n\nThis placeholder stands for the generation between Jaroslav Fink (1875–1938) and Marie née Janečková and their probable descendant Miroslav Fink (born 1956, Kladno), Lenka's father. It may be Miroslav's father or grandfather.\n\nCzech privacy law keeps birth records closed for 100 years, so births from 1925 to 1956 cannot be viewed online. Jaroslav Fink and his family in Újezd pod Kladnem were the only resident Fink family found in the Kladno registers for 1913–1946, which is why this link is suggested, but it is not proven.\n\nLenka, please confirm, edit or delete this link. If you know the names of Miroslav's parents, they can replace this placeholder.",
+    "sources": [
+      "SOA Praha parish registers (research 27 Dec 2026)",
+      "Added as a tentative lead at Keith Dudman's request (27 Dec 2026)"
+    ],
+    "surname": "Fink (???)",
+    "confidence": "uncertain ??? — connecting generation not yet confirmed",
+    "maidenName": null
+  },
+  {
+    "id": "P352",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Anna",
+    "notes": "PRAVDĚPODOBNÁ DCERA ??? — zatím neprokázáno.\n\nAnna, ovdovělá Nedvědová, roz. Finková, bydlela v Újezdě pod Kladnem čp. 21. Byla matkou dvou synů-kojenců, obou jménem Jaroslav Fink, kteří zemřeli v letech 1928 a 1930. Protože žila ve stejné obci jako Jaroslav Fink (1875–1938) a oba syny pojmenovala Jaroslav, je uvedena jako jeho pravděpodobná dcera.\n\nZdroje: SOA Praha, Kladno 91, folio 78: https://ebadatelna.soapraha.cz/d/13907/80 ; Kladno 91, folio 96: https://ebadatelna.soapraha.cz/d/13907/98",
+    "gender": "F",
+    "middle": null,
+    "notesEn": "PROBABLE DAUGHTER ??? — not yet proven.\n\nAnna, widowed Nedvědová, née Finková, lived at Újezd pod Kladnem no. 21. She was the mother of two infant sons, both named Jaroslav Fink, who died in 1928 and 1930. Because she lived in the same village as Jaroslav Fink (1875–1938) and named both sons Jaroslav, she is shown as his probable daughter.\n\nSources: SOA Praha, Kladno 91, folio 78: https://ebadatelna.soapraha.cz/d/13907/80 ; Kladno 91, folio 96: https://ebadatelna.soapraha.cz/d/13907/98",
+    "sources": [
+      "SOA Praha parish registers (research 27 Dec 2026)",
+      "Added as a tentative lead at Keith Dudman's request (27 Dec 2026)"
+    ],
+    "surname": "Nedvědová (???)",
+    "confidence": "uncertain ??? — probable daughter of Jaroslav Fink",
+    "maidenName": "Finková",
+    "historicalPhotos": [
+      {
+        "src": "media/history/kladno-1928-jaroslav-fink-death.jpg",
+        "credit": "With thanks to the State Regional Archives in Prague (SOA Praha — eBadatelna), Kladno 91 death register (Újezd pod Kladnem deaths 1918–1931), folio 78, entry no. 10",
+        "source": "https://ebadatelna.soapraha.cz/d/13907/80",
+        "caption": "Death register entry: Jaroslav Fink, born 23 February 1928, died 2 March 1928 aged 8 days, at Újezd pod Kladnem no. 21; recorded as the illegitimate son of Anna, widowed Nedvědová, née Finková.",
+        "license": "Archival public record",
+        "creditCz": "S poděkováním Státnímu oblastnímu archivu v Praze (SOA Praha — eBadatelna), matrika zemřelých Kladno 91 (úmrtí Újezd pod Kladnem 1918–1931), folio 78, zápis č. 10",
+        "portrait": false,
+        "captionCz": "Zápis v matrice zemřelých: Jaroslav Fink, narozen 23. února 1928, zemřel 2. března 1928 ve věku 8 dnů v Újezdě pod Kladnem č. 21; zapsán jako nemanželský syn Anny, ovdovělé Nedvědové, roz. Finkové.",
+        "licenseCz": "Veřejný archivní pramen",
+        "licenseUrl": ""
+      }
+    ]
+  },
+  {
+    "id": "P353",
+    "birth": {
+      "date": "23.2.1928",
+      "place": "Újezd pod Kladnem"
+    },
+    "death": {
+      "date": "2.3.1928",
+      "place": "Újezd pod Kladnem čp. 21"
+    },
+    "given": "Jaroslav",
+    "notes": "Syn-kojenec Anny, ovdovělé Nedvědové, roz. Finkové, z Újezda pod Kladnem čp. 21. Narozen 23. února 1928, zemřel 2. března 1928 ve věku 8 dnů a 4. března 1928 byl pohřben v Kladně. Zapsán jako nemanželský syn Anny, ovdovělé Nedvědové, roz. Finkové.\n\nZdroj: SOA Praha, Kladno 91, folio 78: https://ebadatelna.soapraha.cz/d/13907/80 ; rejstřík Kladno 103: https://ebadatelna.soapraha.cz/d/14686/70",
+    "gender": "M",
+    "middle": null,
+    "notesEn": "Infant son of Anna, widowed Nedvědová, née Finková, of Újezd pod Kladnem no. 21. Born 23 February 1928, died 2 March 1928 aged 8 days, and buried on 4 March 1928 in Kladno. Recorded as the illegitimate son of Anna, widowed Nedvědová, née Finková.\n\nSource: SOA Praha, Kladno 91, folio 78: https://ebadatelna.soapraha.cz/d/13907/80 ; index Kladno 103: https://ebadatelna.soapraha.cz/d/14686/70",
+    "sources": [
+      "SOA Praha parish registers (research 27 Dec 2026)",
+      "Added as a tentative lead at Keith Dudman's request (27 Dec 2026)"
+    ],
+    "surname": "Fink (???)",
+    "confidence": "uncertain ??? — son of Anna Nedvědová née Finková; link to Jaroslav Fink (1875–1938) not proven",
+    "maidenName": null,
+    "historicalPhotos": [
+      {
+        "src": "media/history/kladno-1928-jaroslav-fink-death.jpg",
+        "credit": "With thanks to the State Regional Archives in Prague (SOA Praha — eBadatelna), Kladno 91 death register (Újezd pod Kladnem deaths 1918–1931), folio 78, entry no. 10",
+        "source": "https://ebadatelna.soapraha.cz/d/13907/80",
+        "caption": "Death register entry: Jaroslav Fink, born 23 February 1928, died 2 March 1928 aged 8 days, at Újezd pod Kladnem no. 21; recorded as the illegitimate son of Anna, widowed Nedvědová, née Finková.",
+        "license": "Archival public record",
+        "creditCz": "S poděkováním Státnímu oblastnímu archivu v Praze (SOA Praha — eBadatelna), matrika zemřelých Kladno 91 (úmrtí Újezd pod Kladnem 1918–1931), folio 78, zápis č. 10",
+        "portrait": false,
+        "captionCz": "Zápis v matrice zemřelých: Jaroslav Fink, narozen 23. února 1928, zemřel 2. března 1928 ve věku 8 dnů v Újezdě pod Kladnem č. 21; zapsán jako nemanželský syn Anny, ovdovělé Nedvědové, roz. Finkové.",
+        "licenseCz": "Veřejný archivní pramen",
+        "licenseUrl": ""
+      }
+    ]
+  },
+  {
+    "id": "P354",
+    "birth": {
+      "date": "25.6.1929",
+      "place": "Újezd pod Kladnem"
+    },
+    "death": {
+      "date": "9.3.1930",
+      "place": "Újezd pod Kladnem (works hospital)"
+    },
+    "given": "Jaroslav",
+    "notes": "Syn-kojenec Anny, ovdovělé Nedvědové, z Újezda pod Kladnem. Narozen 25. června 1929, zemřel 9. března 1930 ve věku 8 měsíců a 16 dnů v újezdské závodní nemocnici a 11. března 1930 byl pohřben v Kladně. Zapsán jako syn Anny, ovdovělé Nedvědové.\n\nZdroj: SOA Praha, Kladno 91, folio 96: https://ebadatelna.soapraha.cz/d/13907/98",
+    "gender": "M",
+    "middle": null,
+    "notesEn": "Infant son of Anna, widowed Nedvědová, of Újezd pod Kladnem. Born 25 June 1929, died 9 March 1930 aged 8 months 16 days at the Újezd works hospital, and buried on 11 March 1930 in Kladno. Recorded as the son of Anna, widowed Nedvědová.\n\nSource: SOA Praha, Kladno 91, folio 96: https://ebadatelna.soapraha.cz/d/13907/98",
+    "sources": [
+      "SOA Praha parish registers (research 27 Dec 2026)",
+      "Added as a tentative lead at Keith Dudman's request (27 Dec 2026)"
+    ],
+    "surname": "Fink (???)",
+    "confidence": "uncertain ??? — son of Anna Nedvědová née Finková; link to Jaroslav Fink (1875–1938) not proven",
+    "maidenName": null
+  },
+  {
+    "id": "P355",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Sophie",
+    "notes": "Daughter of Andrew Dudman and Heather Dearnley.",
+    "gender": "F",
+    "middle": null,
+    "sources": [
+      "Keith Dudman (27 Dec 2026)"
+    ],
+    "surname": "Dudman",
+    "maidenName": null
+  },
+  {
+    "id": "P356",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Jo",
+    "notes": "Wife of Robert 'Uncle Bob' Dudman.",
+    "gender": "F",
+    "middle": null,
+    "sources": [
+      "Keith Dudman (27 Dec 2026)"
+    ],
+    "surname": "Dudman",
+    "maidenName": null
+  },
+  {
+    "id": "P357",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Tom",
+    "notes": "Son of Jennifer Susan Dudman and Andrew Scot Mewes; older brother of Ben and Edward.",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "Keith Dudman (27 Dec 2026)"
+    ],
+    "surname": "Mewes",
+    "maidenName": null
+  },
+  {
+    "id": "P358",
+    "birth": {
+      "date": null,
+      "place": null
+    },
+    "death": {
+      "date": null,
+      "place": null
+    },
+    "given": "Edward",
+    "notes": "Son of Jennifer Susan Dudman and Andrew Scot Mewes; youngest brother of Tom and Ben.",
+    "gender": "M",
+    "middle": null,
+    "sources": [
+      "Keith Dudman (27 Dec 2026)"
+    ],
+    "surname": "Mewes",
+    "maidenName": null
   }
 ]
