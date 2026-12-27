@@ -19,14 +19,18 @@ function histAsset(path) {
   return 'https://duddys2.github.io/dudman-family-story/' + path;
 }
 function histCaption(ph) {
-  const lic = ph.licenseUrl ? '<a href="' + esc(ph.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(ph.license) + '</a>' : esc(ph.license);
-  return '<span class="hist-desc">' + esc(ph.caption) + '</span><span class="hist-credit">' + esc(ph.credit) + ' · ' + lic +
-    ' · <a href="' + esc(ph.source) + '" target="_blank" rel="noopener noreferrer">Source</a></span>';
+  const bi = (en, cz) => cz ? '<span class="ft-en-only">' + en + '</span><span class="ft-cz-only" lang="cs">' + cz + '</span>' : en;
+  const licEn = ph.licenseUrl ? '<a href="' + esc(ph.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(ph.license) + '</a>' : esc(ph.license || '');
+  const licCz = ph.licenseCz ? (ph.licenseUrl ? '<a href="' + esc(ph.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(ph.licenseCz) + '</a>' : esc(ph.licenseCz)) : '';
+  const desc = bi(esc(ph.caption), ph.captionCz ? esc(ph.captionCz) : '');
+  const credEn = esc(ph.credit) + (licEn ? ' · ' + licEn : '') + ' · <a href="' + esc(ph.source) + '" target="_blank" rel="noopener noreferrer">Source</a>';
+  const credCz = ph.creditCz ? (esc(ph.creditCz) + (licCz ? ' · ' + licCz : (licEn ? ' · ' + licEn : '')) + ' · <a href="' + esc(ph.source) + '" target="_blank" rel="noopener noreferrer">Originál v archivu</a>') : '';
+  return '<span class="hist-desc">' + desc + '</span><span class="hist-credit">' + bi(credEn, credCz) + '</span>';
 }
 function renderHistoricalPhotos(p) {
   const list = p.historicalPhotos || [];
   if (!list.length) return '';
-  return '<h4>Historical images</h4><div class="hist-gallery">' + list.map((ph, i) =>
+  return '<h4><span class="ft-en-only">Historical images &amp; records</span><span class="ft-cz-only" lang="cs">Historické snímky a matriky</span></h4><div class="hist-gallery">' + list.map((ph, i) =>
     '<figure class="hist-photo"><button type="button" class="hist-enlarge" data-hist-person="' + esc(p.id) + '" data-hist-index="' + i + '" aria-label="Enlarge image">' +
     '<img loading="lazy" decoding="async" src="' + esc(histAsset(ph.src)) + '" alt="' + esc(ph.caption) + '"></button>' +
     '<figcaption>' + histCaption(ph) + '</figcaption></figure>').join('') + '</div>';
