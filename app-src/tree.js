@@ -357,9 +357,9 @@ function loadPortraitDims(src, cb) {
 function getPersonPortrait(pid) {
   if (TREE_PORTRAITS[pid] && TREE_PORTRAITS[pid].src) return TREE_PORTRAITS[pid];
   // Bundled family portraits (never parish register scans or church/place photos)
-  if ((pid === 'P304' || pid === 'P305') && typeof TWIN_PHOTO_SRC !== 'undefined' && typeof histAsset === 'function') {
+  if ((pid === 'P304' || pid === 'P305') && typeof histAsset === 'function') {
     return {
-      src: histAsset(TWIN_PHOTO_SRC),
+      src: histAsset(typeof TWIN_PHOTO_SRC === 'string' ? TWIN_PHOTO_SRC : 'media/history/cecil-cyril-baker.jpg'),
       focus: { x: 50, y: 36, zoom: 1.15 },
       caption: (typeof ftIsCz === 'function' && ftIsCz() && typeof TWIN_PHOTO_CAP_CZ !== 'undefined') ? TWIN_PHOTO_CAP_CZ : (typeof TWIN_PHOTO_CAP_EN !== 'undefined' ? TWIN_PHOTO_CAP_EN : ''),
       source: 'bundled'

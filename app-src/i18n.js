@@ -6,9 +6,9 @@
    an English translation, the Jemníky and English maps, bilingual "English / česky" labels) is switched
    to the chosen language, while each card keeps its own EN/CZ button. */
 const FT_LANG_KEY = 'ft_lang';
-let FT_LANG = 'en';
+var FT_LANG = 'en';
 try { const v = localStorage.getItem(FT_LANG_KEY); if (v === 'cz' || v === 'cs') FT_LANG = 'cz'; } catch (_) {}
-const ftIsCz = () => FT_LANG === 'cz';
+function ftIsCz() { return FT_LANG === 'cz'; }
 
 const FT_CS = {
   /* legend, about, questions, records, relate */

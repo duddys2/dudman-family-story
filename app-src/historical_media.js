@@ -1,7 +1,7 @@
-const TWIN_PHOTO_SRC = 'media/history/cecil-cyril-baker.jpg';
-const TWIN_PHOTO_ALT_EN = 'Vintage portrait of the twins Cecil and Cyril Baker in sailor suits';
-const TWIN_PHOTO_CAP_EN = 'Vintage portrait of Cecil and Cyril Baker, about 1926–1928, from the family collection.';
-const TWIN_PHOTO_CAP_CZ = 'Dobový portrét Cecila a Cyrila Bakerových, asi 1926–1928, z rodinné sbírky.';
+var TWIN_PHOTO_SRC = 'media/history/cecil-cyril-baker.jpg';
+var TWIN_PHOTO_ALT_EN = 'Vintage portrait of the twins Cecil and Cyril Baker in sailor suits';
+var TWIN_PHOTO_CAP_EN = 'Vintage portrait of Cecil and Cyril Baker, about 1926–1928, from the family collection.';
+var TWIN_PHOTO_CAP_CZ = 'Dobový portrét Cecila a Cyrila Bakerových, asi 1926–1928, z rodinné sbírky.';
 function renderTwinPortrait(p) {
   if (!p || (p.id !== 'P304' && p.id !== 'P305')) return '';
   const other = p.id === 'P304' ? 'P305' : 'P304';
