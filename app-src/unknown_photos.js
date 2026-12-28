@@ -2,7 +2,7 @@
    Mystery family photos in family_tree.unknown_photos. Face tags are shared with the rest of the app through
    photo_hash = md5(data_url); the face-tag RPCs address an unknown photo by the NEGATIVE id -unknown_photos.id.
    Anyone signed in can agree with a suggested name in one tap, suggest another name inline, or leave a clue. */
-const UP = { list: [], filter: 'unknown', loaded: false, loading: null, openId: null, lb: null, draft: null, busy: false, seq: 0 };
+const UP = { list: [], filter: 'unknown', loaded: false, loading: null, openId: null, lb: null, draft: null, draftSide: 'en', busy: false, seq: 0 };
 const UP_MAX = 1600, UP_Q = 0.84, UP_LIMIT = 1250000;
 const upSignedIn = () => typeof EDIT !== 'undefined' && EDIT.on;
 const upCanEdit = () => upSignedIn() && EDIT.role !== 'viewer';
@@ -11,6 +11,17 @@ const upMe = () => String((typeof EDIT !== 'undefined' && EDIT.me) || '').trim()
 const upFind = id => UP.list.find(p => +p.id === +id) || null;
 const upAgreed = arr => (arr || []).some(n => String(n).trim().toLowerCase() === upMe());
 const upFirst = n => String(n || '').split(' ')[0];
+// FT-100: which side of the family a mystery photo belongs to ('en' English side, the default, or 'cz' Czech side).
+const upSide = p => (p && p.side === 'cz') ? 'cz' : 'en';
+const upSideName = side => side === 'cz' ? phT('Czech side', 'Česká strana') : phT('English side', 'Anglická strana');
+const upFlagHtml = (p, cls) => { const s = upSide(p); return '<span class="up-side-flag ' + (cls || '') + '" data-side="' + s + '" role="img" aria-label="' + esc(upSideName(s)) + '" title="' + esc(upSideName(s)) + '"></span>'; };
+function upSideToggleHtml(current, attr) {
+  return '<div class="up-side-toggle" role="group" aria-label="' + esc(phT('Which side of the family?', 'Která strana rodiny?')) + '">' +
+    ['en', 'cz'].map(s => '<button type="button" class="up-side-opt' + (s === current ? ' on' : '') + '" ' + attr + '="' + s + '" aria-pressed="' + (s === current ? 'true' : 'false') + '">' +
+      '<span class="up-side-flag inline" data-side="' + s + '" aria-hidden="true"></span><span>' +
+      (s === 'cz' ? 'Czech side / Česká strana' : 'English side / Anglická strana') + '</span></button>').join('') +
+    '</div>';
+}
 
 /* ---------- Tab button + section ---------- */
 function upBuildTab() {
@@ -93,6 +104,7 @@ function upUploadHtml() {
         '<label>Caption <span class="up-opt">(optional)</span><input type="text" id="up-caption" maxlength="200" placeholder="For example: Four children by a gate"></label>' +
         '<label>Clue <span class="up-opt">(optional)</span><input type="text" id="up-hint" maxlength="1000" placeholder="Where it came from, or anything that might help"></label>' +
         '<label>Date <span class="up-opt">(optional)</span><input type="text" id="up-date" maxlength="60" placeholder="For example: about 1955"></label>' +
+        '<div class="up-side-pick"><span class="up-side-lbl">' + esc(phT('Which side of the family?', 'Která strana rodiny?')) + '</span>' + upSideToggleHtml(UP.draftSide || 'en', 'data-upside') + '</div>' +
         '<div class="actions"><button type="button" class="btn primary" id="up-save">Add to Unknown Photos</button>' +
         '<button type="button" class="btn" id="up-cancel">Cancel</button></div>' +
         '<div class="asw" id="up-upload-msg" role="status"></div>' +
@@ -139,6 +151,10 @@ function upBindUpload(host) {
   });
   $('#up-cancel', host).addEventListener('click', () => upResetUpload());
   $('#up-save', host).addEventListener('click', () => upSaveUpload());
+  host.querySelectorAll('[data-upside]').forEach(b => b.addEventListener('click', () => {
+    UP.draftSide = b.dataset.upside === 'cz' ? 'cz' : 'en';
+    host.querySelectorAll('[data-upside]').forEach(x => { const on = x.dataset.upside === UP.draftSide; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }));
 }
 
 async function upPrepare(file) {
@@ -160,6 +176,8 @@ async function upPrepare(file) {
 function upResetUpload() {
   UP.draft = null;
   const form = $('#up-upload-form'); if (form) form.hidden = true;
+  UP.draftSide = 'en';
+  document.querySelectorAll('#up-upload [data-upside]').forEach(x => { const on = x.dataset.upside === 'en'; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   ['#up-caption', '#up-hint', '#up-date'].forEach(s => { const el = $(s); if (el) el.value = ''; });
   const msg = $('#up-upload-msg'); if (msg) msg.textContent = '';
 }
@@ -172,7 +190,8 @@ async function upSaveUpload() {
       p_data_url: UP.draft,
       p_caption: ($('#up-caption') || {}).value || '',
       p_hint: ($('#up-hint') || {}).value || '',
-      p_photo_date: ($('#up-date') || {}).value || ''
+      p_photo_date: ($('#up-date') || {}).value || '',
+      p_side: UP.draftSide === 'cz' ? 'cz' : 'en'
     }, 60000, 'Saving the photo');
     upResetUpload();
     UP.filter = 'unknown';
@@ -210,7 +229,7 @@ function upRenderGrid() {
     const ident = p.status === 'identified';
     return '<button type="button" class="up-card' + (ident ? ' identified' : '') + '" data-upid="' + p.id + '">' +
       '<span class="up-thumb"><img src="' + esc(p.data_url) + '" alt="' + esc(p.caption || 'Unknown family photo') + '" loading="lazy">' +
-        '<span class="up-status ' + (ident ? 'ok' : 'todo') + '">' + (ident ? '&#10003; Identified' : '? Needs ID') + '</span></span>' +
+        '<span class="up-status ' + (ident ? 'ok' : 'todo') + '">' + (ident ? '&#10003; Identified' : '? Needs ID') + '</span>' + upFlagHtml(p) + '</span>' +
       '<span class="up-card-body">' +
         '<span class="up-card-title">' + esc(p.caption || 'Who is in this photo?') + '</span>' +
         (p.hint ? '<span class="up-card-hint">' + esc(p.hint) + '</span>' : '') +
@@ -236,7 +255,7 @@ function upOpen(id) {
   const canEdit = upCanEdit();
   const lb = document.createElement('div'); lb.id = 'phlb'; lb.className = 'phlb up-lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
   lb.innerHTML = '<button type="button" class="phlbx" aria-label="Close">&times;</button>' +
-    '<div class="phlb-stage" id="phlb-stage"><img class="phlb-img" src="' + esc(p.data_url) + '" alt="' + esc(p.caption || 'Unknown family photo') + '" draggable="false"><div class="phlb-tags" id="phlb-tags"></div><div class="phlb-draft" id="phlb-draft" hidden><i class="phlb-hd nw"></i><i class="phlb-hd ne"></i><i class="phlb-hd sw"></i><i class="phlb-hd se"></i></div></div>' +
+    '<div class="phlb-stage" id="phlb-stage"><img class="phlb-img" src="' + esc(p.data_url) + '" alt="' + esc(p.caption || 'Unknown family photo') + '" draggable="false"><div class="phlb-tags" id="phlb-tags"></div>' + upFlagHtml(p, 'up-lb-flag') + '<div class="phlb-draft" id="phlb-draft" hidden><i class="phlb-hd nw"></i><i class="phlb-hd ne"></i><i class="phlb-hd sw"></i><i class="phlb-hd se"></i></div></div>' +
     '<div class="phcap">' +
       '<div class="phcap-actions">' +
         '<button type="button" class="btn" id="phtagstoggle" hidden></button>' +
@@ -314,6 +333,9 @@ function upRenderPanel() {
     '</div>' +
     (p.photo_date ? '<div class="up-p-date">' + esc(p.photo_date) + '</div>' : '') +
     (p.hint ? '<div class="up-p-hint"><b>' + esc(phT('Clue:', 'Vodítko:')) + '</b> ' + esc(p.hint) + '</div>' : '') +
+    (upIsAdmin()
+      ? '<div class="up-side-admin"><span class="up-side-lbl">' + esc(phT('Side of the family (only you can change this):', 'Strana rodiny (změnit to můžete jen vy):')) + '</span>' + upSideToggleHtml(upSide(p), 'data-upsetside') + '</div>'
+      : '<div class="up-side-show"><span class="up-side-flag inline" data-side="' + upSide(p) + '" aria-hidden="true"></span><span>' + esc(upSideName(upSide(p))) + '</span></div>') +
     '<div class="up-p-by"><small>' + esc(phT('Added by ', 'Přidal(a) ')) + esc(p.uploaded_by) + esc(phT(' on ', ' dne ')) + esc(phWhen(p.uploaded_at)) + '</small></div>' +
     '<h3 class="up-h">Do you recognise anyone?</h3>' +
     (tags.length
@@ -356,6 +378,23 @@ function upRenderPanel() {
 function upMsg(text) { const m = UP.lb && $('#up-msg', UP.lb); if (m) m.textContent = text || ''; }
 
 function upBindPanel(panel) {
+  panel.querySelectorAll('[data-upsetside]').forEach(b => b.addEventListener('click', async () => {
+    const p = upFind(UP.openId); if (!p || !upIsAdmin()) return;
+    const side = b.dataset.upsetside === 'cz' ? 'cz' : 'en';
+    if (upSide(p) === side) return;
+    panel.querySelectorAll('[data-upsetside]').forEach(x => { x.disabled = true; });
+    try {
+      await phRpc('set_unknown_photo_side', { p_unknown_photo_id: p.id, p_side: side }, 30000, 'Saving');
+      p.side = side;
+      const f = UP.lb && $('.up-lb-flag', UP.lb);
+      if (f) { f.dataset.side = side; f.setAttribute('aria-label', upSideName(side)); f.title = upSideName(side); }
+      upRenderGrid();
+      upRenderPanel();
+    } catch (err) {
+      panel.querySelectorAll('[data-upsetside]').forEach(x => { x.disabled = false; });
+      upMsg('Could not save: ' + (err && err.message ? err.message : ''));
+    }
+  }));
   panel.querySelectorAll('[data-upgoto]').forEach(b => b.addEventListener('click', () => { const pid = b.dataset.upgoto; upClose(); if (typeof goTo === 'function') goTo(pid); }));
   panel.querySelectorAll('[data-upvote]').forEach(b => b.addEventListener('click', () => upVote(b)));
   panel.querySelectorAll('[data-upsuggest]').forEach(b => b.addEventListener('click', () => {

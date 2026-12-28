@@ -1998,3 +1998,20 @@ body.fs-open{overflow:hidden}
  .fsh-report-head .fsh-meta{grid-column:1/-1;grid-row:2}
  .fsh-report-head .fsh-badge{grid-column:2;grid-row:1}
 }
+
+
+/* FT-100: small English / Czech side flag in the bottom-right corner of each Unknown photo (same flag drawings as the Fun Fact cards) */
+.up-side-flag{position:absolute;right:7px;bottom:7px;width:30px;height:17px;border-radius:2px;background-color:#fff;background-repeat:no-repeat;background-position:center;background-size:cover;box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 1px 4px rgba(0,0,0,.45);pointer-events:none;z-index:3}
+.up-side-flag[data-side="en"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='c'%3E%3Cpath d='M0 0v30h60V0z'/%3E%3C/clipPath%3E%3CclipPath id='t'%3E%3Cpath d='M30 15h30v15zv15H30zH0zV15zV0zH30z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Cpath d='M0 0v30h60V0z' fill='%23012169'/%3E%3Cpath d='M0 0l60 30m0-30L0 30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0 0l60 30m0-30L0 30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E")}
+.up-side-flag[data-side="cz"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Crect width='900' height='600' fill='%23d7141a'/%3E%3Crect width='900' height='300' fill='%23fff'/%3E%3Cpath d='M0 0l450 300L0 600z' fill='%2311457e'/%3E%3C/svg%3E")}
+.up-side-flag.inline{position:static;display:inline-block;flex:0 0 auto;width:24px;height:14px;box-shadow:0 0 0 1px rgba(0,0,0,.25);vertical-align:middle}
+.up-lb-flag{right:8px;bottom:8px;width:36px;height:20px}
+.up-side-pick,.up-side-admin{display:flex;flex-direction:column;gap:4px}
+.up-side-admin{margin:6px 0 2px}
+.up-side-lbl{font-size:14px;font-weight:600}
+.up-side-toggle{display:flex;flex-wrap:wrap;gap:6px}
+.up-side-opt{display:inline-flex;align-items:center;gap:7px;border:1.5px solid #cdb690;background:#fffaf0;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.up-side-opt.on{border-color:#8a5a1e;background:#f3e2c4;box-shadow:inset 0 0 0 1px #8a5a1e}
+.up-side-opt:disabled{opacity:.6;cursor:default}
+.up-side-show{display:flex;align-items:center;gap:7px;margin:6px 0 2px;font-size:14px;font-weight:600}
+@media (max-width:600px){.up-side-flag{width:26px;height:15px;right:6px;bottom:6px}.up-lb-flag{width:30px;height:17px}}

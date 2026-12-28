@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '28 Dec 2026', title: 'New: flags on Unknown Photos',
+    text: 'Every photo on the Unknown Photos page now has a small flag in the corner: an English flag for the English side of the family, or a Czech flag for the Czech side. All the photos there now are English side. When you add a photo you can choose English side or Czech side, and Keith can change it later. Tap here to open Unknown Photos. / Každá fotografie na stránce Neznámé fotky má nyní v rohu malou vlajku: anglickou pro anglickou stranu rodiny, nebo českou pro českou stranu. Všechny fotografie, které tam jsou nyní, patří k anglické straně. Při přidávání fotografie můžete zvolit anglickou, nebo českou stranu a Keith ji může později změnit. Klepnutím sem otevřete Neznámé fotky.',
+    titleCs: 'Novinka: vlajky u neznámých fotek',
+    go: { tab: 'unknown' } },
   { date: '28 Dec 2026', title: 'New: reported problems and Family favourites',
     text: 'Everyone signed in can now see the problems the family has reported and whether each one is open or resolved. Family favourites shows the most-viewed profiles and tabs, the top-rated stories and profiles, recent comments, and who was recently on the site. Both are linked at the bottom of “Report a problem” and next to “About & confidence guide”. Tap here to see the reported problems. / Všichni přihlášení nyní vidí problémy, které rodina nahlásila, a zda jsou otevřené, nebo vyřešené. Část Oblíbené v rodině ukazuje nejčastěji zobrazené profily a karty, nejlépe hodnocené příběhy a profily, nedávné komentáře a to, kdo byl nedávno na webu. Odkazy na obojí najdete dole v okně „Nahlásit problém“ a vedle odkazu na informace o archivu. Klepnutím zde zobrazíte nahlášené problémy.',
     titleCs: 'Novinka: nahlášené problémy a Oblíbené v rodině',
