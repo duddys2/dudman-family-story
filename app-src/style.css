@@ -1624,6 +1624,8 @@ button.up-name-label.link{border:0;background:transparent;color:#7a3e12;text-dec
 .st-lead{font-style:italic}
 
 /* automatic translation of family-written text (28 Dec 2026) */
+/* Reset scan-transcription .trtext box styles when .trtext is only used as an i18n skip marker on auto-translated spans */
+.ut-shown.trtext,.ut-ui.trtext{background:none;border:0;border-radius:0;padding:0;margin:0;max-height:none;overflow:visible;font-size:inherit}
 .ut-shown{line-height:1.52;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
 .ut-ui{display:inline;font-size:12px;font-weight:400;line-height:1.45;color:var(--muted,#6b6257);white-space:normal}
 .ut-btn{border:0;background:none;padding:0 2px;font:inherit;font-size:12px;line-height:1.4;color:var(--accent,#7a4b2a);text-decoration:underline;cursor:pointer}
