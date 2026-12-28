@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '28 Dec 2026', title: 'New: Play Family Story — vintage black-and-white slideshows',
+    text: 'Every couple and family in the tree now has a 30-second animated black-and-white “Play Family Story” slideshow, styled like vintage silent cinema. It opens with a birthplace backdrop (London streets, a Bohemian village, the English coast or countryside), shows their marriage with seasonal or wartime touches, brings their children in along a timeline, and lets you glide straight into the next generation. Open any person’s profile to try it, or tap here to watch Alan & Hilary Dudman’s story. / Každý pár a rodina v rodokmenu má nyní 30sekundovou animovanou černobílou prezentaci „Přehrát rodinný příběh“ ve stylu starého němého filmu. Začíná kulisou rodiště (ulice Londýna, česká vesnice, anglické pobřeží či venkov), ukáže sňatek se sezónními či válečnými detaily, postupně představí děti na časové ose a umožní plynule přejít k další generaci. Vyzkoušejte ji na profilu kohokoli v rodokmenu, nebo klepnutím zde spusťte příběh Alana a Hilary Dudmanových.',
+    titleCs: 'Novinka: Přehrát rodinný příběh — historické černobílé prezentace',
+    go: { familyStory: 'F020' } },
   { date: '28 Dec 2026', title: 'New: Family buttons on the English Maps and the Jemníky Map',
     text: 'Both maps now have a “Family” row of buttons at the top. On the English Maps you can choose Dudman, Fraser & Spencer, Baker & Long, Gilbert & Watson or Moriarty & Gladwin; on the Jemníky Map you can choose Landa, Štulík, Tůma, Dajč, Richter, Beránek, Důras or Dudman. Tap a family to see only its places or houses, tap more families to add them, and tap “All families” to see everything again. The pins, the counts and the place or house details update straight away, and the Era, Region and language controls keep working as before. / Obě mapy mají nahoře nově řadu tlačítek „Rodina“. Na Anglických mapách si můžete vybrat Dudmanovy, Fraserovy a Spencerovy, Bakerovy a Longovy, Gilbertovy a Watsonovy nebo Moriartyovy a Gladwinovy; na Mapě Jemníků Landovy, Štulíkovy, Tůmovy, Dajčovy, Richterovy, Beránkovy, Důrasovy nebo Dudmanovy. Klepnutím na rodinu zobrazíte jen její místa nebo domy, klepnutím na další rodiny je přidáte a tlačítkem „Všechny rodiny“ znovu zobrazíte vše. Špendlíky, počty i podrobnosti o místě či domě se ihned aktualizují a ovládání období, oblasti a jazyka funguje jako dříve.',
     titleCs: 'Novinka: tlačítka rodin na Anglických mapách a na Mapě Jemníků',
@@ -328,6 +332,7 @@ document.addEventListener('click', e => {
 /* Every site-update highlight jumps to the tab, story or person it describes. */
 function wnGoHighlight(go) {
   if (!go) return;
+  if (go.familyStory && typeof openFamilyStory === 'function') { openFamilyStory(go.familyStory); return; }
   if (go.viewingAs) { window.vaOpenExample(); return; }
   if (go.feedback) { fbOpenItem('profile', go.feedback); return; }
   if (go.provenance) {

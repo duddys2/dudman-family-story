@@ -182,7 +182,8 @@ function openProfile(pid, opts) {
     ? (pars.length < 2 ? `<button type="button" class="btn small fam-act" data-add-parent-choice="${esc(pid)}">+ Add parent</button>` : '') +
       (parentFam[pid] ? `<button type="button" class="btn small fam-act danger-soft" data-unlink-parents="${esc(pid)}">Remove / change parents</button>` : '')
     : '';
-  h += `<div class="rel"><small>Parents:</small> ${pars.length ? pars.map(x => link(x)).join(' and ') : '<span class="asw">not in the records</span>'}${parBtns}</div>`;
+  const parStoryBtn = parentFam[pid] ? ` <button type="button" class="btn-story btn-story-soft" data-play-story="${esc(parentFam[pid])}">🎬 Play Parents’ Story</button>` : '';
+  h += `<div class="rel"><small>Parents:</small> ${pars.length ? pars.map(x => link(x)).join(' and ') : '<span class="asw">not in the records</span>'}${parBtns}${parStoryBtn}</div>`;
   if (parentFam[pid]) {
     const sibs = FM.get(parentFam[pid]).children.filter(x => x !== pid && sfRel(x));
     if (sibs.length) h += `<div class="rel"><small>Brothers &amp; sisters:</small> ${sibs.map(x => link(x)).join(', ')}</div>`;
@@ -200,6 +201,7 @@ function openProfile(pid, opts) {
     if (canEdit && other.length) line += ` <button type="button" class="btn small fam-act" data-edit-marriage="${esc(fid)}" data-mpid="${esc(pid)}">✎ Edit marriage</button>`;
     line += '</div>';
     if (visibleChildren.length) line += `<div class="rel" style="margin-left:14px"><small>Children${other.length ? ' together' : ''}:</small> ${visibleChildren.map(x => link(x)).join(', ')}</div>`;
+    line += `<div class="rel" style="margin-left:14px"><button type="button" class="btn-story" data-play-story="${esc(fid)}">🎬 Play Family Story</button></div>`;
     h += line;
     if (f.notes) h += renderNote(f.notes, f.notesEn);
     (f.publicRecords || []).forEach(r => { h += `<div class="rec"><b>${esc(r.event)}</b> (${esc(r.source)}): ${esc(r.detail)} ${badge(confKey(r.confidence) || 'likely', r.confidence)}</div>`; });

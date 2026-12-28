@@ -150,4 +150,4 @@ window.addEventListener('resize', () => { if (!selPid) doFit(); });
   if (tab) switchTab(tab);
   else if (pid && P.get(pid)) setTimeout(() => goPerson(pid), 350);
 })();
-window.__app = { sfSet, SF, SF_ORIGINAL, edgesAll, pillsAll, tpz, cardsAll, instances, relate, P, FM, openProfile, switchTab, D, showAll, focusPerson, zoomHere, setOrient, BRANCH_STATE, setBranchState, cycleBranchState, resetAllBranches, TREE_PORTRAITS, get orient() { return ORIENT; } };
+window.__app = { sfSet, SF, SF_ORIGINAL, edgesAll, pillsAll, tpz, cardsAll, instances, relate, P, FM, openProfile, switchTab, D, showAll, focusPerson, zoomHere, setOrient, BRANCH_STATE, setBranchState, cycleBranchState, resetAllBranches, openFamilyStory, TREE_PORTRAITS, get orient() { return ORIENT; } };

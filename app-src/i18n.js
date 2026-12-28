@@ -11,6 +11,11 @@ try { const v = localStorage.getItem(FT_LANG_KEY); if (v === 'cz' || v === 'cs')
 function ftIsCz() { return FT_LANG === 'cz'; }
 
 const FT_CS = {
+  /* family story slideshow */
+  "Play Family Story": "Přehrát rodinný příběh",
+  "🎬 Play Family Story": "🎬 Přehrát rodinný příběh",
+  "Play Parents’ Story": "Přehrát příběh rodičů",
+  "🎬 Play Parents’ Story": "🎬 Přehrát příběh rodičů",
   /* new discoveries */
   "New Discoveries": "Nové objevy",
   /* unknown photos */

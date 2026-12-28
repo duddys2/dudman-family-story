@@ -1700,3 +1700,172 @@ span.src .ut-ui{white-space:normal}
 #jemniky .jem-famoff{display:none!important}
 .eng-note.eng-famhidden,.jem-famhidden{background:#fff6e3;border:1px solid #e3c98f;border-radius:10px;padding:10px 12px}
 @media (max-width:700px){.eng-famhint{display:none}.jem-famrow .eng-filter-label{min-width:0}}
+
+/* ================= Vintage B&W Family Story Slideshow ================= */
+body.fs-open{overflow:hidden}
+.btn-story{display:inline-flex;align-items:center;gap:5px;margin-top:5px;margin-right:6px;padding:4px 10px;border-radius:999px;border:1px solid #4a4035;background:#221e1a;color:#efe6d5;font-family:Georgia,'Times New Roman',serif;font-size:12px;font-weight:600;letter-spacing:.02em;cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s}
+.btn-story:hover{background:#342d26;box-shadow:0 2px 8px rgba(0,0,0,.22);transform:translateY(-1px)}
+.btn-story-soft{background:#f3ecdf;color:#2e261f;border-color:#b8a890}
+.btn-story-soft:hover{background:#e8dcc7}
+
+.fs-modal{position:fixed;inset:0;z-index:220;background:rgba(10,9,8,.88);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:14px;font-family:Georgia,'Times New Roman',serif;color:#ebe3d3}
+.fs-modal[hidden]{display:none}
+.fs-shell{width:min(980px,100%);height:min(700px,94dvh);max-height:94dvh;background:#12100e;border:1px solid #4d453a;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.78),inset 0 0 0 1px rgba(235,227,211,.08);display:flex;flex-direction:column;overflow:hidden}
+
+.fs-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#181512;border-bottom:1px solid #353029;flex:none}
+.fs-top-title{font-size:14px;letter-spacing:.04em;color:#d9cfbc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs-top-right{display:flex;align-items:center;gap:10px;flex:none}
+.fs-lang-pill{display:inline-flex;border:1px solid #4a4339;border-radius:999px;overflow:hidden;background:#0e0c0a}
+.fs-lang-pill button{border:0;background:transparent;color:#9d9280;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;font-family:system-ui,sans-serif}
+.fs-lang-pill button.on{background:#d9cfbc;color:#141210}
+.fs-close{border:1px solid #4a4339;background:#1f1c18;color:#ebe3d3;width:32px;height:32px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.fs-close:hover{background:#342e27}
+
+.fs-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#100e0c;transition:opacity .24s ease}
+.fs-stage.fs-gliding{opacity:.12}
+.fs-screen{position:absolute;inset:0;overflow:hidden}
+
+/* Subtle animated film grain + vignette + silent-film corner flourishes */
+.fs-grain{position:absolute;inset:-40%;pointer-events:none;z-index:8;opacity:.11;background-image:radial-gradient(rgba(255,250,240,.55) 1px,transparent 0),radial-gradient(rgba(0,0,0,.6) 1px,transparent 0);background-size:24px 24px,19px 19px;background-position:0 0,9px 11px;animation:fsGrain .35s steps(2) infinite}
+.fs-vignette{position:absolute;inset:0;pointer-events:none;z-index:9;box-shadow:inset 0 0 90px rgba(0,0,0,.78),inset 0 0 0 10px rgba(18,16,14,.55)}
+.fs-corners{position:absolute;inset:14px;pointer-events:none;z-index:10;border:1px solid rgba(226,216,196,.24)}
+.fs-corners i{position:absolute;width:16px;height:16px;border-color:rgba(226,216,196,.62);border-style:solid}
+.fs-corners i:nth-child(1){top:-1px;left:-1px;border-width:2px 0 0 2px}
+.fs-corners i:nth-child(2){top:-1px;right:-1px;border-width:2px 2px 0 0}
+.fs-corners i:nth-child(3){bottom:-1px;left:-1px;border-width:0 0 2px 2px}
+.fs-corners i:nth-child(4){bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+
+.fs-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px 26px;overflow-y:auto;animation:fsFadeIn .55s ease both}
+.fs-kb-wrap{position:absolute;inset:-4%;z-index:1;overflow:hidden;animation:fsKenBurns 11s ease-in-out infinite alternate}
+.fs-kb-wrap.fs-kb-alt{animation-name:fsKenBurnsAlt}
+.fs-bg-svg{width:100%;height:100%;display:block;filter:grayscale(100%) contrast(1.06)}
+
+.fs-intertitle{position:relative;z-index:5;width:min(820px,100%);text-align:center;padding:20px 24px;border-radius:8px;background:rgba(16,14,12,.68);border:1px solid rgba(226,216,196,.28);box-shadow:0 12px 36px rgba(0,0,0,.55);backdrop-filter:blur(2px)}
+.fs-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.22em;color:#bfb39e;margin-bottom:6px;font-family:system-ui,-apple-system,sans-serif}
+.fs-rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px auto 10px;max-width:220px;color:#bfb39e;font-size:13px}
+.fs-rule::before,.fs-rule::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(226,216,196,.55),transparent)}
+.fs-title{margin:0;font-size:clamp(22px,3.6vw,36px);font-weight:700;line-height:1.18;color:#f4ede0;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.fs-subline{margin-top:8px;font-size:clamp(13px,1.7vw,16px);color:#d7ccb8;font-style:italic}
+.fs-place{margin-top:5px;font-size:12.5px;color:#b2a590;letter-spacing:.03em}
+
+/* Portrait & vintage monogram cards */
+.fs-s1-portraits{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:16px}
+.fs-card{display:flex;flex-direction:column;align-items:center;text-align:center;width:136px}
+.fs-card-md{width:154px}
+.fs-card-sm{width:124px}
+.fs-card-xs{width:92px}
+.fs-frame{width:104px;height:124px;border-radius:6px;overflow:hidden;border:2px solid rgba(235,227,211,.68);background:#1b1815;box-shadow:0 6px 20px rgba(0,0,0,.6),inset 0 0 0 3px #12100e;position:relative;display:flex;align-items:center;justify-content:center}
+.fs-card-md .fs-frame{width:122px;height:146px}
+.fs-card-sm .fs-frame{width:90px;height:106px}
+.fs-card-xs .fs-frame{width:64px;height:76px}
+.fs-photo{width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.1) sepia(14%) brightness(.97);animation:fsPhotoZoom 9s ease-out forwards}
+.fs-mono-frame{background:radial-gradient(circle at 50% 40%,#2b2620 0%,#15120f 100%);flex-direction:column;gap:4px}
+.fs-mono-ring{width:56%;aspect-ratio:1;border-radius:50%;border:1.5px double rgba(232,223,205,.65);display:flex;align-items:center;justify-content:center;background:rgba(255,250,240,.04)}
+.fs-mono-init{font-size:26px;font-weight:700;letter-spacing:.06em;color:#ece3d2}
+.fs-card-sm .fs-mono-init{font-size:22px}
+.fs-card-xs .fs-mono-init{font-size:17px}
+.fs-mono-orn{font-size:11px;color:#a99c86;opacity:.8}
+.fs-cname{margin-top:6px;font-size:13px;font-weight:700;color:#f1eadc;line-height:1.2}
+.fs-card-xs .fs-cname{font-size:11px}
+.fs-csub{font-size:11px;color:#bfb39e;font-style:italic;line-height:1.2}
+.fs-cyrs{font-size:11px;color:#a99c86;margin-top:1px}
+
+/* Scene 2: Marriage, hearts, badges, seasonal & wartime effects */
+.fs-badge{display:inline-block;margin:4px 4px 2px;padding:3px 10px;border-radius:999px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-family:system-ui,-apple-system,sans-serif;border:1px solid rgba(235,227,211,.42);background:rgba(36,31,26,.85);color:#e8dfd0}
+.fs-badge-war{border-color:#d8c8aa;background:rgba(62,54,44,.92);font-weight:700}
+.fs-couple-row{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px;flex-wrap:wrap}
+.fs-hearts{position:relative;width:54px;height:68px;display:flex;align-items:center;justify-content:center}
+.fs-heart{position:absolute;color:#efe6d4;text-shadow:0 0 12px rgba(240,232,216,.55)}
+.fs-h1{font-size:32px;animation:fsHeartBeat 1.8s ease-in-out infinite}
+.fs-h2{font-size:16px;top:6px;left:4px;opacity:.75;animation:fsFloatUp 2.6s ease-in-out infinite}
+.fs-h3{font-size:14px;top:10px;right:4px;opacity:.7;animation:fsFloatUp 2.9s ease-in-out .6s infinite}
+.fs-marr-meta{margin-top:14px}
+.fs-marr-date{font-size:clamp(16px,2.2vw,22px);font-weight:700;color:#f5eee1}
+.fs-marr-place{margin-top:4px;font-size:14px;color:#cfc4b0;font-style:italic}
+.fs-marr-note{font-size:13px;color:#b1a48f;font-style:italic}
+
+.fs-fx{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.fs-part{position:absolute;top:-12%;color:#eee6d6;opacity:.72;animation:fsFall linear infinite}
+.fs-blossom{color:#f2ece0;opacity:.65}
+.fs-leaf{color:#c9bca6;opacity:.68}
+.fs-sun-orb{position:absolute;top:-60px;right:8%;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(246,239,224,.38) 0%,rgba(246,239,224,.08) 48%,transparent 72%);animation:fsPulse 4.5s ease-in-out infinite}
+.fs-sun-ray{position:absolute;top:-40px;right:12%;width:420px;height:90px;background:linear-gradient(90deg,rgba(246,239,224,.18),transparent);transform-origin:100% 50%;opacity:.55}
+.fs-ray-1{transform:rotate(-24deg)}
+.fs-ray-2{transform:rotate(-44deg);opacity:.38}
+.fs-ray-3{transform:rotate(-64deg);opacity:.28}
+.fs-beam{position:absolute;bottom:-15%;width:130px;height:135%;background:linear-gradient(to top,rgba(242,235,220,.22),rgba(242,235,220,.02) 75%,transparent);transform-origin:50% 100%}
+.fs-beam-l{left:14%;animation:fsSweepL 6s ease-in-out infinite alternate}
+.fs-beam-r{right:14%;animation:fsSweepR 7s ease-in-out infinite alternate}
+
+/* Scene 3: Children timeline */
+.fs-s3-card{padding:18px 20px}
+.fs-s3-title{margin:2px 0 6px;font-size:clamp(17px,2.4vw,24px);color:#f3ece0}
+.fs-kids-count{font-size:12px;color:#bfb39e;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;font-family:system-ui,sans-serif}
+.fs-timeline{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 12px;padding-top:16px}
+.fs-tl-line{position:absolute;top:24px;left:6%;right:6%;height:1px;background:linear-gradient(90deg,transparent,rgba(226,216,196,.48),transparent)}
+.fs-tl-item{position:relative;z-index:2;border:0;background:transparent;color:inherit;font:inherit;padding:2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(14px) scale(.95);transition:opacity .45s ease,transform .45s ease}
+.fs-tl-item.fs-in{opacity:1;transform:translateY(0) scale(1)}
+.fs-tl-item:hover .fs-frame{border-color:#fff;box-shadow:0 0 0 2px rgba(240,232,216,.45),0 6px 20px rgba(0,0,0,.6)}
+.fs-tl-dot{width:10px;height:10px;border-radius:50%;background:#ece3d2;border:2px solid #161411;margin-bottom:4px}
+.fs-tl-yr{font-size:11.5px;color:#d6cbb8;margin-bottom:6px;font-weight:700}
+.fs-tl-many{gap:10px 8px}
+.fs-empty-kids{padding:26px 12px;font-size:15px;color:#c7bba6;font-style:italic}
+
+/* Scene 4: Closing card & next generation */
+.fs-next-group,.fs-jump-group{margin-top:16px}
+.fs-next-lbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.14em;color:#bfb39e;margin-bottom:8px;font-family:system-ui,sans-serif}
+.fs-next-list{display:flex;flex-direction:column;gap:8px;max-width:520px;margin:0 auto;max-height:190px;overflow-y:auto;padding:2px}
+.fs-next-row{display:flex;gap:8px;align-items:stretch}
+.fs-next-btn{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border-radius:8px;border:1px solid rgba(235,227,211,.48);background:rgba(38,33,28,.9);color:#f4ede0;font-family:Georgia,serif;font-size:14px;font-weight:600;cursor:pointer;text-align:left;transition:background .15s,border-color .15s}
+.fs-next-btn:hover{background:#463d33;border-color:#f4ede0}
+.fs-arrow{font-size:16px;color:#d9cfbc}
+.fs-prof-btn{padding:7px 12px;border-radius:8px;border:1px solid rgba(226,216,196,.32);background:rgba(24,21,18,.88);color:#dcd1be;font-family:system-ui,sans-serif;font-size:12px;cursor:pointer;white-space:nowrap}
+.fs-prof-btn:hover{background:#342e27;color:#fff}
+.fs-jump-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.fs-s4-actions{margin-top:16px}
+
+/* Bottom controls bar */
+.fs-controls{padding:10px 16px 12px;background:#181512;border-top:1px solid #353029;flex:none;display:flex;flex-direction:column;gap:8px}
+.fs-scrub-row{display:flex;align-items:center;gap:12px;font-family:system-ui,-apple-system,sans-serif;font-size:12px;color:#bfb39e}
+.fs-time,.fs-scene-num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fs-scrub-wrap{position:relative;flex:1;display:flex;align-items:center}
+.fs-scrub{width:100%;margin:0;accent-color:#dfd5c2;cursor:pointer;position:relative;z-index:2}
+.fs-ticks{position:absolute;inset:0;pointer-events:none;z-index:1}
+.fs-ticks span{position:absolute;top:50%;width:1px;height:12px;transform:translateY(-50%);background:rgba(235,227,211,.35)}
+.fs-btn-row{display:flex;justify-content:center;align-items:center;gap:10px}
+.fs-ctrl-btn{padding:7px 16px;border-radius:999px;border:1px solid #524a3f;background:#24201b;color:#ebe3d3;font-family:system-ui,-apple-system,sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s}
+.fs-ctrl-btn:hover:not(:disabled){background:#373028}
+.fs-ctrl-btn:disabled{opacity:.4;cursor:default}
+.fs-ctrl-primary{background:#e4dac7;color:#14120f;border-color:#e4dac7;min-width:118px}
+.fs-ctrl-primary:hover:not(:disabled){background:#f5eee1}
+
+@keyframes fsGrain{0%{transform:translate(0,0)}50%{transform:translate(-1.5%,1%)}100%{transform:translate(1%,-1.5%)}}
+@keyframes fsFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fsKenBurns{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.09) translate(-1.8%,-1.2%)}}
+@keyframes fsKenBurnsAlt{0%{transform:scale(1.08) translate(-1.4%,.8%)}100%{transform:scale(1.01) translate(1.4%,-1%)}}
+@keyframes fsPhotoZoom{0%{transform:scale(1.0)}100%{transform:scale(1.08)}}
+@keyframes fsHeartBeat{0%,100%{transform:scale(1)}45%{transform:scale(1.18)}65%{transform:scale(1.05)}}
+@keyframes fsFloatUp{0%{transform:translateY(4px);opacity:.3}50%{transform:translateY(-8px);opacity:.85}100%{transform:translateY(4px);opacity:.3}}
+@keyframes fsFall{0%{transform:translateY(-10vh) translateX(0) rotate(0deg)}50%{transform:translateY(50vh) translateX(18px) rotate(140deg)}100%{transform:translateY(112vh) translateX(-14px) rotate(300deg)}}
+@keyframes fsPulse{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes fsSweepL{0%{transform:rotate(-26deg)}100%{transform:rotate(14deg)}}
+@keyframes fsSweepR{0%{transform:rotate(24deg)}100%{transform:rotate(-16deg)}}
+
+@media(max-width:640px){
+  .fs-modal{padding:0}
+  .fs-shell{height:100dvh;max-height:100dvh;border-radius:0;border:0}
+  .fs-scene{padding:16px 14px;align-items:flex-start}
+  .fs-intertitle{margin:auto 0;padding:14px 14px}
+  .fs-corners{inset:8px}
+  .fs-card-md{width:118px}
+  .fs-card-md .fs-frame{width:92px;height:110px}
+  .fs-card-sm{width:100px}
+  .fs-card-sm .fs-frame{width:76px;height:90px}
+  .fs-card-xs{width:80px}
+  .fs-card-xs .fs-frame{width:56px;height:66px}
+  .fs-couple-row{gap:10px}
+  .fs-hearts{width:36px;height:48px}
+  .fs-h1{font-size:24px}
+  .fs-ctrl-btn{padding:7px 12px;font-size:12px}
+  .fs-ctrl-primary{min-width:96px}
+}
