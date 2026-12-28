@@ -522,7 +522,7 @@ function frIsRead(id) {
 }
 function frCards() { return $$('#facts .panel.fact[data-fb-fact]'); }
 function frControlsHtml(read) {
-  return '<div class="ff-readbar">' +
+  return '<div class="ff-readbar"><span class="ff-flag" aria-hidden="true"></span>' +
     (read ? '' : '<span class="ff-new">' + frBi('New', 'Nové') + '</span>') +
     '<button type="button" class="ff-readbtn" data-ff-toggle aria-pressed="' + (read ? 'true' : 'false') + '">' +
     (read ? frBi('Mark as unread', 'Označit jako nepřečtené') : frBi('Mark as read', 'Označit jako přečtené')) + '</button></div>';
