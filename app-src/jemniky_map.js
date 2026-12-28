@@ -43,18 +43,107 @@ function jemPersonName(x) {
   if (p) return '<button type="button" class="jem-person" data-jem-person="' + esc(p.id) + '">' + esc(JEM.lang === 'cs' ? x.name.replace(' (née ', ' (roz. ') : displayName(p)) + '</button>';
   return '<span class="jem-unlinked">' + esc(JEM.lang === 'cs' ? x.name.replace('(Landa household)', '(domácnost Landových)') : x.name) + '</span> <small>(' + jt('not linked to the tree', 'bez propojení s rodokmenem') + ')</small>';
 }
+
+/* ---------- family filter (Family / Rodina chips) ---------- */
+const JEM_FAMILY_DEFS = [
+  { id: 'landa', en: 'Landa', cs: 'Landovi', keys: ['landa', 'landova'] },
+  { id: 'stulik', en: 'Štulík', cs: 'Štulíkovi', keys: ['stulik', 'stulikova'] },
+  { id: 'tuma', en: 'Tůma', cs: 'Tůmovi', keys: ['tuma', 'tumova'] },
+  { id: 'dajc', en: 'Dajč', cs: 'Dajčovi', keys: ['dajc', 'dajcova'] },
+  { id: 'richter', en: 'Richter', cs: 'Richterovi', keys: ['richter', 'richterova'] },
+  { id: 'beranek', en: 'Beránek', cs: 'Beránkovi', keys: ['beranek', 'berankova'] },
+  { id: 'duras', en: 'Důras', cs: 'Důrasovi', keys: ['duras', 'durasova'] },
+  { id: 'dudman', en: 'Dudman', cs: 'Dudmanovi', keys: ['dudman', 'dudmanova'] },
+  { id: 'oplt', en: 'Oplt', cs: 'Opltovi', keys: ['oplt', 'opltova'] },
+  { id: 'fink', en: 'Fink', cs: 'Finkovi', keys: ['fink', 'finkova'] }
+];
+JEM.families = null; // null = all families; otherwise a Set of family ids
+function jemNameFamilies(name) {
+  const words = jemNorm(name).split(/[^a-z]+/).filter(Boolean);
+  const out = new Set();
+  JEM_FAMILY_DEFS.forEach(f => { if (f.keys.some(k => words.includes(k))) out.add(f.id); });
+  return out;
+}
+function jemPersonFamilies(x, h) {
+  const out = jemNameFamilies(x.name);
+  const p = x.id ? (P.get(x.id) || (typeof SF_P !== 'undefined' ? SF_P.get(x.id) : null)) : null;
+  if (p) [p.surname, p.maidenName].forEach(n => { if (n) jemNameFamilies(n).forEach(f => out.add(f)); });
+  // people recorded only by first name (e.g. Kateřina in the 1782 list) belong to their house's family
+  if (!out.size && h) {
+    const houseFam = jemNameFamilies(JEM_SURNAMES[h.n] || '');
+    houseFam.forEach(f => out.add(f));
+    if (!out.size) h.people.forEach(o => jemNameFamilies(o.name).forEach(f => out.add(f)));
+  }
+  return out;
+}
+function jemFamiliesAvailable() {
+  const present = new Set();
+  JEMNIKY.houses.forEach(h => { if (!h.sfEmpty) h.people.forEach(x => jemPersonFamilies(x, h).forEach(f => present.add(f))); });
+  return JEM_FAMILY_DEFS.filter(f => present.has(f.id));
+}
+function jemFamiliesAllOn() {
+  if (!JEM.families) return true;
+  return jemFamiliesAvailable().every(f => JEM.families.has(f.id));
+}
+function jemPersonFamilyOn(x, h) {
+  if (jemFamiliesAllOn()) return true;
+  for (const f of jemPersonFamilies(x, h)) if (JEM.families.has(f)) return true;
+  return false;
+}
+function jemHouseFamilyOn(h) {
+  if (jemFamiliesAllOn()) return true;
+  if (h.sfEmpty) return false;
+  return h.people.some(x => jemPersonFamilyOn(x, h));
+}
+function jemFamilyHouses() { return JEMNIKY.houses.filter(h => !h.sfEmpty && jemHouseFamilyOn(h)); }
+function jemToggleFamily(id) {
+  const av = jemFamiliesAvailable().map(f => f.id);
+  if (!av.includes(id)) return;
+  if (!JEM.families || jemFamiliesAllOn()) { JEM.families = new Set([id]); return; }
+  if (JEM.families.has(id)) JEM.families.delete(id); else JEM.families.add(id);
+  if (!JEM.families.size || av.every(x => JEM.families.has(x))) JEM.families = null;
+}
+function jemFamilyNames() {
+  if (jemFamiliesAllOn()) return '';
+  return jemFamiliesAvailable().filter(f => JEM.families.has(f.id)).map(f => jl(f)).join(', ');
+}
+function jemFamilyChipsHtml() {
+  const av = jemFamiliesAvailable();
+  if (av.length < 2) return '';
+  const all = jemFamiliesAllOn();
+  const chip = (attr, on, label) => '<button type="button" ' + attr + ' class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' + esc(label) + '</button>';
+  const n = jemFamilyHouses().length;
+  return '<div class="jem-famrow" id="jem-famrow"><span class="eng-filter-label">' + jt('Family', 'Rodina') + '</span><div class="jem-chips jem-families" role="group" aria-label="' + jt('Family', 'Rodina') + '">' +
+    chip('data-jem-family="all"', all, jt('All families', 'Všechny rodiny')) +
+    av.map(f => chip('data-jem-family="' + f.id + '"', !all && JEM.families.has(f.id), jl(f))).join('') +
+    '</div><span class="jem-famcount" id="jem-famcount">' + jt(n + (n === 1 ? ' house' : ' houses'), n + (n === 1 ? ' dům' : (n >= 2 && n <= 4 ? ' domy' : ' domů'))) +
+    (all ? '' : ' · ' + esc(jemFamilyNames())) + '</span></div>';
+}
+function jemApplyFamilyVisibility() {
+  const host = document.getElementById('jemniky'); if (!host) return;
+  JEMNIKY.houses.forEach(h => {
+    const hide = h.sfEmpty || !jemHouseFamilyOn(h);
+    host.querySelectorAll('[data-jem-marker="' + h.n + '"], [data-jem-select="' + h.n + '"]').forEach(el => {
+      el.classList.toggle('jem-famoff', hide && !h.sfEmpty);
+      if (h.sfEmpty) el.style.display = 'none';
+    });
+  });
+  const side = document.getElementById('jem-unlocated');
+  const h15 = JEMNIKY.houses.find(x => x.n === 15);
+  if (side && h15 && !jemHouseFamilyOn(h15)) side.hidden = true;
+}
 function jemInPeriod(e) {
   const per = JEM_PERIODS.find(x => x[0] === JEM.period) || JEM_PERIODS[0];
   if (JEM.period === 'all') return true;
   return e.year != null && e.year >= per[3] && e.year <= per[4];
 }
 function jemNorm(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
-function jemPeople(list) {
+function jemPeople(list, h) {
   const q = jemNorm(JEM.query.trim());
   return list.map(x => {
     const events = x.events.filter(jemInPeriod);
     return { x, events };
-  }).filter(({ x, events }) => events.length && (!q || jemNorm([x.name, jl(x.occupation), x.occupation.en, x.occupation.cs].join(' ')).includes(q)));
+  }).filter(({ x, events }) => events.length && jemPersonFamilyOn(x, h) && (!q || jemNorm([x.name, jl(x.occupation), x.occupation.en, x.occupation.cs].join(' ')).includes(q)));
 }
 function jemResident(item) {
   const { x, events } = item;
@@ -88,7 +177,8 @@ function jemResident(item) {
 }
 function jemCard(h) {
   if (h.sfEmpty) return '';
-  const people = jemPeople(h.people);
+  if (!jemHouseFamilyOn(h)) return '';
+  const people = jemPeople(h.people, h);
   if (!people.length && (JEM.period !== 'all' || JEM.query.trim())) return '';
   let extra = '';
   if (h.n === 7 && (typeof SF === 'undefined' || !sfFamilyOnly())) extra = '<p class="jem-warn">' + jt(
@@ -107,11 +197,16 @@ function jemCard(h) {
 function jemRenderCards() {
   const host = document.getElementById('jem-cards'); if (!host) return;
   const list = JEM.selected ? JEMNIKY.houses.filter(h => h.n === JEM.selected) : JEMNIKY.houses;
-  const html = list.map(jemCard).join('');
+  const selHouse = JEM.selected ? JEMNIKY.houses.find(h => h.n === JEM.selected) : null;
+  const selHidden = !!(selHouse && !selHouse.sfEmpty && !jemHouseFamilyOn(selHouse));
+  const html = selHidden ? '<p class="jem-famhidden">' + jt('House no. ' + JEM.selected + ' is hidden by the Family filter (' + jemFamilyNames() + '). Nobody recorded at this house belongs to the families switched on.',
+    'Dům č.p. ' + JEM.selected + ' je skrytý filtrem Rodina (' + jemFamilyNames() + '). Nikdo ze zaznamenaných v tomto domě nepatří k zapnutým rodinám.') +
+    ' <button type="button" class="btn small" data-jem-family="all">' + jt('Show all families', 'Zobrazit všechny rodiny') + '</button></p>' : list.map(jemCard).join('');
   host.className = 'jem-cards' + (JEM.selected ? ' single' : '');
   host.innerHTML = html || '<p>' + jt('No records match this selection.', 'Tomuto výběru neodpovídají žádné záznamy.') + '</p>';
   const title = document.getElementById('jem-cardtitle');
-  if (title) title.innerHTML = (JEM.selected ? jt('House no. ', 'Dům č.p. ') + JEM.selected : jt('All ' + JEMNIKY.houses.filter(h => !h.sfEmpty).length + ' houses', 'Všechny domy (' + JEMNIKY.houses.filter(h => !h.sfEmpty).length + ')')) +
+  const famN = jemFamilyHouses().length;
+  if (title) title.innerHTML = (JEM.selected ? jt('House no. ', 'Dům č.p. ') + JEM.selected : (jemFamiliesAllOn() ? jt('All ' + famN + ' houses', 'Všechny domy (' + famN + ')') : jt(famN + (famN === 1 ? ' house' : ' houses') + ' · ' + jemFamilyNames(), (famN === 1 ? 'Dům' : 'Domy') + ' (' + famN + ') · ' + jemFamilyNames()))) +
     (JEM.selected ? ' <button type="button" class="btn small" data-jem-select="all">' + jt('Show all houses', 'Zobrazit všechny domy') + '</button>' : '');
   document.querySelectorAll('#jemniky [data-jem-select]').forEach(b => {
     const on = b.dataset.jemSelect === (JEM.selected ? String(JEM.selected) : 'all');
@@ -182,7 +277,7 @@ function jemRender() {
   const host = document.getElementById('jemniky'); if (!host) return;
   const layer = JEM_LAYERS.find(l => l.id === JEM.layer);
   host.lang = JEM.lang;
-  const timeline = JEMNIKY.houses.map(h => {
+  const timeline = JEMNIKY.houses.filter(h => jemHouseFamilyOn(h)).map(h => {
     const a = 1700, b = 2026;
     return '<button type="button" class="jem-trow" data-jem-select="' + h.n + '"><span class="jem-tl">' + jt('No. ', 'č.p. ') + h.n + '</span><span class="jem-track">' +
       '<span class="jem-span" style="left:' + ((h.first - a) / (b - a) * 100) + '%;width:' + ((h.last - h.first) / (b - a) * 100) + '%"></span>' +
@@ -193,6 +288,7 @@ function jemRender() {
     '<div class="jem-head"><div><h2>' + jt('Jemníky Historical Map &amp; House Timeline', 'Historická mapa Jemníků a časová osa domů') + '</h2>' +
     '<p class="jem-lede">' + jt('Where the Landa family and their relatives lived, and when the records place them there.', 'Kde žila rodina Landových a jejich příbuzní a kdy je tam uvádějí záznamy.') + '</p></div>' +
     '<div class="jem-lang" role="group" aria-label="Language / Jazyk"><button type="button" data-jem-lang="en" aria-pressed="' + (JEM.lang === 'en') + '" class="' + (JEM.lang === 'en' ? 'on' : '') + '">🇬🇧 English</button><button type="button" data-jem-lang="cs" aria-pressed="' + (JEM.lang === 'cs') + '" class="' + (JEM.lang === 'cs' ? 'on' : '') + '">🇨🇿 Čeština</button></div></div>' +
+    jemFamilyChipsHtml() +
     '<div class="jem-eras" role="group" aria-label="' + jt('Map period', 'Období mapy') + '">' +
     '<button type="button" class="jem-mode ' + (JEM.mode === 'time' ? 'on' : '') + '" data-jem-mode="time" aria-pressed="' + (JEM.mode === 'time') + '">▶ ' + jt('Time-lapse · Village growth', 'Vývoj obce v čase') + '</button>' +
     '<button type="button" data-jem-mode="compare" class="' + (JEM.mode === 'compare' ? 'on' : '') + '" aria-pressed="' + (JEM.mode === 'compare') + '">' + jt('Overlay / Compare', 'Překrýt / Porovnat') + '</button>' +
@@ -245,6 +341,7 @@ function jemRender() {
   JEMNIKY.houses.filter(h => h.sfEmpty).forEach(h => {
     host.querySelectorAll('[data-jem-marker="' + h.n + '"], [data-jem-select="' + h.n + '"]').forEach(el => { el.style.display = 'none'; });
   });
+  jemApplyFamilyVisibility();
   requestAnimationFrame(jemApplyView);
 }
 function jemBindMap() {
@@ -291,6 +388,14 @@ document.addEventListener('click', e => {
   const person = e.target.closest('[data-jem-person]');
   if (person) { goPerson(person.dataset.jemPerson); return; }
   const host = e.target.closest('#jemniky'); if (!host) return;
+  const fam = e.target.closest('[data-jem-family]');
+  if (fam) {
+    const id = fam.dataset.jemFamily;
+    if (id === 'all') JEM.families = null; else jemToggleFamily(id);
+    jemRememberCenter();
+    jemRender();
+    return;
+  }
   const lang = e.target.closest('[data-jem-lang]');
   if (lang) {
     jemRememberCenter(); JEM.lang = lang.dataset.jemLang;
@@ -485,14 +590,14 @@ function jemStackHtml() {
   }).join('');
 }
 function jemYearPeople(h, y) {
-  const residents = h.people.filter(x => x.events.some(e => e.residenceFrom != null && y >= e.residenceFrom && y <= e.residenceTo));
+  const residents = h.people.filter(x => jemPersonFamilyOn(x, h) && x.events.some(e => e.residenceFrom != null && y >= e.residenceFrom && y <= e.residenceTo));
   if (residents.length) {
     return { kind: 'residence', chosen: residents.map(x => {
       const e = x.events.find(e => e.residenceFrom != null && y >= e.residenceFrom && y <= e.residenceTo);
       return { x, ys: [e.year], nearest: e.year, dist: 0, min: e.residenceFrom, max: e.residenceTo, residence: e };
     }) };
   }
-  const rows = h.people.filter(x => !x.events.some(e => e.residenceFrom != null)).map(x => {
+  const rows = h.people.filter(x => jemPersonFamilyOn(x, h) && !x.events.some(e => e.residenceFrom != null)).map(x => {
     const ys = x.events.filter(e => e.year != null).map(e => +e.year);
     if (!ys.length) return null;
     const nearest = ys.slice().sort((a, b) => Math.abs(a - y) - Math.abs(b - y))[0];
@@ -513,7 +618,7 @@ function jemYearPeople(h, y) {
   return { chosen, kind };
 }
 function jemYearStrip(y) {
-  const active = JEMNIKY.houses.filter(h => jemHouseState(h, y) === 'active');
+  const active = JEMNIKY.houses.filter(h => jemHouseState(h, y) === 'active' && jemHouseFamilyOn(h));
   let html = '<h3>' + jt('Who lived where in ', 'Kdo kde bydlel v roce ') + y + '</h3>';
   if (!active.length) {
     html += '<p>' + (y < 1774 ?
@@ -611,7 +716,7 @@ function jemUpdateTime(value, force) {
   }
   const live = document.getElementById('jem-live-residents');
   if (live) {
-    const active = JEMNIKY.houses.filter(h => jemHouseState(h, JEM.year) === 'active');
+    const active = JEMNIKY.houses.filter(h => jemHouseState(h, JEM.year) === 'active' && jemHouseFamilyOn(h));
     const html = '<strong>' + jt('Family houses in ', 'Rodinné domy v roce ') + JEM.year + '</strong>' +
       (active.length ? active.map(h => {
         const { chosen, kind } = jemYearPeople(h, JEM.year);
@@ -684,7 +789,9 @@ function jemUpdateTime(value, force) {
     jemTimeKey = key;
     if (st.offsetWidth) jemSpreadMarkers(st, st.offsetWidth, st.offsetHeight);
   }
+  jemApplyFamilyVisibility();
 }
+
 function jemSpreadTime(st, w, h) {
   const vp = document.getElementById('jem-viewport');
   let svg = st.querySelector('svg.jem-lines');

@@ -50,6 +50,74 @@ function engEraOf(e) {
   return b >= era.a && a <= era.b;
 }
 function engPlaceEraEvents(p) { return engPlaceEvents(p).filter(engEraOf); }
+
+/* ---------- family filter (Family / Rodina chips) ---------- */
+const ENG_FAMILY_DEFS = [
+  { id: 'dudman', en: 'Dudman', cs: 'Dudmanovi' },
+  { id: 'fraser', en: 'Fraser & Spencer', cs: 'Fraserovi a Spencerovi' },
+  { id: 'baker', en: 'Baker & Long', cs: 'Bakerovi a Longovi' },
+  { id: 'gilbert', en: 'Gilbert & Watson', cs: 'Gilbertovi a Watsonovi' },
+  { id: 'franklin', en: 'Franklin', cs: 'Franklinovi' },
+  { id: 'tims', en: 'Tims', cs: 'Timsovi' },
+  { id: 'moriarty', en: 'Moriarty & Gladwin', cs: 'Moriartyovi a Gladwinovi' }
+];
+ENG.families = null; // null = all families; otherwise a Set of family ids
+const ENG_FAM_CACHE = new Map();
+function engPersonFamilies(pid) {
+  if (ENG_FAM_CACHE.has(pid)) return ENG_FAM_CACHE.get(pid);
+  const out = new Set();
+  let list = [];
+  try { if (typeof instances !== 'undefined' && instances[pid]) list = instances[pid]; } catch (_) {}
+  // own branch cards and spouse cards count; dashed "ghost" copies in another branch do not
+  list.forEach(c => { if (c.tree && c.tree !== 'other' && c.role !== 'ghost') out.add(c.tree); });
+  if (!out.size) list.forEach(c => { if (c.tree && c.tree !== 'other') out.add(c.tree); });
+  const p = P.get(pid) || (typeof SF_P !== 'undefined' ? SF_P.get(pid) : null);
+  if (p && [p.surname, p.maidenName].some(n => /^(spencer|fraser)$/i.test(String(n || '').trim()))) out.add('fraser');
+  ENG_FAM_CACHE.set(pid, out);
+  return out;
+}
+function engFamiliesAvailable() {
+  const present = new Set();
+  ENG_PLACES.forEach(p => engPlaceEvents(p).forEach(e => engPersonFamilies(e.pid).forEach(f => present.add(f))));
+  return ENG_FAMILY_DEFS.filter(f => present.has(f.id));
+}
+function engFamiliesAllOn() {
+  if (!ENG.families) return true;
+  const av = engFamiliesAvailable();
+  return av.every(f => ENG.families.has(f.id));
+}
+function engFamilyOn(id) { return !ENG.families || ENG.families.has(id); }
+function engPersonFamilyOn(pid) {
+  if (engFamiliesAllOn()) return true;
+  const fams = engPersonFamilies(pid);
+  for (const f of fams) if (ENG.families.has(f)) return true;
+  return false;
+}
+function engPlaceFamilyEvents(p) { return engPlaceEvents(p).filter(e => engPersonFamilyOn(e.pid)); }
+function engFamilyPlaces() { return ENG_PLACES.filter(p => engPlaceFamilyEvents(p).length); }
+function engPlaceEraFamilyEvents(p) { return engPlaceFamilyEvents(p).filter(engEraOf); }
+function engToggleFamily(id) {
+  const av = engFamiliesAvailable().map(f => f.id);
+  if (!av.includes(id)) return;
+  if (!ENG.families || engFamiliesAllOn()) { ENG.families = new Set([id]); return; }
+  if (ENG.families.has(id)) ENG.families.delete(id); else ENG.families.add(id);
+  if (!ENG.families.size || av.every(x => ENG.families.has(x))) ENG.families = null;
+}
+function engFamilyChipsHtml() {
+  const av = engFamiliesAvailable();
+  if (av.length < 2) return '';
+  const all = engFamiliesAllOn();
+  const chip = (attr, on, label, color) => '<button type="button" ' + attr + ' class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' +
+    (color ? '<i class="fam-dot" style="background:' + color + '"></i>' : '') + esc(label) + '</button>';
+  return '<div class="eng-filter-row eng-famrow" id="eng-famrow"><span class="eng-filter-label">' + et('Family', 'Rodina') + '</span><div class="jem-chips eng-families" role="group" aria-label="' + et('Family', 'Rodina') + '">' +
+    chip('data-eng-family="all"', all, et('All families', 'Všechny rodiny')) +
+    av.map(f => chip('data-eng-family="' + f.id + '"', !all && ENG.families.has(f.id), el_(f), (typeof TREES !== 'undefined' && TREES[f.id]) ? TREES[f.id].color : (f.id === 'fraser' ? '#b4532f' : '#7a786e'))).join('') +
+    '</div><span class="eng-famhint">' + et('Tap a family to show only its places; tap more families to add them.', 'Klepnutím na rodinu zobrazíte jen její místa; klepnutím na další rodiny je přidáte.') + '</span></div>';
+}
+function engFamilyNames() {
+  if (engFamiliesAllOn()) return '';
+  return engFamiliesAvailable().filter(f => ENG.families.has(f.id)).map(f => el_(f)).join(', ');
+}
 function engVisiblePlaces() { return ENG_PLACES.filter(p => engPlaceEvents(p).length); }
 function engPhotosOn() { return typeof SF === 'undefined' || !sfFamilyOnly(); }
 
@@ -78,14 +146,16 @@ function engRender() {
   host.lang = ENG.lang;
   const visible = engVisiblePlaces();
   if (ENG.selected && !visible.some(p => p.id === ENG.selected)) ENG.selected = null;
-  const eraCount = visible.filter(p => engPlaceEraEvents(p).length).length;
-  const peopleCount = new Set(visible.flatMap(p => engPlaceEraEvents(p).map(e => e.pid))).size;
+  const famVisible = visible.filter(p => engPlaceFamilyEvents(p).length);
+  const eraCount = famVisible.filter(p => engPlaceEraFamilyEvents(p).length).length;
+  const peopleCount = new Set(famVisible.flatMap(p => engPlaceEraFamilyEvents(p).map(e => e.pid))).size;
   host.innerHTML =
     '<div class="jem-head eng-head"><div><h2>' + et('English Maps', 'Anglické mapy') + '</h2>' +
     '<p class="jem-lede">' + et('Where the English side of the family came from: Hampshire villages, Brighton, London and Somerset. Choose a place to see who lived there and pictures from the time.',
       'Odkud pocházela anglická větev rodiny: vesnice v Hampshire, Brighton, Londýn a Somerset. Vyberte místo a uvidíte, kdo tam žil, a obrázky z té doby.') + '</p></div>' +
     '<div class="jem-lang" role="group" aria-label="Language / Jazyk"><button type="button" data-eng-lang="en" aria-pressed="' + (ENG.lang === 'en') + '" class="' + (ENG.lang === 'en' ? 'on' : '') + '">🇬🇧 English</button><button type="button" data-eng-lang="cs" aria-pressed="' + (ENG.lang === 'cs') + '" class="' + (ENG.lang === 'cs' ? 'on' : '') + '">🇨🇿 Čeština</button></div></div>' +
     '<div class="eng-filters">' +
+    engFamilyChipsHtml() +
     '<div class="eng-filter-row"><span class="eng-filter-label">' + et('Era', 'Období') + '</span><div class="jem-chips eng-eras" role="group" aria-label="' + et('Era', 'Období') + '">' +
     ENG_ERAS.map(x => '<button type="button" data-eng-era="' + x.id + '" class="' + (ENG.era === x.id ? 'on' : '') + '" aria-pressed="' + (ENG.era === x.id) + '">' + esc(el_(x)) + '</button>').join('') + '</div></div>' +
     '<div class="eng-filter-row"><span class="eng-filter-label">' + et('Go to', 'Přejít na') + '</span><div class="jem-chips eng-regions" role="group" aria-label="' + et('Region', 'Oblast') + '">' +
@@ -114,7 +184,8 @@ function engRender() {
 function engCountText(places, people) {
   const era = ENG_ERAS.find(x => x.id === ENG.era);
   const eraTxt = era && era.id !== 'all' ? ' · ' + el_(era) : '';
-  return et(places + ' places · ' + people + ' people', places + ' míst · ' + people + ' osob') + eraTxt;
+  const famTxt = engFamiliesAllOn() ? '' : ' · ' + engFamilyNames();
+  return et(places + ' places · ' + people + ' people', places + ' míst · ' + people + ' osob') + eraTxt + famTxt;
 }
 function engRenderPins() {
   const box = document.getElementById('eng-pins'); if (!box) return;
@@ -129,10 +200,12 @@ function engUpdatePins() {
   const visible = engVisiblePlaces();
   stage.querySelectorAll('.eng-pin').forEach(pin => {
     const p = visible.find(x => x.id === pin.dataset.engPin);
-    const inEra = p ? engPlaceEraEvents(p).length > 0 : false;
+    const famOk = p ? engPlaceFamilyEvents(p).length > 0 : false;
+    pin.classList.toggle('famoff', !famOk);
+    const inEra = famOk && engPlaceEraFamilyEvents(p).length > 0;
     pin.classList.toggle('dim', !inEra);
     pin.classList.toggle('on', !!p && ENG.selected === p.id);
-    const n = p ? new Set(engPlaceEraEvents(p).map(e => e.pid)).size : 0;
+    const n = famOk ? new Set(engPlaceEraFamilyEvents(p).map(e => e.pid)).size : 0;
     pin.dataset.count = n;
   });
   engCluster();
@@ -147,7 +220,7 @@ function engCluster() {
   const pts = pins.map(pin => ({ pin, x: parseFloat(pin.style.left) / 100 * sw * ENG.k, y: parseFloat(pin.style.top) / 100 * sh * ENG.k }));
   const used = new Set();
   const groups = [];
-  const active = pts.filter(p => !p.pin.classList.contains('dim'));
+  const active = pts.filter(p => !p.pin.classList.contains('dim') && !p.pin.classList.contains('famoff'));
   active.forEach(p => {
     if (used.has(p.pin)) return;
     const g = [p]; used.add(p.pin);
@@ -194,13 +267,13 @@ function engCluster() {
 }
 function engRenderList() {
   const box = document.getElementById('eng-list'); if (!box) return;
-  const visible = engVisiblePlaces();
+  const visible = engFamilyPlaces();
   if (!visible.length) { box.innerHTML = '<p class="eng-empty">' + et('No places to show with the information currently switched on.', 'Se zapnutými informacemi nejsou k dispozici žádná místa.') + '</p>'; return; }
   box.innerHTML = ENG_REGIONS.filter(r => r.id !== 'england').map(r => {
     const ps = visible.filter(p => p.region === r.id);
     if (!ps.length) return '';
     return '<div class="eng-listgroup"><h4>' + esc(el_(r)) + '</h4>' + ps.map(p => {
-      const evs = engPlaceEraEvents(p);
+      const evs = engPlaceEraFamilyEvents(p);
       const n = new Set(evs.map(e => e.pid)).size;
       return '<button type="button" class="eng-listitem' + (ENG.selected === p.id ? ' on' : '') + (evs.length ? '' : ' dim') + '" data-eng-place="' + p.id + '"><span>' + esc(el_(p.name)) + '</span><small>' + (evs.length ? n + ' · ' + esc(engYears(evs)) : et('not in this era', 'mimo toto období')) + '</small></button>';
     }).join('') + '</div>';
@@ -209,6 +282,14 @@ function engRenderList() {
 function engRenderPanel() {
   const box = document.getElementById('eng-panel'); if (!box) return;
   const p = ENG_PLACES.find(x => x.id === ENG.selected);
+  if (p && engPlaceEvents(p).length && !engPlaceFamilyEvents(p).length) {
+    box.innerHTML = '<div class="eng-panelhead"><div><h3>' + esc(el_(p.name)) + '</h3><div class="eng-county">' + esc(el_(p.county)) + '</div></div>' +
+      '<button type="button" class="btn small" data-eng-action="close" aria-label="' + et('Close', 'Zavřít') + '">×</button></div>' +
+      '<p class="eng-note eng-famhidden">' + et('This place is hidden by the Family filter (' + engFamilyNames() + '). None of the people recorded here belong to the families switched on.',
+        'Toto místo je skryto filtrem Rodina (' + engFamilyNames() + '). Nikdo ze zde zaznamenaných lidí nepatří k zapnutým rodinám.') + '</p>' +
+      '<button type="button" class="btn small" data-eng-family="all">' + et('Show all families', 'Zobrazit všechny rodiny') + '</button>';
+    return;
+  }
   if (!p || !engPlaceEvents(p).length) {
     box.innerHTML = '<h3>' + et('Choose a place', 'Vyberte místo') + '</h3><p>' + et('Tap a pin on the map or a place in the list. You will see the ancestors recorded there, with years and occupations, and pictures that show the place and the era.',
       'Klepněte na špendlík na mapě nebo na místo v seznamu. Uvidíte předky, kteří jsou tam zaznamenáni, s roky a povoláními, a obrázky, které ukazují místo a dobu.') + '</p>' +
@@ -216,7 +297,7 @@ function engRenderPanel() {
       'Vybledlé špendlíky jsou místa bez záznamů ve zvoleném období. Číslo na mapě seskupuje místa blízko sebe; klepnutím přiblížíte. ??? označuje nejistou nebo pravděpodobnou vazbu, stejně jako v rodokmenu.') + '</p>';
     return;
   }
-  const all = engPlaceEvents(p);
+  const all = engPlaceFamilyEvents(p);
   const inEra = all.filter(engEraOf);
   const byPerson = new Map();
   all.forEach(e => { if (!byPerson.has(e.pid)) byPerson.set(e.pid, []); byPerson.get(e.pid).push(e); });
@@ -464,7 +545,7 @@ function engFitBoxKeepCentre(ps) {
 function engFrameEra() {
   const region = ENG_REGIONS.find(x => x.id === ENG.region);
   if (region && region.box) { engFitBox(region.box, true); return; }
-  const ps = engVisiblePlaces().filter(p => engPlaceEraEvents(p).length);
+  const ps = engFamilyPlaces().filter(p => engPlaceEraFamilyEvents(p).length);
   if (ps.length < 2) { engFitBox(null, true); return; }
   const lons = ps.map(p => p.lon), lats = ps.map(p => p.lat);
   const box = [Math.min(...lons) - 0.6, Math.min(...lats) - 0.4, Math.max(...lons) + 0.6, Math.max(...lats) + 0.4];
@@ -472,6 +553,17 @@ function engFrameEra() {
   const [x1, y1] = engXY({ lon: box[0], lat: box[3] }), [x2, y2] = engXY({ lon: box[2], lat: box[1] });
   if ((x2 - x1) / ENG_W > 0.6 || (y2 - y1) / ENG_H > 0.6) { engFitBox(null, true); return; }
   engFitBox(box, true);
+}
+function engRefreshFamily() {
+  const row = document.getElementById('eng-famrow');
+  if (row) { const tmp = document.createElement('div'); tmp.innerHTML = engFamilyChipsHtml(); if (tmp.firstElementChild) row.replaceWith(tmp.firstElementChild); }
+  const visible = engFamilyPlaces();
+  const c = document.getElementById('eng-count');
+  if (c) c.textContent = engCountText(visible.filter(p => engPlaceEraFamilyEvents(p).length).length, new Set(visible.flatMap(p => engPlaceEraFamilyEvents(p).map(x => x.pid))).size);
+  engUpdatePins();
+  engRenderList();
+  engRenderPanel();
+  engFrameEra();
 }
 function engShow() {
   const host = document.getElementById('england'); if (!host) return;
@@ -496,11 +588,18 @@ document.addEventListener('click', e => {
   if (era) {
     ENG.era = era.dataset.engEra;
     host.querySelectorAll('[data-eng-era]').forEach(b => { const on = b.dataset.engEra === ENG.era; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
-    const visible = engVisiblePlaces();
+    const visible = engFamilyPlaces();
     const c = document.getElementById('eng-count');
-    if (c) c.textContent = engCountText(visible.filter(p => engPlaceEraEvents(p).length).length, new Set(visible.flatMap(p => engPlaceEraEvents(p).map(x => x.pid))).size);
+    if (c) c.textContent = engCountText(visible.filter(p => engPlaceEraFamilyEvents(p).length).length, new Set(visible.flatMap(p => engPlaceEraFamilyEvents(p).map(x => x.pid))).size);
     engUpdatePins(); engRenderList(); engRenderPanel();
     engFrameEra();
+    return;
+  }
+  const fam = e.target.closest('[data-eng-family]');
+  if (fam) {
+    const id = fam.dataset.engFamily;
+    if (id === 'all') ENG.families = null; else engToggleFamily(id);
+    engRefreshFamily();
     return;
   }
   const reg = e.target.closest('[data-eng-region]');
