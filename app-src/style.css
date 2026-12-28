@@ -1302,6 +1302,8 @@ button.plink:has(> .pav),button.jem-person:has(> .pav),button.sn-profile:has(> .
 /* ================= Face tags on photos (lightbox) ================= */
 .phlb{overflow:auto}
 .phlb-stage{position:relative;display:inline-block;line-height:0;max-width:100%;flex:0 0 auto}
+/* The Frame face button hides the photo stage with the hidden attribute; without this the display rule above keeps it visible and squashes the framing panel. */
+.phlb-stage[hidden]{display:none}
 .phlb-stage .phlb-img{display:block;-webkit-user-select:none;user-select:none}
 .phlb-stage.tagging,.phlb-stage.tagging .phlb-img{cursor:crosshair;touch-action:none}
 .phlb-tags{position:absolute;inset:0;pointer-events:none;line-height:normal}
