@@ -359,7 +359,7 @@ function buildFacts() {
   ];
   // Only show a new fact when every person it links to is in the current (possibly source-filtered) view,
   // because L() cannot render a person who is hidden by the Family info / Researched info switches.
-  newFacts.filter(f => Array.from((f.en + f.cz).matchAll(/data-pid="([^"]+)"/g)).every(m => P.has(m[1]))).forEach(f => facts.push({ id: f.id, isNew: true, big: f.big, small: f.small, tag: f.tag, tagCz: f.tagCz, title: f.title, titleCz: f.titleCz, html: bi(f.en, f.cz) }));
+  newFacts.filter(f => Array.from((f.en + f.cz).matchAll(/L\('([^']+)'\)/g)).every(m => P.has(m[1]))).forEach(f => facts.push({ id: f.id, isNew: true, big: f.big, small: f.small, tag: f.tag, tagCz: f.tagCz, title: f.title, titleCz: f.titleCz, html: bi(f.en, f.cz) }));
 
   /* -------- Bilingual Czech family side interesting facts (EN + CZ) -------- */
   const Lp = (pid, fallback) => P.has(pid) ? L(pid) : esc(fallback);
