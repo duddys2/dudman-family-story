@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '28 Dec 2026', title: 'New: mini family tree in “How are we related?”',
+    text: 'When you pick two people in “How are we related?”, a small family tree now shows just the part of the family that connects them: the shared ancestors or the marriage link at the top, and the branch down to each person, with portraits, life years and each step labelled (son of, daughter of, married). Tap any person to open their profile, or use Full screen. Tap here to see Keith & Neil as an example. / Když v části „Jak jsme příbuzní?“ vyberete dvě osoby, malý rodokmen nyní ukáže jen tu část rodiny, která je spojuje: nahoře společné předky nebo sňatek a pod nimi větev ke každé z obou osob, s portréty, roky života a popisem každého kroku (syn, dcera, sňatek). Klepnutím na osobu otevřete její profil, nebo použijte celou obrazovku. Klepnutím zde zobrazíte jako příklad Keitha a Neila.',
+    titleCs: 'Novinka: malý rodokmen v části „Jak jsme příbuzní?“',
+    go: { tab: 'relate', relatePair: ['P075', 'P076'] } },
   { date: '28 Dec 2026', title: 'New: Play Family Story — vintage black-and-white slideshows',
     text: 'Every couple and family in the tree now has a 30-second animated black-and-white “Play Family Story” slideshow, styled like vintage silent cinema. It opens with a birthplace backdrop (London streets, a Bohemian village, the English coast or countryside), shows their marriage with seasonal or wartime touches, brings their children in along a timeline, and lets you glide straight into the next generation. Open any person’s profile to try it, or tap here to watch Alan & Hilary Dudman’s story. / Každý pár a rodina v rodokmenu má nyní 30sekundovou animovanou černobílou prezentaci „Přehrát rodinný příběh“ ve stylu starého němého filmu. Začíná kulisou rodiště (ulice Londýna, česká vesnice, anglické pobřeží či venkov), ukáže sňatek se sezónními či válečnými detaily, postupně představí děti na časové ose a umožní plynule přejít k další generaci. Vyzkoušejte ji na profilu kohokoli v rodokmenu, nebo klepnutím zde spusťte příběh Alana a Hilary Dudmanových.',
     titleCs: 'Novinka: Přehrát rodinný příběh — historické černobílé prezentace',
@@ -362,6 +366,10 @@ function wnGoHighlight(go) {
   if (go.house && typeof jemSelect === 'function') { switchTab('jemniky'); setTimeout(() => jemSelect(go.house, true), 60); return; }
   if (go.tab) {
     switchTab(go.tab);
+    if (go.relatePair && typeof window.setRelatePair === 'function') setTimeout(() => {
+      try { if (!document.getElementById('relA')) buildRelate(); window.setRelatePair(go.relatePair[0], go.relatePair[1]);
+        const pnl = document.querySelector('#relOut .mt-panel') || document.getElementById('relOut'); if (pnl) pnl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { console.warn('relate highlight', e); }
+    }, 80);
     if (go.anchor) setTimeout(() => {
       const el = document.getElementById(go.anchor);
       if (!el) return;
