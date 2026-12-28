@@ -185,7 +185,9 @@ function engCountText(places, people) {
   const era = ENG_ERAS.find(x => x.id === ENG.era);
   const eraTxt = era && era.id !== 'all' ? ' · ' + el_(era) : '';
   const famTxt = engFamiliesAllOn() ? '' : ' · ' + engFamilyNames();
-  return et(places + ' places · ' + people + ' people', places + ' míst · ' + people + ' osob') + eraTxt + famTxt;
+  const csPlaces = places === 1 ? '1 místo' : (places >= 2 && places <= 4 ? places + ' místa' : places + ' míst');
+  const csPeople = people === 1 ? '1 osoba' : (people >= 2 && people <= 4 ? people + ' osoby' : people + ' osob');
+  return et(places + (places === 1 ? ' place · ' : ' places · ') + people + (people === 1 ? ' person' : ' people'), csPlaces + ' · ' + csPeople) + eraTxt + famTxt;
 }
 function engRenderPins() {
   const box = document.getElementById('eng-pins'); if (!box) return;
