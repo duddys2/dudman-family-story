@@ -1,4 +1,4 @@
-/* ================= Private bilingual problem reports ================= */
+/* ================= Bilingual problem reports ================= */
 const prCz = () => typeof window.ftGetLang === 'function' && window.ftGetLang() === 'cz';
 const prT = (en, cz) => prCz() ? cz : en;
 function prDate(iso) {
@@ -29,6 +29,8 @@ let openProblemReport = () => {};
       '<div class="actions"><button type="submit" class="btn primary" id="pr-send"></button><button type="button" class="btn" id="pr-cancel"></button></div>' +
     '</form>' +
     '<div id="pr-success" hidden><p id="pr-thanks" role="status"></p><div class="actions"><button type="button" class="btn primary" id="pr-done"></button></div></div>' +
+    '<div class="fsh-report-links"><button type="button" class="plink" id="pr-see-reports" data-fsh-open="reports"></button>' +
+    '<button type="button" class="plink" data-fsh-open="favourites"></button></div>' +
   '</div>';
   document.body.appendChild(modal);
   const form = $('#pr-form', modal), details = $('#pr-details', modal);
@@ -51,8 +53,8 @@ let openProblemReport = () => {};
       ];
       if (context.pid) parts.push(prT('Person: ', 'Osoba: ') + context.name + ' (' + context.pid + ')');
       $('#pr-context', modal).textContent = prT(
-        'Only Keith will see your report. These details are included automatically: ',
-        'Vaše hlášení uvidí pouze Keith. Automaticky se připojí tyto údaje: ') + parts.join(' · ');
+        'All signed-in family members will be able to see your username and description, and whether the problem is resolved. Please do not include private contact details. These details are included automatically for Keith: ',
+        'Všichni přihlášení členové rodiny uvidí vaše uživatelské jméno, popis problému a informaci o tom, zda je problém vyřešen. Neuvádějte prosím soukromé kontaktní údaje. Keithovi se automaticky připojí tyto údaje: ') + parts.join(' · ');
     }
     $('#pr-error', modal).textContent = error === 'empty'
       ? prT('Please describe the problem before sending.', 'Před odesláním prosím popište problém.')
@@ -64,6 +66,10 @@ let openProblemReport = () => {};
     $('#pr-cancel', modal).disabled = sending;
     details.readOnly = sending;
     $('#pr-cancel', modal).textContent = prT('Cancel', 'Zrušit');
+    $$('[data-fsh-open]', modal).forEach(b => {
+      b.textContent = b.dataset.fshOpen === 'reports' ? prT('See reported problems', 'Nahlášené problémy') : '★ ' + prT('Family favourites', 'Oblíbené v rodině');
+      b.disabled = sending;
+    });
     $('#pr-thanks', modal).textContent = prT('Thank you — your report has been sent to Keith.', 'Děkujeme — vaše hlášení bylo odesláno Keithovi.');
     $('#pr-done', modal).textContent = prT('Close', 'Zavřít');
     form.hidden = sent;

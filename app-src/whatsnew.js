@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '28 Dec 2026', title: 'New: reported problems and Family favourites',
+    text: 'Everyone signed in can now see the problems the family has reported and whether each one is open or resolved. Family favourites shows the most-viewed profiles and tabs, the top-rated stories and profiles, recent comments, and who was recently on the site. Both are linked at the bottom of “Report a problem” and next to “About & confidence guide”. Tap here to see the reported problems. / Všichni přihlášení nyní vidí problémy, které rodina nahlásila, a zda jsou otevřené, nebo vyřešené. Část Oblíbené v rodině ukazuje nejčastěji zobrazené profily a karty, nejlépe hodnocené příběhy a profily, nedávné komentáře a to, kdo byl nedávno na webu. Odkazy na obojí najdete dole v okně „Nahlásit problém“ a vedle odkazu na informace o archivu. Klepnutím zde zobrazíte nahlášené problémy.',
+    titleCs: 'Novinka: nahlášené problémy a Oblíbené v rodině',
+    go: { familyShared: 'reports' } },
   { date: '28 Dec 2026', title: 'New: mini family tree in “How are we related?”',
     text: 'When you pick two people in “How are we related?”, a small family tree now shows just the part of the family that connects them: the shared ancestors or the marriage link at the top, and the branch down to each person, with portraits, life years and each step labelled (son of, daughter of, married). Tap any person to open their profile, or use Full screen. Tap here to see Keith & Neil as an example. / Když v části „Jak jsme příbuzní?“ vyberete dvě osoby, malý rodokmen nyní ukáže jen tu část rodiny, která je spojuje: nahoře společné předky nebo sňatek a pod nimi větev ke každé z obou osob, s portréty, roky života a popisem každého kroku (syn, dcera, sňatek). Klepnutím na osobu otevřete její profil, nebo použijte celou obrazovku. Klepnutím zde zobrazíte jako příklad Keitha a Neila.',
     titleCs: 'Novinka: malý rodokmen v části „Jak jsme příbuzní?“',
@@ -354,6 +358,7 @@ function wnGoHighlight(go) {
     return;
   }
   if (go.story) { stGoStory(go.story); return; }
+  if (go.familyShared) { openFamilyShared(go.familyShared); return; }
   if (go.report) { openProblemReport(); return; }
   if (go.alanq && typeof goAlanQuestions === 'function') { goAlanQuestions(); return; }
   if (go.person && P.has(go.person)) { goPerson(go.person); return; }
