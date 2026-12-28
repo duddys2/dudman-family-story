@@ -194,14 +194,50 @@ function fbFactSlug(s) {
   return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 150) || 'item';
 }
 function fbFactId(f) {
+  if (f.id) return f.id; // FT-93: explicit stable id
   const title = String(f.title || '');
+  // FT-93: pin ids that would otherwise change with the data, so feedback and read state stay attached.
+  if (/^people have /.test(title)) return 'people-have-anna-in-their-name';
+  if (/^Christmas Day, /.test(title)) return 'christmas-day-1976-1976';
   const dated = title === 'a Christmas Day wedding' || /^Christmas Day, /.test(title);
   return fbFactSlug(dated ? title + '-' + f.big : title);
 }
+/* FT-93: wedding weekdays, counted live from D.families so the numbers stay right as the tree grows.
+   Only marriages with an exact day, month and year and no ? / ??? are counted.
+   Czech side = a partner is drawn in the Richter or Fink branch (or, if branches are unavailable, the couple's names or place use Czech letters). */
+function ffWeddingWeekdays() {
+  const res = { en: { total: 0, sat: 0, mon: 0, tue: 0 }, cz: { total: 0, sat: 0, mon: 0, tue: 0 } };
+  const czLetters = /[áčďéěíňóřšťúůýž]/i;
+  (D.families || []).forEach(f => {
+    const raw = f.marriage && f.marriage.date;
+    if (!raw || /\?/.test(String(raw))) return;
+    const m = parseDate(raw);
+    if (!m || !m.d || !m.m || !m.y || m.custom) return;
+    const dt = new Date(Date.UTC(m.y, m.m - 1, m.d));
+    if (dt.getUTCFullYear() !== m.y || dt.getUTCMonth() !== m.m - 1 || dt.getUTCDate() !== m.d) return;
+    const wd = dt.getUTCDay();
+    let cz = null;
+    try {
+      if (typeof snBranch === 'function') {
+        const bs = (f.partners || []).map(pid => snBranch(pid));
+        if (bs.some(b => b && b !== 'other')) cz = bs.some(b => b === 'richter' || b === 'fink');
+      }
+    } catch (_) { cz = null; }
+    if (cz === null) {
+      const txt = (f.partners || []).map(pid => { const p = P.get(pid); return p ? `${p.given || ''} ${p.surname || ''} ${p.maidenName || ''}` : ''; }).join(' ') + ' ' + ((f.marriage && f.marriage.place) || '');
+      cz = czLetters.test(txt);
+    }
+    const side = cz ? res.cz : res.en;
+    side.total++;
+    if (wd === 6) side.sat++; else if (wd === 1) side.mon++; else if (wd === 2) side.tue++;
+  });
+  return res;
+}
+
 function buildFacts() {
   const facts = [];
   if (!sfAll() && !sfNone() && (!D.people.length || !D.people.some(p => yearOf(p, 'birth')))) {
-    $('#facts').innerHTML = '<h2>Fun facts</h2><p>No facts are available for this selection.</p>';
+    $('#facts').innerHTML = '<h2>Fun facts</h2><p><span class="ft-en-only">No facts are available for this selection.</span><span class="ft-cz-only" lang="cs">Pro tento výběr nejsou k dispozici žádné zajímavosti.</span></p>'; if (typeof frApply === 'function') frApply();;
     return;
   }
   const L = pid => `<button class="plink" data-pid="${pid}">${esc(displayShort(P.get(pid)))}</button>`;
@@ -252,6 +288,61 @@ function buildFacts() {
   WORLD.filter(w => !w.band).forEach(w => { const hits = FAMILY_EVENTS.filter(e => e.y === w.y && e.kind !== 'death').slice(0, 2); if (hits.length) meets.push({ w, hits }); });
   const mh = meets.map(({ w, hits }) => `<li><b>${w.y}</b>: ${esc(w.t)} <span class="asw">(general history)</span> &mdash; ${hits.map(e => `<button class="plink" data-pid="${e.pid}">${esc(e.text)}${e.dd ? ' on ' + e.dd + ' ' + MONTHS[e.m - 1] : e.m ? ' in ' + MONTHS[e.m - 1] : ''}</button>`).join(', ')}</li>`).join('');
   facts.push({ big: meets.length, title: 'years where the family met the wider world', tag: 'Family + history', wide: true, html: `<ul style="margin:6px 0;padding-left:18px">${mh}</ul><p class="asw">The blue years come from general history; the family events come from the records.</p>` });
+
+  /* -------- FT-93: new bilingual Fun Facts (EN + CZ) -------- */
+  const ffWd = ffWeddingWeekdays();
+  const newFacts = [
+    {
+      id: 'charles-maude-70-days', big: '70 days', small: true, tag: 'Family', tagCz: 'Rodina',
+      title: 'Together to the end: Charles and Maude died 10 weeks apart',
+      titleCz: 'Spolu až do konce: Charles a Maude zemřeli 10 týdnů po sobě',
+      en: `<p>${L('P018')} died on <b>26 January 1983</b> in Sutton, and her husband ${L('P017')} followed just <b>70 days (10 weeks) later</b>, on <b>6 April 1983</b>, also in Sutton. They had married in the March quarter of 1932 in St George Hanover Square.</p>`,
+      cz: `<p>${L('P018')} zemřela <b>26. ledna 1983</b> v Suttonu a její manžel ${L('P017')} ji následoval už za <b>70 dní (10 týdnů)</b>, <b>6. dubna 1983</b>, rovněž v Suttonu. Oddáni byli v 1. čtvrtletí roku 1932 v obvodu St George Hanover Square.</p>`
+    },
+    {
+      id: 'gilbert-golden-wedding', big: '54 yrs', small: true, tag: 'Family', tagCz: 'Rodina',
+      title: 'A golden wedding and more: Cyril and Mabel Gilbert',
+      titleCz: 'Zlatá svatba a ještě víc: Cyril a Mabel Gilbertovi',
+      en: `<p>Keith’s maternal grandparents ${L('P090')} and ${L('P091')} married on <b>5 March 1938</b> at Northolt Church, Middlesex. The family has a photo of them at their <b>50th wedding anniversary</b> (around March 1988). Their marriage lasted almost <b>55 years</b>, until Mabel died on 22 December 1992 — the longest marriage in the tree that can be measured from exact dates. Cyril lived to <b>94</b> (died 16 August 2005).</p>`,
+      cz: `<p>Keithovi prarodiče z matčiny strany ${L('P090')} a ${L('P091')} se vzali <b>5. března 1938</b> v kostele v Northoltu (Middlesex). Rodina má jejich fotografii z <b>50. výročí svatby</b> (kolem března 1988). Jejich manželství trvalo téměř <b>55 let</b>, až do Mabelina úmrtí 22. prosince 1992 — nejdéle ze všech manželství v rodokmenu, která lze změřit z přesných dat. Cyril se dožil <b>94 let</b> (zemřel 16. srpna 2005).</p>`
+    },
+    {
+      id: 'weston-wartime-trail', big: '1938 → 1946', small: true, tag: 'Family + history', tagCz: 'Rodina + historie',
+      title: 'Following the family through the war years: Westminster, Weston-super-Mare, Hampstead',
+      titleCz: 'Po stopách rodiny za války: Westminster, Weston-super-Mare, Hampstead',
+      en: `<p>The birth registrations of the children of ${L('P020')} and ${L('P021')} trace where the family was: ${L('P038')} in <b>Westminster</b> (March quarter 1938), then ${L('P039')} (March quarter 1940) and ${L('P041')} (June quarter 1941) in <b>Weston-super-Mare</b> district in Somerset during the war, and ${L('P062')} in <b>Hampstead</b> (December quarter 1946).</p><p class="asw">During the Second World War Weston-super-Mare took in more than 10,000 evacuees. No record says why Joan’s and Robert’s births were registered in Weston.</p>`,
+      cz: `<p>Zápisy o narození dětí rodičů ${L('P020')} a ${L('P021')} ukazují, kde rodina žila: ${L('P038')} ve <b>Westminsteru</b> (1. čtvrtletí 1938), poté ${L('P039')} (1. čtvrtletí 1940) a ${L('P041')} (2. čtvrtletí 1941) v obvodu <b>Weston-super-Mare</b> v Somersetu za války a ${L('P062')} v <b>Hampsteadu</b> (4. čtvrtletí 1946).</p><p class="asw">Za druhé světové války přijal Weston-super-Mare přes 10 000 evakuovaných. Žádný záznam neuvádí, proč byla narození Joan a Roberta zapsána právě ve Westonu.</p>`
+    },
+    {
+      id: 'wedding-weekdays', big: 'Sat / Mon', small: true, tag: 'Family + history', tagCz: 'Rodina + historie',
+      title: 'Saturday weddings in England, Monday and Tuesday weddings in Bohemia',
+      titleCz: 'Sobotní svatby v Anglii, pondělní a úterní v Čechách',
+      en: `<p>Of the <b>${ffWd.en.total}</b> English-side marriages with an exact, certain date, <b>${ffWd.en.sat} were on a Saturday</b> — for example ${L('P003')} and ${L('P004')} on Saturday 6 January 1877. On the Czech side, of <b>${ffWd.cz.total}</b> exactly dated marriages, <b>${ffWd.cz.mon + ffWd.cz.tue} were on a Monday or Tuesday</b> (${ffWd.cz.mon} on Monday, ${ffWd.cz.tue} on Tuesday), as church weddings in Bohemia were traditionally held early in the week — for example ${L('P150')} and ${L('P151')} on Monday 18 September 1848 in the chapel at Horka II. ${ffWd.cz.sat === 1 ? 'Only 1 Czech-side wedding was' : `Only ${ffWd.cz.sat} Czech-side weddings were`} on a Saturday.</p>`,
+      cz: `<p>Z <b>${ffWd.en.total}</b> sňatků v anglické větvi s přesným a jistým datem se <b>${ffWd.en.sat} konalo v sobotu</b> — například ${L('P003')} a ${L('P004')} v sobotu 6. ledna 1877. V české větvi z <b>${ffWd.cz.total}</b> sňatků s přesným datem připadlo <b>${ffWd.cz.mon + ffWd.cz.tue} na pondělí nebo úterý</b> (${ffWd.cz.mon} na pondělí, ${ffWd.cz.tue} na úterý), protože církevní svatby se v Čechách tradičně konaly začátkem týdne — například ${L('P150')} a ${L('P151')} v pondělí 18. září 1848 v kapli v Horce II. ${ffWd.cz.sat === 1 ? 'Jen 1 svatba v české větvi byla v sobotu.' : `Jen ${ffWd.cz.sat} svateb v české větvi bylo v sobotu.`}</p>`
+    },
+    {
+      id: 'first-of-february-weddings', big: '1 Feb', small: true, tag: 'Czech side · Coincidences', tagCz: 'Česká větev · Náhody',
+      title: 'Two weddings on 1 February, 95 years apart',
+      titleCz: 'Dvě svatby 1. února, s odstupem 95 let',
+      en: `<p>On <b>1 February 1774</b>, ${L('P199')} and ${L('P200')} married at Jemníky 7. Exactly <b>95 years later, on 1 February 1869</b>, ${L('P171')} and ${L('P222')} were married. These are the only two marriages in the tree dated 1 February.</p>`,
+      cz: `<p><b>1. února 1774</b> se v Jemníkách č. 7 vzali ${L('P199')} a ${L('P200')}. Přesně o <b>95 let později, 1. února 1869</b>, byli oddáni ${L('P171')} a ${L('P222')}. Jsou to jediné dva sňatky v rodokmenu s datem 1. února.</p>`
+    },
+    {
+      id: 'new-years-day-births', big: '1 Jan', small: true, tag: 'Czech side · Coincidences', tagCz: 'Česká větev · Náhody',
+      title: 'Born on New Year’s Day, 141 years apart',
+      titleCz: 'Narozené na Nový rok, s odstupem 141 let',
+      en: `<p>Two relatives on the Czech side of the tree were born on <b>1 January</b>: ${L('P219')} on <b>1 January 1741</b> in Jemníky, and ${L('P173')} on <b>1 January 1882</b> at Jedomělice 42. No one in the tree has a recorded birthday on Christmas Day.</p>`,
+      cz: `<p>Dvě příbuzné z české větve rodokmenu se narodily <b>1. ledna</b>: ${L('P219')} <b>1. ledna 1741</b> v Jemníkách a ${L('P173')} <b>1. ledna 1882</b> v Jedomělicích č. 42. Nikdo v rodokmenu nemá zapsané narozeniny na Štědrý den.</p>`
+    },
+    {
+      id: 'names-given-again', big: '2× Václav', small: true, tag: 'Czech side · Names', tagCz: 'Česká větev · Jména',
+      title: 'A name given again: two Václavs and two Maries at Jemníky 7',
+      titleCz: 'Jméno znovu: dva Václavové a dvě Marie v Jemníkách 7',
+      en: `<p>${L('P199')} and ${L('P200')} at Jemníky 7 named a son ${L('P201')} (born 18 May 1780), who died on 11 November 1785, aged five. Three years later, on 8 November 1788, they named another son ${L('P205')}. They also had two daughters named Marie: ${L('P202')} (born 24 March 1782, died 14 March 1783) and ${L('P203')} (born 7 August 1784, died 22 December 1785). Giving a later child the name of one who had died was a common custom in the Czech lands.</p>`,
+      cz: `<p>${L('P199')} a ${L('P200')} z Jemníků č. 7 dali synovi jméno ${L('P201')} (nar. 18. května 1780); ten zemřel 11. listopadu 1785 v pěti letech. O tři roky později, 8. listopadu 1788, pojmenovali dalšího syna opět ${L('P205')}. Měli také dvě dcery jménem Marie: ${L('P202')} (nar. 24. března 1782, zemř. 14. března 1783) a ${L('P203')} (nar. 7. srpna 1784, zemř. 22. prosince 1785). Dát mladšímu dítěti jméno po zemřelém sourozenci bylo v českých zemích běžným zvykem.</p>`
+    }
+  ];
+  newFacts.forEach(f => facts.push({ id: f.id, isNew: true, big: f.big, small: f.small, tag: f.tag, tagCz: f.tagCz, title: f.title, titleCz: f.titleCz, html: bi(f.en, f.cz) }));
 
   /* -------- Bilingual Czech family side interesting facts (EN + CZ) -------- */
   const Lp = (pid, fallback) => P.has(pid) ? L(pid) : esc(fallback);
@@ -357,7 +448,7 @@ function buildFacts() {
     }
   }
   el.innerHTML = `<h2>Fun facts</h2><p class="lede">Worked out from the records in this app. Items marked <span style="color:#3b5a85;font-weight:700">Family + history</span> mix in general history for fun.</p>
-  <div class="cards">${facts.map(f => `<div class="panel fact"${f.title === 'sets of twins' ? ' id="twins-fact"' : ''} data-fb-fact="fact-${esc(fbFactId(f))}" data-fb-title="${esc(f.title)}" style="${f.wide ? 'grid-column:1/-1' : ''}"><span class="tag" ${f.tag !== 'Family' ? '' : 'style="background:#f3e3c3;color:#7a4a1c"'}>${esc(f.tag)}</span><div class="big" ${f.small ? 'style="font-size:26px"' : ''}>${esc(f.big)}</div><h3 style="font-size:17px;margin-top:2px">${esc(f.title)}</h3>${f.html}</div>`).join('')}</div>` + (SF.family ? czSectionHtml : '');
+  <div class="cards">${facts.map(f => `<div class="panel fact"${f.title === 'sets of twins' ? ' id="twins-fact"' : ''} data-fb-fact="fact-${esc(fbFactId(f))}" data-fb-title="${esc(f.title)}" style="${f.wide ? 'grid-column:1/-1' : ''}"><span class="tag" ${f.tag !== 'Family' ? '' : 'style="background:#f3e3c3;color:#7a4a1c"'}>${f.tagCz ? bi(esc(f.tag), esc(f.tagCz)) : esc(f.tag)}</span><div class="big" ${f.small ? 'style="font-size:26px"' : ''}>${esc(f.big)}</div><h3 style="font-size:17px;margin-top:2px">${f.titleCz ? bi(esc(f.title), esc(f.titleCz)) : esc(f.title)}</h3>${f.html}</div>`).join('')}</div>` + (SF.family ? czSectionHtml : '');
   function setCzCardLang(card, lang) {
     const isCz = lang === 'cz';
     card.dataset.lang = lang;
@@ -388,4 +479,133 @@ function buildFacts() {
       }
     });
   }
+  frInit();
+  frLoad();
+
+}
+
+/* ================= Fun Facts: per-user read / unread (021_fun_fact_reads) =================
+   Every Fun Fact card has a stable data-fb-fact id. The 7 facts added on 28 Dec 2026 start as "New" / "Nové";
+   every other (older) card starts as read. A user's own choice always wins.
+   Signed-in users (including view-only accounts) save their state in Supabase; signed-out visitors use localStorage. */
+const FR = { reads: {}, loadedFor: null, loading: null, busy: false };
+const frBi = (en, cz) => '<span class="ft-en-only">' + en + '</span><span class="ft-cz-only" lang="cs">' + cz + '</span>';
+const FR_NEW_IDS = new Set(['fact-charles-maude-70-days', 'fact-gilbert-golden-wedding', 'fact-weston-wartime-trail', 'fact-wedding-weekdays', 'fact-first-of-february-weddings', 'fact-new-years-day-births', 'fact-names-given-again']);
+const frSignedIn = () => typeof EDIT !== 'undefined' && EDIT.on && !!(window.FT && FT.tokenKey) && !!localStorage.getItem(FT.tokenKey);
+const frUser = () => frSignedIn() ? String(EDIT.me || '').trim().toLowerCase() : 'guest';
+const frKey = () => 'dudman-funfacts-read:' + frUser();
+function frLocalLoad() {
+  try { const v = JSON.parse(localStorage.getItem(frKey()) || '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (_) { return {}; }
+}
+function frLocalSave() { try { localStorage.setItem(frKey(), JSON.stringify(FR.reads)); } catch (_) {} }
+function frIsRead(id) {
+  if (Object.prototype.hasOwnProperty.call(FR.reads, id)) return !!FR.reads[id];
+  return !FR_NEW_IDS.has(id);
+}
+function frCards() { return $$('#facts .panel.fact[data-fb-fact]'); }
+function frControlsHtml(read) {
+  return '<div class="ff-readbar">' +
+    (read ? '' : '<span class="ff-new">' + frBi('New', 'Nové') + '</span>') +
+    '<button type="button" class="ff-readbtn" data-ff-toggle aria-pressed="' + (read ? 'true' : 'false') + '">' +
+    (read ? frBi('Mark as unread', 'Označit jako nepřečtené') : frBi('Mark as read', 'Označit jako přečtené')) + '</button></div>';
+}
+function frSortGrid(grid) {
+  const cards = Array.from(grid.children).filter(c => c.classList.contains('fact') && c.dataset.fbFact);
+  if (!cards.length) return;
+  Array.from(grid.children).filter(c => c.classList.contains('ff-divider')).forEach(d => d.remove());
+  const unread = cards.filter(c => !frIsRead(c.dataset.fbFact));
+  const read = cards.filter(c => frIsRead(c.dataset.fbFact));
+  unread.forEach(c => grid.appendChild(c));
+  if (unread.length && read.length) {
+    const div = document.createElement('div');
+    div.className = 'ff-divider';
+    div.innerHTML = '<span>' + frBi('Read', 'Přečtené') + '</span>';
+    grid.appendChild(div);
+  }
+  read.forEach(c => grid.appendChild(c));
+}
+function frBadge() {
+  const tab = $('#tabs button[data-tab="facts"]');
+  if (!tab) return;
+  let b = $('#ffcount', tab);
+  if (!b) { b = document.createElement('span'); b.className = 'badge ff-tabcount'; b.id = 'ffcount'; b.hidden = true; tab.appendChild(b); }
+  const n = frCards().filter(c => !frIsRead(c.dataset.fbFact)).length;
+  b.textContent = n ? String(n) : '';
+  b.hidden = !n;
+  b.setAttribute('aria-label', n + (typeof ftIsCz === 'function' && ftIsCz() ? ' nepřečtených zajímavostí' : ' unread fun facts'));
+}
+function frApply(sort) {
+  const host = $('#facts');
+  if (!host) return;
+  frCards().forEach(card => {
+    const read = frIsRead(card.dataset.fbFact);
+    card.classList.toggle('ff-unread', !read);
+    card.classList.toggle('ff-read', read);
+    let bar = card.querySelector(':scope > .ff-readbar');
+    if (!bar) { bar = document.createElement('div'); card.appendChild(bar); }
+    const html = frControlsHtml(read);
+    if (bar.outerHTML !== html) { const tmp = document.createElement('div'); tmp.innerHTML = html; bar.replaceWith(tmp.firstElementChild); }
+  });
+  if (sort !== false) $$('#facts .cards').forEach(frSortGrid);
+  let all = $('#ff-allbar', host);
+  const unreadN = frCards().filter(c => !frIsRead(c.dataset.fbFact)).length;
+  if (!all) {
+    all = document.createElement('div');
+    all.id = 'ff-allbar'; all.className = 'ff-allbar';
+    const lede = host.querySelector(':scope > p.lede');
+    if (lede) lede.after(all); else host.prepend(all);
+  }
+  all.innerHTML = unreadN ? '<span class="ff-allcount">' + frBi(unreadN + (unreadN === 1 ? ' new fun fact' : ' new fun facts'), unreadN === 1 ? '1 nová zajímavost' : (unreadN >= 2 && unreadN <= 4 ? unreadN + ' nové zajímavosti' : unreadN + ' nových zajímavostí')) + '</span>' +
+    '<button type="button" class="ff-readbtn ff-allbtn" data-ff-all>' + frBi('Mark all read', 'Označit vše jako přečtené') + '</button>' : '';
+  all.hidden = !unreadN;
+  frBadge();
+}
+async function frLoad() {
+  const user = frUser();
+  FR.reads = frLocalLoad();
+  frApply();
+  if (!frSignedIn() || FR.loadedFor === user || FR.loading) return;
+  FR.loading = (async () => {
+    try {
+      const r = await ftRpc('list_fun_fact_reads', {});
+      if (r && typeof r === 'object' && !Array.isArray(r)) { FR.reads = Object.assign(frLocalLoad(), r); frLocalSave(); }
+      FR.loadedFor = user;
+    } catch (_) { /* keep the local copy */ }
+    finally { FR.loading = null; frApply(); }
+  })();
+  return FR.loading;
+}
+async function frSave(ids, read) {
+  ids.forEach(id => { FR.reads[id] = read; });
+  frLocalSave();
+  frApply();
+  if (!frSignedIn()) return;
+  try {
+    let r;
+    if (ids.length === 1) r = await ftRpc('set_fun_fact_read', { p_fact_id: ids[0], p_read: read });
+    else r = await ftRpc('mark_all_fun_facts_read', { p_fact_ids: ids });
+    if (r && typeof r === 'object' && !Array.isArray(r)) { FR.reads = Object.assign({}, FR.reads, r); frLocalSave(); frApply(false); }
+  } catch (e) {
+    alert((e && e.message) || ((typeof ftIsCz === 'function' && ftIsCz()) ? 'Nepodařilo se to uložit. Zkuste to prosím znovu.' : 'That could not be saved. Please try again.'));
+  }
+}
+function frInit() {
+  const host = $('#facts');
+  if (!host || host.dataset.frBound) return;
+  host.dataset.frBound = '1';
+  host.addEventListener('click', e => {
+    const t = e.target.closest('[data-ff-toggle]');
+    if (t) {
+      const card = t.closest('.panel.fact[data-fb-fact]');
+      if (card) frSave([card.dataset.fbFact], !frIsRead(card.dataset.fbFact));
+      return;
+    }
+    if (e.target.closest('[data-ff-all]')) {
+      const ids = frCards().map(c => c.dataset.fbFact).filter(id => !frIsRead(id));
+      if (ids.length) frSave(ids, true);
+    }
+  });
+  window.addEventListener('ft-lang', () => { frApply(false); });
+  const tabs = $('#tabs');
+  if (tabs) tabs.addEventListener('click', e => { if (e.target.closest('button[data-tab="facts"]')) frLoad(); });
 }

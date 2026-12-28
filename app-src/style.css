@@ -1659,3 +1659,17 @@ span.src .ut-ui{white-space:normal}
 .pr-resolved-item > summary{cursor:pointer;font-size:13.5px;line-height:1.45;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
 .pr-ri-id{font-weight:700;color:var(--good)}
 .pr-ri-snip{color:var(--muted);font-size:13px}
+
+/* FT-93: Fun Facts read / unread */
+.ff-readbar{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px;padding-top:8px;border-top:1px dashed #e3d5bf}
+.ff-new{margin-right:auto;display:inline-block;padding:2px 9px;border-radius:10px;background:#c2410c;color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em}
+.ff-readbtn{font:inherit;font-size:12.5px;padding:3px 10px;border-radius:8px;border:1px solid #c9b393;background:#fffaf0;color:#5a3a1c;cursor:pointer}
+.ff-readbtn:hover{background:#f3e3c3}
+.panel.fact.ff-read .ff-readbtn{border-color:transparent;background:transparent;color:#8a7660;text-decoration:underline;padding:2px 4px}
+.panel.fact.ff-unread{border-left:4px solid #c2410c}
+.ff-divider{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:6px 0 0;color:#8a7660;font-size:13px;font-weight:600;letter-spacing:.03em}
+.ff-divider::before,.ff-divider::after{content:'';flex:1;border-top:1px solid #e0d2bb}
+.ff-allbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
+.ff-allbar[hidden]{display:none}
+.ff-allcount{font-size:13.5px;color:#7a3410;font-weight:600}
+.tabs .badge.ff-tabcount{background:#c2410c}
