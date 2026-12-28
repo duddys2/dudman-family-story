@@ -1673,3 +1673,16 @@ span.src .ut-ui{white-space:normal}
 .ff-allbar[hidden]{display:none}
 .ff-allcount{font-size:13.5px;color:#7a3410;font-weight:600}
 .tabs .badge.ff-tabcount{background:#c2410c}
+
+/* FT-93: very faint flag watermarks on Fun Fact cards (barely noticeable, never competing with the text) */
+.panel.fact[data-side]{position:relative;overflow:hidden}
+.panel.fact[data-side] > *{position:relative;z-index:1}
+.panel.fact[data-side]::before{content:'';position:absolute;right:-14px;bottom:-10px;width:190px;height:110px;z-index:0;pointer-events:none;background-repeat:no-repeat;background-position:right bottom;background-size:contain;opacity:.045;filter:saturate(.55)}
+.panel.fact[data-side="en"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='c'%3E%3Cpath d='M0 0v30h60V0z'/%3E%3C/clipPath%3E%3CclipPath id='t'%3E%3Cpath d='M30 15h30v15zv15H30zH0zV15zV0zH30z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Cpath d='M0 0v30h60V0z' fill='%23012169'/%3E%3Cpath d='M0 0l60 30m0-30L0 30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0 0l60 30m0-30L0 30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E")}
+.panel.fact[data-side="cz"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Crect width='900' height='600' fill='%23d7141a'/%3E%3Crect width='900' height='300' fill='%23fff'/%3E%3Cpath d='M0 0l450 300L0 600z' fill='%2311457e'/%3E%3C/svg%3E")}
+.panel.fact[data-side="both"]::before{width:250px;height:80px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='c'%3E%3Cpath d='M0 0v30h60V0z'/%3E%3C/clipPath%3E%3CclipPath id='t'%3E%3Cpath d='M30 15h30v15zv15H30zH0zV15zV0zH30z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Cpath d='M0 0v30h60V0z' fill='%23012169'/%3E%3Cpath d='M0 0l60 30m0-30L0 30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0 0l60 30m0-30L0 30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Crect width='900' height='600' fill='%23d7141a'/%3E%3Crect width='900' height='300' fill='%23fff'/%3E%3Cpath d='M0 0l450 300L0 600z' fill='%2311457e'/%3E%3C/svg%3E");background-size:120px 60px,120px 60px;background-position:right 126px bottom,right bottom}
+.panel.fact[data-side]::after{position:absolute;top:9px;right:11px;z-index:1;pointer-events:none;font-size:13px;line-height:1;opacity:.38;letter-spacing:1px;filter:saturate(.7)}
+.panel.fact[data-side="en"]::after{content:'🇬🇧'}
+.panel.fact[data-side="cz"]::after{content:'🇨🇿'}
+.panel.fact[data-side="both"]::after{content:'🇬🇧🇨🇿'}
+.panel.fact.cz-fact[data-side]::after{top:auto;bottom:10px;right:12px}

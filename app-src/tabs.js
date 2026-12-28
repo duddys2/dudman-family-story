@@ -234,6 +234,21 @@ function ffWeddingWeekdays() {
   return res;
 }
 
+/* FT-93: which side of the family a Fun Fact belongs to, for the faint flag watermark (en / cz / both). */
+const FF_SIDE = {
+  'fact-a-christmas-day-wedding-1900': 'en',
+  'fact-christmas-day-1976-1976': 'en',
+  'fact-surnames-that-became-middle-names': 'en',
+  'fact-public-record-entries-mention-barnet': 'en',
+  'fact-charles-maude-70-days': 'en',
+  'fact-gilbert-golden-wedding': 'en',
+  'fact-weston-wartime-trail': 'en',
+  'fact-first-of-february-weddings': 'cz',
+  'fact-new-years-day-births': 'cz',
+  'fact-names-given-again': 'cz'
+};
+function ffSide(id) { return FF_SIDE[id] || (String(id).startsWith('cz-fact-') ? 'cz' : 'both'); }
+
 function buildFacts() {
   const facts = [];
   if (!sfAll() && !sfNone() && (!D.people.length || !D.people.some(p => yearOf(p, 'birth')))) {
@@ -342,7 +357,9 @@ function buildFacts() {
       cz: `<p>${L('P199')} a ${L('P200')} z Jemníků č. 7 dali synovi jméno ${L('P201')} (nar. 18. května 1780); ten zemřel 11. listopadu 1785 v pěti letech. O tři roky později, 8. listopadu 1788, pojmenovali dalšího syna opět ${L('P205')}. Měli také dvě dcery jménem Marie: ${L('P202')} (nar. 24. března 1782, zemř. 14. března 1783) a ${L('P203')} (nar. 7. srpna 1784, zemř. 22. prosince 1785). Dát mladšímu dítěti jméno po zemřelém sourozenci bylo v českých zemích běžným zvykem.</p>`
     }
   ];
-  newFacts.forEach(f => facts.push({ id: f.id, isNew: true, big: f.big, small: f.small, tag: f.tag, tagCz: f.tagCz, title: f.title, titleCz: f.titleCz, html: bi(f.en, f.cz) }));
+  // Only show a new fact when every person it links to is in the current (possibly source-filtered) view,
+  // because L() cannot render a person who is hidden by the Family info / Researched info switches.
+  newFacts.filter(f => Array.from((f.en + f.cz).matchAll(/data-pid="([^"]+)"/g)).every(m => P.has(m[1]))).forEach(f => facts.push({ id: f.id, isNew: true, big: f.big, small: f.small, tag: f.tag, tagCz: f.tagCz, title: f.title, titleCz: f.titleCz, html: bi(f.en, f.cz) }));
 
   /* -------- Bilingual Czech family side interesting facts (EN + CZ) -------- */
   const Lp = (pid, fallback) => P.has(pid) ? L(pid) : esc(fallback);
@@ -412,7 +429,7 @@ function buildFacts() {
       cz: `<p>Milanův rodokmen spojuje dvě různé části Čech: předkové po otci (<b>Richterovi a Wagenknechtovi</b>) žili v Posázaví (Chabeřice, Onšovec, Debř, Horka II) a na Poličsku a Svitavsku (Pomezí, Banín, Jedlová u Poličky), než se ${Lp('P139','Julius Richter')} přestěhoval na západ do Slatiny a Buštěhradu. Dne <b>7. února 1948</b> v Pcherech si jeho syn ${Lp('P132','Josef Richter')} vzal ${Lp('P133','Drahoslavu Dajčovou')}, čímž se jejich rod spojil s <b>Landovými a Dajčovými</b>, kteří kolem Jemník, Slaného a Motyčína žili už přes 240 let.</p>`
     }
   ];
-  const czCardsHtml = czFacts.map((f, i) => `<div class="panel fact cz-fact" data-lang="en" data-fb-fact="cz-fact-${esc(fbFactSlug(f.titleEn))}" data-fb-title="${esc(f.titleEn)}">
+  const czCardsHtml = czFacts.map((f, i) => `<div class="panel fact cz-fact" data-side="cz" data-lang="en" data-fb-fact="cz-fact-${esc(fbFactSlug(f.titleEn))}" data-fb-title="${esc(f.titleEn)}">
     <div class="cz-fbar">
       <span class="tag cz-ftag" data-en="${esc(f.tagEn)}" data-cz="${esc(f.tagCz)}">${esc(f.tagEn)}</span>
       <button type="button" class="cz-btn cz-fbtn" data-czf-toggle aria-expanded="false">🇨🇿 Česky</button>
@@ -448,7 +465,7 @@ function buildFacts() {
     }
   }
   el.innerHTML = `<h2>Fun facts</h2><p class="lede">Worked out from the records in this app. Items marked <span style="color:#3b5a85;font-weight:700">Family + history</span> mix in general history for fun.</p>
-  <div class="cards">${facts.map(f => `<div class="panel fact"${f.title === 'sets of twins' ? ' id="twins-fact"' : ''} data-fb-fact="fact-${esc(fbFactId(f))}" data-fb-title="${esc(f.title)}" style="${f.wide ? 'grid-column:1/-1' : ''}"><span class="tag" ${f.tag !== 'Family' ? '' : 'style="background:#f3e3c3;color:#7a4a1c"'}>${f.tagCz ? bi(esc(f.tag), esc(f.tagCz)) : esc(f.tag)}</span><div class="big" ${f.small ? 'style="font-size:26px"' : ''}>${esc(f.big)}</div><h3 style="font-size:17px;margin-top:2px">${f.titleCz ? bi(esc(f.title), esc(f.titleCz)) : esc(f.title)}</h3>${f.html}</div>`).join('')}</div>` + (SF.family ? czSectionHtml : '');
+  <div class="cards">${facts.map(f => `<div class="panel fact"${f.title === 'sets of twins' ? ' id="twins-fact"' : ''} data-side="${ffSide('fact-' + fbFactId(f))}" data-fb-fact="fact-${esc(fbFactId(f))}" data-fb-title="${esc(f.title)}" style="${f.wide ? 'grid-column:1/-1' : ''}"><span class="tag" ${f.tag !== 'Family' ? '' : 'style="background:#f3e3c3;color:#7a4a1c"'}>${f.tagCz ? bi(esc(f.tag), esc(f.tagCz)) : esc(f.tag)}</span><div class="big" ${f.small ? 'style="font-size:26px"' : ''}>${esc(f.big)}</div><h3 style="font-size:17px;margin-top:2px">${f.titleCz ? bi(esc(f.title), esc(f.titleCz)) : esc(f.title)}</h3>${f.html}</div>`).join('')}</div>` + (SF.family ? czSectionHtml : '');
   function setCzCardLang(card, lang) {
     const isCz = lang === 'cz';
     card.dataset.lang = lang;
