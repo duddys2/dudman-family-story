@@ -1624,6 +1624,36 @@ button.up-name-label.link{border:0;background:transparent;color:#7a3e12;text-dec
 .st-lead{font-style:italic}
 
 /* automatic translation of family-written text (28 Dec 2026) */
-.ut-ui{display:inline;font-size:12px;font-weight:400;color:var(--muted,#6b6257);white-space:nowrap}
-.ut-btn{border:0;background:none;padding:0 2px;font:inherit;font-size:12px;color:var(--accent,#7a4b2a);text-decoration:underline;cursor:pointer}
+.ut-shown{line-height:1.52;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+.ut-ui{display:inline;font-size:12px;font-weight:400;line-height:1.45;color:var(--muted,#6b6257);white-space:normal}
+.ut-btn{border:0;background:none;padding:0 2px;font:inherit;font-size:12px;line-height:1.4;color:var(--accent,#7a4b2a);text-decoration:underline;cursor:pointer}
 span.src .ut-ui{white-space:normal}
+
+/* Edit history readability & zero-overlap in EN/CZ (28 Dec 2026) */
+.hrow{height:auto;line-height:1.52}
+.hrow .hwhat{flex:1 1 0;min-width:0;line-height:1.52;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+.hrow .hwhat .utext,.hrow .hwhat .ut-shown{display:inline;line-height:1.52;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+.hrow .hwhat .ut-ui{display:block;margin-top:4px;line-height:1.4;white-space:normal}
+.hrow .hwhat .asw{display:block;margin-top:5px;line-height:1.4}
+@media (max-width:560px){.hrow{flex-wrap:wrap}.hrow .hact{width:100%;text-align:left;margin-top:4px}}
+
+/* Inline family editing controls & Connect-to-tree modal (28 Dec 2026) */
+.fam-act{margin-left:6px;padding:2px 8px;font-size:12px;line-height:1.35;vertical-align:middle}
+.fam-act.danger-soft{color:var(--red);border-color:#dfb5aa;background:#fff7f5}
+.fam-act.danger-soft:hover{background:#fdebe4}
+.unl-banner{margin:10px 0;padding:10px 12px;background:#fff7e6;border:1.5px solid #e0be78;border-radius:11px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px}
+.unl-banner b{color:var(--ink)}
+.ct-list{max-height:220px;overflow-y:auto;border:1px solid #d9c3a0;border-radius:10px;background:#fff;margin:6px 0 10px}
+.ct-opt{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid #f0e4cd;background:transparent;padding:8px 10px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.ct-opt:last-child{border-bottom:0}
+.ct-opt:hover,.ct-opt.on{background:#f6ecd6}
+.ct-opt small{color:var(--muted);flex:none}
+.ct-picked{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;background:#eef5f3;border:1px solid #9bc4be;border-radius:999px;font-size:13.5px;font-weight:600;margin:4px 0 8px}
+
+/* Collapsed resolved problem reports in Admin inbox (28 Dec 2026) */
+.pr-resolved-group{margin-top:14px;border:1px solid #e2cfaa;border-radius:10px;background:#faf4e8;padding:8px 12px}
+.pr-resolved-group > summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--muted);padding:4px 0}
+.pr-resolved-item{margin-top:8px;border:1px solid #e6d7ba;border-radius:8px;background:#fffaf0;padding:6px 10px}
+.pr-resolved-item > summary{cursor:pointer;font-size:13.5px;line-height:1.45;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.pr-ri-id{font-weight:700;color:var(--good)}
+.pr-ri-snip{color:var(--muted);font-size:13px}

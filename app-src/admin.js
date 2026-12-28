@@ -210,24 +210,37 @@
       r.details
     ].join('\n');
   }
+  function reportCardHtml(r, resolved) {
+    return '<article class="pr-report' + (resolved ? ' resolved' : '') + '" data-pr-id="' + esc(r.id) + '">' +
+      '<div class="pr-status">' + esc(resolved ? t('Resolved', 'Vyřešeno') : t('Open', 'Otevřeno')) + '</div>' +
+      '<pre class="pr-text">' + esc(reportText(r)) + '</pre>' +
+      '<div class="actions"><button type="button" class="btn small" data-pr-copy>' +
+        esc(String(copied) === String(r.id) ? (copyFailed ? t('Select the text to copy it', 'Označte text a zkopírujte jej') : t('Copied!', 'Zkopírováno!')) : t('Copy for bot', 'Kopírovat')) +
+      '</button><button type="button" class="btn small" data-pr-resolve' + (busy !== null ? ' disabled' : '') + '>' +
+        esc(resolved ? t('Reopen', 'Znovu otevřít') : t('Mark resolved', 'Vyřešeno')) + '</button></div></article>';
+  }
   function render() {
-    const open = reports.filter(r => r.status === 'open').length;
+    const openList = reports.filter(r => r.status !== 'resolved');
+    const resolvedList = reports.filter(r => r.status === 'resolved');
+    const openHtml = openList.length
+      ? openList.map(r => reportCardHtml(r, false)).join('')
+      : (resolvedList.length ? '<p class="admnote" style="margin-top:8px">' + esc(t('No open problem reports.', 'Žádná otevřená hlášení problémů.')) + '</p>' : '');
+    const resolvedHtml = resolvedList.length
+      ? '<details class="pr-resolved-group"><summary>' + esc(t('Resolved reports', 'Vyřešená hlášení')) + ' (' + resolvedList.length + ')</summary>' +
+        resolvedList.map(r => {
+          const snip = String(r.details || '').replace(/\s+/g, ' ').trim();
+          const shortSnip = snip.length > 72 ? snip.slice(0, 70) + '…' : snip;
+          return '<details class="pr-resolved-item"><summary><span class="pr-ri-id">#' + esc(r.id) + '</span> <b>' + esc(r.username) + '</b> <span class="admnote">· ' + esc(date(r.created_at)) + '</span> <span class="pr-ri-snip">' + esc(shortSnip) + '</span></summary>' +
+            reportCardHtml(r, true) + '</details>';
+        }).join('') + '</details>'
+      : '';
     card.innerHTML = '<div class="pr-admin-head"><h3>' + esc(t('Problem reports', 'Hlášení problémů')) +
-      (loaded ? ' <span class="admnote">(' + open + ' ' + esc(t('open', 'otevřených')) + ')</span>' : '') + '</h3>' +
+      (loaded ? ' <span class="admnote">(' + openList.length + ' ' + esc(t('open', 'otevřených')) + ')</span>' : '') + '</h3>' +
       '<button type="button" class="btn small" data-pr-refresh>' + esc(t('Refresh', 'Obnovit')) + '</button></div>' +
       (error ? '<p class="admmsg bad" role="alert">' + esc(error) + '</p>' : '') +
       (!loaded ? (error ? '' : '<p>' + esc(t('Loading…', 'Načítání…')) + '</p>') :
         !reports.length ? '<p class="admnote">' + esc(t('No problem reports yet.', 'Zatím žádná hlášení problémů.')) + '</p>' :
-        reports.map(r => {
-          const resolved = r.status === 'resolved';
-          return '<article class="pr-report' + (resolved ? ' resolved' : '') + '" data-pr-id="' + esc(r.id) + '">' +
-            '<div class="pr-status">' + esc(resolved ? t('Resolved', 'Vyřešeno') : t('Open', 'Otevřeno')) + '</div>' +
-            '<pre class="pr-text">' + esc(reportText(r)) + '</pre>' +
-            '<div class="actions"><button type="button" class="btn small" data-pr-copy>' +
-              esc(String(copied) === String(r.id) ? (copyFailed ? t('Select the text to copy it', 'Označte text a zkopírujte jej') : t('Copied!', 'Zkopírováno!')) : t('Copy for bot', 'Kopírovat')) +
-            '</button><button type="button" class="btn small" data-pr-resolve' + (busy !== null ? ' disabled' : '') + '>' +
-              esc(resolved ? t('Reopen', 'Znovu otevřít') : t('Mark resolved', 'Vyřešeno')) + '</button></div></article>';
-        }).join(''));
+        openHtml + resolvedHtml);
   }
   async function load() {
     if (loading) return;

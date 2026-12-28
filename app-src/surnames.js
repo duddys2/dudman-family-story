@@ -316,7 +316,8 @@ function snDetail(g, list) {
         if (other.length) loc.push(snT('Recorded place: ', 'Zaznamenané místo: ') + other.join(', '));
       }
       const uncertain = m.raw.some(r => r.includes('?'));
-      return '<li>' + snDot(k) + '<div class="sn-person"><div><button type="button" class="sn-profile" data-sn-person="' + esc(p.id) + '">' + esc(fullName(p)) + '</button> <span class="sn-life">' + esc(snLife(i)) + '</span></div>' +
+      const connBtn = (k === 'other' && typeof EDIT !== 'undefined' && EDIT.on && EDIT.role !== 'viewer') ? ' <button type="button" class="btn small fam-act" data-connect-tree="' + esc(p.id) + '">' + esc(snT('Connect to tree…', 'Zařadit do stromu…')) + '</button>' : '';
+      return '<li>' + snDot(k) + '<div class="sn-person"><div><button type="button" class="sn-profile" data-sn-person="' + esc(p.id) + '">' + esc(fullName(p)) + '</button> <span class="sn-life">' + esc(snLife(i)) + '</span>' + connBtn + '</div>' +
         '<div class="sn-meta">' + snRole(m) + ' <span>' + esc(m.raw.join(' / ')) + (uncertain && !m.raw.join('').includes('?') ? ' ???' : '') + '</span> · ' + esc(snBranchName(k)) + '</div>' +
         '<div class="sn-meta">' + esc(loc.length ? loc.join(' · ') : snT('Place not recorded', 'Místo není zaznamenáno')) + '</div></div></li>';
     }).join('') + '</ol></div>';

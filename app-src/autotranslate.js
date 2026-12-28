@@ -9,6 +9,8 @@
 
 /* Curated Czech versions of the existing edit-history summaries (shown instantly, no translation service needed). */
 const UT_SEED = {
+  "Resolved all three of Lenka Richter's problem reports (detached Anna Nedvědová's wrong parents and added easier editing for marriage dates, connecting unlinked relatives, and changing/removing parents). Thank you very much, Lenka, for your feedback!":
+    'Vyřešena všechna tři hlášení od Lenky Richterové (odebráni špatní rodiče Anny Nedvědové a přidána snazší úprava dat sňatků, zařazování nezařazených příbuzných a změna či odebrání rodičů). Moc děkujeme, Lenko, za tvou zpětnou vazbu!',
   "Tidy Lenka Richterová's 27 Dec 2026 notes: formal marriage dates (Tomáš & Lenka 5.9.2009 Kladno; Miroslav & Alena Fink 14.9.1978; Alena & Petr Karfík 4.6.2005 Kladno; Karel Oplt & Anna Vlčková 1.2.1869), remove stale ??? placeholders, bilingual notes, attach Smečno 1846 birth scan to P344, with thanks to Lenka Richterová":
     'Upraveny poznámky Lenky Richterové z 27. 12. 2026: data sňatků zapsána do polí pro sňatek (Tomáš a Lenka 5. 9. 2009 Kladno; Miroslav a Alena Finkovi 14. 9. 1978; Alena a Petr Karfíkovi 4. 6. 2005 Kladno; Karel Oplt a Anna Vlčková 1. 2. 1869), odstraněny zastaralé zástupné znaky ???, dvojjazyčné poznámky, k P344 připojen sken smečenského záznamu o narození z roku 1846, s poděkováním Lence Richterové',
   "Move Miroslav Fink (P351) under mother Anna Nedvědová née Finková (P352) per Lenka's confirmation":

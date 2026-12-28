@@ -917,12 +917,12 @@ function stFactsHtml() {
   if (!stShowResearch()) return '';
   return '<div class="st-stories" id="village-stories">' +
     '<nav class="st-jump" aria-label="Stories on this page"><span class="st-en">Jump to: </span><span class="st-cs" hidden>Přejít na: </span>' +
-    '<button type="button" class="chip" data-st-jump="jemniky-history">Jemníky history &amp; photos</button>' +
-    '<button type="button" class="chip" data-st-jump="ancestral-villages">Ancestral Czech villages</button>' +
-    '<button type="button" class="chip" data-st-jump="story-hana-benesova">A first lady from Smečno?</button>' +
-    '<button type="button" class="chip" data-st-jump="story-frank-artists">Frank Dudman, Artists at Home</button>' +
-    '<button type="button" class="chip" data-st-jump="story-watson-family">The Watson family story</button>' +
-    '<button type="button" class="chip" data-st-jump="story-jiri-druzecky">Jiří Družecký</button></nav>' +
+    '<button type="button" class="chip" data-st-jump="jemniky-history"><span class="st-en">Jemníky history &amp; photos</span><span class="st-cs" hidden>Historie a fotky Jemníků</span></button>' +
+    '<button type="button" class="chip" data-st-jump="ancestral-villages"><span class="st-en">Ancestral Czech villages</span><span class="st-cs" hidden>Rodové české obce</span></button>' +
+    '<button type="button" class="chip" data-st-jump="story-hana-benesova"><span class="st-en">A first lady from Smečno?</span><span class="st-cs" hidden>První dáma ze Smečna?</span></button>' +
+    '<button type="button" class="chip" data-st-jump="story-frank-artists"><span class="st-en">Frank Dudman, Artists at Home</span><span class="st-cs" hidden>Frank Dudman a Artists at Home</span></button>' +
+    '<button type="button" class="chip" data-st-jump="story-watson-family"><span class="st-en">The Watson family story</span><span class="st-cs" hidden>Příběh rodiny Watsonových</span></button>' +
+    '<button type="button" class="chip" data-st-jump="story-jiri-druzecky"><span class="st-en">Jiří Družecký</span><span class="st-cs" hidden>Jiří Družecký</span></button></nav>' +
     '<section class="st-section" id="jemniky-history-sec">' + stJemHistoryHtml('jemniky-history') + '</section>' +
     stVillagesHtml() +
     '<section class="st-section" id="things-of-interest"><div class="st-head"><h2>Things of Interest <span class="st-sub">/ Zajímavosti</span></h2></div>' +

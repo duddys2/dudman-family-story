@@ -122,7 +122,7 @@ function openAdd(pid, rel) {
   let extra = '';
   if (type === 'parent') {
     const pf = parentFam[pid] ? FM.get(parentFam[pid]) : null;
-    if (pf && pf.partners.length >= 2) return openEditModal(`<h2>${esc(fullName(p))} already has two parents</h2><p>Both parents are already in the tree. Open the parent you want to change and edit them instead.</p><div class="actions"><button class="btn" data-x="back">Back</button></div>`).onclick = e => { if (e.target.closest('[data-x]')) openEdit(pid); };
+    if (pf && pf.partners.length >= 2) { if (typeof openReplaceParentsModal === 'function') return openReplaceParentsModal(pid); return openEditModal(`<h2>${esc(fullName(p))} already has two parents</h2><p>Both parents are already in the tree. Open the parent you want to change and edit them instead.</p><div class="actions"><button class="btn" data-x="back">Back</button></div>`).onclick = e => { if (e.target.closest('[data-x]')) openEdit(pid); }; }
   }
   if (type === 'child') {
     const fams = (famsOf[pid] || []).map(fid => FM.get(fid));

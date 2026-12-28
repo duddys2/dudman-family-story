@@ -57,7 +57,8 @@ function arInject(pid) {
   const bar = document.createElement('div'); bar.className = 'arbar';
   const name = firstName(P.get(pid));
   bar.innerHTML = '<small>Add a relative of ' + esc(name) + ':</small><div class="arbtns">' +
-    Object.keys(AR_REL).map(k => '<button type="button" class="btn" data-ar="' + k + '" data-arpid="' + esc(pid) + '">' + AR_REL[k].plus + '</button>').join('') + '</div>';
+    Object.keys(AR_REL).map(k => '<button type="button" class="btn" data-ar="' + k + '" data-arpid="' + esc(pid) + '">' + AR_REL[k].plus + '</button>').join('') + '</div>' +
+    '<div style="margin-top:6px"><button type="button" class="btn small" style="width:100%" data-connect-tree="' + esc(pid) + '">Link existing person…</button></div>';
   last.insertAdjacentElement('afterend', bar);
 }
 if (EDIT.on) {
@@ -80,8 +81,7 @@ function arOpen(pid, rel) {
   const who = esc(fullName(p));
   const back = '<div class="actions"><button type="button" class="btn" data-x="close">Close</button></div>';
   if (rel === 'parent' && pf && pf.partners.length >= 2) {
-    const box = openEditModal('<h2>' + who + ' already has two parents</h2><p>Both parents are in the tree: ' + esc(arNames(pf.partners).join(' and ')) + '. To change one of them, open that person and use Edit.</p>' + back);
-    box.onclick = e => { if (e.target.closest('[data-x]')) closeEditModal(); };
+    openReplaceParentsModal(pid);
     return;
   }
   // family choice + explanatory note
@@ -196,4 +196,273 @@ function arOpen(pid, rel) {
       afterChange(pid);
     } catch (err) { btn.disabled = false; btn.textContent = dupOk ? 'Add anyway' : 'Add to the tree'; showErr(box, err.message); }
   };
+}
+
+
+/* ================= Editing UX helpers: Marriage editor, Connect to tree, Remove/Replace parents ================= */
+function uxT(en, cz) { return (typeof window.ftGetLang === 'function' && window.ftGetLang() === 'cz') ? cz : en; }
+
+function openEditMarriage(fid, pid) {
+  if (!EDIT.on || EDIT.role === 'viewer') return;
+  const f = FM.get(fid); if (!f) return;
+  const names = arNames(f.partners).join(' & ') || fid;
+  const curDate = (f.marriage && f.marriage.date) || '';
+  const curPlace = (f.marriage && f.marriage.place) || '';
+  const box = openEditModal(
+    '<div class="pr-manual"><h2>' + esc(uxT('Edit marriage', 'Upravit sňatek')) + ': ' + esc(names) + '</h2>' +
+    '<p class="asw">' + esc(uxT('Save or update the marriage date and place for this couple. Leave blank to clear.', 'Zadejte nebo upravte datum a místo sňatku tohoto páru. Ponechte prázdné pro vymazání.')) + '</p>' +
+    '<form id="mef" class="arform" autocomplete="off"><div class="fgrid">' +
+      '<label class="fld"><span>' + esc(uxT('Marriage date', 'Datum sňatku')) + '</span><input type="text" name="mdate" value="' + esc(curDate) + '" maxlength="30" placeholder="' + esc(uxT('e.g. 5.9.2009', 'např. 5.9.2009')) + '"></label>' +
+      '<label class="fld"><span>' + esc(uxT('Marriage place', 'Místo sňatku')) + '</span><input type="text" name="mplace" value="' + esc(curPlace) + '" maxlength="120" placeholder="' + esc(uxT('e.g. Kladno', 'např. Kladno')) + '"></label>' +
+    '</div>' +
+    '<div class="asw" style="margin:-2px 0 10px">' + esc(uxT('Dates: ' + DATE_HINT + '.', 'Data: den.měsíc.rok (5.9.2009), měsíc.rok nebo jen rok; při nejistotě přidejte ?.')) + '</div>' +
+    '<div class="formerr"></div>' +
+    '<div class="actions"><button type="submit" class="btn primary">' + esc(uxT('Save marriage', 'Uložit sňatek')) + '</button>' +
+      '<button type="button" class="btn" data-x="cancel">' + esc(uxT('Cancel', 'Zrušit')) + '</button></div></form></div>'
+  );
+  $('[name=mdate]', box).focus();
+  box.onclick = e => { if (e.target.closest('[data-x=cancel]')) closeEditModal(); };
+  $('#mef', box).onsubmit = async e => {
+    e.preventDefault();
+    const btn = $('button[type=submit]', box);
+    const dt = norm(val(box, 'mdate')) || '';
+    const pl = norm(val(box, 'mplace')) || '';
+    btn.disabled = true; btn.textContent = uxT('Saving…', 'Ukládám…');
+    try {
+      const res = await ftRpc('edit_family_marriage', { p_family_id: fid, p_date: dt, p_place: pl });
+      if (res && res.family) {
+        const idx = D.families.findIndex(x => x.id === fid);
+        if (idx >= 0) D.families[idx] = res.family;
+        FM.set(fid, res.family);
+      }
+      try { sessionStorage.setItem('ft_artoast', JSON.stringify({ msg: '✓ ' + uxT('Marriage details saved', 'Údaje o sňatku uloženy'), pid })); } catch (_) {}
+      afterChange(pid);
+    } catch (err) {
+      btn.disabled = false; btn.textContent = uxT('Save marriage', 'Uložit sňatek');
+      showErr(box, err.message);
+    }
+  };
+}
+
+function openAddParentChoice(pid) {
+  if (!EDIT.on || EDIT.role === 'viewer') return;
+  const p = P.get(pid); if (!p) return;
+  const box = openEditModal(
+    '<div class="pr-manual"><h2>' + esc(uxT('Add a parent of', 'Přidat rodiče osoby')) + ' ' + esc(fullName(p)) + '</h2>' +
+    '<p class="asw">' + esc(uxT('Is this parent already in the tree (for example in Unlinked relatives), or do you want to create a new person?', 'Je tento rodič už v rodokmenu (např. mezi nepropojenými příbuznými), nebo chcete vytvořit novou osobu?')) + '</p>' +
+    '<div class="actions" style="flex-direction:column;align-items:stretch;gap:8px">' +
+      '<button type="button" class="btn primary" data-x="new">' + esc(uxT('+ Create a new parent', '+ Vytvořit nového rodiče')) + '</button>' +
+      '<button type="button" class="btn" data-x="existing">' + esc(uxT('Link an existing person from the tree…', 'Vybrat existující osobu z rodokmenu…')) + '</button>' +
+      '<button type="button" class="btn" data-x="cancel">' + esc(uxT('Cancel', 'Zrušit')) + '</button>' +
+    '</div></div>'
+  );
+  box.onclick = e => {
+    const b = e.target.closest('[data-x]'); if (!b) return;
+    if (b.dataset.x === 'new') arOpen(pid, 'parent');
+    else if (b.dataset.x === 'existing') openConnectTree(pid, { presetRel: 'child' });
+    else closeEditModal();
+  };
+}
+
+function openUnlinkParents(pid) {
+  if (!EDIT.on || EDIT.role === 'viewer') return;
+  const p = P.get(pid); if (!p) return;
+  const pf = parentFam[pid] ? FM.get(parentFam[pid]) : null;
+  if (!pf) return closeEditModal();
+  const parNames = arNames(pf.partners).join(' & ') || uxT('unnamed parent family', 'nepojmenovaná rodičovská rodina');
+  const box = openEditModal(
+    '<div class="pr-manual"><h2>' + esc(uxT('Remove or change parents of', 'Odebrat nebo změnit rodiče osoby')) + ' ' + esc(fullName(p)) + '</h2>' +
+    '<div class="warn">' + esc(uxT('Currently linked parents: ', 'Aktuálně přiřazení rodiče: ')) + '<b>' + esc(parNames) + '</b></div>' +
+    '<p>' + esc(uxT('Removing the parent link detaches ' + firstName(p) + ' from these parents without deleting the parents themselves. You can undo this anytime in Edit history.', 'Odebráním vazby se ' + firstName(p) + ' odpojí od těchto rodičů, aniž by se rodiče smazali. Kdykoli to lze vrátit zpět v Historii úprav.')) + '</p>' +
+    '<div class="formerr"></div>' +
+    '<div class="actions" style="flex-direction:column;align-items:stretch;gap:8px">' +
+      '<button type="button" class="btn danger" data-x="unlink">' + esc(uxT('Remove current parent link', 'Odebrat stávající vazbu na rodiče')) + '</button>' +
+      '<button type="button" class="btn primary" data-x="replace-existing">' + esc(uxT('Replace with an existing person in the tree…', 'Nahradit existující osobou v rodokmenu…')) + '</button>' +
+      '<button type="button" class="btn" data-x="cancel">' + esc(uxT('Cancel', 'Zrušit')) + '</button>' +
+    '</div></div>'
+  );
+  box.onclick = async e => {
+    const b = e.target.closest('[data-x]'); if (!b) return;
+    if (b.dataset.x === 'cancel') return closeEditModal();
+    if (b.dataset.x === 'replace-existing') return openConnectTree(pid, { presetRel: 'child', replaceParents: true });
+    if (b.dataset.x === 'unlink') {
+      b.disabled = true; b.textContent = uxT('Removing…', 'Odebírám…');
+      try {
+        await ftRpc('unlink_parents', { p_person_id: pid });
+        try { sessionStorage.setItem('ft_artoast', JSON.stringify({ msg: '✓ ' + uxT('Parent link removed', 'Vazba na rodiče odebrána'), pid })); } catch (_) {}
+        afterChange(pid);
+      } catch (err) {
+        b.disabled = false; b.textContent = uxT('Remove current parent link', 'Odebrat stávající vazbu na rodiče');
+        showErr(box, err.message);
+      }
+    }
+  };
+}
+
+function openReplaceParentsModal(pid) {
+  if (!EDIT.on || EDIT.role === 'viewer') return;
+  const p = P.get(pid); if (!p) return;
+  const pf = parentFam[pid] ? FM.get(parentFam[pid]) : null;
+  const parNames = pf ? arNames(pf.partners).join(' & ') : '';
+  const box = openEditModal(
+    '<div class="pr-manual"><h2>' + esc(fullName(p)) + ' ' + esc(uxT('already has parents linked', 'už má přiřazené rodiče')) + '</h2>' +
+    '<div class="warn">' + esc(uxT('Current parents: ', 'Současní rodiče: ')) + '<b>' + esc(parNames) + '</b></div>' +
+    '<p>' + esc(uxT('If these parents are wrong, you can replace or remove them below (the parent records themselves are kept in the tree).', 'Pokud tito rodiče nejsou správní, můžete je níže nahradit nebo odebrat (samotné záznamy rodičů v rodokmenu zůstanou).')) + '</p>' +
+    '<div class="formerr"></div>' +
+    '<div class="actions" style="flex-direction:column;align-items:stretch;gap:8px">' +
+      '<button type="button" class="btn primary" data-x="unlink-and-add">' + esc(uxT('Replace existing parents (remove & add new parent)', 'Nahradit stávající rodiče (odebrat a přidat nového)')) + '</button>' +
+      '<button type="button" class="btn" data-x="replace-existing">' + esc(uxT('Replace with an existing person in the tree…', 'Nahradit existující osobou v rodokmenu…')) + '</button>' +
+      '<button type="button" class="btn danger" data-x="unlink-only">' + esc(uxT('Remove current parents only', 'Pouze odebrat stávající rodiče')) + '</button>' +
+      '<button type="button" class="btn" data-x="cancel">' + esc(uxT('Cancel', 'Zrušit')) + '</button>' +
+    '</div></div>'
+  );
+  box.onclick = async e => {
+    const b = e.target.closest('[data-x]'); if (!b) return;
+    if (b.dataset.x === 'cancel') return closeEditModal();
+    if (b.dataset.x === 'replace-existing') return openConnectTree(pid, { presetRel: 'child', replaceParents: true });
+    if (b.dataset.x === 'unlink-only' || b.dataset.x === 'unlink-and-add') {
+      const addAfter = b.dataset.x === 'unlink-and-add';
+      b.disabled = true; b.textContent = uxT('Removing…', 'Odebírám…');
+      try {
+        const res = await ftRpc('unlink_parents', { p_person_id: pid });
+        if (addAfter) {
+          if (res && res.family) {
+            const idx = D.families.findIndex(x => x.id === res.family.id);
+            if (idx >= 0) D.families[idx] = res.family;
+            FM.set(res.family.id, res.family);
+          }
+          delete parentFam[pid];
+          arOpen(pid, 'parent');
+        } else {
+          try { sessionStorage.setItem('ft_artoast', JSON.stringify({ msg: '✓ ' + uxT('Parent link removed', 'Vazba na rodiče odebrána'), pid })); } catch (_) {}
+          afterChange(pid);
+        }
+      } catch (err) {
+        b.disabled = false; showErr(box, err.message);
+      }
+    }
+  };
+}
+
+function openConnectTree(pid, opts) {
+  if (!EDIT.on || EDIT.role === 'viewer') return;
+  opts = opts || {};
+  const p = P.get(pid); if (!p) return;
+  let rel = opts.presetRel || 'parent';
+  let picked = null;
+  let replaceParents = !!opts.replaceParents;
+  const who = esc(fullName(p));
+  const box = openEditModal(
+    '<div class="pr-manual"><h2>' + esc(uxT('Connect to tree', 'Zařadit do stromu')) + ': ' + who + '</h2>' +
+    '<p class="asw">' + esc(uxT('Pick an existing person on the tree and choose how ' + firstName(p) + ' is related to them.', 'Vyberte existující osobu v rodokmenu a zvolte, jaký je vztah osoby ' + firstName(p) + ' k ní.')) + '</p>' +
+    '<form id="ctf" class="arform" autocomplete="off">' +
+      '<label class="fld"><span>' + esc(firstName(p)) + ' ' + esc(uxT('is…', 'je…')) + '</span></label>' +
+      '<div class="arseg">' +
+        '<label><input type="radio" name="ctrel" value="parent"' + (rel === 'parent' ? ' checked' : '') + '><span>' + esc(uxT('Parent of…', 'Rodič osoby…')) + '</span></label>' +
+        '<label><input type="radio" name="ctrel" value="child"' + (rel === 'child' ? ' checked' : '') + '><span>' + esc(uxT('Child of…', 'Dítě osoby…')) + '</span></label>' +
+        '<label><input type="radio" name="ctrel" value="spouse"' + (rel === 'spouse' ? ' checked' : '') + '><span>' + esc(uxT('Spouse of…', 'Manžel/ka…')) + '</span></label>' +
+      '</div>' +
+      '<label class="fld"><span>' + esc(uxT('Search for person in the tree', 'Vyhledat osobu v rodokmenu')) + '</span>' +
+        '<input type="text" name="ctq" placeholder="' + esc(uxT('Type a name…', 'Napište jméno…')) + '"></label>' +
+      '<div id="ctpicked"></div>' +
+      '<div class="ct-list" id="ctlist"></div>' +
+      '<div id="ctreplace"></div>' +
+      '<div class="formerr"></div>' +
+      '<div class="actions"><button type="submit" class="btn primary" disabled>' + esc(uxT('Connect', 'Propojit')) + '</button>' +
+        '<button type="button" class="btn" data-x="cancel">' + esc(uxT('Cancel', 'Zrušit')) + '</button></div>' +
+    '</form></div>'
+  );
+  const qEl = $('[name=ctq]', box), listEl = $('#ctlist', box), pickEl = $('#ctpicked', box), repEl = $('#ctreplace', box), subBtn = $('button[type=submit]', box);
+  const peopleIdx = D.people.filter(x => x.id !== pid).map(x => ({
+    p: x,
+    hay: (fullName(x) + ' ' + (x.maidenName || '') + ' ' + (x.alternateNames || []).join(' ') + ' ' + lifeYears(x)).toLowerCase()
+  }));
+
+  function updateReplaceBox() {
+    let needReplace = false, msg = '';
+    if (rel === 'child' && parentFam[pid]) {
+      const pf = FM.get(parentFam[pid]);
+      if (pf && pf.partners.length) {
+        needReplace = true;
+        msg = uxT(firstName(p) + ' currently has parents (' + arNames(pf.partners).join(' & ') + ').', firstName(p) + ' má nyní přiřazené rodiče (' + arNames(pf.partners).join(' & ') + ').');
+      }
+    } else if (rel === 'parent' && picked && parentFam[picked]) {
+      const pf = FM.get(parentFam[picked]);
+      if (pf && pf.partners.length >= 2) {
+        needReplace = true;
+        msg = uxT(displayShort(P.get(picked)) + ' already has two parents (' + arNames(pf.partners).join(' & ') + ').', displayShort(P.get(picked)) + ' už má dva rodiče (' + arNames(pf.partners).join(' & ') + ').');
+      }
+    }
+    if (needReplace) {
+      repEl.innerHTML = '<div class="warn">' + esc(msg) + '<label class="chk" style="margin-top:6px"><input type="checkbox" name="ctrep"' + (replaceParents ? ' checked' : '') + '> ' +
+        esc(uxT('Replace existing parents with this new link', 'Nahradit stávající rodiče tímto novým propojením')) + '</label></div>';
+    } else {
+      repEl.innerHTML = '';
+    }
+  }
+
+  function renderList() {
+    const ws = qEl.value.toLowerCase().trim().split(/s+/).filter(Boolean);
+    const hits = (ws.length ? peopleIdx.filter(i => ws.every(w => i.hay.includes(w))) : peopleIdx).slice(0, 40);
+    listEl.innerHTML = hits.length
+      ? hits.map(i => '<button type="button" class="ct-opt' + (picked === i.p.id ? ' on' : '') + '" data-ctpid="' + esc(i.p.id) + '"><span>' + esc(fullName(i.p)) + '</span><small>' + esc(lifeYears(i.p)) + '</small></button>').join('')
+      : '<div style="padding:10px;color:var(--muted)">' + esc(uxT('No matching people found.', 'Žádná odpovídající osoba nenalezena.')) + '</div>';
+  }
+
+  function updatePicked() {
+    if (picked && P.get(picked)) {
+      pickEl.innerHTML = '<div class="ct-picked">✓ ' + esc(fullName(P.get(picked))) + ' <small>(' + esc(lifeYears(P.get(picked)) || picked) + ')</small></div>';
+      subBtn.disabled = false;
+    } else {
+      pickEl.innerHTML = '';
+      subBtn.disabled = true;
+    }
+    updateReplaceBox();
+  }
+
+  qEl.addEventListener('input', renderList);
+  box.addEventListener('change', e => {
+    if (e.target.name === 'ctrel') { rel = e.target.value; updateReplaceBox(); }
+    if (e.target.name === 'ctrep') { replaceParents = e.target.checked; }
+  });
+  listEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-ctpid]'); if (!b) return;
+    picked = b.dataset.ctpid;
+    renderList();
+    updatePicked();
+  });
+  box.onclick = e => { if (e.target.closest('[data-x=cancel]')) closeEditModal(); };
+  $('#ctf', box).onsubmit = async e => {
+    e.preventDefault();
+    if (!picked) return showErr(box, uxT('Please select a person from the list.', 'Vyberte prosím osobu ze seznamu.'));
+    const repChk = box.querySelector('[name=ctrep]');
+    const doReplace = repChk ? repChk.checked : replaceParents;
+    subBtn.disabled = true; subBtn.textContent = uxT('Connecting…', 'Propojuji…');
+    try {
+      await ftRpc('link_existing_relative', {
+        p_person_id: pid,
+        p_target_id: picked,
+        p_rel: rel,
+        p_family_id: null,
+        p_replace_parents: doReplace
+      });
+      try { sessionStorage.setItem('ft_artoast', JSON.stringify({ msg: '✓ ' + uxT('Connected to the tree', 'Propojeno v rodokmenu'), pid })); } catch (_) {}
+      afterChange(pid);
+    } catch (err) {
+      subBtn.disabled = false; subBtn.textContent = uxT('Connect', 'Propojit');
+      showErr(box, err.message);
+    }
+  };
+  renderList();
+  updatePicked();
+  qEl.focus();
+}
+
+if (EDIT.on && EDIT.role !== 'viewer') {
+  document.addEventListener('click', e => {
+    const em = e.target.closest('[data-edit-marriage]'); if (em) { openEditMarriage(em.dataset.editMarriage, em.dataset.mpid); return; }
+    const ct = e.target.closest('[data-connect-tree]'); if (ct) { openConnectTree(ct.dataset.connectTree); return; }
+    const ap = e.target.closest('[data-add-parent-choice]'); if (ap) { openAddParentChoice(ap.dataset.addParentChoice); return; }
+    const up = e.target.closest('[data-unlink-parents]'); if (up) { openUnlinkParents(up.dataset.unlinkParents); return; }
+  });
 }

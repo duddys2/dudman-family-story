@@ -170,9 +170,19 @@ function openProfile(pid, opts) {
   if (typeof renderTwinPortrait === 'function') h += renderTwinPortrait(p);
   // relationships
   h += '<h4>Family</h4>';
+  const canEdit = EDIT.on && EDIT.role !== 'viewer';
+  const pInst = typeof primaryInst === 'function' ? primaryInst(pid) : null;
+  const isUnlinked = !parentFam[pid] && !(famsOf[pid] || []).length || (pInst && pInst.tree === 'other');
+  if (canEdit && isUnlinked) {
+    h += `<div class="unl-banner"><span><b>Unlinked relative</b> &mdash; not connected to the main tree yet.</span><button type="button" class="btn small primary" data-connect-tree="${esc(pid)}">Connect to tree…</button></div>`;
+  }
   const sfRel = x => !sfResearchOnly() || sfMatches(x);
   const pars = parentFam[pid] ? FM.get(parentFam[pid]).partners.filter(x => x !== pid && sfRel(x)) : [];
-  h += `<div class="rel"><small>Parents:</small> ${pars.length ? pars.map(x => link(x)).join(' and ') : '<span class="asw">not in the records</span>'}</div>`;
+  const parBtns = canEdit
+    ? (pars.length < 2 ? `<button type="button" class="btn small fam-act" data-add-parent-choice="${esc(pid)}">+ Add parent</button>` : '') +
+      (parentFam[pid] ? `<button type="button" class="btn small fam-act danger-soft" data-unlink-parents="${esc(pid)}">Remove / change parents</button>` : '')
+    : '';
+  h += `<div class="rel"><small>Parents:</small> ${pars.length ? pars.map(x => link(x)).join(' and ') : '<span class="asw">not in the records</span>'}${parBtns}</div>`;
   if (parentFam[pid]) {
     const sibs = FM.get(parentFam[pid]).children.filter(x => x !== pid && sfRel(x));
     if (sibs.length) h += `<div class="rel"><small>Brothers &amp; sisters:</small> ${sibs.map(x => link(x)).join(', ')}</div>`;
@@ -185,7 +195,9 @@ function openProfile(pid, opts) {
     const md = f.marriage && f.marriage.date ? parseDate(f.marriage.date) : null;
     let line = `<div class="rel"><small>${other.length ? 'Partner:' : 'Children:'}</small> ${other.map(x => link(x)).join(' and ')}`;
     if (md) line += ` <small>married ${esc(fmtDate(md))}${f.marriage.place ? ' in ' + esc(f.marriage.place) : ''}</small>`;
+    else if (f.marriage && f.marriage.place) line += ` <small>married in ${esc(f.marriage.place)}</small>`;
     if (f.divorced) line += ` <small>(${esc(/^yes/.test(f.divorced) ? 'divorced' : 'end of marriage: ' + f.divorced)})</small>`;
+    if (canEdit && other.length) line += ` <button type="button" class="btn small fam-act" data-edit-marriage="${esc(fid)}" data-mpid="${esc(pid)}">✎ Edit marriage</button>`;
     line += '</div>';
     if (visibleChildren.length) line += `<div class="rel" style="margin-left:14px"><small>Children${other.length ? ' together' : ''}:</small> ${visibleChildren.map(x => link(x)).join(', ')}</div>`;
     h += line;
