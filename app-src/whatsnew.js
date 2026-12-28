@@ -212,9 +212,9 @@ function wnItems(d) {
     let text;
     if (e.kind === 'field') text = who + ' updated the details of ' + name + (e.n > 1 ? ' (' + e.n + ' changes)' : '');
     else if (e.kind === 'delete') text = who + ' removed ' + name + ' from the tree';
-    else if (e.person_id && e.summary) text = who + ': ' + (e.label && e.summary.includes(e.label) ? esc(e.summary).replace(esc(e.label), name) : esc(e.summary) + ' \u2013 ' + name);
+    else if (e.person_id && e.summary) text = who + ': ' + (e.label && e.summary.includes(e.label) ? '<span class="utext">' + esc(e.summary).replace(esc(e.label), name) + '</span>' : '<span class="utext">' + esc(e.summary) + '</span> \u2013 ' + name);
     else if (e.person_id) text = who + ' added ' + name + ' to the tree';
-    else text = who + ': ' + esc(e.summary || e.label || 'updated the tree');
+    else text = who + ': ' + (e.summary ? '<span class="utext">' + esc(e.summary) + '</span>' : esc(e.label || 'updated the tree'));
     out.push({ ts: e.ts, icon: e.kind === 'delete' ? '\u2716' : e.kind === 'field' ? '\u270e' : '\u2795', text });
   });
   (d.answers || []).forEach(a => {
@@ -223,7 +223,7 @@ function wnItems(d) {
     const note = String(a.note || '');
     out.push({ ts: a.updated_at, icon: '\ud83d\udcac',
       text: esc(wnFirst(a.updated_by)) + ' answered ' + (q ? '<button class="plink" data-wngo="alanq">' + where + '</button>' : where) +
-        ': \u201c' + esc(note.length > 220 ? note.slice(0, 217) + '\u2026' : note) + '\u201d' });
+        ': \u201c<span class="utext">' + esc(note.length > 220 ? note.slice(0, 217) + '\u2026' : note) + '</span>\u201d' });
   });
   (d.leads || []).forEach(l => {
     const title = '<button class="plink" data-wngo="records">' + esc(l.title || 'a public record') + '</button>';

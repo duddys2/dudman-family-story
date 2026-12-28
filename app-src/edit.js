@@ -179,7 +179,9 @@ function fmtVal(field, v) {
   if (v == null || v === '' || (Array.isArray(v) && !v.length)) return '<i>(empty)</i>';
   if (field === 'gender') return v === 'M' ? 'male' : v === 'F' ? 'female' : esc(v);
   if (Array.isArray(v)) return v.map(esc).join('; ');
-  return '\u201c' + esc(String(v).length > 160 ? String(v).slice(0, 157) + '\u2026' : v) + '\u201d';
+  const txt = String(v).length > 160 ? String(v).slice(0, 157) + '\u2026' : String(v);
+  if (field === 'notes' || field === 'conflicts') return '\u201c<span class="utext">' + esc(txt) + '</span>\u201d';
+  return '\u201c' + esc(txt) + '\u201d';
 }
 function historyRow(h, showPerson) {
   if (h.kind === 'undo') return '';
@@ -188,7 +190,7 @@ function historyRow(h, showPerson) {
   if (h.kind === 'field') {
     if (h.field === 'conflicts') what = `Marked the open question as resolved (flag cleared)`;
     else what = `<b>${esc(FIELD_LABELS[h.field] || h.field)}</b>: ${fmtVal(h.field, h.old)} \u2192 ${fmtVal(h.field, h.new)}`;
-  } else what = esc(h.summary || h.kind);
+  } else what = `<span class="utext">${esc(h.summary || h.kind)}</span>`;
   const per = showPerson && h.person_id ? (P.get(h.person_id) ? `<button class="plink" data-pid="${esc(h.person_id)}">${esc(h.label || h.person_id)}</button>: ` : `${esc(h.label || h.person_id)}: `) : '';
   const act = h.undone_at ? `<span class="asw">Undone by ${esc(firstOf(h.undone_by))}, ${esc(whenStr(h.undone_at, true))}</span>` : `<button class="btn small" data-undo="${h.id}">\u21b6 Undo</button>`;
   return `<div class="hrow${h.undone_at ? ' undone' : ''}"><div class="hwhat">${per}${what}<div class="asw">${who}</div></div><div class="hact">${act}</div></div>`;
