@@ -863,7 +863,7 @@ function ftWalk(root) {
 function ftSyncBilingual(resetMaps) {
   const cs = ftIsCz() ? 'cs' : 'en';
   if (typeof stSetLang === 'function') {
-    document.querySelectorAll('.st-card, .st-profile-frank').forEach(c => { try { stSetLang(c, cs); } catch (_) {} });
+    document.querySelectorAll('.st-card, .st-profile-frank, .st-barnes-sisters').forEach(c => { try { stSetLang(c, cs); } catch (_) {} });
   }
   const czf = ftIsCz();
   document.querySelectorAll('.cz-fact').forEach(card => {

@@ -940,6 +940,31 @@ const ST_CZ_FACT_PEOPLE = [
   ['P158', 'P161', 'P199', 'P200', 'P257', 'P261'],
   ['P132', 'P133', 'P139']
 ];
+/* ---------- Rita Nash's family memory of Polly and Louie (29 Dec 2026) ---------- */
+function stBarnesSistersHtml(pid) {
+  if (pid !== 'P117' && pid !== 'P116') return '';
+  const cs = typeof ftIsCz === 'function' && ftIsCz();
+  const lilian = stPerson('P117', 'Lilian Constance Watson'), george = stPerson('P116', 'George Watson');
+  const en = '<h4 class="st-wh">The Barnes sisters Polly and Louie</h4>' +
+    '<p class="st-note"><b>From the records:</b> Lilian Constance Watson, née Barnes, died on 1 February 1923, aged 42.</p>' +
+    '<p><b>Rita Nash’s family memory (29 December 2026) — not a verified record:</b> Rita remembers that her great-grandmother Barnes had two sisters, Polly and Louie (Louie was perhaps short for Louise). Her great-grandmother sadly died at quite a young age. Unfortunately, her great-grandfather Watson fell out with the two sisters at that time, and the family then lost contact with that branch. Rita’s impression is that her great-grandfather may not always have been an easy person to get along with. She would love to find out more about Polly and Louie.</p>' +
+    '<p class="st-note"><b>Why this memory is shown here:</b> We understand Rita’s “great grandma Barnes” to be Lilian, which fits her marriage to George Watson and her early death. If so, Polly and Louie would have been Lilian’s sisters. This identification is our own reading and is awaiting Rita’s confirmation.</p>' +
+    (pid === 'P117' ? '<p class="st-links">See also this memory on the profile of ' + george + '.</p>'
+                    : '<p class="st-links">See also this memory on the profile of ' + lilian + '.</p>');
+  const cz = '<h4 class="st-wh">Sestry Polly a Louie Barnesovy</h4>' +
+    '<p class="st-note"><b>Podle záznamů:</b> Lilian Constance Watsonová, rozená Barnesová, zemřela 1. února 1923 ve věku 42 let.</p>' +
+    '<p><b>Rodinná vzpomínka Rity Nashové (29. prosince 2026) — nejde o ověřený záznam:</b> Rita vzpomíná, že její prababička Barnesová měla dvě sestry, Polly a Louie (Louie mohla být zkratka jména Louise). Prababička bohužel zemřela poměrně mladá. Pradědeček Watson se tehdy s jejími dvěma sestrami nepohodl a rodina poté ztratila s touto větví kontakt. Rita má dojem, že s jejím pradědečkem možná nebylo vždy snadné vycházet. O Polly a Louie by se ráda dozvěděla víc.</p>' +
+    '<p class="st-note"><b>Proč je tato vzpomínka zde:</b> Předpokládáme, že Ritinou „prababičkou Barnesovou“ byla Lilian, čemuž odpovídá její sňatek s Georgem Watsonem i její předčasné úmrtí. Pokud je to tak, byly by Polly a Louie Lilianiny sestry. Jde o náš výklad, který ještě čeká na potvrzení od Rity.</p>' +
+    (pid === 'P117' ? '<p class="st-links">Viz také profil: ' + george + '.</p>'
+                    : '<p class="st-links">Viz také profil: ' + lilian + '.</p>');
+  return '<section class="st-watson-src st-barnes-sisters pr-manual" id="story-barnes-sisters" data-lang="' + (cs ? 'cs' : 'en') + '">' +
+    '<div class="st-body st-en" lang="en"' + (cs ? ' hidden' : '') + '>' + en + '</div>' +
+    '<div class="st-body st-cs" lang="cs"' + (cs ? '' : ' hidden') + '>' + cz + '</div></section>';
+}
+window.addEventListener('ft-lang', () => {
+  document.querySelectorAll('.st-barnes-sisters').forEach(c => stSetLang(c, ftIsCz() ? 'cs' : 'en'));
+});
+
 function stProfileStories(pid) {
   if (!stShowResearch()) return '';
   const items = [];
@@ -961,6 +986,7 @@ function stProfileStories(pid) {
   if (pid === 'P003') frankPhotos = '<div class="st-profile-frank" data-lang="en">' + stFrankGallery('frank-profile') + '</div>';
   if (!items.length && !frankPhotos) return '';
   return '<div class="st-profile" id="profile-stories"><h4>Stories &amp; things of interest <span class="asw">/ Příběhy a zajímavosti</span></h4>' +
+    stBarnesSistersHtml(pid) +
     items.map(it => '<button type="button" class="st-prow" data-st-jump="' + esc(it.target) + '"><b>' + esc(it.title) + '</b><span>' + esc(it.note) + '</span><i>Open → / Otevřít →</i></button>').join('') +
     frankPhotos + '</div>';
 }

@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '29 Dec 2026', title: 'New: Rita Nash’s family memory of Polly and Louie',
+    text: 'Rita Nash shared a family memory about Polly and Louie. We think they may have been Lilian Watson’s sisters, but this is awaiting Rita’s confirmation. Tap here to open Lilian’s profile. / Rita Nashová se podělila o rodinnou vzpomínku na Polly a Louie, které podle nás mohly být sestrami Lilian Watsonové; čekáme na potvrzení od Rity. Klepnutím sem otevřete Lilianin profil.',
+    titleCs: 'Novinka: rodinná vzpomínka Rity Nashové na Polly a Louie',
+    go: { person: 'P117' } },
   { date: '28 Dec 2026', title: 'New: flags on Unknown Photos',
     text: 'Every photo on the Unknown Photos page now has a small flag in the corner: an English flag for the English side of the family, or a Czech flag for the Czech side. All the photos there now are English side. When you add a photo you can choose English side or Czech side, and Keith can change it later. Tap here to open Unknown Photos. / Každá fotografie na stránce Neznámé fotky má nyní v rohu malou vlajku: anglickou pro anglickou stranu rodiny, nebo českou pro českou stranu. Všechny fotografie, které tam jsou nyní, patří k anglické straně. Při přidávání fotografie můžete zvolit anglickou, nebo českou stranu a Keith ji může později změnit. Klepnutím sem otevřete Neznámé fotky.',
     titleCs: 'Novinka: vlajky u neznámých fotek',
