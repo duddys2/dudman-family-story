@@ -54,6 +54,7 @@ main{flex:1;min-height:0;position:relative}
 .card .n1{font:700 13px var(--serif);fill:#1f160f}
 .card .n2{font:12px var(--sans);fill:#433528}
 .card .n3{font:11px var(--sans);fill:#66584b}
+.card .nmaiden{font:12px var(--sans);fill:#433528}
 .card{cursor:pointer}
 .card:hover rect.bg{filter:drop-shadow(0 3px 5px rgba(80,50,20,.35))}
 .card.sel rect.bg{stroke:#e0a21a!important;stroke-width:3.4;filter:drop-shadow(0 0 7px rgba(224,162,26,.8))}

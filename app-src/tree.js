@@ -1,13 +1,13 @@
 /* ================= Tree layout ================= */
 // Build the original roots first so every filtered view can return to the exact default layout.
-const CW = 156, CH = 66, ROWH = 158, TOPY = 90, COLW = 270, LEFTX = 440;
+const CW = 156, CH = 82, ROWH = 174, TOPY = 90, COLW = 270, LEFTX = 440;
 // Orientation: 'v' = generations run top-to-bottom (default), 'h' = generations run left-to-right (cards stay upright).
 // The layout works in an abstract (spread, generation) space; addCard maps it onto x/y for the chosen orientation.
 let ORIENT = 'v';
 try { if (localStorage.getItem('ft_tree_orient') === 'h') ORIENT = 'h'; } catch (_) {}
 const isH = () => ORIENT === 'h';
 let SW = CW, SPG = 46, SIBG = 24, FAMG = 54, TREEGAP = 170; // SW = how much room a card needs along the "spread" axis
-function applyMetrics() { if (isH()) { SW = 112; SPG = 10; SIBG = 6; FAMG = 26; TREEGAP = 90; } else { SW = CW; SPG = 46; SIBG = 24; FAMG = 54; TREEGAP = 170; } }
+function applyMetrics() { if (isH()) { SW = 128; SPG = 10; SIBG = 6; FAMG = 26; TREEGAP = 90; } else { SW = CW; SPG = 46; SIBG = 24; FAMG = 54; TREEGAP = 170; } }
 applyMetrics();
 const TREES = {
   dudman:   { label: 'Dudman family (Keith’s father’s side)', short: 'Dudman', color: '#b4532f' },
@@ -338,9 +338,10 @@ function S(tag, attrs, parent) {
 const world = $('#world'), svg = $('#treesvg');
 const svgDefs = S('defs', {}, svg);
 const cardPhotoClip = S('clipPath', { id: 'card-photo-clip' }, svgDefs);
-S('rect', { x: 13, y: 12, width: 42, height: 42, rx: 8 }, cardPhotoClip);
+const CARD_PHOTO_Y = (CH - 42) / 2;
+S('rect', { x: 13, y: CARD_PHOTO_Y, width: 42, height: 42, rx: 8 }, cardPhotoClip);
 const cardTextClip = S('clipPath', { id: 'card-text-clip-ph' }, svgDefs);
-S('rect', { x: 60, y: 2, width: CW - 76, height: CH - 4 }, cardTextClip);
+S('rect', { x: 60, y: 2, width: CW - 66, height: CH - 4 }, cardTextClip);
 const gEdges = S('g', { id: 'edges' }, world), gLinks = S('g', { id: 'links' }, world), gBoxes = S('g', {}, world), gCards = S('g', { id: 'cards' }, world), gPills = S('g', {}, world);
 world.insertBefore(gBoxes, gEdges);
 const cardEls = [];
@@ -433,32 +434,136 @@ function applySvgPortraitCrop(imgEl, bx, by, size, src, focus) {
   }
 }
 
+// Fit portrait-card text without cutting off names. Canvas measurement also works while the tree is hidden.
+const cardMeasure = document.createElement('canvas').getContext('2d');
+function fitPhotoCardText(g) {
+  if (!g.classList.contains('has-photo') || !cardMeasure) return;
+  const p = P.get(g.dataset.pid);
+  g.querySelectorAll('.n1, .n2, .nmaiden, .n3, .star').forEach(el => {
+    if (el.classList.contains('star')) el.setAttribute('style', 'font:700 10px var(--sans);fill:#b07d10');
+    else el.style.removeProperty('font-size');
+    el.removeAttribute('textLength');
+    el.removeAttribute('lengthAdjust');
+    if (!el.textContent) return;
+    const cs = getComputedStyle(el);
+    const size = parseFloat(cs.fontSize) || 12;
+    const font = [cs.fontStyle, cs.fontWeight, cs.fontSize, cs.fontFamily].join(' ');
+    const measure = text => { cardMeasure.font = font; return cardMeasure.measureText(text).width; };
+    let width = measure(el.textContent);
+    const x = Number(el.getAttribute('x'));
+    const y = Number(el.getAttribute('y'));
+    let right = CW - 7;
+    const dot = g.querySelector('.cdot');
+    if (dot && el.classList.contains('n1') && Number(dot.getAttribute('cy')) + 6 >= y - size && Number(dot.getAttribute('cy')) - 6 <= y + 3) right = CW - 21;
+    const available = right - x;
+    // Use the existing middle-initial convention when a full given name would become too small.
+    if (el.classList.contains('n1') && p && p.given && p.middle && !el.textContent.includes('???') && size * available / width < 11) {
+      const initials = p.middle.split(/\s+/).filter(Boolean).map(w => /[^A-Za-z\u00C0-\u024F]/.test(w) ? w : w[0] + '.').join(' ');
+      const short = p.given + ' ' + initials;
+      if (measure(short) < width) {
+        el.textContent = short;
+        width = measure(short);
+      }
+    }
+    if (width > available + 0.2 && available > 0) {
+      const fitted = Math.floor(size * available / width * 10) / 10;
+      const minimum = 9.5;
+      el.style.fontSize = Math.max(fitted, Math.min(size, minimum)) + 'px';
+      if (fitted < minimum) {
+        el.setAttribute('textLength', available.toFixed(1));
+        el.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+      }
+    }
+  });
+}
+
 function applyCardPortrait(g, pid, treeColor) {
   if (!g) return;
   const old = g.querySelector('.card-photo-wrap');
   if (old) old.remove();
+  const oldMaiden = g.querySelector('.nmaiden');
+  if (oldMaiden) oldMaiden.remove();
   const port = getPersonPortrait(pid);
+  const p = P.get(pid);
   const n1 = g.querySelector('.n1'), n2 = g.querySelector('.n2'), n3 = g.querySelector('.n3');
+  const star = g.querySelector('.star'), dot = g.querySelector('.cdot');
+  const lines = [n1, n2, n3].filter(Boolean);
+  [...lines, star].filter(Boolean).forEach(el => {
+    if (el.classList.contains('star')) el.setAttribute('style', 'font:700 10px var(--sans);fill:#b07d10');
+    else el.style.removeProperty('font-size');
+    el.removeAttribute('textLength');
+    el.removeAttribute('lengthAdjust');
+    el.removeAttribute('clip-path');
+  });
+  // Draw rebuilds the card, but refreshing a portrait can add or remove the maiden-name line.
+  const names = p ? cardName(p) : null;
+  if (names && n1 && n1.dataset.shortened) {
+    n1.textContent = names[0];
+    delete n1.dataset.shortened;
+  }
+  if (names && n2) {
+    n2.classList.remove('card-literal-name');
+    n2.textContent = names[1];
+  }
+  if (star) {
+    star.setAttribute('x', CW - 22);
+    star.setAttribute('y', 64);
+    star.setAttribute('text-anchor', 'end');
+  }
+  if (dot) dot.setAttribute('cy', 13);
   if (!port) {
     g.classList.remove('has-photo');
-    if (n1) { n1.setAttribute('x', 17); n1.removeAttribute('clip-path'); }
-    if (n2) { n2.setAttribute('x', 17); n2.removeAttribute('clip-path'); }
-    if (n3) { n3.setAttribute('x', 17); n3.removeAttribute('clip-path'); }
+    lines.forEach((el, i) => {
+      el.setAttribute('x', 17);
+      el.setAttribute('y', [30, 47, 64][i]);
+    });
     return;
   }
   g.classList.add('has-photo');
-  if (n1) { n1.setAttribute('x', 61); n1.setAttribute('clip-path', 'url(#card-text-clip-ph)'); }
-  if (n2) { n2.setAttribute('x', 61); n2.setAttribute('clip-path', 'url(#card-text-clip-ph)'); }
-  if (n3) { n3.setAttribute('x', 61); n3.setAttribute('clip-path', 'url(#card-text-clip-ph)'); }
+  if (p && n2 && p.maidenName && p.maidenName !== p.surname && p.surname) {
+    const clean = x => String(x).replace(/\s*\(\?\?\?\)/g, '').replace(/\s*\?\?\?/g, '').trim();
+    const uncertain = names && ((names[0] + ' ' + names[1]).includes('???'));
+    const surname = uncertain ? clean(p.surname) : p.surname;
+    const maiden = uncertain ? clean(p.maidenName) : p.maidenName;
+    n2.classList.add('card-literal-name');
+    n2.textContent = (uncertain ? '??? ' : '') + surname;
+    const maidenLine = S('text', { class: 'nmaiden', x: 61, y: 53, 'clip-path': 'url(#card-text-clip-ph)' });
+    maidenLine.textContent = 'n\u00e9e ' + maiden;
+    n2.insertAdjacentElement('afterend', maidenLine);
+    lines.splice(2, 0, maidenLine);
+  } else if (p && n2 && p.maidenName && p.maidenName !== p.surname && !p.surname) {
+    n2.textContent = (names[1].startsWith('??? ') ? '??? ' : '') + 'n\u00e9e ' + p.maidenName.replace(/\s*\(\?\?\?\)|\s*\?\?\?/g, '').trim();
+  }
+  // Give the starting person's label its own line beside the portrait.
+  if (star && lines.length < 4) {
+    lines.push(star);
+    star.setAttribute('text-anchor', 'start');
+  } else if (star) {
+    // Exceptional case: starting person also has a maiden name. Put the label on the bottom edge.
+    star.setAttribute('y', CH + 13);
+  }
+  const ys = lines.length === 4 ? [17, 35, 53, 72] : [30, 47, 64];
+  lines.forEach((el, i) => {
+    el.setAttribute('x', 61);
+    el.setAttribute('y', ys[i]);
+    el.setAttribute('clip-path', 'url(#card-text-clip-ph)');
+  });
+  // On four-line cards, keep the confidence marker on the upper edge to leave room for the name.
+  if (dot && lines.length === 4) dot.setAttribute('cy', 1);
   const pw = S('g', { class: 'card-photo-wrap' });
   const clipG = S('g', { 'clip-path': 'url(#card-photo-clip)' }, pw);
-  S('rect', { x: 13, y: 12, width: 42, height: 42, rx: 8, fill: '#efe5d2' }, clipG);
+  S('rect', { x: 13, y: CARD_PHOTO_Y, width: 42, height: 42, rx: 8, fill: '#efe5d2' }, clipG);
   const im = S('image', { class: 'card-photo-img', href: port.src }, clipG);
-  applySvgPortraitCrop(im, 13, 12, 42, port.src, port.focus);
-  S('rect', { class: 'card-photo-ring', x: 13, y: 12, width: 42, height: 42, rx: 8, fill: 'none', stroke: treeColor || '#cdb690', 'stroke-width': 1.4 }, pw);
-  const dot = g.querySelector('.cdot');
+  applySvgPortraitCrop(im, 13, CARD_PHOTO_Y, 42, port.src, port.focus);
+  S('rect', { class: 'card-photo-ring', x: 13, y: CARD_PHOTO_Y, width: 42, height: 42, rx: 8, fill: 'none', stroke: treeColor || '#cdb690', 'stroke-width': 1.4 }, pw);
   if (dot) g.insertBefore(pw, dot); else g.appendChild(pw);
+  fitPhotoCardText(g);
+  if (n1 && names && n1.textContent !== names[0]) n1.dataset.shortened = '1';
 }
+
+window.addEventListener('ft-lang', () => {
+  requestAnimationFrame(() => cardEls.forEach(g => fitPhotoCardText(g)));
+});
 
 function updateTreeCardPortrait(pid) {
   (instances[pid] || []).forEach(c => {
@@ -876,13 +981,13 @@ function drawTree() {
     S('rect', { class: 'strip', width: 9, height: CH, rx: 5, fill: t.color }, g);
     S('rect', { width: 5, height: CH, x: 4, fill: t.color }, g);
     const [l1, l2] = cardName(p);
-    const a = S('text', { class: 'n1', x: 17, y: 22 }, g); a.textContent = l1;
-    const b = S('text', { class: 'n2', x: 17, y: 39 }, g); b.textContent = l2;
-    const cc = S('text', { class: 'n3', x: 17, y: 56 }, g); cc.textContent = lifeYears(p);
+    const a = S('text', { class: 'n1', x: 17, y: 30 }, g); a.textContent = l1;
+    const b = S('text', { class: 'n2', x: 17, y: 47 }, g); b.textContent = l2;
+    const cc = S('text', { class: 'n3', x: 17, y: 64 }, g); cc.textContent = lifeYears(p);
     const lv = levelOf(p);
     const col = { confirmed: '#3b7a4b', probable: '#b9801f', likely: '#c0902f', uncertain: '#a63d2f', unlinked: '#6f6a62', scans: '#7b5a3c', mft: '#5c6f8f', keith: '#2f6b66', corrected: '#1f7a8c', added: '#1f7a8c' }[lv];
     S('circle', { class: 'cdot', cx: CW - 12, cy: 13, r: 5.5, fill: col }, g);
-    if (c.pid === KEITH_ID) { const st = S('text', { x: CW - 22, y: 58, class: 'star', 'font-size': 13, 'text-anchor': 'end' }, g); st.textContent = 'start person'; st.setAttribute('style', 'font:700 10px var(--sans);fill:#b07d10'); }
+    if (c.pid === KEITH_ID) { const st = S('text', { x: CW - 22, y: 64, class: 'star', 'font-size': 13, 'text-anchor': 'end' }, g); st.textContent = 'start person'; st.setAttribute('style', 'font:700 10px var(--sans);fill:#b07d10'); }
     c.el = g; cardEls.push(g);
     const tt = S('title', {}, g); tt.textContent = fullName(p) + ' – ' + LEVELS[lv][0];
     pvDrawBadge(g, c.pid);
@@ -891,6 +996,7 @@ function drawTree() {
       if (SF.connectors.has(c.pid)) {
         g.classList.add('sf-connector');
         cc.textContent = 'Connecting relative';
+        fitPhotoCardText(g);
         tt.textContent = fullName(p) + ' – connecting relative; no researched details';
       } else g.classList.add('sf-researched');
     }
