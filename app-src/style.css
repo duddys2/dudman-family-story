@@ -2015,3 +2015,5 @@ body.fs-open{overflow:hidden}
 .up-side-opt:disabled{opacity:.6;cursor:default}
 .up-side-show{display:flex;align-items:center;gap:7px;margin:6px 0 2px;font-size:14px;font-weight:600}
 @media (max-width:600px){.up-side-flag{width:26px;height:15px;right:6px;bottom:6px}.up-lb-flag{width:30px;height:17px}}
+/* Preserve line breaks in translated comments and problem reports, and in their original text. */
+:is(.fb-comment, .fsh-text, .pr-description) > .ut-shown.trtext{white-space:pre-wrap}
