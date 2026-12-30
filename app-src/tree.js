@@ -28,7 +28,7 @@ const BRANCH_STATE = {};
 const G5_ROOTS = [['P107', 6], ['P111', 6], ['P113', 5], ['P118', 6]];
 // Default branch roots, computed from the complete dataset, including people loaded from live Supabase data.
 // Filtered views derive their own roots from these defaults, so a hidden root must remain here to find its visible descendants.
-function computeDefaultRoots() {
+function computeBaseRoots() {
   const filtered = typeof SF !== 'undefined' && !sfAll() && !sfNone();
   const rootPeople = filtered ? SF_P : P;
   const rootParents = filtered ? {} : parentFam;
@@ -66,7 +66,7 @@ function computeDefaultRoots() {
       ['richter', 'P332', 8], // Josef "Pepa" Landa (Jemníky)
       // Tentative SOA Praha Fink lead (P349 Jaroslav Fink, 1875-1938): drawn from him when he is an ancestor of Miroslav Fink.
       ...(rootPeople.has('P349') ? [['fink', 'P349', 7]] : []),
-      ...(!rootParents['P339'] || !rootPeople.has('P349') ? [['fink', 'P339', 9]] : []),    // Miroslav Fink -> Lenka & Alena Finková (root only while he has no parents drawn above him)
+      ...(!rootPeople.has('P339') ? [] : [['fink', 'P339', 9]]),    // Miroslav Fink -> Lenka & Alena Finková; redundant if drawn below Jaroslav Fink
       ['fink', 'P348', 9],    // Petr Karfík -> m. Alena Karfíková
       ['moriarty', 'P130', 10] // Lisa Moriarty -> Ryan Cox
     ].filter(([, pid]) => rootPeople.has(pid)).map(([tree, pid, row]) => ({ tree, pid, row })),
@@ -76,12 +76,6 @@ function computeDefaultRoots() {
     ...richterRoots,
     { tree: 'moriarty', pid: rootFind('Christine', 'Moriarty').id, row: 9 }
   ];
-}
-const ROOTS = computeDefaultRoots();
-const SF_DEFAULT_ROOTS = ROOTS.map(r => Object.assign({}, r));
-function refreshDefaultRoots() {
-  const next = computeDefaultRoots();
-  SF_DEFAULT_ROOTS.splice(0, SF_DEFAULT_ROOTS.length, ...next.map(r => Object.assign({}, r)));
 }
 // Layout-only view of parentFam (lpf): a parent family that no branch root can reach (e.g. a newly added parent, or a sibling group
 // that has no parents yet) must not hide its children from the layout, so those people are drawn as ordinary unlinked cards instead.
@@ -98,7 +92,7 @@ function computeOwners() {
   // root families are owned by the chosen root person (or by the male/first partner)
   D.families.forEach(f => {
     if (owner[f.id] !== null) return;
-    const root = ROOTS.find(r => f.partners.includes(r.pid));
+    const root = rootsForOwnership().find(r => f.partners.includes(r.pid));
     owner[f.id] = root ? root.pid : (f.partners.find(id => P.get(id).gender === 'M') || f.partners[0]);
   });
   // Franklin branch: Michael Franklin (P040) owns his marriage to Joan Dudman (P039), so Sue, Philip and Chris and their families
@@ -110,7 +104,7 @@ function computeOwners() {
 function reachablePrimaries() {
   const seen = new Set();
   const walk = pid => { if (seen.has(pid)) return; seen.add(pid); (famsOf[pid] || []).forEach(fid => { if (owner[fid] === pid) FM.get(fid).children.forEach(walk); }); };
-  ROOTS.forEach(r => walk(r.pid));
+  rootsForOwnership().forEach(r => walk(r.pid));
   return seen;
 }
 function sfComputeLayoutLinks() {
@@ -124,6 +118,177 @@ function sfComputeLayoutLinks() {
     if (!changed) break;
   }
   computeOwners();
+}
+// Compute roots from the complete dataset, even when the current view is filtered.
+let rootsBeingComputed = null;
+function rootsForOwnership() { return rootsBeingComputed || ROOTS; }
+
+function computeDefaultRoots() {
+  const base = computeBaseRoots();
+  const filtered = typeof SF !== 'undefined' && !sfAll() && !sfNone();
+  const replaceMap = (m, entries) => { m.clear(); entries.forEach(([k, v]) => m.set(k, v)); };
+  const replaceObj = (o, entries) => { Object.keys(o).forEach(k => delete o[k]); Object.assign(o, entries); };
+  let saved = null;
+  if (filtered) {
+    saved = { people: D.people, families: D.families, P: [...P], FM: [...FM], parentFam: Object.assign({}, parentFam), famsOf: Object.assign({}, famsOf) };
+    D.people = SF_ORIGINAL.people; D.families = SF_ORIGINAL.families;
+    replaceMap(P, D.people.map(p => [p.id, p]));
+    replaceMap(FM, D.families.map(f => [f.id, f]));
+    const pf = {}, fo = {};
+    D.families.forEach(f => {
+      f.children.forEach(c => { if (!pf[c]) pf[c] = f.id; });
+      f.partners.forEach(p => { (fo[p] = fo[p] || []).push(f.id); });
+    });
+    replaceObj(parentFam, pf); replaceObj(famsOf, fo);
+  }
+  const savedLpf = Object.assign({}, lpf), savedOwner = Object.assign({}, owner);
+  try {
+    const parentFamily = pid => {
+      const f = FM.get(parentFam[pid]);
+      return f && f.partners.some(x => P.has(x) && x !== pid) ? f : null;
+    };
+    const orderedPartners = f => f.partners.filter(x => P.has(x)).slice()
+      .sort((a, b) => Number(P.get(b).gender === 'M') - Number(P.get(a).gender === 'M'));
+
+    // One root draws both partners of a couple. Separate parental lines are drawn side by side,
+    // using the existing dashed cards where the two lines meet.
+    const climb = (pid, path = new Set()) => {
+      const f = parentFamily(pid);
+      if (!f || path.has(pid)) return [{ pid, depth: 0 }];
+      const next = new Set(path); next.add(pid);
+      const pars = orderedPartners(f).filter(x => x !== pid && !next.has(x));
+      if (!pars.length) return [{ pid, depth: 0 }];
+      const further = pars.filter(x => {
+        const up = parentFamily(x);
+        return up && up.partners.some(y => P.has(y) && y !== x && !next.has(y));
+      });
+      const tops = further.length
+        ? further.flatMap(x => climb(x, next))
+        : [{ pid: pars[0], depth: 0 }];
+      return tops.map(t => ({ pid: t.pid, depth: t.depth + 1 }));
+    };
+    const rootsAbove = (pid, tree, row) => {
+      const tops = climb(pid);
+      const shift = Math.max(0, ...tops.map(t => t.depth - row));
+      return tops.map(t => ({ tree, pid: t.pid, row: Math.max(0, row - t.depth + shift) }));
+    };
+
+    const simulate = roots => {
+      rootsBeingComputed = roots;
+      sfComputeLayoutLinks();
+      const primary = new Map(), drawn = new Map(), families = new Set(), counts = new Map();
+      roots.forEach((r, ri) => {
+        const seen = new Set();
+        const walk = (pid, row) => {
+          if (seen.has(pid) || !P.has(pid)) return;
+          seen.add(pid);
+          counts.set(pid, (counts.get(pid) || 0) + 1);
+          if (!primary.has(pid)) primary.set(pid, { ri, row, pid });
+          if (!drawn.has(pid) || !drawn.get(pid).primary) drawn.set(pid, { ri, row, primary: true, pid });
+          (famsOf[pid] || []).forEach(fid => {
+            if (owner[fid] !== pid) return;
+            families.add(fid);
+            const f = FM.get(fid);
+            const sp = f.partners.find(x => x !== pid);
+            if (sp && !lpf[sp]) counts.set(sp, (counts.get(sp) || 0) + 1);
+            if (sp && !drawn.has(sp)) drawn.set(sp, { ri, row, primary: false, ghost: !!lpf[sp], pid: sp });
+            f.children.forEach(c => walk(c, row + 1));
+          });
+        };
+        walk(r.pid, r.row);
+      });
+      return { primary, drawn, families, counts };
+    };
+    const preserves = (before, after) =>
+      [...before.primary.keys()].every(id => after.primary.has(id) || (after.drawn.has(id) && !after.drawn.get(id).ghost)) &&
+      [...before.drawn.keys()].every(id => after.drawn.has(id)) &&
+      [...before.families].every(id => after.families.has(id));
+
+    let roots = base.flatMap(r => parentFamily(r.pid) ? rootsAbove(r.pid, r.tree, r.row) : [Object.assign({}, r)]);
+    const unique = new Set();
+    roots = roots.filter(r => {
+      if (unique.has(r.pid)) return false;
+      unique.add(r.pid); return true;
+    });
+
+    const dedupe = () => {
+      // Prefer removing roots that are themselves below other people.
+      const candidates = roots.map((r, i) => ({ r, i }))
+        .sort((a, b) => Number(!!parentFamily(b.r.pid)) - Number(!!parentFamily(a.r.pid)) || b.i - a.i)
+        .map(x => x.r);
+      let before = simulate(roots);
+      candidates.forEach(r => {
+        // A root drawn nowhere else cannot normally be removed without losing its person.
+        if ((before.counts.get(r.pid) || 0) < 2) return;
+        const remaining = roots.filter(x => x !== r);
+        // Only remove a root when another root reaches the person, as a descendant or a spouse.
+        const after = simulate(remaining);
+        const cover = after.drawn.get(r.pid);
+        if (!cover || cover.ghost) return;
+        if (preserves(before, after)) { roots = remaining; before = after; }
+      });
+    };
+    dedupe();
+
+    // Add ancestor lines of married-in spouses and any other linked families that the roots cannot reach.
+    const tried = new Set();
+    for (let guard = 0; guard < D.families.length + D.people.length; guard++) {
+      const state = simulate(roots);
+      let added = false;
+      const pending = D.families.filter(f => !state.families.has(f.id) && !tried.has(f.id));
+      const connected = pending.filter(f => f.partners.concat(f.children).some(id => state.drawn.has(id)));
+      if (!connected.length) break;
+      // Parent links get first priority over additional marriages.
+      connected.sort((a, b) =>
+        Number(b.children.some(c => parentFam[c] === b.id && state.drawn.has(c))) -
+        Number(a.children.some(c => parentFam[c] === a.id && state.drawn.has(c))));
+      for (const f of connected) {
+        const child = f.children.find(c => parentFam[c] === f.id && state.drawn.has(c));
+        const anchorId = child || f.partners.find(id => state.drawn.has(id)) || f.children.find(id => state.drawn.has(id));
+        const anchor = state.primary.get(anchorId) || state.drawn.get(anchorId);
+        const anchorRoot = roots[anchor.ri];
+        const options = [];
+        if (child) options.push(rootsAbove(child, anchorRoot.tree, anchor.row));
+        orderedPartners(f).forEach(id => options.push(rootsAbove(id, anchorRoot.tree, anchor.row)));
+        for (const option of options) {
+          const fresh = option.filter(o => !roots.some(r => r.pid === o.pid));
+          if (!fresh.length) continue;
+          const candidate = roots.slice();
+          let insert = anchor.ri + 1;
+          while (insert < candidate.length && candidate[insert]._attachedTo === anchorRoot.pid) insert++;
+          fresh.forEach(o => { o._attachedTo = anchorRoot.pid; });
+          candidate.splice(insert, 0, ...fresh);
+          const after = simulate(candidate);
+          const gains = [...after.families].some(id => !state.families.has(id)) || [...after.drawn.keys()].some(id => !state.drawn.has(id));
+          if (gains && preserves(state, after)) {
+            roots = candidate; added = true; break;
+          }
+        }
+        if (added) break;
+        tried.add(f.id);
+      }
+      if (!added) break;
+      // A new root can make another family reachable; retry previously unsuccessful families.
+      tried.clear();
+    }
+    dedupe();
+    return roots.map(({ tree, pid, row }) => ({ tree, pid, row }));
+  } finally {
+    rootsBeingComputed = null;
+    if (saved) {
+      D.people = saved.people; D.families = saved.families;
+      replaceMap(P, saved.P); replaceMap(FM, saved.FM);
+      replaceObj(parentFam, saved.parentFam); replaceObj(famsOf, saved.famsOf);
+    }
+    replaceObj(lpf, savedLpf); replaceObj(owner, savedOwner);
+  }
+}
+
+const ROOTS = computeDefaultRoots();
+const SF_DEFAULT_ROOTS = ROOTS.map(r => Object.assign({}, r));
+function refreshDefaultRoots() {
+  const next = computeDefaultRoots();
+  SF_DEFAULT_ROOTS.splice(0, SF_DEFAULT_ROOTS.length, ...next.map(r => Object.assign({}, r)));
 }
 function sfSetTreeRoots() {
   ROOTS.splice(0, ROOTS.length);
@@ -143,6 +308,27 @@ function sfSetTreeRoots() {
       // If this original root is now below another visible root, keep the original structure
       // only when its parents are not part of another branch.
       add(r.pid, r.tree, r.row);
+      // A visible ancestor may have a hidden generation below it. Start new roots at
+      // the first visible people beyond that gap, keeping them in the same branch.
+      const seen = new Set();
+      const scan = (pid, gap) => {
+        const key = pid + (gap ? ':gap' : ':visible');
+        if (seen.has(key)) return;
+        seen.add(key);
+        SF_ORIGINAL.families.forEach(f => {
+          if (!f.partners.includes(pid)) return;
+          if (gap) f.partners.forEach(sp => {
+            if (sp !== pid && P.has(sp) && !parentFam[sp]) add(sp, r.tree, (meta[sp] || r).row);
+          });
+          f.children.forEach(ch => {
+            if (P.has(ch)) {
+              if (gap) add(ch, r.tree, (meta[ch] || r).row);
+              scan(ch, false);
+            } else scan(ch, true);
+          });
+        });
+      };
+      scan(r.pid, false);
       return;
     }
     // Replace a hidden research root with the first visible descendants.
