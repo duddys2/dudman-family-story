@@ -68,7 +68,7 @@ function utSeedLookup(text) {
   return UT_SEED[back] || null;
 }
 const UT_CACHE_KEY = 'ft_tr_cache_v1';
-const UT_SEL = ['.fb-comment', '.utext', '.note:not(.cz-note)', '.pv-note', 'span.src', '.phcap > b',
+const UT_SEL = ['.fb-comment', '.fsh-text', '.utext', '.note:not(.cz-note)', '.pv-note', 'span.src', '.phcap > b',
   '.up-note-body', '.up-card-hint', '.up-p-hint', '.up-card-title', '.up-p-title'].join(',');
 const UT = { cache: null, pending: new Map(), failed: new Map(), queue: [], active: 0, timer: null, edgeDownUntil: 0 };
 
@@ -207,8 +207,11 @@ function utPump() {
 async function utDo(text) {
   const guess = utGuessLang(text) || 'en';
   let lang = guess, en = '', cs = '';
-  // Long texts: the Edge Function translates them in one go (MyMemory needs many 450-character chunks).
-  if (text.length > 450) {
+  // Editors and admins use the site's own translator first, independent of the free MyMemory quota.
+  const useEdgeFirst = typeof EDIT !== 'undefined' && EDIT.on && (EDIT.role === 'admin' || EDIT.role === 'editor');
+  let triedEdge = false;
+  if (text.length > 450 || (useEdgeFirst && window.FT && Date.now() >= UT.edgeDownUntil)) {
+    triedEdge = true;
     try {
       const r = await utEdge(text);
       const e = String(r.body_en || '').trim(), c = String(r.body_cs || '').trim();
@@ -216,6 +219,8 @@ async function utDo(text) {
         lang = utGuessLang(text) || (r.lang_original === 'cs' ? 'cs' : 'en');
         en = lang === 'en' ? text : e;
         cs = lang === 'cs' ? text : c;
+        en = lang === 'en' ? en : utPreserveUrls(text, en);
+        cs = lang === 'cs' ? cs : utPreserveUrls(text, cs);
         utStore(text, lang, en, cs);
         return { l: lang, en, cs };
       }
@@ -226,7 +231,7 @@ async function utDo(text) {
     const other = await utMyMemory(text, lang);
     if (other && utNorm(other) !== utNorm(text)) { en = lang === 'en' ? text : other; cs = lang === 'cs' ? text : other; }
   } catch (_) {}
-  if (!en || !cs) {
+  if ((!en || !cs) && !(triedEdge && useEdgeFirst)) {
     try {
       const r = await utEdge(text);
       const e = String(r.body_en || '').trim(), c = String(r.body_cs || '').trim();
@@ -238,9 +243,26 @@ async function utDo(text) {
     } catch (_) {}
   }
   const rec = { l: lang, en: en || text, cs: cs || text };
-  if ((lang === 'en' && utNorm(cs) !== utNorm(text)) || (lang === 'cs' && utNorm(en) !== utNorm(text))) utStore(text, rec.l, rec.en, rec.cs);
+  if (lang === 'cs') rec.en = utPreserveUrls(text, rec.en);
+  else rec.cs = utPreserveUrls(text, rec.cs);
+  if ((lang === 'en' && utNorm(rec.cs) !== utNorm(text)) || (lang === 'cs' && utNorm(rec.en) !== utNorm(text))) utStore(text, rec.l, rec.en, rec.cs);
   else UT.failed.set(text, Date.now());
   return rec;
+}
+
+/* Keep source links exactly as written, even if a translation service changes or drops them. */
+function utPreserveUrls(original, translated) {
+  if (translated === original) return translated;
+  const re = /https?:\/\/[^\s<>]+/g;
+  const src = original.match(re) || [];
+  if (!src.length || src.every(u => translated.includes(u))) return translated;
+  const dst = translated.match(re) || [];
+  if (dst.length === src.length) {
+    let i = 0;
+    return translated.replace(re, () => src[i++]);
+  }
+  const missing = src.filter(u => !translated.includes(u));
+  return translated + '\n' + missing.join('\n');
 }
 
 /* ---------- showing translations in the page ---------- */
@@ -258,6 +280,11 @@ function utTextHtml(s) {
 function utEligible(el) {
   if (!el || el.closest('.trtext, .ut-ui, textarea')) return false;
   if (!el.getClientRects().length) return false; // only translate what is on screen (hidden tabs are skipped)
+  // Closed details can still have client rectangles, but their innerText is empty until opened.
+  for (let d = el.parentElement && el.parentElement.closest('details:not([open])'); d; d = d.parentElement && d.parentElement.closest('details:not([open])')) {
+    const summary = Array.from(d.children).find(c => c.tagName === 'SUMMARY');
+    if (!summary || !summary.contains(el)) return false;
+  }
   if (el.matches('.up-note-body') && el.querySelector('button')) return false; // linked person name
   if (el.matches('.up-card-title, .up-p-title') && /^(Who is in this photo\?|Kdo je na této fotce\?)$/.test(el.textContent.trim())) return false;
   if (el.matches('.up-p-hint') && el.querySelector('b')) {
@@ -293,7 +320,8 @@ function utRender(el) {
   const cz = want === 'cs';
   const label = showOrig ? (cz ? 'Zobrazit překlad' : 'Show translation') : (cz ? 'Zobrazit originál' : 'Show original');
   const from = rec.l === 'cs' ? (cz ? 'Přeloženo z češtiny' : 'Translated from Czech') : (cz ? 'Přeloženo z angličtiny' : 'Translated from English');
-  const shown = showOrig ? el.__utHtml : utTextHtml(translated);
+  const pre = el.matches('.fb-comment, .fsh-text, .pr-description');
+  const shown = showOrig ? el.__utHtml : (pre ? linkifyText(translated) : utTextHtml(translated));
   el.innerHTML = '<span class="trtext ut-shown"' + (showOrig ? '' : ' lang="' + want + '"') + '>' + shown + '</span>' +
     '<span class="ut-ui trtext"> <span class="ut-from">' + (showOrig ? '' : from + ' · ') + '</span>' +
     '<button type="button" class="ut-btn" data-ut-toggle>' + label + '</button></span>';
@@ -317,6 +345,10 @@ document.addEventListener('click', e => {
   el.__utShowOrig = !el.__utShowOrig;
   el.__utState = '';
   utRender(el);
+}, true);
+// Expanding a collapsed section changes only the details element's open attribute.
+document.addEventListener('toggle', e => {
+  if (e.target.matches && e.target.matches('details[open]')) utSchedule();
 }, true);
 window.addEventListener('ft-lang', () => { document.querySelectorAll(UT_SEL).forEach(el => { el.__utState = ''; }); utSchedule(); });
 new MutationObserver(() => utSchedule()).observe(document.documentElement, { childList: true, subtree: true });

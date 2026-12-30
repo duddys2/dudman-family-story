@@ -213,7 +213,8 @@
   function reportCardHtml(r, resolved) {
     return '<article class="pr-report' + (resolved ? ' resolved' : '') + '" data-pr-id="' + esc(r.id) + '">' +
       '<div class="pr-status">' + esc(resolved ? t('Resolved', 'Vyřešeno') : t('Open', 'Otevřeno')) + '</div>' +
-      '<pre class="pr-text">' + esc(reportText(r)) + '</pre>' +
+      '<pre class="pr-text">' + esc(reportText(r).slice(0, reportText(r).length - (r.details == null ? 0 : String(r.details).length))) +
+        '<span class="utext pr-description">' + esc(r.details) + '</span></pre>' +
       '<div class="actions"><button type="button" class="btn small" data-pr-copy>' +
         esc(String(copied) === String(r.id) ? (copyFailed ? t('Select the text to copy it', 'Označte text a zkopírujte jej') : t('Copied!', 'Zkopírováno!')) : t('Copy for bot', 'Kopírovat')) +
       '</button><button type="button" class="btn small" data-pr-resolve' + (busy !== null ? ' disabled' : '') + '>' +
@@ -230,7 +231,7 @@
         resolvedList.map(r => {
           const snip = String(r.details || '').replace(/\s+/g, ' ').trim();
           const shortSnip = snip.length > 72 ? snip.slice(0, 70) + '…' : snip;
-          return '<details class="pr-resolved-item"><summary><span class="pr-ri-id">#' + esc(r.id) + '</span> <b>' + esc(r.username) + '</b> <span class="admnote">· ' + esc(date(r.created_at)) + '</span> <span class="pr-ri-snip">' + esc(shortSnip) + '</span></summary>' +
+          return '<details class="pr-resolved-item"><summary><span class="pr-ri-id">#' + esc(r.id) + '</span> <b>' + esc(r.username) + '</b> <span class="admnote">· ' + esc(date(r.created_at)) + '</span> <span class="pr-ri-snip utext">' + esc(shortSnip) + '</span></summary>' +
             reportCardHtml(r, true) + '</details>';
         }).join('') + '</details>'
       : '';

@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '30 Dec 2026', title: 'Family comments and problem reports translate automatically',
+    text: 'Recent comments and problem reports now appear in the language you selected, English or Czech. Tap “Show original” to read the original wording. / Nedávné komentáře a nahlášené problémy se nyní zobrazují ve vybraném jazyce, angličtině nebo češtině. Původní znění zobrazíte tlačítkem „Zobrazit originál“.',
+    titleCs: 'Rodinné komentáře a hlášení problémů se automaticky překládají',
+    go: { familyShared: 'favourites' } },
   { date: '29 Dec 2026', title: 'New: Rita Nash’s family memory of Polly and Louie',
     text: 'Rita Nash shared a family memory about Polly and Louie. We think they may have been Lilian Watson’s sisters, but this is awaiting Rita’s confirmation. Tap here to open Lilian’s profile. / Rita Nashová se podělila o rodinnou vzpomínku na Polly a Louie, které podle nás mohly být sestrami Lilian Watsonové; čekáme na potvrzení od Rity. Klepnutím sem otevřete Lilianin profil.',
     titleCs: 'Novinka: rodinná vzpomínka Rity Nashové na Polly a Louie',
