@@ -114,6 +114,13 @@ function arOpen(pid, rel) {
   const box = openEditModal('<h2>' + cfg.title + ' ' + who + '</h2>' +
     (note ? '<div class="arnote">' + note + '</div>' : '') +
     '<form id="af" class="arform" autocomplete="off">' + choice +
+    (rel === 'child' ? '<details class="arop" id="arop" style="margin:6px 0 10px;border:1px solid #e3cfa9;border-radius:8px;padding:8px 10px;background:#fffaf2"><summary style="cursor:pointer;font-weight:600">' + esc(p.gender === 'F' ? uxT('+ Add the child’s father too', '+ Přidat také otce dítěte') : uxT('+ Add the child’s mother too', '+ Přidat také matku dítěte')) + '</summary>' +
+      '<p class="asw" style="margin:6px 0">' + esc(uxT('For a mother or father who is not in the tree yet. They do not need to be married to ' + firstName(p) + '.', 'Pro matku nebo otce, kteří ještě nejsou v rodokmenu. Nemusí být s ' + firstName(p) + ' sezdaní.')) + '</p>' +
+      '<div class="fgrid">' + fieldRow(p.gender === 'F' ? 'Father: given name' : 'Mother: given name', 'opGiven', '', 'maxlength="60" autocapitalize="words"') +
+      fieldRow('Surname', 'opSurname', '', 'maxlength="60" autocapitalize="words"') +
+      (p.gender === 'F' ? '' : fieldRow('Born as (maiden name), if different', 'opMaiden', '', 'maxlength="60" autocapitalize="words"')) +
+      fieldRow('Born: year or date', 'opBirth', '', 'maxlength="30" placeholder="e.g. 1985"') + '</div>' +
+      '<label style="display:block;margin-top:6px"><input type="checkbox" name="opMarried"> ' + esc(uxT('They were married', 'Byli sezdaní')) + '</label></details>' : '') +
     '<div class="fld"><span>Who is this to ' + esc(firstName(p)) + '?</span><div class="arseg" role="radiogroup">' + seg + '</div></div><div class="warn" id="arwarn" style="display:none"></div>' +
     '<div class="fgrid">' + fieldRow('Given name *', 'given', '', 'required maxlength="60" autocapitalize="words"') +
     fieldRow('Surname', 'surname', '', 'maxlength="60" autocapitalize="words"') +
@@ -192,7 +199,23 @@ function arOpen(pid, rel) {
       // keep the in-memory data in step with the saved records, then reload so the tree is redrawn with the new card
       if (res.person && !P.get(res.person.id)) { D.people.push(res.person); P.set(res.person.id, res.person); }
       Object.keys(res.families || {}).forEach(k => { const f = res.families[k], i = D.families.findIndex(x => x.id === k); if (i >= 0) D.families[i] = f; else D.families.push(f); });
-      try { sessionStorage.setItem('ft_artoast', JSON.stringify({ msg: '\u2713 ' + (res.summary || 'Added to the tree'), pid: res.id })); } catch (_) {}
+      let summary = res.summary || 'Added to the tree';
+      const opG = rel === 'child' && form.opGiven ? norm(form.opGiven.value) : '';
+      const famFree = rel === 'child' && (fv === 'new' || !fv || (() => { const f = D.families.find(x => x.id === fv); return f && f.partners.length < 2; })());
+      if (opG && famFree && res.id) {
+        const op = { given: opG, gender: p.gender === 'F' ? 'M' : 'F' };
+        if (norm(form.opSurname.value)) op.surname = norm(form.opSurname.value);
+        if (form.opMaiden && norm(form.opMaiden.value)) op.maidenName = norm(form.opMaiden.value);
+        if (norm(form.opBirth.value)) op.birthDate = norm(form.opBirth.value);
+        if (!form.opMarried.checked) op.notes = (p.gender === 'F' ? 'Father' : 'Mother') + ' of ' + given + ' with ' + fullName(p) + '; not married to them.';
+        try {
+          const r2 = await ftRpc('add_relative', { p_person: op, p_link: { type: 'parent', to: res.id } });
+          if (r2.person && !P.get(r2.person.id)) { D.people.push(r2.person); P.set(r2.person.id, r2.person); }
+          Object.keys(r2.families || {}).forEach(k => { const f = r2.families[k], i = D.families.findIndex(x => x.id === k); if (i >= 0) D.families[i] = f; else D.families.push(f); });
+          summary += ' \u2713 ' + (r2.summary || ('Added ' + opG + ' as the other parent'));
+        } catch (e2) { summary += ' (but the other parent could not be added: ' + e2.message + ')'; }
+      }
+      try { sessionStorage.setItem('ft_artoast', JSON.stringify({ msg: '\u2713 ' + summary, pid: res.id })); } catch (_) {}
       afterChange(pid);
     } catch (err) { btn.disabled = false; btn.textContent = dupOk ? 'Add anyway' : 'Add to the tree'; showErr(box, err.message); }
   };

@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '31 Dec 2026', title: 'Add a child’s mother or father at the same time',
+    text: 'When you add a child with “+ Child”, you can now open “Add the child’s mother too” (or father) and enter the other parent at the same time. They don’t need to be married: leave “They were married” unticked and the note says so. Tap here to try it from Keith’s profile. / Když přidáváte dítě tlačítkem „+ Dítě“, můžete nyní otevřít „Přidat také matku dítěte“ (nebo otce) a zadat druhého rodiče zároveň. Nemusí být sezdaní: nechte „Byli sezdaní“ nezaškrtnuté a poznámka to uvede. Klepnutím sem to vyzkoušíte z Keithova profilu.',
+    titleCs: 'Přidání matky nebo otce dítěte zároveň s dítětem',
+    go: { person: 'P075' } },
   { date: '31 Dec 2026', title: 'Safe Delete button at the bottom of each person',
     text: 'Editors now have a Delete this person button at the bottom of each person’s details. It asks you to type the person’s first name to confirm, family branch anchors cannot be deleted, and any deletion can be undone from Edit history. Tap here to see it on Keith’s profile. / Editoři nyní mají dole v údajích každé osoby tlačítko Smazat tuto osobu. Pro potvrzení je nutné napsat křestní jméno osoby, hlavní osoby větví smazat nelze a každé smazání lze vrátit v Historii úprav. Klepnutím sem jej uvidíte na Keithově profilu.',
     titleCs: 'Bezpečné tlačítko Smazat dole u každé osoby',
