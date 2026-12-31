@@ -251,5 +251,46 @@ new MutationObserver(() => {
 window.FT = { url: SUPABASE_URL, key: SUPABASE_KEY, tokenKey: TOKEN_KEY };
 })();
 </script>
+<!-- Help and welcome: load only after the existing sign-in flow opens the app.
+     This lets GitHub Pages deliver Help without replacing the app stored in Supabase. -->
+<script>
+(function () {
+  'use strict';
+  var started = false;
+  var observer = new MutationObserver(check);
+
+  function ready() {
+    var auth = document.getElementById('auth');
+    return auth && auth.style.display === 'none' &&
+      document.getElementById('tabs') && document.querySelector('.ft-acct') &&
+      window.APP_DATA && typeof window.ftGetLang === 'function';
+  }
+
+  function check() {
+    if (started || !ready()) return;
+    started = true;
+    observer.disconnect();
+    if (document.getElementById('fth-help-panel')) return;
+
+    var panel = fetch('help/panel.html').then(function (r) {
+      if (!r.ok) throw new Error('Help panel could not be loaded');
+      return r.text();
+    });
+    var script = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = 'help/help.js';
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error('Help script could not be loaded')); };
+      document.body.appendChild(s);
+    });
+    Promise.all([panel, script]).then(function (result) {
+      if (ready() && typeof window.ftInstallHelp === 'function') window.ftInstallHelp(result[0]);
+    }).catch(function (err) { console.warn(err.message); });
+  }
+
+  observer.observe(document.body, { childList: true, subtree: true });
+  check();
+})();
+</script>
 </body>
 </html>
