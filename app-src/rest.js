@@ -130,7 +130,7 @@ function buildAlanQuestions() {
   ALAN_Q.map((q, i) => { const s = saved[q.k]; return `<div class="aq ${answered(q.k) ? 'answered' : ''}" data-k="${q.k}" id="q-${q.k}">
     <h3><span class="num">${i + 1}</span>${esc(q.t)}</h3>${q.body}
     <label class="aqlabel" for="aqt-${q.k}">Your answer</label>
-    <textarea class="aqnote" id="aqt-${q.k}" rows="4" maxlength="4000" placeholder="Type your answer here\u2026">${esc((s && s.note) || '')}</textarea>
+    <textarea class="aqnote" id="aqt-${q.k}" rows="8" maxlength="20000" style="resize:vertical" placeholder="Type your answer here\u2026">${esc((s && s.note) || '')}</textarea>
     <div class="aqrow"><button class="btn primary aqsave" type="button">Save answer</button><span class="aqstat asw">${aqSavedText(s)}</span></div></div>`; }).join('') +
   `<div class="aqdivider"><h2>Other open questions</h2></div>`;
   host.insertBefore(sec, host.firstChild);

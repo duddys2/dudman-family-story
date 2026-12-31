@@ -123,7 +123,7 @@ function arOpen(pid, rel) {
     '<label class="chk"><input type="checkbox" name="living" checked> Still living</label>' +
     '<div class="fgrid" id="ardeath" style="display:none">' + fieldRow('Died: year or date', 'deathDate', '', 'maxlength="30" placeholder="leave empty if not known"') + fieldRow('Died: place', 'deathPlace', '', 'maxlength="120"') + '</div>' +
     '<div class="asw" style="margin:-2px 0 8px">Dates: ' + DATE_HINT + '. Only the given name is required.</div>' +
-    '<label class="fld"><span>Notes (optional)</span><textarea name="notes" rows="3" maxlength="4000"></textarea></label>' +
+    '<label class="fld"><span>Notes (optional)</span><textarea name="notes" rows="8" maxlength="20000" style="resize:vertical;min-height:150px"></textarea></label>' +
     '<div class="formerr"></div>' +
     '<div class="actions"><button type="submit" class="btn primary big">Add to the tree</button><button type="button" class="btn big" data-x="close">Cancel</button></div></form>');
   const form = $('#af', box), dirty = {};

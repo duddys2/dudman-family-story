@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '31 Dec 2026', title: 'Much more room for notes',
+    text: 'The Notes box when editing or adding a person is now bigger and holds up to 20,000 characters (it was 4,000), so long notes no longer fill up. You can also drag its corner to make it taller. Tap here to open Keith’s profile and try Edit. / Pole Poznámky při úpravě nebo přidání osoby je nyní větší a pojme až 20 000 znaků (dříve 4 000), takže se dlouhé poznámky už nezaplní. Jeho roh můžete také roztáhnout. Klepnutím sem otevřete Keithův profil a zkuste Upravit.',
+    titleCs: 'Mnohem více místa na poznámky',
+    go: { person: 'P075' } },
   { date: '30 Dec 2026', title: 'Family comments and problem reports translate automatically',
     text: 'Recent comments and problem reports now appear in the language you selected, English or Czech. Tap “Show original” to read the original wording. / Nedávné komentáře a nahlášené problémy se nyní zobrazují ve vybraném jazyce, angličtině nebo češtině. Původní znění zobrazíte tlačítkem „Zobrazit originál“.',
     titleCs: 'Rodinné komentáře a hlášení problémů se automaticky překládají',

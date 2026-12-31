@@ -75,7 +75,7 @@ function personFields(p) {
     ${fieldRow('Died: place', 'deathPlace', d.place, 'maxlength="120"')}
   </div>
   <div class="asw" style="margin:-2px 0 8px">Dates: ${DATE_HINT}.</div>
-  <label class="fld"><span>Notes</span><textarea name="notes" rows="4" maxlength="4000">${esc(p.notes || '')}</textarea></label>`;
+  <label class="fld"><span>Notes</span><textarea name="notes" rows="10" maxlength="20000" style="resize:vertical;min-height:180px">${esc(p.notes || '')}</textarea></label>`;
 }
 const FORM_MAP = { given: p => p.given, middle: p => p.middle, surname: p => p.surname, maidenName: p => p.maidenName, gender: p => p.gender, birthDate: p => p.birth && p.birth.date, birthPlace: p => p.birth && p.birth.place, deathDate: p => p.death && p.death.date, deathPlace: p => p.death && p.death.place, notes: p => p.notes };
 function openEdit(pid) {
