@@ -1,0 +1,403 @@
+<div class="fth-wrap pr-manual" id="fth-help-panel">
+  <style>
+    .fth-wrap {
+      --fth-paper: var(--paper, #f7f0e3);
+      --fth-card: var(--card, #fffaf0);
+      --fth-ink: var(--ink, #3a2a1f);
+      --fth-muted: var(--muted, #7b6a58);
+      --fth-accent: var(--accent, #b4532f);
+      --fth-serif: var(--serif, Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif);
+      --fth-sans: var(--sans, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif);
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 18px 44px;
+      color: var(--fth-ink);
+      font-family: var(--fth-sans);
+      font-size: 15.5px;
+      line-height: 1.55;
+    }
+    .fth-wrap .fth-lang[hidden] { display: none !important; }
+    .fth-hero {
+      background: linear-gradient(135deg, #fffdf7 0%, #f7ebd4 100%);
+      border: 2px solid #c9a46b;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(74, 47, 33, .08);
+    }
+    .fth-hero h2 { font-family: var(--fth-serif); font-size: 25px; margin: 0 0 6px; color: #4a2f21; }
+    .fth-hero p { margin: 0 0 12px; color: var(--fth-muted); }
+    .fth-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .fth-btn {
+      background: var(--fth-card); color: var(--fth-ink); border: 1px solid #c9a46b; border-radius: 999px;
+      padding: 6px 14px; font: 600 13.5px var(--fth-sans); cursor: pointer;
+    }
+    .fth-btn:hover { background: #f3e4c8; }
+    .fth-quickstart {
+      background: #fffaf0; border-left: 5px solid var(--fth-accent); border-radius: 0 14px 14px 0;
+      padding: 16px 20px; margin-bottom: 18px; box-shadow: 0 3px 12px rgba(74, 47, 33, .06);
+    }
+    .fth-quickstart h3 { font-family: var(--fth-serif); font-size: 18px; margin: 0 0 10px; color: var(--fth-accent); }
+    .fth-quickstart ol { margin: 0; padding-left: 20px; }
+    .fth-quickstart li { margin-bottom: 7px; }
+    .fth-sec {
+      background: var(--fth-card); border: 1px solid #d9c5a3; border-radius: 14px; margin-bottom: 10px;
+      overflow: hidden; box-shadow: 0 2px 8px rgba(74, 47, 33, .04);
+    }
+    .fth-sec > summary {
+      list-style: none; cursor: pointer; padding: 14px 18px; font-family: var(--fth-serif); font-weight: 700;
+      font-size: 17px; color: #4a2f21; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #fdf6e8; user-select: none;
+    }
+    .fth-sec > summary::-webkit-details-marker { display: none; }
+    .fth-sec > summary::after { content: "+"; font-family: var(--fth-sans); font-size: 20px; font-weight: 700; color: var(--fth-accent); flex: none; }
+    .fth-sec[open] > summary { border-bottom: 1px solid #e6d5b8; background: #f8ebd3; }
+    .fth-sec[open] > summary::after { content: "−"; }
+    .fth-body { padding: 14px 18px 16px; }
+    .fth-body p { margin: 0 0 10px; }
+    .fth-body ul, .fth-body ol { margin: 0 0 10px; padding-left: 20px; }
+    .fth-body li { margin-bottom: 6px; }
+    .fth-kbd {
+      display: inline-block; background: #f1e3c6; border: 1px solid #c9a46b; border-radius: 6px;
+      padding: 1px 7px; font-size: 13.5px; font-weight: 700; color: #4a2f21; white-space: nowrap;
+    }
+    .fth-tip {
+      background: #f4efe4; border-left: 4px solid #2f6b66; border-radius: 0 8px 8px 0;
+      padding: 10px 13px; margin: 10px 0 4px; font-size: 14.5px;
+    }
+    .fth-faq-q { font-weight: 700; color: #4a2f21; margin: 12px 0 4px; }
+    .fth-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+    .fth-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+      border: 1px solid #d5c1a0; background: #fffdf8; font-size: 13px; font-weight: 600;
+    }
+    .fth-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    @media (max-width: 600px) {
+      .fth-wrap { padding: 14px 12px 36px; font-size: 15px; }
+      .fth-hero h2 { font-size: 21px; }
+      .fth-sec > summary { padding: 13px 14px; font-size: 16px; }
+      .fth-body { padding: 12px 14px 14px; }
+    }
+
+    .fth-tour { background: #fffaf0; border: 1px solid #d9c5a3; border-radius: 14px; padding: 16px 18px; margin-bottom: 18px; }
+    .fth-tour-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .fth-tour h3 { font-family: Georgia, serif; font-size: 20px; margin: 0; color: #4a2f21; }
+    .fth-wrap video, .ftw-overlay video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #2f2118; border-radius: 10px; }
+    .fth-tour .fth-hint { margin: 8px 0 0; font-size: 13.5px; color: var(--fth-muted); }
+    #ft-welcome { position: fixed; inset: 0; z-index: 4000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(40, 28, 19, .68); box-sizing: border-box; }
+    #ft-welcome[hidden], #ft-welcome [hidden] { display: none !important; }
+    #ft-welcome * { box-sizing: border-box; }
+    #ft-welcome .ftw-box { width: min(540px, 100%); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow: auto; background: #fffaf0; color: #3a2a1f; border: 3px solid #c9a46b; border-radius: 18px; padding: 26px; box-shadow: 0 18px 50px rgba(40,28,19,.35); font: 16px/1.55 system-ui, sans-serif; }
+    #ft-welcome.ftw-playing .ftw-box { width: min(900px, 100%); }
+    #ft-welcome .ftw-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    #ft-welcome .ftw-langs { display: inline-flex; gap: 5px; }
+    #ft-welcome button { cursor: pointer; border: 1px solid #c9a46b; border-radius: 999px; padding: 10px 18px; background: #fffaf0; color: #3a2a1f; font: 600 16px/1.3 system-ui, sans-serif; }
+    #ft-welcome .ftw-langs button { padding: 5px 11px; font-size: 13px; }
+    #ft-welcome button:focus-visible, .fth-wrap button:focus-visible { outline: 3px solid #b4532f; outline-offset: 2px; }
+    #ft-welcome .ftw-primary, #ft-welcome .ftw-langs button.on { background: #4a2f21; color: #fffaf0; border-color: #4a2f21; }
+    #ft-welcome h2 { font: 700 28px/1.25 Georgia, serif; margin: 0 0 12px; color: #4a2f21; overflow-wrap: anywhere; }
+    #ft-welcome p { margin: 0 0 18px; }
+    #ft-welcome video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #2f2118; border-radius: 10px; margin-bottom: 16px; }
+    #ft-welcome .ftw-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    #ft-welcome .ftw-check { display: flex; align-items: center; gap: 9px; cursor: pointer; margin-bottom: 12px; }
+    #ft-welcome .ftw-check input { width: 18px; height: 18px; accent-color: #4a2f21; }
+    #ft-welcome .ftw-note { margin: 0; font-size: 14px; color: #7b6a58; }
+    @media(max-width:600px) {
+      #ft-welcome .ftw-box { padding: 18px; }
+      #ft-welcome h2 { font-size: 23px; }
+      .fth-tour { padding: 12px; }
+    }
+  </style>
+
+  <div class="fth-lang" data-fth-lang="en" lang="en-GB">
+    <div class="fth-hero">
+      <h2>Help &amp; Quick Guide</h2>
+      <p>Everything you need to explore <strong>Our Family Story</strong> on a phone, iPad, or computer. Tap any topic below to open it.</p>
+      <div class="fth-toolbar">
+        <button type="button" class="fth-btn" data-fth-toggle="open">Expand all</button>
+        <button type="button" class="fth-btn" data-fth-toggle="close">Collapse all</button>
+      </div>
+    </div>
+    <div class="fth-quickstart">
+      <h3>Getting started in 2 minutes</h3>
+      <ol>
+        <li><strong>Move around:</strong> drag the tree with your finger or mouse. Pinch or tap <span class="fth-kbd">+</span> / <span class="fth-kbd">−</span> in the bottom-right corner to zoom, and tap <span class="fth-kbd">All</span> to see the whole tree again.</li>
+        <li><strong>Find someone:</strong> tap <span class="fth-kbd">Search a name…</span> at the top right, type a name, and tap the match.</li>
+        <li><strong>Read their story:</strong> tap any person’s card to open their profile with dates, photos, notes, and family links.</li>
+        <li><strong>Jump to a branch:</strong> tap the <span class="fth-kbd">↗</span> arrow beside any coloured branch name along the top of the tree.</li>
+      </ol>
+    </div>
+    <details class="fth-sec" open>
+      <summary>1. Signing in &amp; changing your password</summary>
+      <div class="fth-body">
+        <p>This is a private family archive, so you sign in with the <strong>Name</strong> and <strong>Password</strong> Keith sent you.</p>
+        <ul>
+          <li><strong>First time signing in:</strong> if you received a starter password, you will be asked to choose your own password straight away. It must be at least <strong>8 characters</strong>, must not contain “admin”, and must not be your own name.</li>
+          <li><strong>Change password later:</strong> tap <span class="fth-kbd">Change password</span> in the top-right corner of the header bar.</li>
+          <li><strong>Log out:</strong> tap <span class="fth-kbd">Log out</span> in the top-right corner when using a shared computer.</li>
+          <li><strong>Language:</strong> you can switch <span class="fth-kbd">EN</span> | <span class="fth-kbd">CZ</span> even before signing in.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="fth-sec">
+      <summary>2. Moving around the Family Tree</summary>
+      <div class="fth-body">
+        <ul>
+          <li><strong>Pan:</strong> drag with one finger on a phone or iPad, click-and-drag with a mouse, or use two fingers on a trackpad.</li>
+          <li><strong>Zoom:</strong> pinch on a touch screen or trackpad, or use the bottom-right buttons: <span class="fth-kbd">+</span> (zoom in), <span class="fth-kbd">−</span> (zoom out), the percentage (tap to reset to 100%), and <span class="fth-kbd">All</span> (fit the entire tree).</li>
+          <li><strong>Zoom right in on someone:</strong> double-click their card, or open their profile and tap <span class="fth-kbd">Zoom in here</span>.</li>
+          <li><strong>Vertical or Horizontal:</strong> use the <span class="fth-kbd">Vertical</span> / <span class="fth-kbd">Horizontal</span> switch at the top left of the tree.</li>
+          <li><strong>Legend &amp; links:</strong> tap <span class="fth-kbd">Legend</span> to see what the colours and symbols mean, or <span class="fth-kbd">Links between branches</span> to turn the dashed cross-branch lines on or off.</li>
+          <li><strong>Family info / Researched info:</strong> where shown, switch between the family’s own charts and memories, newer discoveries from public records, or both.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="fth-sec">
+      <summary>3. Branch buttons along the top (fade, hide &amp; jump)</summary>
+      <div class="fth-body">
+        <div class="fth-chips">
+          <span class="fth-chip"><i class="fth-dot" style="background:#b4532f"></i>Dudman</span>
+          <span class="fth-chip"><i class="fth-dot" style="background:#3f6f9f"></i>Franklin</span>
+          <span class="fth-chip"><i class="fth-dot" style="background:#4d7c59"></i>Baker &amp; Long</span>
+          <span class="fth-chip"><i class="fth-dot" style="background:#2f6b66"></i>Gilbert &amp; Watson</span>
+          <span class="fth-chip"><i class="fth-dot" style="background:#7b4b78"></i>Richter</span>
+          <span class="fth-chip"><i class="fth-dot" style="background:#9e5063"></i>Fink</span>
+          <span class="fth-chip"><i class="fth-dot" style="background:#b8862b"></i>Tims</span>
+          <span class="fth-chip"><i class="fth-dot" style="background:#5c6f8f"></i>Moriarty &amp; Gladwin</span>
+          <span class="fth-chip"><i class="fth-dot" style="background:#7a786e"></i>Unlinked</span>
+        </div>
+        <ul>
+          <li><strong>Tap a branch name</strong> to cycle it: <strong>1st tap</strong> fades it, <strong>2nd tap</strong> hides it, <strong>3rd tap</strong> shows it again.</li>
+          <li><strong>Tap <span class="fth-kbd">↗</span></strong> beside a branch name to jump straight to that family.</li>
+          <li><strong><span class="fth-kbd">Show all</span></strong> brings every faded or hidden branch back.</li>
+          <li><strong><span class="fth-kbd">Hide all</span></strong> hides every branch so you can tap just one family to view on its own.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="fth-sec">
+      <summary>4. Finding people with Search</summary>
+      <div class="fth-body">
+        <p>Tap <span class="fth-kbd">Search a name…</span> at the top right and type a first name, surname, or maiden name. Tap any result to centre on that person and open their profile.</p>
+      </div>
+    </details>
+    <details class="fth-sec">
+      <summary>5. Profiles, photos, notes &amp; Family Stories</summary>
+      <div class="fth-body">
+        <p>Tap any card on the tree to open that person’s profile:</p>
+        <ul>
+          <li><strong>Dates, places &amp; family links:</strong> tap any underlined relative’s name to move straight to them.</li>
+          <li><strong>Viewing as:</strong> shows how this person is related to whoever you are viewing the tree as.</li>
+          <li><strong>Photos:</strong> tap a photo to open it full screen, with <span class="fth-kbd">← Prev</span> / <span class="fth-kbd">Next →</span>, zoom (<span class="fth-kbd">+</span>, <span class="fth-kbd">−</span>, <span class="fth-kbd">Fit</span>), and face tags.</li>
+          <li><strong>Notes &amp; Memories &amp; stories:</strong> read notes and personal memories. Use <span class="fth-kbd">Show translation</span> or <span class="fth-kbd">Show English translation</span> when a note is in the other language.</li>
+          <li><strong>Family Story:</strong> <span class="fth-kbd">Play Family Story</span> shows a short vintage black-and-white slideshow for a family.</li>
+          <li><strong>Report a problem:</strong> send a correction if a date, spelling, or link looks wrong.</li>
+          <li><strong>Close:</strong> tap <span class="fth-kbd">×</span>, press <span class="fth-kbd">Esc</span>, or tap empty space on the tree.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="fth-sec">
+      <summary>6. How are we related?</summary>
+      <div class="fth-body">
+        <p>Open the <span class="fth-kbd">How are we related?</span> tab and pick any two people (use <span class="fth-kbd">⇄</span> to swap them). You will see their relationship, a mini-tree of the connecting relatives, and <span class="fth-kbd">Show this chain on the tree</span> to highlight the path on the main tree.</p>
+        <div class="fth-tip">Tap <span class="fth-kbd">Clear highlight</span> (or <span class="fth-kbd">All</span>) when you want everyone else back at full brightness.</div>
+      </div>
+    </details>
+    <details class="fth-sec">
+      <summary>7. Switching between English &amp; Czech</summary>
+      <div class="fth-body">
+        <p>Tap <span class="fth-kbd">EN</span> or <span class="fth-kbd">CZ</span> in the top-right corner to switch the whole site, including this Help panel. Your choice is remembered. This guide is written in British English; the Czech version uses the same Czech button names you see on the site.</p>
+      </div>
+    </details>
+    <details class="fth-sec">
+      <summary>8. Exploring the other tabs</summary>
+      <div class="fth-body">
+        <ul>
+          <li><strong>What’s New:</strong> latest additions, photos, and improvements.</li>
+          <li><strong>Surnames &amp; Timeline:</strong> browse by surname and branch, or see milestones in date order.</li>
+          <li><strong>Jemníky Map / Mapa Jemníků</strong> and <strong>English Maps / Anglické mapy:</strong> historical maps linking villages and parishes to family members.</li>
+          <li><strong>Fun facts:</strong> short stories and highlights.</li>
+          <li><strong>Mum and Dad’s original tree information:</strong> zoomable scans of the handwritten charts, with transcriptions.</li>
+          <li><strong>New relatives from public records, New Discoveries &amp; Unknown Photos:</strong> research leads and mystery photos.</li>
+          <li><strong>Questions for Alan, Open questions &amp; Edit history:</strong> open mysteries and a log of changes.</li>
+        </ul>
+        <p>Tap <span class="fth-kbd">About &amp; confidence guide</span> under the tabs to read how sources and confidence levels work.</p>
+      </div>
+    </details>
+    <details class="fth-sec">
+      <summary>9. Adding &amp; editing people (for Editors)</summary>
+      <div class="fth-body">
+        <p>If your account is an <strong>Editor</strong> (not <strong>Viewer</strong>), open a person’s profile to:</p>
+        <ul>
+          <li>Tap <span class="fth-kbd">✎ Edit</span>, change details, then tap <span class="fth-kbd">Save changes</span>.</li>
+          <li>Use <span class="fth-kbd">+ Parent</span>, <span class="fth-kbd">+ Child</span>, <span class="fth-kbd">+ Partner</span>, <span class="fth-kbd">+ Spouse</span>, <span class="fth-kbd">+ Sibling</span>, or <span class="fth-kbd">Link existing person…</span>.</li>
+          <li>Add photos, and use <strong>Frame face</strong> to set the tree portrait.</li>
+          <li>Attach names from the <strong>Unlinked</strong> branch with <span class="fth-kbd">Connect to tree…</span>.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="fth-sec">
+      <summary>10. Tips &amp; frequently asked questions</summary>
+      <div class="fth-body">
+        <ul>
+          <li><strong>Phone or iPad:</strong> swipe along the tabs if some are off the edge. Drag the tree with one finger and pinch with two to zoom.</li>
+          <li><strong>Computer:</strong> hover over a portrait on the tree for a larger preview. <span class="fth-kbd">Esc</span> closes a profile, photo, or pop-up.</li>
+        </ul>
+        <p class="fth-faq-q">Why are some people dimmed?</p>
+        <p>Either a branch button along the top was tapped (once fades that branch, twice hides it), or a relationship path is highlighted. Tap <span class="fth-kbd">Show all</span> along the top, or <span class="fth-kbd">Clear highlight</span> / <span class="fth-kbd">All</span>, to restore everyone.</p>
+        <p class="fth-faq-q">Why can’t I edit?</p>
+        <p>Viewer logins can only look, so you can browse safely. Ask Keith if you would like Editor access, or use <strong>Report a problem</strong> to suggest a fix.</p>
+        <p class="fth-faq-q">What is the “Unlinked” branch?</p>
+        <p><strong>Unlinked</strong> (Names with no clear link yet) holds relatives whose exact parent or marriage link is still being confirmed.</p>
+        <p class="fth-faq-q">Is this site public?</p>
+        <p>No. Family data is only loaded after you sign in. Please keep your password private.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="fth-lang" data-fth-lang="cz" lang="cs" hidden>
+    <div class="fth-hero">
+      <h2>Nápověda a rychlý průvodce</h2>
+      <p>Vše, co potřebujete k prohlížení <strong>Našeho rodinného příběhu</strong> na telefonu, iPadu nebo počítači. Klepnutím otevřete kterékoli téma.</p>
+      <div class="fth-toolbar">
+        <button type="button" class="fth-btn" data-fth-toggle="open">Rozbalit vše</button>
+        <button type="button" class="fth-btn" data-fth-toggle="close">Sbalit vše</button>
+      </div>
+    </div>
+    <div class="fth-quickstart">
+      <h3>Začínáme za 2 minuty</h3>
+      <ol>
+        <li><strong>Pohyb:</strong> táhněte rodokmen prstem nebo myší. Přibližujte sevřením prstů nebo tlačítky <span class="fth-kbd">+</span> / <span class="fth-kbd">−</span> vpravo dole a tlačítkem <span class="fth-kbd">Vše</span> znovu zobrazíte celý rodokmen.</li>
+        <li><strong>Najděte někoho:</strong> klepněte na <span class="fth-kbd">Hledat jméno…</span> vpravo nahoře, napište jméno a klepněte na nalezenou osobu.</li>
+        <li><strong>Přečtěte si příběh:</strong> klepněte na kartu osoby a otevře se profil s daty, fotografiemi, poznámkami a rodinnými vazbami.</li>
+        <li><strong>Přejděte na větev:</strong> klepněte na šipku <span class="fth-kbd">↗</span> vedle barevného názvu větve nad rodokmenem.</li>
+      </ol>
+    </div>
+    <details class="fth-sec" open>
+      <summary>1. Přihlášení a změna hesla</summary>
+      <div class="fth-body">
+        <p>Toto je soukromý rodinný archiv, proto se přihlásíte <strong>jménem</strong> a <strong>heslem</strong>, které vám poslal Keith.</p>
+        <ul>
+          <li><strong>První přihlášení:</strong> pokud jste dostali počáteční heslo, hned si zvolíte vlastní. Musí mít alespoň <strong>8 znaků</strong>, nesmí obsahovat „admin“ a nesmí být vaše jméno.</li>
+          <li><strong>Pozdější změna:</strong> klepněte na <span class="fth-kbd">Změnit heslo</span> vpravo nahoře.</li>
+          <li><strong>Odhlášení:</strong> na sdíleném počítači klepněte vpravo nahoře na <span class="fth-kbd">Odhlásit se</span>.</li>
+          <li><strong>Jazyk:</strong> mezi <span class="fth-kbd">EN</span> a <span class="fth-kbd">CZ</span> můžete přepínat už před přihlášením.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="fth-sec">
+      <summary>2. Pohyb po rodokmenu</summary>
+      <div class="fth-body">
+        <ul>
+          <li><strong>Posun:</strong> na telefonu nebo iPadu táhněte jedním prstem, myší klikněte a táhněte, na trackpadu použijte dva prsty.</li>
+          <li><strong>Přiblížení:</strong> sevřete prsty, nebo použijte tlačítka vpravo dole: <span class="fth-kbd">+</span> (přiblížit), <span class="fth-kbd">−</span> (oddálit), procenta (klepnutím 100 %) a <span class="fth-kbd">Vše</span> (celý rodokmen).</li>
+          <li><strong>Přiblížit osobu:</strong> dvakrát klikněte na její kartu, nebo v profilu klepněte na <span class="fth-kbd">Přiblížit sem</span>.</li>
+          <li><strong>Svisle nebo vodorovně:</strong> přepínač <span class="fth-kbd">Svisle</span> / <span class="fth-kbd">Vodorovně</span> je vlevo nahoře nad rodokmenem.</li>
+          <li><strong>Legenda a vazby:</strong> <span class="fth-kbd">Legenda</span> vysvětlí barvy a značky, <span class="fth-kbd">Vazby mezi větvemi</span> zapne nebo vypne čárkované spojnice.</li>
+          <li><strong>Informace od rodiny / Informace z výzkumu:</strong> kde je přepínač zobrazen, můžete zvolit rodinné tabulky a vzpomínky, novější objevy z veřejných záznamů, nebo obojí.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="fth-sec">
+      <summary>3. Tlačítka větví nahoře (zeslabit, skrýt a přejít)</summary>
+      <div class="fth-body">
+        <div class="fth-chips">
+          <span class="fth-chip"><i class="fth-dot" style="background:#b4532f"></i>Dudmanovi</span>
+          <span class="fth-chip"><i class="fth-dot" style="background:#3f6f9f"></i>Franklinovi</span>
+          <span class="fth-chip"><i class="fth-dot" style="background:#4d7c59"></i>Bakerovi a Longovi</span>
+          <span class="fth-chip"><i class="fth-dot" style="background:#2f6b66"></i>Gilbertovi a Watsonovi</span>
+          <span class="fth-chip"><i class="fth-dot" style="background:#7b4b78"></i>Richterovi</span>
+          <span class="fth-chip"><i class="fth-dot" style="background:#9e5063"></i>Finkovi</span>
+          <span class="fth-chip"><i class="fth-dot" style="background:#b8862b"></i>Timsovi</span>
+          <span class="fth-chip"><i class="fth-dot" style="background:#5c6f8f"></i>Moriartyovi a Gladwinovi</span>
+          <span class="fth-chip"><i class="fth-dot" style="background:#7a786e"></i>Nepropojení</span>
+        </div>
+        <ul>
+          <li><strong>Klepněte na název větve:</strong> <strong>poprvé</strong> se zeslabí, <strong>podruhé</strong> se skryje, <strong>potřetí</strong> se znovu zobrazí.</li>
+          <li><strong>Klepněte na <span class="fth-kbd">↗</span></strong> vedle názvu a přejdete přímo na tuto rodinu.</li>
+          <li><strong><span class="fth-kbd">Zobrazit vše</span></strong> vrátí všechny zeslabené nebo skryté větve.</li>
+          <li><strong><span class="fth-kbd">Skrýt vše</span></strong> skryje všechny větve, abyste si mohli zobrazit jen jednu rodinu.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="fth-sec">
+      <summary>4. Hledání osob</summary>
+      <div class="fth-body">
+        <p>Klepněte na <span class="fth-kbd">Hledat jméno…</span> vpravo nahoře a napište křestní jméno, příjmení nebo rodné příjmení. Klepnutím na výsledek se rodokmen vystředí na tuto osobu a otevře její profil.</p>
+      </div>
+    </details>
+    <details class="fth-sec">
+      <summary>5. Profily, fotografie, poznámky a rodinné příběhy</summary>
+      <div class="fth-body">
+        <p>Klepnutím na kartu v rodokmenu otevřete profil osoby:</p>
+        <ul>
+          <li><strong>Data, místa a rodinné vazby:</strong> klepněte na podtržené jméno příbuzného a přejdete přímo k němu.</li>
+          <li><strong>Prohlížím jako:</strong> ukazuje, jak je tato osoba příbuzná s tím, z čí perspektivy se díváte.</li>
+          <li><strong>Fotografie:</strong> klepnutím ji otevřete na celou obrazovku. Listujte <span class="fth-kbd">← Předchozí</span> / <span class="fth-kbd">Další →</span>, přibližujte <span class="fth-kbd">+</span>, <span class="fth-kbd">−</span>, <span class="fth-kbd">Přizpůsobit</span> a prohlížejte označené obličeje.</li>
+          <li><strong>Poznámky a Vzpomínky a příběhy:</strong> u textu v druhém jazyce použijte <span class="fth-kbd">Zobrazit překlad</span> nebo <span class="fth-kbd">Zobrazit anglický překlad</span>.</li>
+          <li><strong>Rodinný příběh:</strong> <span class="fth-kbd">Přehrát rodinný příběh</span> ukáže krátkou černobílou prezentaci rodiny.</li>
+          <li><strong>Nahlásit problém:</strong> pošlete opravu, pokud nesedí datum, pravopis nebo vazba.</li>
+          <li><strong>Zavření:</strong> klepněte na <span class="fth-kbd">×</span>, stiskněte <span class="fth-kbd">Esc</span>, nebo klepněte na prázdné místo v rodokmenu.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="fth-sec">
+      <summary>6. Jak jsme příbuzní?</summary>
+      <div class="fth-body">
+        <p>Otevřete záložku <span class="fth-kbd">Jak jsme příbuzní?</span> a vyberte dvě osoby (tlačítkem <span class="fth-kbd">⇄</span> je prohodíte). Uvidíte jejich vztah, malý rodokmen spojujících příbuzných a tlačítko <span class="fth-kbd">Zobrazit tento řetězec v rodokmenu</span>, které cestu zvýrazní.</p>
+        <div class="fth-tip">Až budete chtít mít všechny znovu naplno, klepněte na <span class="fth-kbd">Zrušit zvýraznění</span> (nebo na <span class="fth-kbd">Vše</span>).</div>
+      </div>
+    </details>
+    <details class="fth-sec">
+      <summary>7. Přepínání mezi češtinou a angličtinou</summary>
+      <div class="fth-body">
+        <p>Klepnutím na <span class="fth-kbd">EN</span> nebo <span class="fth-kbd">CZ</span> vpravo nahoře přepnete celou stránku včetně této nápovědy. Volba se zapamatuje. Názvy tlačítek v české nápovědě odpovídají tomu, co na stránce v češtině opravdu uvidíte.</p>
+      </div>
+    </details>
+    <details class="fth-sec">
+      <summary>8. Další záložky</summary>
+      <div class="fth-body">
+        <ul>
+          <li><strong>Co je nového:</strong> nedávná doplnění, fotografie a vylepšení.</li>
+          <li><strong>Příjmení a Časová osa:</strong> prohlížení podle příjmení a větve, nebo události podle data.</li>
+          <li><strong>Jemníky Map / Mapa Jemníků</strong> a <strong>English Maps / Anglické mapy:</strong> historické mapy obcí a farností spojených s rodinou.</li>
+          <li><strong>Zajímavosti:</strong> krátké příběhy a zajímavosti.</li>
+          <li><strong>Původní rodokmen od maminky a tatínka:</strong> přiblížitelné skeny ručně psaných rodokmenů s přepisy.</li>
+          <li><strong>Noví příbuzní z veřejných záznamů, Nové objevy a Neznámé fotky:</strong> výzkumné stopy a záhadné fotografie.</li>
+          <li><strong>Otázky pro Alana, Otevřené otázky a Historie úprav:</strong> otevřené záhady a záznam změn.</li>
+        </ul>
+        <p>Klepnutím na <span class="fth-kbd">O archivu a spolehlivosti údajů</span> pod záložkami si přečtete, jak fungují zdroje a spolehlivost údajů.</p>
+      </div>
+    </details>
+    <details class="fth-sec">
+      <summary>9. Přidávání a úpravy osob (pro editory)</summary>
+      <div class="fth-body">
+        <p>Pokud má váš účet oprávnění <strong>Úpravy</strong> (nikoli <strong>Pouze prohlížení</strong>), otevřete profil osoby a můžete:</p>
+        <ul>
+          <li>Klepnout na <span class="fth-kbd">✎ Upravit</span>, změnit údaje a klepnout na <span class="fth-kbd">Uložit změny</span>.</li>
+          <li>Použít <span class="fth-kbd">+ Rodič</span>, <span class="fth-kbd">+ Dítě</span>, <span class="fth-kbd">+ Partner/ka</span>, <span class="fth-kbd">+ Manžel/ka</span>, <span class="fth-kbd">+ Sourozenec</span> nebo <span class="fth-kbd">Propojit s existující osobou…</span>.</li>
+          <li>Přidat fotografie a pomocí <strong>Zaměřit obličej</strong> nastavit portrét v rodokmenu.</li>
+          <li>Připojit jména z větve <strong>Nepropojení</strong> tlačítkem <span class="fth-kbd">Zařadit do stromu…</span>.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="fth-sec">
+      <summary>10. Tipy a časté otázky</summary>
+      <div class="fth-body">
+        <ul>
+          <li><strong>Telefon nebo iPad:</strong> pokud jsou některé záložky mimo okraj, přejeďte po nich do strany. Rodokmen posouvejte jedním prstem a přibližujte dvěma.</li>
+          <li><strong>Počítač:</strong> najetím myši na portrét v rodokmenu uvidíte větší náhled. Klávesa <span class="fth-kbd">Esc</span> zavře profil, fotografii nebo okno.</li>
+        </ul>
+        <p class="fth-faq-q">Proč jsou někteří lidé zeslabení?</p>
+        <p>Buď bylo klepnuto na tlačítko větve nahoře (jednou se větev zeslabí, dvakrát se skryje), nebo je zvýrazněná příbuzenská cesta. Klepněte na <span class="fth-kbd">Zobrazit vše</span> nahoře, nebo na <span class="fth-kbd">Zrušit zvýraznění</span> / <span class="fth-kbd">Vše</span>, a všichni se znovu zobrazí.</p>
+        <p class="fth-faq-q">Proč nemohu nic upravit?</p>
+        <p>Účty <strong>Pouze prohlížení</strong> mohou jen prohlížet, takže si vše prohlédnete bezpečně. Pokud chcete oprávnění <strong>Úpravy</strong>, požádejte Keitha, nebo navrhněte opravu přes <strong>Nahlásit problém</strong>.</p>
+        <p class="fth-faq-q">Co je větev „Nepropojení“?</p>
+        <p><strong>Nepropojení</strong> (Jména zatím bez jasné vazby) obsahuje příbuzné, u kterých se ještě potvrzuje přesná vazba na rodiče nebo sňatek.</p>
+        <p class="fth-faq-q">Je tato stránka veřejná?</p>
+        <p>Ne. Rodinné údaje se načtou až po přihlášení. Heslo prosím nikomu nesdělujte.</p>
+      </div>
+    </details>
+  </div>
+
+
+</div>
