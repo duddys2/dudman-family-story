@@ -165,6 +165,7 @@ const FT_CS = {
   'Questions for Alan': 'Otázky pro Alana',
   'Open questions': 'Otevřené otázky',
   'Edit history': 'Historie úprav',
+  'Help': 'Nápověda',
   'What’s New': 'Co je nového',
   "What's New": 'Co je nového',
   'Admin': 'Správa',

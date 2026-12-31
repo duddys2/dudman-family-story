@@ -60,8 +60,13 @@ js = "'use strict';\nconst ANCHORS = " + json.dumps(anchors) + ';\n' + js_body
 source_baseline = json.load(open(root/'app-src/source_baseline.json', encoding='utf-8'))
 source_baseline_js = json.dumps(source_baseline, ensure_ascii=False).replace('</', '<' + chr(92) + '/')
 js = js.replace('const ANCHORS = ', 'const SOURCE_BASELINE = ' + source_baseline_js + ';' + chr(10) + 'const ANCHORS = ', 1)
+# Shared Help assets: the live shell also loads these for app bundles not yet rebuilt.
+help_js = (root/'help/help.js').read_text(encoding='utf-8')
+help_html = (root/'help/panel.html').read_text(encoding='utf-8')
+js += chr(10) + help_js + chr(10)
 css = open(root/'app-src/style.css', encoding='utf-8').read()
 tpl = open(root/'app-src/template.html', encoding='utf-8').read()
+tpl = tpl.replace('<!--HELP-->', help_html)
 dj = json.dumps(data, ensure_ascii=False).replace('</', '<\\/').replace('<!--', '<\\!--')
 out = tpl.replace('/*CSS*/', css).replace('/*JS*/', js).replace('/*DATA*/null', dj)
 (root/'app').mkdir(exist_ok=True)
@@ -70,6 +75,9 @@ print(len(out)/1e6, 'MB')
 if (root/'media').is_dir():
  import shutil
  shutil.copytree(root/'media', root/'app'/'media', dirs_exist_ok=True)
+if (root/'help').is_dir():
+ import shutil
+ shutil.copytree(root/'help', root/'app'/'help', dirs_exist_ok=True)
 
 # ---- protected bundle for the hosted (login) version: nothing here goes into the public repo ----
 body = tpl.split('<body>', 1)[1].split('<script>', 1)[0]
