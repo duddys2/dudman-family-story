@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '31 Dec 2026', title: 'Close a person by clicking outside',
+    text: 'When a person’s details are open, you can now close them by clicking anywhere outside the panel, as well as with the × button. Tap here to try it on Keith’s profile. / Když jsou otevřené údaje o osobě, můžete je nyní zavřít kliknutím kamkoli mimo panel, nejen tlačítkem ×. Klepnutím sem si to vyzkoušíte na Keithově profilu.',
+    titleCs: 'Zavření osoby kliknutím mimo panel',
+    go: { person: 'P075' } },
   { date: '31 Dec 2026', title: 'New: Research queue tab',
     text: 'A new Research queue tab lists the family tree jobs still waiting to be done, such as finding who Dorota Dandová married and tidying up duplicate people, so Keith’s and Alan’s bots can share the work. Tap here to open it. / Nová záložka Fronta výzkumu ukazuje úkoly v rodokmenu, které ještě čekají na zpracování, například kdo si vzal Dorotu Dandovou nebo úklid zdvojených osob, aby se o práci mohli dělit Keithův a Alanův bot. Klepnutím sem ji otevřete.',
     titleCs: 'Novinka: záložka Fronta výzkumu',

@@ -132,7 +132,14 @@ function syncBranchChips() {
 
   syncBranchChips();
 })();
-$('#treebox').addEventListener('click', e => { if (!e.target.closest('.card,.pill') && !tpz.wasDrag() && window.innerWidth <= 700) closeProfile(); });
+$('#treebox').addEventListener('click', e => { if (!e.target.closest('.card,.pill') && !tpz.wasDrag()) closeProfile(); });
+/* Click anywhere outside the open person panel to close it (as well as the X). */
+document.addEventListener('click', e => {
+  if (!profile.classList.contains('open') || !e.isTrusted) return;
+  const t = e.target; if (!t || !t.isConnected || t.closest('#treebox')) return;
+  if (t.closest('#profile, .card, .pill, [data-pid], [data-zoomhere], [data-rel], #editmodal, #lightbox, #about, .modal, [role=dialog], #tabs, header, button, a, input, select, textarea, label')) return;
+  closeProfile();
+});
 
 initLightbox(); buildRelate(); buildTimeline(); buildFacts(); buildScans(); buildQuestions(); buildAlanQuestions(); buildRecords(); buildAbout();
 sfInit();
