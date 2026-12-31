@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '31 Dec 2026', title: 'Safe Delete button at the bottom of each person',
+    text: 'Editors now have a Delete this person button at the bottom of each person’s details. It asks you to type the person’s first name to confirm, family branch anchors cannot be deleted, and any deletion can be undone from Edit history. Tap here to see it on Keith’s profile. / Editoři nyní mají dole v údajích každé osoby tlačítko Smazat tuto osobu. Pro potvrzení je nutné napsat křestní jméno osoby, hlavní osoby větví smazat nelze a každé smazání lze vrátit v Historii úprav. Klepnutím sem jej uvidíte na Keithově profilu.',
+    titleCs: 'Bezpečné tlačítko Smazat dole u každé osoby',
+    go: { person: 'P075' } },
   { date: '31 Dec 2026', title: 'Close a person by clicking outside',
     text: 'When a person’s details are open, you can now close them by clicking anywhere outside the panel, as well as with the × button. Tap here to try it on Keith’s profile. / Když jsou otevřené údaje o osobě, můžete je nyní zavřít kliknutím kamkoli mimo panel, nejen tlačítkem ×. Klepnutím sem si to vyzkoušíte na Keithově profilu.',
     titleCs: 'Zavření osoby kliknutím mimo panel',

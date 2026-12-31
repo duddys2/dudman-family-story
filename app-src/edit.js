@@ -163,11 +163,16 @@ function openDelete(pid) {
   const box = openEditModal(`<h2>Delete ${esc(fullName(p))}?</h2>
   <div class="warn">This removes <b>${esc(fullName(p))}</b> from the tree${bits.length ? ', together with ' + bits.join(', ') : ''}.</div>
   <p>Only do this for an entry that should never have been there. It is recorded in the Edit history, and you can bring the person back from there with Undo.</p>
+  <label class="fld"><span>To confirm, type <b>${esc(firstName(p))}</b> below</span><input type="text" id="delconfirm" autocomplete="off" maxlength="80"></label>
   <div class="formerr"></div>
-  <div class="actions"><button type="button" class="btn danger" data-x="confirm">Yes, delete ${esc(firstName(p))}</button><button type="button" class="btn primary" data-x="back">No, keep them</button></div>`);
+  <div class="actions"><button type="button" class="btn danger" data-x="confirm" disabled>Yes, delete ${esc(firstName(p))}</button><button type="button" class="btn primary" data-x="back">No, keep them</button></div>`);
+  const dc = $('#delconfirm', box), want = String(firstName(p) || '').trim().toLowerCase();
+  const okTyped = () => dc && dc.value.trim().toLowerCase() === want;
+  if (dc) { dc.addEventListener('input', () => { $('[data-x=confirm]', box).disabled = !okTyped(); }); dc.focus(); }
   box.onclick = async e => {
     const b = e.target.closest('[data-x]'); if (!b) return;
     if (b.dataset.x === 'back') return openEdit(pid);
+    if (b.dataset.x === 'confirm' && !okTyped()) return;
     b.disabled = true; b.textContent = 'Deleting\u2026';
     try { await ftRpc('delete_person', { p_id: pid, p_confirm: true }); afterChange(null, 'history'); }
     catch (err) { b.disabled = false; b.textContent = 'Yes, delete ' + firstName(p); showErr(box, err.message); }
@@ -224,8 +229,30 @@ if (EDIT.on) {
   document.addEventListener('click', e => {
     const ed = e.target.closest('[data-edit]'); if (ed) { openEdit(ed.dataset.edit); return; }
     const hi = e.target.closest('[data-hist]'); if (hi) { openHistory(hi.dataset.hist); return; }
+    const dl = e.target.closest('[data-delp]'); if (dl) { openDelete(dl.dataset.delp); return; }
     const m = $('#editmodal'); if (m && e.target === m && !$('#ef') && !$('#af')) closeEditModal();
   });
 } else {
   const tb = document.querySelector('#tabs [data-tab=history]'); if (tb) tb.remove();
 }
+
+/* ---------- Delete button at the bottom of every open person (editors only) ---------- */
+(function () {
+  if (!EDIT.on || EDIT.role === 'viewer') return;
+  const pb = document.getElementById('pb'); if (!pb) return;
+  let busy = false;
+  const place = () => {
+    if (busy) return; busy = true;
+    try {
+      const pid = (document.querySelector('#pb [data-edit]') || document.querySelector('#ph [data-edit]') || {}).dataset;
+      const id = pid && pid.edit; let f = document.getElementById('pdelfoot');
+      if (!id) { if (f) f.remove(); return; }
+      if (!f) { f = document.createElement('div'); f.id = 'pdelfoot'; f.style.cssText = 'margin:22px 0 8px;padding-top:12px;border-top:1px dashed #d9c3a0'; }
+      f.innerHTML = '<button type="button" class="btn danger small" data-delp="' + esc(id) + '">' + esc(uxT('Delete this person\u2026', 'Smazat tuto osobu\u2026')) + '</button>' +
+        '<div class="asw" style="margin-top:4px;font-size:12px">' + esc(uxT('Only for mistaken entries. You will be asked to confirm, and it can be undone from Edit history.', 'Jen pro omylem zadané osoby. Budete požádáni o potvrzení a lze to vrátit v Historii úprav.')) + '</div>';
+      if (pb.lastElementChild !== f) pb.appendChild(f);
+    } finally { busy = false; }
+  };
+  new MutationObserver(() => { const f = document.getElementById('pdelfoot'); if (!f || pb.lastElementChild !== f || f.querySelector('[data-delp]').dataset.delp !== ((document.querySelector('#pb [data-edit]') || {}).dataset || {}).edit) place(); }).observe(pb, { childList: true });
+  place();
+})();
