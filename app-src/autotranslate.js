@@ -269,6 +269,7 @@ function utPreserveUrls(original, translated) {
 function utWant() { return (typeof ftIsCz === 'function' && ftIsCz()) ? 'cs' : 'en'; }
 function utOriginalOf(el) {
   if (el.__utOrig !== undefined) return el.__utOrig;
+  if (window.ftMapLinks) window.ftMapLinks.restoreForStorage(el);
   el.__utOrig = el.innerText.replace(/\u00a0/g, ' ');
   el.__utHtml = el.innerHTML;
   return el.__utOrig;

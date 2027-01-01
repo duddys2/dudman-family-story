@@ -789,7 +789,7 @@ function ftTranslate(text, cz, allowBi) {
 }
 
 /* ---------- applying to the DOM ---------- */
-const FT_SKIP_SEL = '.card-literal-name, .pr-manual, .ft-lang, script, style, noscript, textarea, .st-body, .cz-fbody, .cz-text, .st-cap, .st-credit, .note:not(.cz-note), code, .trtext';
+const FT_SKIP_SEL = '#fm-popover, .card-literal-name, .pr-manual, .ft-lang, script, style, noscript, textarea, .st-body, .cz-fbody, .cz-text, .st-cap, .st-credit, .note:not(.cz-note), code, .trtext';
 const ftTextOrig = new WeakMap();   // text node -> {o: original, a: last value we wrote}
 const ftAttrOrig = new WeakMap();   // element -> {attr: {o, a}}
 const FT_ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
@@ -950,6 +950,7 @@ function ftApplyAll(resetMaps) {
 }
 
 function ftSetLang(lang) {
+  if (window.ftMapLinks) window.ftMapLinks.restore(document.body);
   FT_LANG = lang === 'cz' ? 'cz' : 'en';
   try { localStorage.setItem(FT_LANG_KEY, FT_LANG); } catch (_) {}
   ftApplyAll(true);
@@ -1000,7 +1001,8 @@ const ftObserver = new MutationObserver(muts => {
   });
 });
 ftObserver.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: FT_ATTRS });
-window.addEventListener('storage', e => { if (e.key === FT_LANG_KEY && e.newValue && e.newValue !== FT_LANG) { FT_LANG = e.newValue === 'cz' ? 'cz' : 'en'; ftApplyAll(true); } });
+window.addEventListener('storage', e => { if (e.key === FT_LANG_KEY && e.newValue && e.newValue !== FT_LANG) { if (window.ftMapLinks) window.ftMapLinks.restore(document.body);
+  FT_LANG = e.newValue === 'cz' ? 'cz' : 'en'; ftApplyAll(true); } });
 
 ftPlaceSwitcher();
 ftApplyAll(true);

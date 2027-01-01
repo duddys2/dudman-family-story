@@ -1,6 +1,10 @@
 /* ================= What's New =================
    To add a site update, add ONE object at the top of WHATS_NEW_HIGHLIGHTS (newest first). */
 const WHATS_NEW_HIGHLIGHTS = [
+  { date: '1 Jan 2027', title: 'Open places in Google Maps or Apple Maps',
+    text: 'Click or tap an underlined place or address to open it in Google Maps or Apple Maps. Tap here to see it on Keith’s profile. / Kliknutím nebo klepnutím na podtržené místo či adresu jej otevřete v aplikaci Mapy Google nebo Apple Mapy. Klepnutím sem to uvidíte v Keithově profilu.',
+    titleCs: 'Otevření míst v aplikaci Mapy Google nebo Apple Mapy',
+    go: { person: 'P075' } },
   { date: '31 Dec 2026', title: 'Add a child’s mother or father at the same time',
     text: 'When you add a child with “+ Child”, you can now open “Add the child’s mother too” (or father) and enter the other parent at the same time. They don’t need to be married: leave “They were married” unticked and the note says so. Tap here to try it from Keith’s profile. / Když přidáváte dítě tlačítkem „+ Dítě“, můžete nyní otevřít „Přidat také matku dítěte“ (nebo otce) a zadat druhého rodiče zároveň. Nemusí být sezdaní: nechte „Byli sezdaní“ nezaškrtnuté a poznámka to uvede. Klepnutím sem to vyzkoušíte z Keithova profilu.',
     titleCs: 'Přidání matky nebo otce dítěte zároveň s dítětem',
